@@ -79,8 +79,11 @@ const until = async (what, test) => { for (let i = 0; i < 200; i++) { if (await 
 await cdp('Page.enable');
 await cdp('Page.addScriptToEvaluateOnNewDocument', { source: 'const __st = setTimeout; window.setTimeout = (f, ms, ...a) => __st(f, Math.min(ms || 0, 50), ...a);' });
 await cdp('Page.navigate', { url: `${base}/setup.html` });
-await until('the first screen', () => js(`!!document.querySelector('#haveFile')`));
-await js(`window.__btn = document.querySelector('#haveFile'); __btn.focus(); document.activeElement === __btn`);
+// In the web-service fork, local file pickers (#haveFile) are hidden over http://; fall back to #updBox to test focus retention.
+await until('the first screen', () => js(`!!document.querySelector('#haveFile, #updBox')`));
+const focusSel = await js(`document.querySelector('#haveFile') ? '#haveFile' : '#updBox'`);
+const focusId = focusSel.slice(1);
+await js(`window.__btn = document.querySelector(${JSON.stringify(focusSel)}); __btn.focus(); document.activeElement === __btn`);
 await until('a background ask', () => held.length === 1);
 
 held.shift()(state([]));                       // the same empty list again
@@ -89,8 +92,8 @@ check('an unchanged answer keeps focus on the same button', await js(`document.a
 
 held.shift()(state([pack]));                   // now the list is filled: the screen is drawn again
 await until('the filled list', () => js(`document.querySelector('#main').innerHTML.includes('Small')`));
-check('the list was drawn again', await js(`document.querySelector('#haveFile') !== window.__btn`));
-check('and focus is on the new button', await js(`document.activeElement && document.activeElement.id === 'haveFile'`));
+check('the list was drawn again', await js(`document.querySelector(${JSON.stringify(focusSel)}) !== window.__btn`));
+check('and focus is on the new button', await js(`document.activeElement && document.activeElement.id === ${JSON.stringify(focusId)}`));
 check('not on the page body', await js(`document.activeElement !== document.body`));
 check('a redrawn screen keeps the update-notice preference', await js(`!!document.querySelector('#updBox') && document.querySelector('#updBox').checked`));
 
