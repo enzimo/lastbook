@@ -3,7 +3,7 @@
 
   python3 -B -m unittest app.tests.test_readable
 """
-import os, sys, unittest
+import importlib.util, os, sys, unittest
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -64,6 +64,7 @@ class Readable(unittest.TestCase):
 
 
 class Scores(unittest.TestCase):
+    @unittest.skipUnless(importlib.util.find_spec('numpy'), 'needs NumPy')
     def test_float16_rows_are_scored_in_float32(self):
         """The stored vectors are float16, but the products are taken in float32: numpy's float16 product is slow and
         rounds enough to swap near-tied passages. Rows that are not a multiple of the block are scored too."""

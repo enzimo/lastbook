@@ -1,0 +1,50 @@
+diff --git a/llm_local.py b/llm_local.py
+--- a/llm_local.py
++++ b/llm_local.py
+@@ -27,12 +27,19 @@
+ SHA256 = 'f2c28b3dc4776931ac6f879e11f203dec637ea0f14267a86ec8f6165f63f293f'
+ NAME = 'Gemma 4 26B A4B (Unsloth 4-bit, UD-Q4_K_M)'
+ SOURCE = 'unsloth/gemma-4-26B-A4B-it-GGUF, revision c099eb48e663fd284577b04978a94ffccb261841'
++# TEST ONLY (CPU timing benchmark, not for upstream): LASTBOOK_TEST_MODEL names another Gemma 4 GGUF in the models folder,
++# used without a SHA-256 check; LASTBOOK_TEST_THREADS sets the runner's threads; LASTBOOK_TEST_STATE moves state.json.
++_TEST_MODEL = os.environ.get('LASTBOOK_TEST_MODEL')
++if _TEST_MODEL and Path(_TEST_MODEL).name != FILE:
++    FILE, SIZE, SHA256 = Path(_TEST_MODEL).name, Path(_TEST_MODEL).stat().st_size, None
+ CTX = 16384               # tokens the model holds: the system prompt, sources, the conversation and the answer
+ RESERVE = 2.5 * 2**30     # memory left for the system and the rest of Lastbook beyond what llama.cpp measures for the model
+ IDLE_STOP = int(os.environ.get('LASTBOOK_AI_IDLE_S') or 15 * 60)   # seconds without a question before the model is stopped, to give its memory back
+ START_WAIT = 600          # longest a question waits for a load that has stopped getting further; each step forward starts the wait again
+ 
+ STATE_FILE = paths.DATA / 'derived' / 'llm' / 'state.json'   # where the file was found, its check, the on/off setting
++if os.environ.get('LASTBOOK_TEST_STATE'):     # TEST ONLY
++    STATE_FILE = Path(os.environ['LASTBOOK_TEST_STATE'])
+ 
+ 
+ def runner_path():
+@@ -200,6 +207,8 @@
+             if not self.enabled():     # turned off since discover began: leave it off
+                 return False
+             self.state, self.pct, self.message = 'checking', 0, ''
++        if SHA256 is None:     # TEST ONLY: another Gemma 4 file, not the published one
++            return self.enabled()
+         h = hashlib.sha256()
+         done = 0
+         try:
+@@ -250,6 +259,7 @@
+ 
+     def _argv(self, extra=()):
+         threads = max(4, min(16, (os.cpu_count() or 8) // 2))   # about the number of performance cores; more only contend
++        threads = int(os.environ.get('LASTBOOK_TEST_THREADS') or threads)     # TEST ONLY
+         return [str(self.runner), '--model', str(self.path), '--ctx', str(CTX), '--threads', str(threads), *extra]
+ 
+     # -- running ----------------------------------------------------------------------------------------------------------
+@@ -626,7 +636,8 @@
+         open_model = False
+         i += 1
+     if not open_model:
+-        seg.append(['<|turn>model\n<|channel>thought\n<channel|>', True])
++        # TEST ONLY: E2B/E4B templates open the answer without the empty thought channel (else E4B writes its reasoning out).
++        seg.append(['<|turn>model\n' if SHA256 is None else '<|turn>model\n<|channel>thought\n<channel|>', True])
+     return seg
+ 
+ 

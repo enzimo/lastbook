@@ -27,7 +27,7 @@ _UNIT = (r'(?:drops?|teaspoons?|teaspoonfuls?|tsp|tablespoons?|tablespoonfuls?|t
          r'kcal|kj|mmol|meq|puffs?|sprays?|doses?|times)')
 _RANGE = rf'(?:[<>≤≥] ?)?{_NUM}(?:\s*(?:-|–|−|to|or)\s*{_NUM})?'
 AMOUNT = re.compile(rf'^(?:about |up to |add )?(?:{_RANGE}\s*{_UNIT}\b|{_RANGE}\s*%$)', re.I)   # 1–2% only as a whole cell
-CAPTION = re.compile(r'(table|figure|fig\.|source|note)\b', re.I)
+CAPTION = re.compile(r'(?:table|figure|fig\.|sources?|notes?)\b|[*†‡]', re.I)   # or a footnote ("* boiled water...")
 _SEG = re.compile(r'\S+(?: {1,2}\S+)*')   # a cell: words with at most two spaces between them
 WIDE = 45            # a segment this long is a line of prose, not a cell
 NEAR = 2             # a label line joins an amount at most this many lines away
@@ -100,32 +100,42 @@ def _table(lines, segs, col):
     table = [b for b in bands if b is anchor or not _is_prose(b)]
     if len(table) < 2:
         return None
-    # rows: each amount starts one; a line of the amount column without an amount continues the row above it
+    # rows: each amount starts one; a line of the amount column without an amount continues the row above it, unless
+    # it is a caption, or a label column has a cell on that line too: then it is a row of its own whose value wasn't
+    # recognised ("Under 2 months   do not give" under "2 to 11 months   1/4 tablet"), left out so `unread` sees it
+    labelled = {s[0] for b in table if b is not anchor for s in b['segs']}
     rows = []
     for s in sorted(anchor['segs']):
         if AMOUNT.match(s[3]) and top <= s[0] <= bottom:
             rows.append({'a': s[0], 'b': s[0], 'cells': {id(anchor): [s]}})
-        elif rows and s[0] - rows[-1]['b'] == 1 and s[0] <= bottom + 1:
+        elif (rows and s[0] - rows[-1]['b'] == 1 and s[0] <= bottom + 1 and s[0] not in labelled
+              and not CAPTION.match(s[3])):
             rows[-1]['b'] = s[0]
             rows[-1]['cells'][id(anchor)].append(s)
     if len(rows) < 3:
         return None
     used = {(s[0], s[1]) for r in rows for s in r['cells'][id(anchor)]}
     # a header: the nearest line above the first row with cells in two or more of the table's columns
-    header = {}
+    header, stacked = {}, False
     for i in range(rows[0]['a'] - 1, lo - 1, -1):
         on = [(b, s) for b in table for s in b['segs'] if s[0] == i]
         if len({id(b) for b, _ in on}) >= 2:
             for b, s in on:
                 header.setdefault(id(b), []).append(s)
             used |= {(s[0], s[1]) for _, s in on}
+            # another such line above it: this one may be a first row whose value wasn't recognised ("Under 2 months
+            # -" under "Age   Dose"), not the header
+            stacked = any(len({id(b) for b in table for s in b['segs'] if s[0] == j}) >= 2 for j in range(lo, i))
             break
     top_row = max(i for i, _ in used if i < rows[0]['a']) + 1 if header else rows[0]['a'] - 1   # a label may start a line early
+    # a line past the last amount with a cell of the amount column that no row took ("Note: ...", or a value that wasn't
+    # recognised) is not the last label's second line
+    beyond = {s[0] for s in anchor['segs'] if s[0] > rows[-1]['b'] and (s[0], s[1]) not in used}
     for band in table:
         if band is anchor:
             continue
         for s in band['segs']:
-            if (s[0], s[1]) in used or s[0] < top_row:
+            if (s[0], s[1]) in used or s[0] < top_row or s[0] in beyond:
                 continue
             dist = [(max(r['a'] - s[0], s[0] - r['b'], 0), k) for k, r in enumerate(rows)]
             d, k = min(dist)
@@ -154,12 +164,12 @@ def _table(lines, segs, col):
                   for r in rows for b in table if b is not anchor
                   for got in [{s[0] for s in r['cells'].get(id(b), [])}])
     merged = any(len({s[0] for s in b['segs']}) < len(b['segs']) for b in table)   # two cells of one line in one column
-    # a cell of the amount column between rows that isn't an amount: a row whose value wasn't recognised, now merged
-    # into its neighbour; or one cell holding amounts from two lines (two rows in one)
+    # a cell of the amount column between rows that no row took: a row whose value wasn't recognised, whose label a
+    # neighbour may have taken; or one cell holding amounts from two lines (two rows in one)
     unread = any((s[0], s[1]) not in used for s in anchor['segs'] if rows[0]['a'] < s[0] < rows[-1]['b'])
     doubled = any(len({s[0] for s in c if AMOUNT.match(s[3])}) > 1 for r in rows for c in r['cells'].values())
     sure = (empty <= 0.1 * len(rows) * len(table) and tall <= 3   # else cells wrap in ways nearest-amount can't follow
-            and not stray and not offside and not merged and not unread and not doubled)
+            and not stray and not offside and not merged and not unread and not doubled and not stacked)
     first, last = min(i for i, _ in used), max(i for i, _ in used)
     # how many rows the old line-by-line reading got wrong: the row's pieces were not one run ending in its amount
     order = [(i, x0) for i, row in enumerate(segs) for (x0, _, _) in row]
@@ -247,7 +257,18 @@ def tables(text):
         t = _table(lines, segs, col)
         if t:
             taken |= t[1]
-            found.append({'rows': t[0], 'used': t[1], 'first': t[2][0], 'last': t[2][1], 'mixed': t[3], 'sure': t[4]})
+            candidate = {'rows': t[0], 'used': t[1], 'first': t[2][0], 'last': t[2][1], 'mixed': t[3], 'sure': t[4]}
+            # Two amount columns can claim the same labels while disagreeing about a long column of amounts or
+            # prose. Neither reconstruction is safe: keep their whole layout once instead of guessing which is right.
+            overlaps = [other for other in found if candidate['used'] & other['used']]
+            for other in overlaps:
+                candidate['used'] |= other['used']
+                candidate['first'] = min(candidate['first'], other['first'])
+                candidate['last'] = max(candidate['last'], other['last'])
+                candidate['sure'] = False
+                candidate['mixed'] = max(1, candidate['mixed'], other['mixed'])
+                found.remove(other)
+            found.append(candidate)
     return found
 
 

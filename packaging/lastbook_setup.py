@@ -21,7 +21,7 @@ import winreg
 import zipfile
 from pathlib import Path
 
-VERSION = '1.1.14'
+VERSION = '1.1.27'
 NAME = 'Lastbook'
 APP_EXE = 'Lastbook.exe'
 UNINSTALLER = 'Uninstall Lastbook.exe'

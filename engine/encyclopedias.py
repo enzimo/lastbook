@@ -289,13 +289,26 @@ def search(q, per_file=PER_FILE, limit=SEARCH_LIMIT, root=None, archives=None, s
                 tried += 1
                 failed += 1
                 print(f'collection search skipped {path.name}: {type(e).__name__}', flush=True)
+    found = []
     for name, arc in rows:
         if wanted and wanted not in name.lower() and wanted not in publisher(name).lower():
             continue
         tried += 1
         try:
-            paths = prefer_primary(search_paths(arc, q, per_file))
-            for article in paths:
+            found.append((name, arc, iter(prefer_primary(search_paths(arc, q, per_file)))))
+        except Exception as e:
+            failed += 1
+            print(f'collection search skipped {name}: {type(e).__name__}', flush=True)
+    # The files take turns, so the first by name (appropedia) cannot fill the whole limit before mdwiki is reached.
+    unread = set()
+    while found:
+        for row in list(found):
+            name, arc, paths = row
+            article = next(paths, None)
+            if article is None:
+                found.remove(row)
+                continue
+            try:
                 entry = _follow(arc.get_entry_by_path(article))
                 title = getattr(entry, 'title', None) or article
                 text = ''
@@ -318,9 +331,10 @@ def search(q, per_file=PER_FILE, limit=SEARCH_LIMIT, root=None, archives=None, s
                 })
                 if len(hits) >= limit:
                     return hits
-        except Exception as e:
-            failed += 1
-            print(f'collection search skipped {name}: {type(e).__name__}', flush=True)
+            except Exception as e:   # skip this article, not the file: its other hits may read fine
+                unread.add(name)
+                print(f'collection search skipped {name}: {type(e).__name__}', flush=True)
+    failed += len(unread - {h['zim'] for h in hits})   # a file counts as failed only when none of its articles could be read
     if tried and failed == tried:
         raise RuntimeError('no collection could be searched')
     return hits

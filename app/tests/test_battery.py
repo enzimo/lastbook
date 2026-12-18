@@ -72,7 +72,7 @@ class LinuxBattery(unittest.TestCase):
         self.assertIsNone(self.s.read())                                     # nothing there
         self.s.supply('AC', type='Mains', online=1)
         self.assertIsNone(self.s.read())                                     # a desktop
-        self.s.supply('hid-00:11:22:33:44:55-battery', type='Battery', scope='Device', capacity=40, status='Discharging')
+        self.s.supply('hid-00-11-22-33-44-55-battery', type='Battery', scope='Device', capacity=40, status='Discharging')
         self.assertIsNone(self.s.read())                                     # a wireless mouse's battery is not the computer's
         self.s.supply('BAT1', type='Battery', present=0)
         self.assertIsNone(self.s.read())                                     # an empty battery bay

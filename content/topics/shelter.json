@@ -40,6 +40,7 @@
   "power outage",
   "wildfire",
   "smoke",
+  "ash",
   "air quality",
   "AQHI",
   "smog",
@@ -68,7 +69,7 @@
   {
    "id": "heat",
    "label": "It's dangerously hot and the power or AC is out",
-   "hint": "Heat wave, no air conditioning, older people or babies at home",
+   "hint": "Heat wave, no air conditioning or aircon, older people or babies at home",
    "read": [
     {
      "doc": "1c0d7a149286b5",
@@ -152,8 +153,11 @@
   },
   {
    "id": "co",
-   "label": "Using a generator, heater, grill or stove for power or heat",
-   "hint": "Power outage, space heater, camp stove, headache or dizziness indoors",
+   "label": "Carbon monoxide: using a generator, heater, grill or stove for power or heat",
+   "hint": "Power outage, space heater, kerosene or paraffin heater, camp stove, headache or dizziness indoors, carbon monoxide",
+   "phrases": ["generators", "co alarm", "co alarms", "co detector", "co detectors"],
+   "context": ["two", "three", "several", "my", "our", "the", "a", "run", "running", "use", "using", "safe", "safely", "how", "what", "where", "need", "buy", "many", "indoors", "inside", "garage", "house", "home", "window", "fumes", "exhaust", "monoxide", "sounds", "sounding", "going", "off", "beeping", "chirping", "install", "installing", "put"],
+   "unless": ["breathe", "breathing", "breath", "unresponsive", "choking", "choke", "cpr", "collapsed", "fainted", "unconscious", "gasping", "airway"],
    "read": [
     {
      "doc": "18bf4604bf28c4",
@@ -436,6 +440,12 @@
    "title": "Hypothermia",
    "label": "Encyclopedia: Hypothermia (MDWiki)",
    "note": "Medical encyclopedia article on causes, stages and prevention of dangerous cold."
+  },
+  {
+   "zim": "zim/mdwiki_en_all_maxi_2025-11.zim/Air_quality_index",
+   "title": "Air quality index",
+   "label": "Encyclopedia: Air quality index (MDWiki)",
+   "note": "What air quality index numbers and colors mean, how they differ by country, and the advice that comes with high readings, such as for older people and children."
   }
  ],
  "related": [

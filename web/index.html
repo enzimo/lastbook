@@ -11,58 +11,77 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" href="/ui/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="/ui/manifest.webmanifest">
+<script src="/ui/appearance.js?v=2"></script>
 <script src="/ui/plat.js?v=2"></script>
-<link rel="stylesheet" href="/ui/app.css?v=28">
+<link rel="stylesheet" href="/ui/app.css?v=36">
 </head>
 <body>
 <p class="sr" id="pageTop" tabindex="-1"></p>
-<a class="skip" href="#main">Skip to content</a>
-<div class="capband" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 3 6v6c0 5 3.8 9.3 9 10 5.2-.7 9-5 9-10V6z" fill="currentColor" fill-opacity=".2"/><path d="M12 2 3 6v6c0 5 3.8 9.3 9 10 5.2-.7 9-5 9-10V6z M8 12l3 3 5-6"/></svg><span>Lastbook</span></div>
-<button class="tb-btn" id="sideBtn" aria-label="Show or hide the sidebar" aria-controls="side" title="Sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 5v14M5.5 8.5h1.5M5.5 11h1.5"/></svg></button>
-<aside class="side" id="side" aria-label="Sections">
-  <div class="side-top"><a class="side-brand" href="#/videos" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 3.8 9.3 9 10 5.2-.7 9-5 9-10V6z" fill="currentColor" fill-opacity=".2"/><path d="M12 2 3 6v6c0 5 3.8 9.3 9 10 5.2-.7 9-5 9-10V6z M8 12l3 3 5-6"/></svg><span>Lastbook</span></a></div>
-  <nav class="side-nav" aria-label="Main">
-    <a class="row-s" href="#/videos" data-nav="videos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><span>Videos</span></a>
-    <a class="row-s" href="#/map" data-nav="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg><span>Map</span></a>
-    <a class="row-s" href="#/ask" data-nav="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 9.5h6M9 12.5h4"/></svg><span>Chat</span></a>
-    <a class="row-s" href="#/guides" data-nav="guides"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5z"/><path d="M13 4h5.5c.8 0 1.5.7 1.5 1.5v13c0 .8-.7 1.5-1.5 1.5H13z"/><path d="M7 8h1.5M7 11h1.5M16 8h1.5M16 11h1.5"/></svg><span>Guides</span></a>
+<a class="skip" href="#main" data-i18n="nav.skip">Skip to content</a>
+<div class="capband" aria-hidden="true"><img class="capband-mark" src="/ui/icon.svg" alt="" width="16" height="16"><span>Lastbook</span></div>
+<button class="tb-btn" id="sideBtn" aria-label="Show or hide the sidebar" data-i18n-aria-label="nav.sidebarToggle" aria-controls="side" title="Sidebar" data-i18n-title="nav.sidebar" data-i18n-lang><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M9 5v14M5.5 8.5h1.5M5.5 11h1.5"/></svg></button>
+<aside class="side" id="side" aria-label="Sections" data-i18n-aria-label="nav.sections" data-i18n-lang>
+  <div class="side-top"><a class="side-brand" href="#/videos" tabindex="-1"><img class="side-brand-mark" src="/ui/icon.svg" alt="" width="22" height="22"><span>Lastbook</span></a></div>
+  <nav class="side-nav" aria-label="Main" data-i18n-aria-label="nav.main" data-i18n-lang>
+    <a class="row-s" href="#/videos" data-nav="videos" aria-label="Videos" data-i18n-aria-label="nav.videos" data-i18n-lang><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><span data-i18n="nav.videos">Videos</span></a>
+    <a class="row-s" href="#/map" data-nav="map" aria-label="Map" data-i18n-aria-label="nav.map" data-i18n-lang><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg><span data-i18n="nav.map">Map</span></a>
+    <a class="row-s" href="#/ask" data-nav="ask" aria-label="Chat" data-i18n-aria-label="nav.chat" data-i18n-lang><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 9.5h6M9 12.5h4"/></svg><span data-i18n="nav.chat">Chat</span></a>
+    <a class="row-s" href="#/guides" data-nav="guides" aria-label="Guides" data-i18n-aria-label="nav.guides" data-i18n-lang><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5z"/><path d="M13 4h5.5c.8 0 1.5.7 1.5 1.5v13c0 .8-.7 1.5-1.5 1.5H13z"/><path d="M7 8h1.5M7 11h1.5M16 8h1.5M16 11h1.5"/></svg><span data-i18n="nav.guides">Guides</span></a>
   </nav>
   <div class="side-end side-nav">
-    <a class="row-s" href="/ui/setup.html#manage" id="sideSettings" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg><span>Settings</span></a>
-    <a class="row-s" href="#/about" data-nav="about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>About</span></a>
-    <p class="side-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Works offline</p>
+    <a class="row-s side-upd" href="#/about?updates" id="sideUpdate" data-nav="update" tabindex="-1" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16.5v-9M8.5 11 12 7.5 15.5 11"/></svg><span>Update available</span></a>
+    <a class="row-s" href="#/contribute" data-nav="contribute" id="sideContribute" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="7" r="2"/><path d="M6 7v10M18 9v1a5 5 0 0 1-5 5H6"/></svg><span data-i18n="nav.contribute">Contribute</span></a>
+    <a class="row-s" href="/ui/setup.html#manage" id="sideSettings" aria-label="Settings" data-i18n-aria-label="nav.settings" data-i18n-lang hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg><span data-i18n="nav.settings">Settings</span></a>
+    <a class="row-s" href="#/about" data-nav="about" aria-label="About" data-i18n-aria-label="nav.about" data-i18n-lang><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span data-i18n="nav.about">About</span></a>
+    <label class="appearance"><span data-i18n="appearance.label">Appearance</span><select data-appearance aria-label="Appearance" data-i18n-aria-label="appearance.label" data-i18n-lang><optgroup label="Appearance" data-i18n-label="appearance.label" data-i18n-lang><option value="system" data-i18n="appearance.system">System</option><option value="light" data-i18n="appearance.light">Light</option><option value="dark" data-i18n="appearance.dark">Dark</option></optgroup></select></label>
+    <p class="side-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span data-i18n="nav.offline">Works offline</span></p>
   </div>
 </aside>
 <header class="top" role="banner">
   <div class="top-in">
-    <button class="tb-btn" id="tbBack" aria-label="Back" title="Back" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18 9 12l6-6"/></svg></button>
-    <button class="tb-btn" id="tbFwd" aria-label="Forward" title="Forward" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-    <a class="brand" href="#/videos" aria-label="Lastbook videos">
-      <svg viewBox="0 0 24 24" aria-hidden="true" class="brand-mark"><path d="M12 2 3 6v6c0 5 3.8 9.3 9 10 5.2-.7 9-5 9-10V6z" fill="currentColor" fill-opacity=".2"/><path d="M12 2 3 6v6c0 5 3.8 9.3 9 10 5.2-.7 9-5 9-10V6z M8 12l3 3 5-6"/></svg>
+    <button class="tb-btn" id="tbBack" aria-label="Back" data-i18n-aria-label="nav.back" title="Back" data-i18n-title="nav.back" data-i18n-lang disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18 9 12l6-6"/></svg></button>
+    <button class="tb-btn" id="tbFwd" aria-label="Forward" data-i18n-aria-label="nav.forward" title="Forward" data-i18n-title="nav.forward" data-i18n-lang disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+    <a class="brand" href="#/videos" aria-label="Lastbook videos" data-i18n-aria-label="nav.brand" data-i18n-lang>
+      <img src="/ui/icon.svg" alt="" width="24" height="24" class="brand-mark">
       <span>Lastbook</span>
     </a>
     <div class="tb-title" aria-hidden="true"><b id="tbTitle"></b><small id="tbSub"></small></div>
     <div class="tb-acts" id="tbActs"></div>
     <form class="top-search" role="search" id="topSearch">
-      <label class="sr" for="topQ">Search the library</label>
-      <input id="topQ" type="search" autocomplete="off" placeholder="Search the library" enterkeyhint="search">
-      <button aria-label="Search" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+      <label class="sr" for="topQ" data-i18n="search.library">Search the library</label>
+      <input id="topQ" type="search" autocomplete="off" placeholder="Search the library" data-i18n-placeholder="search.library" enterkeyhint="search">
+      <button aria-label="Search" data-i18n-aria-label="search.label" data-i18n-lang tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
     </form>
+    <label class="top-appearance" data-choice="system" title="Appearance: System" data-i18n-title="appearance.current.system" data-i18n-lang>
+      <span class="sr" data-i18n="appearance.label">Appearance</span>
+      <svg class="app-ico app-ico-system" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg>
+      <svg class="app-ico app-ico-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2.5 12H5M19 12h2.5M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="app-ico app-ico-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.2 8.2 0 1 0 10.5 10.5z"/></svg>
+      <svg class="app-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+      <select data-appearance aria-label="Appearance: System" data-i18n-aria-label="appearance.current.system" data-i18n-lang><optgroup label="Appearance" data-i18n-label="appearance.label" data-i18n-lang><option value="system" data-i18n="appearance.system">System</option><option value="light" data-i18n="appearance.light">Light</option><option value="dark" data-i18n="appearance.dark">Dark</option></optgroup></select>
+    </label>
   </div>
 </header>
 <main id="main" tabindex="-1"><p class="loading">Opening the guide…</p></main>
-<nav class="tabbar" aria-label="Main">
-    <a href="#/videos" data-nav="videos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>Videos</a>
-    <a href="#/map" data-nav="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg>Map</a>
-    <a href="#/ask" data-nav="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 9.5h6M9 12.5h4"/></svg>Chat</a>
-    <a href="#/guides" data-nav="guides"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5z"/><path d="M13 4h5.5c.8 0 1.5.7 1.5 1.5v13c0 .8-.7 1.5-1.5 1.5H13z"/><path d="M7 8h1.5M7 11h1.5M16 8h1.5M16 11h1.5"/></svg>Guides</a>
+<nav class="tabbar" aria-label="Main" data-i18n-aria-label="nav.main" data-i18n-lang>
+    <a href="#/videos" data-nav="videos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><span data-i18n="nav.videos">Videos</span></a>
+    <a href="#/map" data-nav="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg><span data-i18n="nav.map">Map</span></a>
+    <a href="#/ask" data-nav="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 9.5h6M9 12.5h4"/></svg><span data-i18n="nav.chat">Chat</span></a>
+    <a href="#/guides" data-nav="guides"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5z"/><path d="M13 4h5.5c.8 0 1.5.7 1.5 1.5v13c0 .8-.7 1.5-1.5 1.5H13z"/><path d="M7 8h1.5M7 11h1.5M16 8h1.5M16 11h1.5"/></svg><span data-i18n="nav.guides">Guides</span></a>
   </nav>
 <noscript><p class="noscript">Lastbook needs JavaScript.</p></noscript>
-<script src="/ui/terrain3d.js?v=9"></script>
-<script src="/ui/map.js?v=42"></script>
-<script src="/ui/chat.js?v=14"></script>
-<script src="/ui/update.js?v=1"></script>
-<script src="/ui/words.js?v=2"></script>
-<script src="/ui/app.js?v=24"></script>
+<script src="/ui/terrain3d.js?v=10"></script>
+<script src="/ui/map.js?v=47"></script>
+<script src="/ui/chat.js?v=20"></script>
+<script src="/ui/speak.js?v=2"></script>
+<script src="/ui/update.js?v=2"></script>
+<script src="/ui/words.js?v=4"></script>
+<script src="/ui/video-moments.js?v=1"></script>
+<script src="/ui/i18n-core.js?v=3"></script>
+<script src="/ui/i18n-dom.js?v=4"></script>
+<script src="/ui/i18n-en.js?v=5"></script>
+<script src="/ui/i18n-locales.js?v=6"></script>
+<script src="/ui/i18n-app.js?v=4"></script>
+<script src="/ui/app.js?v=36"></script>
 </body>
 </html>
