@@ -104,8 +104,8 @@ jobs:
           else
             why="A step failed after the merge; see the run."
           fi
-          body="Upstream \`$UPSTREAM_SHA\` could not be merged into \`main\` automatically."$'\n\n'"$why"$'\n\n'"Run: $RUN_URL"$'\n\n'"To merge by hand: \`git fetch upstream && git merge upstream/main\`, run \`.github/scripts/unit-tests.sh\`, push. The next scheduled run closes nothing by itself; close this issue when \`main\` has the merge."
-          gh label create upstream-sync --color FBCA04 --description "Automatic upstream merge needs a hand" 2>/dev/null || true
+          body="Upstream \`$UPSTREAM_SHA\` could not be merged into \`main\` automatically."$'\n\n'"$why"$'\n\n'"Run: $RUN_URL"$'\n\n'"To merge by hand: \`git fetch upstream && git merge upstream/main\`, audit upstream changes for telemetry/outbound network calls (see \`AGENTS.md\`), run \`.github/scripts/unit-tests.sh\`, and push. The next scheduled run closes nothing by itself; close this issue when \`main\` has the merge."
+          gh label create upstream-sync --repo "$GITHUB_REPOSITORY" --color FBCA04 --description "Automatic upstream merge needs a hand" --force
           n=$(gh issue list --repo "$GITHUB_REPOSITORY" --label upstream-sync --state open --json number --jq '.[0].number')
           if [ -n "$n" ]; then
             gh issue comment "$n" --repo "$GITHUB_REPOSITORY" --body "$body"

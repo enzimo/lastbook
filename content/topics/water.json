@@ -265,7 +265,10 @@
   {
    "id": "chemical",
    "label": "Water may contain fuel, chemicals or sewage",
-   "hint": "Poisoned, odd smell or color, spill, flood water, industrial area",
+   "hint": "Poisoned, odd smell or color, spill, flood water, industrial area, distillation",
+   "phrases": ["distilling"],
+   "context": ["two", "three", "several", "my", "our", "the", "a", "run", "running", "use", "using", "safe", "safely", "how", "what", "where", "need", "buy", "many", "water", "still", "salt", "salty", "sea", "seawater", "clean", "drink", "drinking"],
+   "unless": ["breathe", "breathing", "breath", "unresponsive", "choking", "choke", "cpr", "collapsed", "fainted", "unconscious", "gasping", "airway"],
    "read": [
     {
      "doc": "med-ea4055db35ff180d",

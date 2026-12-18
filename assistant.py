@@ -11,15 +11,7 @@ from engine.paths import ro_uri
 from engine import page_tables
 
 import os
-LOOPBACK = re.compile(r'http://(127\.0\.0\.1|\[::1\]):\d+(/[^\s]*)?')
-
-
-def loopback_base(value):
-    """The model server's address, or ValueError for anything off this computer. 'localhost' becomes 127.0.0.1: a hosts file could point the name anywhere."""
-    base = re.sub(r'^http://localhost:', 'http://127.0.0.1:', value.rstrip('/'))
-    if not re.fullmatch(r'http://(127\.0\.0\.1|\[::1\]):\d+', base):
-        raise ValueError('not a loopback http address')
-    return base
+from engine.model_server import LOOPBACK, loopback_base   # noqa: F401  (LOOPBACK: also used by the tests)
 
 
 def remote_base(value):
@@ -59,6 +51,8 @@ MODEL_URL = BASE + '/v1/chat/completions'
 MODELS_URL = BASE + '/v1/models'
 MODEL = os.environ.get('LASTBOOK_AI_MODEL') or os.environ.get('SURVIVAL_MODEL', 'deepseek-v4.1-flash')
 API_KEY = secret('LASTBOOK_AI_API_KEY')
+STARTED_WITH = (BASE, MODEL)
+CHOSEN = False  # True while a model server the person chose in Setup answers, instead of Lastbook's own local AI (#78)
 # Some servers' thinking models (Ollama's gemma4) spend a whole round's tokens thinking at 'low'; 'none' answers straight away.
 # Empty: not sent at all, for servers that refuse the field.
 REASONING_EFFORT = os.environ.get('SURVIVAL_REASONING_EFFORT', 'low')
@@ -81,7 +75,7 @@ def init(server_module, index):
 
 
 def local_on():
-    return LOCAL is not None and LOCAL.available()
+    return not CHOSEN and LOCAL is not None and LOCAL.available()
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -97,11 +91,22 @@ def model_open(req, timeout):
     unless the web service names an AI host (LASTBOOK_AI_BASE_URL). Redirects are not followed and no proxy is used."""
     if isinstance(req, str):
         req = urllib.request.Request(req)
-    if req.full_url not in (MODEL_URL, MODELS_URL) or not (REMOTE or LOOPBACK.fullmatch(req.full_url)):
+    if req.full_url not in (MODEL_URL, MODELS_URL) or not ((REMOTE and not CHOSEN) or LOOPBACK.fullmatch(req.full_url)):
         raise urllib.error.URLError('not the model server')
-    if API_KEY:
+    if API_KEY and not CHOSEN:
         req.add_unredirected_header('Authorization', 'Bearer ' + API_KEY)
     return _opener.open(req, timeout=timeout)
+
+
+def use_server(base, model):
+    """Answer with the model server the person chose in Setup (base, model), or None, None to go back to Lastbook's own."""
+    global BASE, MODEL_URL, MODELS_URL, MODEL, CHOSEN
+    chosen = bool(base and model)
+    BASE, MODEL = (loopback_base(base), model) if chosen else STARTED_WITH
+    MODEL_URL, MODELS_URL, CHOSEN = BASE + '/v1/chat/completions', BASE + '/v1/models', chosen
+    _status['at'] = 0     # asked again on the next status, not up to 15 s later
+    if chosen and LOCAL is not None:
+        LOCAL.stop('a model server was chosen')     # its memory is given back; the file stays
 
 
 # ------------------------------------------------------------------ status --
@@ -121,6 +126,9 @@ def model_status():
         except Exception as e:
             _status.update(online=False, error=_why(e))
         _status['at'] = time.time()
+    if CHOSEN:    # the person's own server: its name, and text only, since few local models read images
+        return {'model': MODEL, 'online': _status['online'], 'error': _status['error'], 'local': None, 'vision': False,
+                'server': {'address': BASE[len('http://'):], 'model': MODEL}, 'index': dict(INDEX.status) if INDEX else {'state': 'off'}}
     return {'model': MODEL, 'online': _status['online'], 'error': _status['error'], 'local': local, 'vision': True,
             'index': dict(INDEX.status) if INDEX else {'state': 'off'}}
 
@@ -273,7 +281,9 @@ def source_known(s):
         r = S.catalog()['by_id'].get(s['doc_id']) if S is not None else None
         if not r:
             return False
-        if s.get('page') and r.get('pages') and not 1 <= s['page'] <= r['pages']:
+        page = s.get('page')
+        if page is not None and (not isinstance(page, int) or isinstance(page, bool) or page < 1
+                                 or (r.get('pages') and page > r['pages'])):
             return False
         return True
     return False
@@ -400,8 +410,10 @@ def run_tool(name, args, sess, extra_msgs, root=None):
         pages = [int(p) for p in (args.get('pages') or [1])][:3]
         pub = S.public(r)
         out = []
+        if not texts:
+            return '(no text in this document — it may be scanned pictures; use view_page for a PDF)', {'doc_id': d, 'title': pub['title'], 'pages': pages}
         for p in pages:
-            if not 1 <= p <= max(1, len(texts)):
+            if not 1 <= p <= len(texts):
                 out.append(f'(page {p} does not exist; the document has {len(texts)} pages)')
                 continue
             body = page_body(texts[p - 1], 3500) or '(no text on this page — it may be a picture; use view_page)'
@@ -414,7 +426,12 @@ def run_tool(name, args, sess, extra_msgs, root=None):
         r = cat.get(d)
         if not r or r['kind'] != 'pdf' or not 1 <= p <= (r.get('pages') or 1):
             return 'That page is not available as an image (only PDF pages within the document can be viewed).', {'doc_id': d, 'page': p, 'error': 'unavailable'}
-        png = S.render_page(r, p, 900)
+        try:
+            png = S.render_page(r, p, 900)
+        except Exception:
+            # A damaged, encrypted or unsupported PDF: tell the model, so it can say the page cannot be shown.
+            return ('That page could not be shown. The file may be damaged or need a password.',
+                    {'doc_id': d, 'page': p, 'error': 'unreadable'})
         pub = S.public(r)
         src = {'doc_id': d, 'title': pub['title'], 'publisher': pub['publisher'], 'year': pub['year'], 'kind': 'pdf', 'trust': pub['trust'],
                'pages': pub['pages'], 'page': p, 't': None, 'excerpt': '', 'image': True, 'notes': (r.get('notes') or '')[:300]}
@@ -704,9 +721,10 @@ def chat(messages, about, emit, cancelled):
             state[0] = s
             emit({'type': 'state', 'state': s})
     local = local_on()
-    tools = [t for t in TOOLS if t['function']['name'] != 'view_page'] if local else TOOLS   # the local model reads text only
-    if local:
+    tools = [t for t in TOOLS if t['function']['name'] != 'view_page'] if local or CHOSEN else TOOLS   # the local model reads text only
+    if local or CHOSEN:
         msgs[0] = {'role': 'system', 'content': SYSTEM_TEXT_ONLY}
+    if local:
         set_state('starting')
         shown = [None]
 

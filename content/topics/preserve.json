@@ -24,6 +24,8 @@
   "pickling",
   "pickles",
   "fermenting",
+  "fermentation",
+  "kombucha",
   "sauerkraut",
   "food storage"
  ],
@@ -68,7 +70,7 @@
   {
    "id": "jarcheck",
    "label": "Is this jar safe to eat?",
-   "hint": "Bulging lid, leaking, odd smell, unsure how it was canned",
+   "hint": "Bulging lid, leaking, odd smell, spoilage, unsure how it was canned",
    "read": [
     {
      "doc": "31a7235cab119ccb",
@@ -93,6 +95,9 @@
    "id": "nopower",
    "label": "Preserving without much power",
    "hint": "Sun drying, fermenting, dry storage",
+   "phrases": ["fermentation"],
+   "context": ["two", "three", "several", "my", "our", "the", "a", "run", "running", "use", "using", "safe", "safely", "how", "what", "where", "need", "buy", "many", "food", "vegetables", "cabbage", "jar", "jars", "salt", "brine", "start", "starting"],
+   "unless": ["breathe", "breathing", "breath", "unresponsive", "choking", "choke", "cpr", "collapsed", "fainted", "unconscious", "gasping", "airway"],
    "read": [
     {
      "doc": "d34b594740923db4",

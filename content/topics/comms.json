@@ -9,6 +9,7 @@
   "no signal",
   "internet down",
   "text",
+  "mobile",
   "family plan",
   "out-of-state contact",
   "radio",
@@ -16,6 +17,7 @@
   "emergency alert",
   "ham",
   "amateur radio",
+  "antenna",
   "license",
   "FRS",
   "GMRS",
@@ -34,6 +36,27 @@
    "id": "phones-down",
    "label": "Phones or internet are down or overloaded",
    "hint": "Calls won't connect, need to find family",
+   "phrases": [
+    "cell service",
+    "cell signal",
+    "cell reception",
+    "cell coverage",
+    "cell phone service",
+    "cellphone service"
+   ],
+   "context": [
+    "phone",
+    "phones",
+    "home",
+    "house",
+    "here",
+    "area",
+    "town",
+    "anywhere",
+    "lost",
+    "working",
+    "work"
+   ],
    "read": [
     {
      "doc": "d0fbb2e051cd46",
@@ -82,7 +105,7 @@
   },
   {
    "id": "ham",
-   "label": "Ham (amateur) radio — can I use it?",
+   "label": "Ham (amateur) radio \u2014 can I use it?",
    "hint": "Licensing, ARES, getting started",
    "read": [
     {
@@ -101,6 +124,50 @@
      "label": "ARRL: using your license for emergency service",
      "note": "How licensed hams join emergency communication groups (ARES) and the ARRL's emergency training courses."
     }
+   ]
+  },
+  {
+   "id": "frequencies",
+   "label": "NOAA weather to listen, plus ham, GMRS, FRS, CB to transmit?",
+   "hint": "Ham, GMRS, FRS, CB transmit; NOAA weather receive",
+   "read": [
+    {
+     "doc": "ham-reference-50110f1fd49f96af",
+     "label": "ARRL US amateur band chart",
+     "note": "One-page chart of every amateur band with the license privileges on each."
+    },
+    {
+     "doc": "4bd70335aa10ef",
+     "page": 3,
+     "label": "NOAA Weather Radio frequencies",
+     "note": "The seven weather radio frequencies from 162.400 to 162.550 MHz and how far each reaches."
+    },
+    {
+     "doc": "e0d32d475cba9e",
+     "page": 6,
+     "label": "Radio services compared: FRS, GMRS, CB, ham",
+     "note": "TACDA compares the civilian radio services, their channels and power. Written before the FCC's 2017 rules, so some FRS and GMRS numbers have since changed."
+    }
+   ],
+   "phrases": [
+    "radio frequencies",
+    "what frequencies can i use",
+    "ham radio frequencies",
+    "which frequencies can i use"
+   ],
+   "context": [
+    "radio",
+    "ham",
+    "gmrs",
+    "frs",
+    "cb",
+    "transmit",
+    "license"
+   ],
+   "unless": [
+    "frequency of earthquakes",
+    "earthquake frequency",
+    "earthquake frequencies"
    ]
   },
   {
@@ -161,6 +228,9 @@
    "id": "signal",
    "label": "Signal for help or rescue",
    "hint": "Trapped, lost, need to be seen or heard",
+   "phrases": ["whistle", "whistles", "blow a whistle", "blowing a whistle"],
+   "context": ["blow", "blowing", "use", "using", "loud", "three", "blasts", "rescue", "rescuers", "hear", "heard", "signal", "trapped", "rubble", "lost"],
+   "unless": ["breathe", "breathing", "breath", "unresponsive", "choking", "choke", "cpr", "collapsed", "fainted", "unconscious", "gasping", "airway"],
    "read": [
     {
      "doc": "d0fbb2e051cd46",
@@ -213,7 +283,7 @@
    "page": 1
   },
   {
-   "text": "If trapped, shout only as a last resort — it can make you inhale dangerous dust; tap on a pipe or wall or use a whistle.",
+   "text": "If trapped, shout only as a last resort \u2014 it can make you inhale dangerous dust; tap on a pipe or wall or use a whistle.",
    "doc": "9681a68ebd07f5",
    "page": 17
   }
@@ -258,11 +328,6 @@
  ],
  "learn": [
   {
-   "doc": "4f6b406c191181",
-   "label": "ARES Manual (2015)",
-   "note": "ARRL's manual for the Amateur Radio Emergency Service: organization, FCC rule definitions, working with agencies and neighbors."
-  },
-  {
    "doc": "c91b2af6713df7",
    "label": "ARES Field Resources Manual (2019)",
    "note": "Pocket reference for licensed emergency communicators: checklists, go-kit, message handling and FCC rules."
@@ -281,7 +346,7 @@
    "zim": "zim/wikibooks_en_all_maxi_2026-04.zim/FCC_Technician_Class_Exam_Study_Guide_-_2014-2018/Subelement_T1_Group_A",
    "title": "FCC Technician Class Exam Study Guide - 2014-2018/Subelement T1 Group A",
    "label": "Wikibooks: Technician license rules study guide",
-   "note": "Study notes on FCC amateur rules for the entry-level license. Written for the 2014–2018 question pool, so check current rules."
+   "note": "Study notes on FCC amateur rules for the entry-level license. Written for the 2014\u20132018 question pool, so check current rules."
   },
   {
    "doc": "e0d32d475cba9e",
@@ -299,14 +364,22 @@
    "note": "Great Smoky Mountains Institute teaching unit; page 9 gives a step-by-step for taking a bearing and pacing distance."
   },
   {
-   "doc": "5b0efa0b70cb98",
-   "label": "Army ATP 3-50.21 Survival (2018)",
-   "note": "Current Army survival manual; chapter 7 covers movement, finding direction and navigation methods."
+   "doc": "eng-c628cfb9c1a3c5aa",
+   "title": "NEETS Module 10 - Wave Propagation, Transmission Lines and Antennas",
+   "label": "Navy training manual on radio waves, feed lines and antennas",
+   "note": "Full module: propagation, transmission lines, standing waves and antenna basics. Navy training text (older, but the physics holds)."
   },
   {
-   "doc": "433d02ed3ce4d9",
-   "label": "Coast Guard navigation and piloting",
-   "note": "Boat Crew Handbook (2017) on charts, compasses and piloting on the water."
+   "doc": "e20c133c712f8d71",
+   "title": "Wireless Networking in the Developing World",
+   "label": "Practical antenna building and wireless links",
+   "note": "Hands-on book: antenna construction, feed lines, link planning for cheap real-world networks."
+  },
+  {
+   "doc": "4b6053ee20abd333",
+   "title": "Meshtastic tips and solutions",
+   "label": "LoRa mesh texting without phones or internet",
+   "note": "Community device manual for off-grid mesh text and location sharing."
   }
  ],
  "related": [

@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "region": "CA-ON",
+  "description": "Synthetic Ontario address expectations for the Canadian cases in test_address_search.py (#31). Every street, house number and coordinate is invented. Two near-border rows, one in Ontario and one in Manitoba, are lookup examples. The only regions are Ontario and Manitoba. The rows are not a Canada map and not an installed index: #174 leaves comprehensive postal addresses out of its coverage, and #516 installs address indexes as addresses/<code>.sqlite on its own.",
+  "source_receipt": {
+    "synthetic": true,
+    "rows": "Invented for these tests. No resident's address is included. K1A 0B1 is the specimen postal code the cases require, paired here with an invented street in an invented town, not with a real household.",
+    "source": "Not read from Overture or OpenAddresses. The upstream source recorded for a future Canadian index is the Overture address theme, source identifier ca/countrywide (OpenAddresses), release 2026-11-18.0, as pinned in docs/RECEIPT-AB-ADDRESSES.md. These rows are not from that release.",
+    "licence": "Statistics Canada Open Licence, the licence named for the National Address Register. It is not the Open Government Licence – Canada. This fixture is test data, not a copy of the register.",
+    "attribution": {
+      "kept_separate": true,
+      "overture_published": "Statistics Canada, National Address Register, 2024. Reproduced and distributed on an \"as is\" basis with the permission of Statistics Canada. Available under OGL - Statistics Canada Open Licence. Distributed by OpenAddresses. Accessed: 2026-11-17.",
+      "openaddresses_configuration": "Adapted from Statistics Canada, National Address Register, 2025-07-29. This does not constitute an endorsement by Statistics Canada of this product.",
+      "statistics_canada_edition": "National Address Register, June 26, 2026. Inferred as the OpenAddresses input, not confirmed by a direct file match.",
+      "reference": "docs/RECEIPT-AB-ADDRESSES.md"
+    }
+  },
+  "index_contract": {
+    "table": "addr(num TEXT, street TEXT, norm TEXT, city TEXT, state TEXT, zip TEXT, lat REAL, lon REAL)",
+    "index": "addr_num_norm ON addr(num, norm)",
+    "files": ["addresses/CA-ON.sqlite", "addresses/CA-MB.sqlite"],
+    "rules": [
+      "state is the region code, CA-ON or CA-MB, matching the index filename",
+      "zip is the postal code with the space removed, all six characters kept",
+      "norm is normalize(street) from engine.address_search, the same scheme the US indexes use",
+      "tools/build_addresses.py is not used: it still keeps only country = 'US' and left(postcode, 5)"
+    ]
+  },
+  "postcode_expectations": {
+    "spaced": "K1A 0B1",
+    "unspaced": "K1A0B1",
+    "stored": "K1A0B1",
+    "not_stored": ["K1A 0", "K1A0B"],
+    "address_id": "exemplar-120",
+    "spaced_queries": [
+      "120 Exemplar St E K1A 0B1",
+      "120 Exemplar St E, Exampleton, ON K1A 0B1",
+      "120 Exemplar St E k1a 0b1"
+    ],
+    "unspaced_queries": [
+      "120 Exemplar St E K1A0B1",
+      "120 Exemplar St E k1a0b1"
+    ]
+  },
+  "province_boundary_cases": [
+    {
+      "id": "border-on",
+      "address_id": "border-on-17",
+      "province": "CA-ON",
+      "query": "17 Marker Road",
+      "note": "Lookup example on the Ontario side of the line."
+    },
+    {
+      "id": "border-mb",
+      "address_id": "border-mb-18",
+      "province": "CA-MB",
+      "query": "18 Marker Road",
+      "note": "Lookup example on the Manitoba side of the line."
+    }
+  ],
+  "address_rows": [
+    {
+      "id": "exemplar-120",
+      "num": "120",
+      "street": "Exemplar Street East",
+      "norm": "exemplar st e",
+      "city": "Exampleton",
+      "state": "CA-ON",
+      "zip": "K1A0B1",
+      "lat": 44.1,
+      "lon": -79.1
+    },
+    {
+      "id": "highway-4410",
+      "num": "4410",
+      "street": "Highway 7",
+      "norm": "hwy 7",
+      "city": "Exampleton",
+      "state": "CA-ON",
+      "zip": "",
+      "lat": 44.11,
+      "lon": -79.11
+    },
+    {
+      "id": "line-5521",
+      "num": "5521",
+      "street": "10th Line",
+      "norm": "10th line",
+      "city": "Exampleton",
+      "state": "CA-ON",
+      "zip": "",
+      "lat": 44.12,
+      "lon": -79.12
+    },
+    {
+      "id": "concession-3100",
+      "num": "3100",
+      "street": "Concession Road 6",
+      "norm": "concession rd 6",
+      "city": "Exampleton",
+      "state": "CA-ON",
+      "zip": "",
+      "lat": 44.13,
+      "lon": -79.13
+    },
+    {
+      "id": "county-2210",
+      "num": "2210",
+      "street": "County Road 2",
+      "norm": "county rd 2",
+      "city": "Exampleton",
+      "state": "CA-ON",
+      "zip": "",
+      "lat": 44.14,
+      "lon": -79.14
+    },
+    {
+      "id": "sault-45",
+      "num": "45",
+      "street": "Exemplar Road",
+      "norm": "exemplar rd",
+      "city": "Sault Ste. Marie",
+      "state": "CA-ON",
+      "zip": "",
+      "lat": 46.5,
+      "lon": -84.3
+    },
+    {
+      "id": "catharines-46",
+      "num": "46",
+      "street": "Exemplar Road",
+      "norm": "exemplar rd",
+      "city": "St. Catharines",
+      "state": "CA-ON",
+      "zip": "",
+      "lat": 43.15,
+      "lon": -79.24
+    },
+    {
+      "id": "border-on-17",
+      "num": "17",
+      "street": "Marker Road",
+      "norm": "marker rd",
+      "city": "Westline",
+      "state": "CA-ON",
+      "zip": "",
+      "lat": 49.7,
+      "lon": -95.1517
+    },
+    {
+      "id": "border-mb-18",
+      "num": "18",
+      "street": "Marker Road",
+      "norm": "marker rd",
+      "city": "Eastline",
+      "state": "CA-MB",
+      "zip": "",
+      "lat": 49.7,
+      "lon": -95.1557
+    }
+  ]
+}

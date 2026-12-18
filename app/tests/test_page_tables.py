@@ -106,6 +106,22 @@ CRATES = '\n'.join([
     '    Third crate',
     '    packed',
     '                                      3 kg'])
+# The mirrored arrangement (review, invented): each label wholly below its amount, a blank line between them, so the
+# line nearest to "2 kg" is "packed" (1 line up, the end of 1 kg's label), strictly nearer than "Second crate" (2 down).
+CRATES_BELOW = '\n'.join([
+    '    Crate                     Quantity',
+    '                                      1 kg',
+    '',
+    '    First crate',
+    '    packed',
+    '                                      2 kg',
+    '',
+    '    Second crate',
+    '    packed',
+    '                                      3 kg',
+    '',
+    '    Third crate',
+    '    packed'])
 # Columns without a unit (a timetable), side-by-side prose columns, a list of numbers: no table to rebuild.
 NO_AMOUNTS = '\n'.join([
     '   Day        Morning        Evening',
@@ -117,6 +133,32 @@ NO_AMOUNTS = '\n'.join([
     '  - dry mouth                        - give small sips often',
     '  - little or dark urine             - keep giving breast milk',
     '  - sunken eyes                      - go for help if it gets worse'])
+
+
+# A row whose value the amount pattern doesn't read ("do not give", "-", "a capful"), invented. Its cell sits on the
+# line after "1/4 tablet", in the amount column, so it looked like the second line of that cell, and "Under 2 months"
+# joined the 2 to 11 months row: "2 to 11 months Under 2 months | 1/4 tablet do not give", called sure.
+AGE_HEAD = '    Age                            Dose'
+INFANT = '    2 to 11 months                 1/4 tablet'
+CHILD = ['    1 to 4 years                   1/2 tablet', '    5 to 9 years                   1 tablet']
+AGES = {'2 to 11 months': '1/4 tablet', '1 to 4 years': '1/2 tablet', '5 to 9 years': '1 tablet'}
+
+
+def unread_row(value, first=False):
+    row = '    Under 2 months                 ' + value
+    return '\n'.join([AGE_HEAD] + ([row, INFANT] if first else [INFANT, row]) + CHILD)
+
+
+BLEACH_HEAD = '    Water                          Bleach'
+BLEACH_ROWS = ['    For 1 liter                    2 drops', '    For 1 gallon                   8 drops',
+               '    For 5 gallons                  1/2 teaspoon']
+PLAIN = {'For 1 liter': '2 drops', 'For 1 gallon': '8 drops', 'For 5 gallons': '1/2 teaspoon'}
+
+
+def bleach(*extra, after=0):
+    """The plain bleach table with lines put in after its row `after` (0: under the last)."""
+    body = BLEACH_ROWS[:after or None] + list(extra) + (BLEACH_ROWS[after:] if after else [])
+    return '\n'.join([BLEACH_HEAD] + body)
 
 
 def rows(text):
@@ -187,11 +229,203 @@ class LabelsKeepTheirValues(unittest.TestCase):
                 self.assertEqual(lines[at + 1:at + 3], ['packed', amount], text)
         self.assertNotRegex(text, r'Second crate[^\n]*\| 1 kg|Third crate[^\n]*\| 2 kg')   # never one row off
 
+    def test_labels_below_their_amounts_not_paired_one_row_off(self):
+        """The mirrored arrangement: each label sits wholly below its amount, so the line nearest to an amount is the
+        end of the label above it. Such a table is either paired right or kept as printed, where each amount stays over
+        its own label. Either way each amount appears exactly once, so a second block pairing it otherwise fails."""
+        [t] = T.tables(CRATES_BELOW)
+        right = {'First crate packed': '1 kg', 'Second crate packed': '2 kg', 'Third crate packed': '3 kg'}
+        text = T.for_model(CRATES_BELOW)
+        lines = [l.strip() for l in text.split('\n') if l.strip()]
+        for amount in right.values():   # one line carries each amount: its pipe row, or its place in the printed table
+            self.assertEqual(len([l for l in lines if re.search(rf'(?<![\d.]){amount}\b', l)]), 1, (amount, text))
+        if t['sure']:
+            self.assertEqual(rows(text), right, text)
+            self.assertEqual(text.count('Table (one row per line'), 1, text)
+        else:
+            self.assertEqual(rows(text), {})
+            self.assertEqual(text.count('Table as printed'), 1, text)
+            for label, amount in (('First crate', '1 kg'), ('Second crate', '2 kg'), ('Third crate', '3 kg')):
+                at = lines.index(amount)
+                self.assertEqual(lines[at + 1:at + 3], [label, 'packed'], text)
+        self.assertNotRegex(text, r'(?m)^packed[^\n]*\| [23] kg|First crate[^\n]*\| 2 kg')   # never one row off
+
     def test_table_laid_across_read_down_each_column(self):
         down = T._down(T._segments(ACROSS.split('\n')))
+        text = T.for_model(ACROSS)   # the model gets the read-down lines too, not only the helper that builds them
         for col, cells in ((1, '4 kg, 2 mg, 2 mL, 2 mL'), (3, '6 kg, 3 mg, 3 mL, 1 mL'), (4, '7 kg, 3.5 mg, 3.5 mL, 1 mL'),
                            (6, '9 kg, 4.5 mg, 4.5 mL, -')):
             self.assertIn(f'Column {col}: {cells}', down)
+            self.assertIn(f'Column {col}: {cells}', text)
+
+
+class AmbiguousAmountColumnsKeepTheirLayout(unittest.TestCase):
+    # Invented workshop quantities, not instructions or clinical doses (#558).
+    TWO_AMOUNTS = '\n'.join([
+        '   Batch                Resin                         Water to mix it in',
+        '   First crate          125 ml, 2 pours per batch     2 cups',
+        '   Second crate         250 ml, 2 pours per batch     1 cup',
+        '   Third crate          250 ml, 3 pours per batch     2 cups',
+        '   Fourth crate         500 ml, 2 pours per batch     1/4 cup',
+        '   Fifth crate          500 ml, 3 pours per batch     1/2 cup',
+        '   packed'])
+
+    def assertPrintedOnce(self, page):
+        text = T.for_model(page)
+        self.assertNotIn('Table (one row per line', text)
+        self.assertEqual(text.count('Table as printed'), 1, text)
+        # Nothing is dropped, duplicated, or moved onto a neighbour's line.
+        body = text.split(':\n', 1)[1].strip()
+        words_by_line = lambda s: [' '.join(line.split()) for line in s.splitlines()]
+        self.assertEqual(words_by_line(body), words_by_line(page))
+        return body
+
+    def test_long_amount_column_is_not_dropped_or_repeated(self):
+        body = self.assertPrintedOnce(self.TWO_AMOUNTS)
+        self.assertEqual(body.count('125 ml, 2 pours per batch'), 1)
+        # Spaces still distinguish the long amount column from the water column.
+        positions = [(line.index('ml,'), re.search(r'\d+(?:/\d+)? cups?$', line).start())
+                     for line in body.splitlines() if 'ml,' in line]
+        self.assertEqual(len(set(positions)), 1)
+
+    def test_indented_amount_leading_shop_prose_is_not_bound_to_rows(self):
+        notes = ['Batch notes', '5 liters of varnish cover a panel', '4 liters of paint cover the frame',
+                 '3 liters of oil coat the hinges', '2 liters of glue bond the lining',
+                 '1 liter of wax seals the surface']
+        batches = ['Batch', 'First crate', 'Second crate', 'Third crate', 'Fourth crate', 'Fifth crate']
+        nuts = ['Nuts', '1 kg', '2 kg', '3 kg', '4 kg', '5 kg']
+        page = '\n'.join(' ' * 12 + f'{a:<40}{b:<17}{c}' for a, b, c in zip(notes, batches, nuts))
+        self.assertPrintedOnce(page)
+
+    def test_first_amount_wrapped_above_its_water_keeps_both_lines(self):
+        page = self.TWO_AMOUNTS.replace(
+            '   First crate          125 ml, 2 pours per batch     2 cups',
+            '   First crate          125 ml, 2 pours per\n'
+            '                        batch                         2 cups')
+        self.assertPrintedOnce(page)
+
+    def test_middle_amount_continuation_is_not_given_to_next_batch(self):
+        page = self.TWO_AMOUNTS.replace(
+            '   Second crate         250 ml, 2 pours per batch     1 cup',
+            '   Second crate         250 ml, 2 pours per batch     1 cup\n'
+            '                        for a complete coat\n'
+            '                        of the whole panel')
+        self.assertPrintedOnce(page)
+
+    def test_separate_tables_can_still_be_rebuilt(self):
+        table = '\n'.join(['   Batch             Nuts', '   First crate       1 kg',
+                           '   Second crate      2 kg', '   Third crate       3 kg'])
+        page = table + '\n' * 12 + table.replace('crate', 'box')
+        text = T.for_model(page)
+        self.assertEqual(text.count('Table (one row per line'), 2, text)
+        self.assertNotIn('Table as printed', text)
+        self.assertEqual(text.count('First crate | 1 kg'), 1)
+        self.assertEqual(text.count('First box | 1 kg'), 1)
+
+
+class RowsWhoseValueIsNotRead(unittest.TestCase):
+    """A row whose value isn't an amount the pattern knows is either rebuilt as its own row or the table isn't called
+    sure. Never folded into a neighbour, where a model could give an infant under 2 months the 1/4 tablet."""
+
+    def test_value_between_rows_never_joins_the_row_above(self):
+        for value in ('do not give', '-', 'a capful'):
+            page = unread_row(value)
+            [t] = T.tables(page)
+            text = T.for_model(page)
+            self.assertNotRegex(text, r'2 to 11 months[^\n]*Under 2 months|Under 2 months[^\n]*1/4 tablet', value)
+            if t['sure']:
+                self.assertEqual(rows(text), dict(AGES, **{'Under 2 months': value}), text)
+            else:
+                self.assertEqual(rows(text), {}, text)
+                lines = text.split('\n')
+                for label, dose in dict(AGES, **{'Under 2 months': value}).items():
+                    [line] = [l for l in lines if label in l]
+                    self.assertRegex(line, re.escape(label) + r'\s+' + re.escape(dose) + '$', text)
+
+    def test_value_on_the_first_row_not_taken_for_the_header(self):
+        """"Under 2 months  -" has cells in both columns, as a header has. With "Age  Dose" above it, it can't be told
+        from a header, so the table isn't sure; the old reading had each row whole on its line, so the page reads as
+        before."""
+        page = unread_row('-', first=True)
+        [t] = T.tables(page)
+        self.assertFalse(t['sure'], t['rows'])
+        self.assertEqual(T.for_model(page), re.sub(r'[ \t]{2,}', ' ', page))
+
+    def test_value_under_the_last_row(self):
+        page = bleach('    For a cup                      -')
+        text = T.for_model(page)
+        self.assertEqual(rows(text), PLAIN, text)
+        self.assertIn('\nFor a cup -', text)
+
+    def test_footnote_under_the_last_amount(self):
+        """A note right under the last amount or the last label, or both, stays out of the last row."""
+        for note, kept in (('                                   Note: use unscented bleach', 'Note: use unscented bleach'),
+                           ('    * boiled water is better       Note: use unscented bleach', 'Note: use unscented bleach'),
+                           ('    * boiled water is better', '* boiled water is better')):
+            text = T.for_model(bleach(note))
+            self.assertEqual(rows(text), PLAIN, text)
+            self.assertIn(kept, text.split('Table (')[1].split('\n\n', 1)[1])
+
+
+class GuardsKeepRowsApart(unittest.TestCase):
+    def test_second_line_of_an_amount_cell(self):
+        text = T.for_model(bleach('                                   (if cloudy 4)', after=1))
+        self.assertEqual(rows(text), dict(PLAIN, **{'For 1 liter': '2 drops (if cloudy 4)'}), text)
+
+    def test_label_line_as_far_from_two_rows_not_given_to_either(self):
+        """"(cold)" is two lines from 2 drops and two from 8 drops."""
+        text = T.for_model(bleach('', '    (cold)', '', after=1))
+        self.assertEqual(rows(text), {}, text)
+        self.assertNotRegex(text, r'\(cold\)[^\n]*\||\|[^\n]*\(cold\)')
+
+    def test_amount_a_line_below_its_label(self):
+        """"8 drops" printed a line under "For 1 gallon": the nearest-line rule gives that label to 2 drops and leaves
+        8 drops a row without a label. A row with an empty cell is never called sure."""
+        page = '\n'.join([BLEACH_HEAD, BLEACH_ROWS[0], '    For 1 gallon', '                                   8 drops',
+                          BLEACH_ROWS[2], '    For a barrel                   5 teaspoons'])
+        text = T.for_model(page)
+        self.assertEqual(rows(text), {}, text)
+        self.assertNotRegex(text, r'For 1 gallon[^\n]*\| 2 drops')
+
+    def test_a_line_below_the_table_after_a_gap_stays_out(self):
+        text = T.for_model(bleach('', '    Keep bleach away from children'))
+        self.assertEqual(rows(text), PLAIN, text)
+        self.assertIn('\nKeep bleach away from children', text)
+
+    def test_two_amounts_of_one_column_in_one_row(self):
+        """"1 g" sits between the Paracetamol and Ibuprofen rows: which one it belongs to can't be told."""
+        page = '\n'.join(['    Medicine         Adult         Child',
+                          '    Paracetamol      500 mg        250 mg',
+                          '                     1 g',
+                          '    Ibuprofen        400 mg        200 mg',
+                          '    Amoxicillin      500 mg        250 mg'])
+        [t] = T.tables(page)
+        self.assertFalse(t['sure'], t['rows'])
+        self.assertNotIn('500 mg 1 g', T.for_model(page))
+
+    def test_two_columns_run_into_one(self):
+        """A long cell bridges the label column and a second one, so "For 1 liter" and "cold" land in one column."""
+        page = bleach('    For 1 gallon of warm water     8 drops', after=1).replace(
+            'For 1 liter                    2 drops', 'For 1 liter     cold           2 drops')
+        [t] = T.tables(page)
+        self.assertFalse(t['sure'], t['rows'])
+
+    def test_printed_table_takes_its_header_lines_above(self):
+        """A header of two lines over a table kept as printed is printed with it, so its columns stay over theirs."""
+        page = '     Medicine'.ljust(WRAPPED.index('How to take')) + 'Way to give' + '\n' + WRAPPED
+        text = T.for_model(page)
+        block = text.split('several lines):\n')[1].split('\n')
+        self.assertRegex(block[0], r'^\s*Medicine {2,}Way to give$', text)
+        self.assertEqual(block[0].index('Way'), block[1].index('How to take'), text)
+
+    def test_grid_with_two_cells_under_one_column_not_read_down(self):
+        grid = ['      Weight          4 kg        5 kg        6 kg        7 kg',
+                '      Dose            2 mg        3 mg        4 mg        5 mg',
+                '      Water           1 mL     2   3 mL       4 mL        5 mL']
+        self.assertEqual(T._down(T._segments(grid)), [])
+
+    def test_clip_cuts_mid_line_when_the_last_line_end_is_far(self):
+        self.assertEqual(T.clip('x\n' + 'y' * 1000, 500), 'x\n' + 'y' * 498)
 
 
 class PagesWithoutTablesUnchanged(unittest.TestCase):
@@ -215,10 +449,20 @@ class PagesWithoutTablesUnchanged(unittest.TestCase):
         self.assertUnchanged((PROSE + '\n') * 60)
 
     def test_cap_on_a_table_page(self):
-        """With a table the cap counts characters as the old squashed text did: the spaces kept in a printed table
-        count as one."""
-        page = 'word ' * 900 + '\n' + BLEACH_CENTRED
-        self.assertLessEqual(len(re.sub(r'[ \t]{2,}', ' ', T.page_text(page, 3200))), 3200)
+        """With a table the cap counts characters as the old squashed text did. The table comes first, so it is inside
+        the cut: the page must keep it and, counted squashed, be filled to the cap (a half-size cap, or a cut before the
+        table, fails here). A rebuilt table has no padding; a printed one keeps its spaces, which count as one, so the
+        page runs past the cap in raw characters."""
+        for table, kept, padded in ((BLEACH_CENTRED, r'For a 200 liter barrel \| 5 teaspoons', False),
+                                    (WRAPPED, r'18 years and older {2,}500 mg, 3 times a day', True)):
+            text = T.page_text(table + '\n' + 'word ' * 900, 3200)
+            self.assertIn('Table as printed' if padded else 'Table (one row per line, columns split by |):', text)
+            self.assertRegex(text, kept)
+            squashed = len(re.sub(r'[ \t]{2,}', ' ', text))
+            self.assertGreaterEqual(squashed, 3100)
+            self.assertLessEqual(squashed, 3200)
+            if padded:
+                self.assertGreater(len(text), 3200)
         self.assertEqual(T.clip('a' + ' ' * 50 + 'b\n' + 'c' * 10, 4), 'a' + ' ' * 50 + 'b')
 
 
@@ -248,6 +492,16 @@ class ChatReadsThroughPageBody(unittest.TestCase):
             out = read(2)
             self.assertNotIn('Table (', out)
             self.assertIn(old(BLEACH_CENTRED, 3500), out)
+
+    def test_read_pages_on_a_document_without_text(self):
+        """A document with no extracted text (scanned pictures) answers the model instead of raising IndexError."""
+        import assistant
+        rec = {'id': 'scan', 'kind': 'pdf', 'notes': ''}
+        S = mock.Mock(catalog=lambda: {'by_id': {'scan': rec}}, page_texts=lambda r: [],
+                      public=lambda r: {'title': 'Scanned', 'publisher': 'P', 'year': '', 'trust': 'x', 'pages': 0})
+        with mock.patch.object(assistant, 'S', S, create=True):
+            out, _ = assistant.run_tool('read_pages', {'doc_id': 'scan', 'pages': [1]}, assistant.Session(), [])
+        self.assertIn('no text', out)
 
 
 if __name__ == '__main__':

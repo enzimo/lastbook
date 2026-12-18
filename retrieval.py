@@ -131,14 +131,18 @@ def vtt_windows(path, span=45):
         cur = [start, '']
         for line in lines:
             t = html.unescape(re.sub(r'<[^>]+>', '', line)).strip()
-            if t and not cur[1].endswith(t):
+            if t and not (cur[1].endswith(t) and (cur[1] == t or cur[1][-len(t) - 1].isspace())):
                 cur[1] = (cur[1] + ' ' + t).strip()
         cues.append(cur)
-    out, start, buf, last = [], None, [], ''
+    out, start, buf, last, previous = [], None, [], '', ''
     for t, txt in cues:
-        if txt.startswith(last) and last:
-            txt = txt[len(last):].strip()
-        last = txt or last
+        full = txt
+        # Growing cues repeat the full previous cue; sliding lines repeat only its new words.
+        for repeat in (previous, last):
+            if repeat and txt.startswith(repeat) and not txt[len(repeat):len(repeat) + 1].strip():  # a repeat ends at a word: "So" is not the start of "Some people"
+                txt = txt[len(repeat):].strip()
+                break
+        previous, last = full or previous, txt or last
         if not txt:
             continue
         if start is None:
@@ -152,6 +156,16 @@ def vtt_windows(path, span=45):
     return [(t, norm_ws(x)) for t, x in out if len(x) > 40]
 
 
+SQLITE_IOERR = 10     # "disk I/O error": the primary code of every failure to open, lock or map the WAL's shared memory
+
+
+def no_shared_memory(error):
+    """Whether an error from switching to WAL or the first read after it means the folder cannot hold WAL's shared memory:
+    the file system refused it (the Flatpak document portal gives SQLITE_IOERR_LOCK). Not a busy or locked database
+    (SQLITE_BUSY, SQLITE_LOCKED: another connection holds the lock), which a fallback would only hide."""
+    return (getattr(error, 'sqlite_errorcode', None) or 0) & 0xff == SQLITE_IOERR
+
+
 class Index:
     def __init__(self, catalog_fn, trust_fn, fts_db):
         self.catalog_fn, self.trust_fn, self.fts_db = catalog_fn, trust_fn, fts_db
@@ -160,8 +174,7 @@ class Index:
         self.vec_path = IDX / 'vectors.f16'
         self._tls = threading.local()
         self._excl = {'mtime': None, 'ids': set()}
-        db = self._db()
-        db.execute('PRAGMA journal_mode=WAL')
+        db = self._journaled()
         db.executescript('''CREATE TABLE IF NOT EXISTS chunk(id INTEGER PRIMARY KEY, doc_id TEXT, page INTEGER, t REAL, text TEXT, active INTEGER DEFAULT 1);
           CREATE INDEX IF NOT EXISTS chunk_doc ON chunk(doc_id);
           CREATE TABLE IF NOT EXISTS docstate(doc_id TEXT PRIMARY KEY, sig TEXT, nchunks INTEGER, at REAL);
@@ -175,6 +188,36 @@ class Index:
         if not AVAILABLE:
             self.status['note'] = 'Meaning-based search is off: no model in this library. Keyword search still works.'
         self._load()
+
+    def _journaled(self):
+        """A writer connection, with the index in WAL where its folder can hold it. WAL needs shared memory beside the file, which
+        some file systems cannot give: the Flatpak document portal (a library the person chose outside the app's folder) and
+        network shares. There SQLite accepts the switch, then fails at the first read with an I/O error, so a read decides.
+        Only that error moves the index to SQLite's own rollback journal; any other (a busy or locked database) is raised as it
+        was. The switch is made in exclusive locking mode, the one way SQLite opens a WAL file (an index made before the library
+        moved) without shared memory, and the mode SQLite reports is checked, so a refused switch stops here instead of later."""
+        db = self._db()
+        try:
+            db.execute('PRAGMA journal_mode=WAL')
+            db.execute('SELECT count(*) FROM sqlite_master').fetchone()
+            return db           # WAL, or the mode SQLite kept where WAL is not offered (an in-memory or read-only database)
+        except sqlite3.OperationalError as e:
+            db.close()
+            if not no_shared_memory(e):
+                raise
+            print(f'index: WAL is not possible in this folder ({e.sqlite_errorname}); using the rollback journal', flush=True)
+        except BaseException:
+            db.close()
+            raise
+        db = self._db()
+        try:
+            db.execute('PRAGMA locking_mode=EXCLUSIVE')
+            mode = db.execute('PRAGMA journal_mode=DELETE').fetchone()[0]
+        finally:
+            db.close()
+        if mode != 'delete':
+            raise sqlite3.OperationalError(f'{self.db_path}: WAL is not possible in this folder and SQLite kept the {mode} journal')
+        return self._db()
 
     def _db(self):
         """Writer connection: autocommit, so no transaction is ever left open by accident; writes use tx()."""
@@ -213,19 +256,21 @@ class Index:
 
     def _load(self, truncate=True, db=None):
         if not self.vec_path.exists() or not AVAILABLE:
-            self.mat = np.zeros((0, DIM), dtype=np.float16) if AVAILABLE else None
-            self.active = np.zeros(0, dtype=bool) if AVAILABLE else None
+            with self.lock:
+                self.mat = np.zeros((0, DIM), dtype=np.float16) if AVAILABLE else None
+                self.active = np.zeros(0, dtype=bool) if AVAILABLE else None
             return
         raw = np.fromfile(self.vec_path, dtype=np.float16)
         n = len(raw) // DIM
         db = db or self._ro()
         rows = one(db, 'SELECT max(id) FROM chunk')[0] or 0
         n = min(n, rows)  # vectors beyond the committed chunk rows were from an interrupted run
-        self.mat = raw[:n * DIM].reshape(n, DIM)
+        mat = raw[:n * DIM].reshape(n, DIM)
         act = np.zeros(n, dtype=bool)
         for (i,) in db.execute('SELECT id FROM chunk WHERE active=1 AND id<=?', (n,)).fetchall():
             act[i - 1] = True
-        self.active = act
+        with self.lock:     # both at once: a search meanwhile uses the old pair, never new vectors with the old rows
+            self.mat, self.active = mat, act
         if truncate and n * DIM * 2 != self.vec_path.stat().st_size:
             with open(self.vec_path, 'r+b') as f:
                 f.truncate(n * DIM * 2)
@@ -266,7 +311,7 @@ class Index:
                 vtts = ([tx['vtt_path']] if tx and tx.get('vtt_path') else []) + [c for c in r.get('captions', []) if c.endswith('.vtt')]
                 vtt = next((v for v in vtts if (LIB / v).is_file()), None)
                 if vtt:
-                    out.append((r['id'], 'vtt:' + vtt, -self.trust_fn(r)[1], ('vtt', vtt)))
+                    out.append((r['id'], 'vtt:payload-3:' + vtt, -self.trust_fn(r)[1], ('vtt', vtt)))
                 elif tx and (LIB / tx['path']).is_file():
                     out.append((r['id'], 'tx:' + tx['sha256'], -self.trust_fn(r)[1], ('tx', tx)))
         out.sort(key=lambda x: x[2])

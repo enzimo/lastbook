@@ -23,7 +23,7 @@ process.stdout.write(JSON.stringify(JSON.parse(process.argv[3]).map(t => md(t, m
 class Tables(unittest.TestCase):
     def html(self, *texts):
         r = subprocess.run([NODE, '-e', RUN, str(ROOT / 'web/chat.js'), str(ROOT / 'web/app.js'), json.dumps(texts)],
-                           capture_output=True, text=True, check=True)
+                           capture_output=True, text=True, encoding='utf-8', check=True)
         out = json.loads(r.stdout)
         return out[0] if len(out) == 1 else out
 
@@ -82,6 +82,11 @@ class Tables(unittest.TestCase):
             self.assertNotIn('<b>', x)
         self.assertIn('<th>&lt;img src=x onerror=alert(1)&gt;</th>', h[0])
         self.assertIn('<td>&amp;</td>', h[0])
+
+    def test_cells_beyond_ascii_come_back_as_written(self):
+        """Node writes UTF-8. Read with the system's encoding instead (cp1252 on Windows), these cells come back garbled."""
+        h = self.html('Mix [S1]:\n| Amount | Water |\n|---|---|\n| ½ cup | 20 °C |')
+        self.assertIn('<td>½ cup</td><td>20 °C</td>', h)
 
 
 if __name__ == '__main__':

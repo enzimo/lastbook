@@ -1,7 +1,7 @@
 {
  "water": {
   "missing": [
-   "No current CDC or EPA page on disinfecting drinking water. Every bleach dose here assumes 5–6% bleach, and today's stronger US bleach labels are not covered.",
+   "No current CDC or EPA page on disinfecting drinking water. Every bleach dose here assumes 5\u20136% bleach, and today's stronger US bleach labels are not covered.",
    "No guidance on choosing certified filters or tablets, storing water in large barrels, or treating pool or spa water.",
    "No local water utility's boil-water notice material.",
    "No source on how tall buildings get their water (roof tanks, booster pumps), or how long taps keep running on upper floors in a blackout.",
@@ -9,7 +9,7 @@
    "No source on how salty or polluted particular city rivers, harbors or canals are, or what home treatment does to a mix of sewage and chemicals beyond the general warnings here."
   ],
   "disagree": [
-   "Sources give different bleach drop counts. Each card states the bleach strength its own source assumes — follow one source's method fully rather than mixing them.",
+   "Sources give different bleach drop counts. Each card states the bleach strength its own source assumes \u2014 follow one source's method fully rather than mixing them.",
    "Water-heater water: the FEMA/Red Cross booklet (2004) lists the hot-water tank among safe water sources in the home; the Norwegian civil protection guide (2024) says water from the water heater should not be used for drinking."
   ]
  },
@@ -21,22 +21,22 @@
  },
  "food": {
   "missing": [
-   "No USDA FSIS “Keeping Food Safe During an Emergency” or FoodKeeper chart.",
+   "No USDA FSIS \u201cKeeping Food Safe During an Emergency\u201d or FoodKeeper chart.",
    "No current guide to long-term bulk storage (grains, oxygen absorbers).",
    "No CDC carbon monoxide fact sheet in English (the US Fire Administration generator flyer here is in Spanish)."
   ]
  },
  "preserve": {
   "missing": [
-   "The book “So Easy to Preserve” is not in the library; NCHFP web pages and the USDA canning guide are."
+   "The book \u201cSo Easy to Preserve\u201d is not in the library; NCHFP web pages and the USDA canning guide are."
   ]
  },
  "hurt": {
   "missing": [
-   "No simple mass-casualty triage method (such as START) written for the public.",
-   "No stand-alone psychological first aid guide.",
+   "No simple mass-casualty triage method (such as START) written for the public. The medical encyclopedia\u2019s START article (under Go deeper) explains it, but is written for responders.",
+   "No stand-alone psychological first aid guide. The medical encyclopedia has an overview article (under Go deeper), but not a guide to follow.",
    "No agency videos on carbon monoxide or burns.",
-   "“New Where There Is No Doctor” is incomplete here: some chapters listed in its contents (mental health, older people, disasters, medicines) were not available."
+   "\u201cNew Where There Is No Doctor\u201d is incomplete here: some chapters listed in its contents (mental health, older people, disasters, medicines) were not available."
   ],
   "disagree": [
    "Heat stroke: the CERT manual says give no fluids; New Where There Is No Doctor says give drinks once the person is alert. Follow trained help if you can reach it.",
@@ -52,7 +52,7 @@
  },
  "shelter": {
   "missing": [
-   "No EPA or CDC wildfire smoke health guide and no Air Quality Index explainer.",
+   "No EPA or CDC wildfire smoke health guide. The medical encyclopedia\u2019s Air quality index article (under Go deeper) explains the numbers, but there is no agency explainer.",
    "Most outdoor-shelter videos are hobbyist channels without captions.",
    "No city guidance on cooling centers or on heat in apartments without air conditioning."
   ],
@@ -71,13 +71,17 @@
  },
  "energy": {
   "missing": [
-   "Micro-hydro and wind material is mostly old or utility-scale."
+   "Micro-hydro and wind material is mostly old or utility-scale.",
+   "No official, beginner-level guide to pedal power or to charging a battery from it safely. The two Appropedia build guides (route step 7) are community-written and leave out battery gas and ventilation."
   ]
  },
  "comms": {
   "missing": [
-   "No text of the FCC amateur radio rules (Part 97) or current GMRS licence guidance; the ham study guide covers the 2014–2018 question pool.",
-   "No modern civilian land-navigation manual."
+   "No text of the FCC amateur radio rules (Part 97) or current GMRS licence guidance; the ham study guide covers the 2014\u20132018 question pool.",
+   "No modern civilian land-navigation manual.",
+   "No practical emergency-antenna builds for handhelds (tape-measure or roll-up J-pole, counterpoise upgrades); the antenna theory and math are in NEETS Module 10 and Wireless Networking in the Developing World, but not quick field builds.",
+   "No one-page emergency frequency reference beyond NOAA Weather Radio; calling frequencies and civilian channel maps are not covered in one place.",
+   "The service-comparison sources (TACDA, 2017 journal) are pre-2017; current FRS and GMRS channel and power rules are not covered."
   ],
   "disagree": [
    "Sources disagree on the GMRS licence term (ARES 2015 vs TACDA)."

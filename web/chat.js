@@ -21,9 +21,12 @@ const Chat = (() => {
   const STATES = { starting: 'Starting the local AI…', thinking: 'Thinking…', searching: 'Searching the library…', reading: 'Reading the pages it found…', writing: 'Writing the answer…' };
   // Where an answer is: search, then read, then write (none yet while the local AI starts). A later round can search again, so a step can light up a second time.
   const STAGES = ['Search', 'Read', 'Write'], STAGE_AT = { starting: -1, thinking: 0, searching: 0, reading: 1, writing: 2 };
+  // The stage the answer is at, and how far the local AI has loaded (null: no figure, so the bar sweeps).
+  const stage = m => ({ at: STAGE_AT[m.state] ?? 0, pct: m.state === 'starting' && m.pct != null ? Math.max(0, Math.min(100, +m.pct || 0)) : null });
+  const stageClass = (i, at) => i < at ? 'done' : i === at ? 'now' : '';
   function progress(m) {
-    const at = STAGE_AT[m.state] ?? 0, pct = m.state === 'starting' && m.pct ? Math.max(0, Math.min(100, +m.pct || 0)) : null;
-    const stages = STAGES.map((t, i) => `<li class="${i < at ? 'done' : i === at ? 'now' : ''}">${t}</li>`).join('');
+    const { at, pct } = stage(m);
+    const stages = STAGES.map((t, i) => `<li class="${stageClass(i, at)}">${t}</li>`).join('');
     return `<ol class="wk-stages" aria-hidden="true">${stages}</ol><span class="wk-bar${pct === null ? ' run' : ''}" aria-hidden="true"><span${pct === null ? '' : ` style="width:${pct}%"`}></span></span>`;
   }
   let chats = load(), live = {};   // live[chatId] = {abort, state, steps}
@@ -48,8 +51,10 @@ const Chat = (() => {
     const id = parts[0];
     cur = id ? byId(id) : null;
     if (id && !cur) { swap('#/ask'); return }
-    const about = q.get('about');
-    aboutCtx = !cur && about ? await describe(about) : (cur && cur.about ? cur.aboutInfo : null);
+    const about = q.get('about'), me = routeSeq;
+    const ctx = !cur && about ? await describe(about) : (cur && cur.about ? cur.aboutInfo : null);
+    if (stale(me)) return;   // the person has gone to another page: the chat now open keeps its own context
+    aboutCtx = ctx;
     document.title = (cur ? cur.title : 'Chat') + ' · Lastbook';
     $('#tbTitle').textContent = cur ? cur.title : 'Chat';
     main.innerHTML = `<div class="chat">
@@ -83,22 +88,27 @@ const Chat = (() => {
         </form>
         <div class="ask-more" id="askMore" hidden></div>
       </section></div>`;
-    renderSide(); renderCtx(); renderLog();
+    renderSide(); renderCtx(); renderLog(); setBusy(!!busy());   // back on a chat whose answer is still being written: its Stop button
     const ta = $('#chatIn');
     ta.addEventListener('input', autosize);
     ta.addEventListener('keydown', e => {
       if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#composer').requestSubmit() }
       if (e.key === 'Escape') stop();
     });
-    $('#composer').addEventListener('submit', e => { e.preventDefault(); if (busy()) return stop(); send(ta.value) });
-    $('#openSide').onclick = () => $('#chatSide').classList.add('open');
-    $('#closeSide').onclick = () => $('#chatSide').classList.remove('open');
+    $('#composer').addEventListener('submit', e => { e.preventDefault(); if (busy()) { if (e.submitter) stop(); return } send(ta.value) });   // Enter while an answer is written leaves it be: only the Stop button stops it
+    $('#openSide').onclick = () => side(true);
+    $('#closeSide').onclick = () => side(false);
     $('#keepChats').onchange = e => {
       try { localStorage.setItem('sg.chatKeep', e.target.checked ? 'yes' : 'no') } catch { }
       if (!e.target.checked) { try { localStorage.removeItem('sg.chats') } catch { } toast('Chats will be forgotten when you close this page') } else { persist(); toast('Chats will be kept on this device') }
     };
     $('#clearChats').onclick = () => { if (!confirm('Delete all chats on this device?')) return; Object.values(live).forEach(l => l.abort && l.abort()); chats = []; try { localStorage.removeItem('sg.chats') } catch { } location.hash = '#/ask' };
-    leaving = () => { document.removeEventListener('keydown', escStop) };
+    // A link in the chats list (New chat on the new-chat screen, the chat already open) may not change the page: close the list
+    $('#chatSide').addEventListener('click', e => { if (e.target.closest('a[href]') && $('#chatSide.open')) side(false, '#chatIn') });
+    // Widened past the chats column's breakpoint: the list is a column there, not a cover over the chat
+    const wide = matchMedia('(min-width: 1000px)'), widened = () => { if (wide.matches && $('#chatSide.open')) side(false, '#chatIn') };
+    wide.addEventListener('change', widened);
+    leaving = () => { document.removeEventListener('keydown', escStop); wide.removeEventListener('change', widened) };
     document.addEventListener('keydown', escStop);
     statusLine();
     const initial = q.get('q');
@@ -107,7 +117,13 @@ const Chat = (() => {
     const y = scrolls[here()];
     if (y != null) requestAnimationFrame(() => scrollTo(0, y)); else if (cur && cur.messages.length) scrollEnd(true); else scrollTo(0, 0);   // a new chat opens at its top
   }
-  const escStop = e => { if (e.key === 'Escape' && busy()) stop() };
+  const escStop = e => { if (e.key !== 'Escape') return; if ($('#chatSide.open')) side(false); else if (busy()) stop() };
+  // The chats list over the whole window (narrow windows): the chat behind it is out of reach until it closes.
+  function side(open, to) {
+    $('#chatSide').classList.toggle('open', open);
+    $('.chat-main').inert = open;
+    $(to || (open ? '#closeSide' : '#openSide')).focus();
+  }
   function autosize() { const ta = $('#chatIn'); if (!ta) return; ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 180) + 'px' }
   const busy = () => cur && live[cur.id] && live[cur.id].running;
   // The optional local AI (desktop app): [ready?, the line to show]. The server version has no s.local.
@@ -115,8 +131,8 @@ const Chat = (() => {
     const gb = n => (n / 1e9).toFixed(0) + ' GB';
     return ({
       ready: [true, 'Local AI ready'],
-      stopped: [true, 'Local AI ready · it starts when you ask'],
-      loading: [true, `Starting the local AI${l.pct ? ' ' + l.pct + '%' : '…'}`],
+      stopped: [true, 'Local AI available · your first question loads it and may take a while'],
+      loading: [true, `Starting the local AI${l.pct != null ? ' ' + l.pct + '%' : '…'}`],
       checking: [false, `Checking the local AI file${l.pct != null ? ' ' + l.pct + '%' : '…'}`],
       measuring: [false, 'Checking this computer’s memory…'],
       absent: [false, 'No local AI added'],
@@ -135,8 +151,9 @@ const Chat = (() => {
       const [ok, line] = localLine(l);
       el.innerHTML = `<span class="${ok ? 'dotok' : 'dotoff'}"></span><span>${esc(line)}${ok ? still : '<span class="long"> — search and reading still work</span>'}</span>`;
     } else {
-      el.innerHTML = s.online ? `<span class="dotok"></span>Local assistant ready${still}`
-        : `<span class="dotoff"></span><span>Assistant offline<span class="long"> — search and browsing still work</span></span>`;
+      const srv = s.server;   // a model server the person chose in Settings (#78)
+      el.innerHTML = s.online ? `<span class="dotok"></span>${srv ? esc(srv.model) + ' ready' : 'Local assistant ready'}${still}`
+        : `<span class="dotoff"></span><span>${srv ? `The model server at ${esc(srv.address)} is not answering` : 'Assistant offline'}<span class="long"> — search and browsing still work</span></span>`;
     }
     const sb = $('#sendBtn'); if (sb) sb.title = s.online ? 'Send' : 'The assistant is offline; you will get matching pages instead';
     setupCard(s);
@@ -242,23 +259,114 @@ const Chat = (() => {
   addEventListener('resize', () => { if ($('.chat-empty')) fitEmpty() });
   function updateBot(i) {
     const el = $('#m' + i); if (!el || !cur) return renderLog();
-    el.innerHTML = botHtml(cur.messages[i], i); wire(el);
+    const m = cur.messages[i], l = live[cur.id], running = l && l.running && i === cur.messages.length - 1;
+    if (running && !m.error && !m.fallback) { patchStream(el, m); wire(el); return }
+    el.innerHTML = botHtml(m, i); wire(el);
   }
+  /* An answer being written changes many times a second. Rebuilding the whole message each time loaded every page thumbnail
+     again (they blinked), started the spinner and the progress bar over, and dropped any text being selected. While it is
+     written, only the parts that changed are touched. Finished answer paragraphs keep their nodes, so a selection in an
+     earlier paragraph stays put while the last, still-growing block is updated. When the answer is done, the message is
+     drawn once in full, as before. */
+  const kid = (parent, cls) => [...parent.children].find(n => n.classList.contains(cls));
+  // patch-answer:start
+  // Put new HTML into el without replacing earlier block nodes whose markup has not changed, so a selection in a
+  // finished paragraph stays put while the trailing, still-growing block is updated.
+  const PATCH_DESCEND = new Set(['UL', 'OL', 'TABLE', 'THEAD', 'TBODY', 'TFOOT', 'DIV', 'BLOCKQUOTE']);
+  function sameNode(a, b) {
+    if (a.nodeType !== b.nodeType) return false;
+    if (a.nodeType === 3) return a.nodeValue === b.nodeValue;
+    if (a.nodeType !== 1) return false;
+    return a.tagName === b.tagName && a.outerHTML === b.outerHTML;
+  }
+  function syncAttrs(a, b) {
+    for (const at of [...b.attributes]) if (a.getAttribute(at.name) !== at.value) a.setAttribute(at.name, at.value);
+    for (const at of [...a.attributes]) if (!b.hasAttribute(at.name)) a.removeAttribute(at.name);
+  }
+  function syncChildren(dst, src) {
+    const want = [...src.childNodes];
+    let i = 0;
+    while (i < want.length) {
+      const b = want[i], a = dst.childNodes[i];
+      if (a && sameNode(a, b)) { i++; continue }
+      if (a && b && a.nodeType === 1 && b.nodeType === 1 && a.tagName === b.tagName && PATCH_DESCEND.has(a.tagName)) {
+        syncAttrs(a, b);
+        syncChildren(a, b);
+        i++;
+        continue;
+      }
+      break;
+    }
+    while (dst.childNodes.length > i) dst.removeChild(dst.lastChild);
+    for (; i < want.length; i++) dst.appendChild(want[i]);
+  }
+  function patchAnswer(el, html) {
+    if (!html) { while (el.firstChild) el.removeChild(el.firstChild); el.lbHtml = ''; return }
+    if (el.lbHtml === html) return;
+    const tmp = el.ownerDocument.createElement('div');
+    tmp.innerHTML = html;
+    syncChildren(el, tmp);
+    el.lbHtml = html;
+  }
+  // patch-answer:end
+  // One part of the message: made when it first has something to show, removed when it has nothing (a reset clears the
+  // draft), and its HTML set only when that HTML changed. The answer uses patchAnswer so finished paragraphs stay put.
+  function region(parent, tag, cls, inner, place) {
+    let n = kid(parent, cls);
+    if (!inner) { if (n) n.remove(); return }
+    if (!n) { n = parent.ownerDocument.createElement(tag); n.className = cls; place(n) }
+    if (n.lbHtml !== inner) { n.innerHTML = inner; n.lbHtml = inner }
+  }
+  function patchStream(el, m) {
+    const doc = el.ownerDocument, { at, pct } = stage(m);
+    let work = kid(el, 'working');
+    if (!work) {   // the same parts progress() writes, made here when the message has none yet
+      work = doc.createElement('div'); work.className = 'working';
+      const ol = doc.createElement('ol'); ol.className = 'wk-stages'; ol.setAttribute('aria-hidden', 'true');
+      for (const t of STAGES) { const li = doc.createElement('li'); li.textContent = t; ol.append(li) }
+      const bar = doc.createElement('span'); bar.className = 'wk-bar'; bar.setAttribute('aria-hidden', 'true'); bar.append(doc.createElement('span'));
+      work.append(doc.createElement('b'), ol, bar);
+      el.prepend(work);
+    }
+    const label = esc(STATES[m.state] || 'Working…') + (m.state === 'starting' && m.pct != null ? ` ${m.pct}%` : ''), b = work.children[0];
+    if (b.lbHtml !== label) { b.innerHTML = label; b.lbHtml = label }
+    // The stage list and the bar keep their elements, so the spinner and the bar's sweep carry on.
+    [...kid(work, 'wk-stages').children].forEach((li, k) => { const c = stageClass(k, at); if (li.className !== c) li.className = c });
+    const bar = kid(work, 'wk-bar'), fill = bar.children[0], width = pct === null ? '' : pct + '%';
+    bar.classList.toggle('run', pct === null);
+    if (fill.style.width !== width) fill.style.width = width;
+    region(work, 'ul', 'steps', (m.steps || []).map(s => `<li>${stepText(s)}</li>`).join(''), n => work.append(n));
+    const html = m.content ? md(m.content, m) : '';
+    let ans = kid(el, 'answer');
+    if (!html) { if (ans) ans.remove() }
+    else {
+      if (!ans) { ans = doc.createElement('div'); ans.className = 'answer'; work.after(ans) }
+      patchAnswer(ans, html);
+    }
+
+    const found = m.sources || [];
+    region(el, 'div', 'prefound', found.length ? `<p class="small muted">Pages found so far — you can open them while the answer is written:</p>${srcCards(found.slice(0, 6), true)}` : '', n => el.append(n));
+  }
+  // sources-finish:start (app/tests/test_chat_steps.py)
+  // After a normal `done` event, `cited` is the final list. If the user stops mid-stream,
+  // `cited` is empty, so keep the sources already received.
+  const sourcesForFinish = m => m.cited || (m.stopped ? (m.sources || []) : []) || [];
+  // sources-finish:end
   function botHtml(m, i) {
     const l = live[cur.id], running = l && l.running && i === cur.messages.length - 1;
     const steps = (m.steps || []).map(s => `<li>${stepText(s)}</li>`).join('');
     const found = m.sources || [];
     let h = '';
-    if (running) h += `<div class="working"><b>${esc(STATES[m.state] || 'Working…')}${m.state === 'starting' && m.pct ? ` ${m.pct}%` : ''}</b>${progress(m)}${steps ? `<ul class="steps">${steps}</ul>` : ''}</div>`;
+    if (running) h += `<div class="working"><b>${esc(STATES[m.state] || 'Working…')}${m.state === 'starting' && m.pct != null ? ` ${m.pct}%` : ''}</b>${progress(m)}${steps ? `<ul class="steps">${steps}</ul>` : ''}</div>`;
     if (m.error) h += `<div class="ans-error">${ico('warn')}<div><b>${esc(m.error)}</b>${m.offline ? '<p>You can keep browsing and searching. Here are the pages that best match your question:</p>' : ''}</div></div>`;
     if (m.content) h += `<div class="answer">${md(m.content, m)}</div>`;
     if (running && found.length) h += `<div class="prefound"><p class="small muted">Pages found so far — you can open them while the answer is written:</p>${srcCards(found.slice(0, 6), true)}</div>`;
-    if (m.fallback) h += srcCards(m.fallback, true);
+    if (m.fallback) h += srcFilter(m.fallback, m.srcType, i) + srcCards(m.fallback, true, m.srcType);
     if (!running && m.content) {
-      const cited = m.cited || [];
+      const cited = sourcesForFinish(m);
       if ((m.invalid || []).length) h += `<p class="small" style="color:var(--stop)">The model referred to sources that don’t exist (${m.invalid.join(', ')}); those markers were removed.</p>`;
       h += `<div class="legend small"><span><span class="lg-c">1</span> linked to a page or video</span><span><span class="lg-u">dotted</span> the model’s own wording, not linked to a source</span></div>`;
-      if (cited.length) h += `<h3 class="srch">Sources (${cited.length})</h3>${srcCards(cited, false)}`;
+      if (cited.length) h += `<h3 class="srch">Sources (${cited.length})</h3>${srcFilter(cited, m.srcType, i)}${srcCards(cited, false, m.srcType)}`;
       else h += `<p class="notice small">This answer has no linked sources. Treat it as unverified.</p>`;
       const other = (m.consulted || []).filter(s => s.kind !== 'place');
       if (other.length) h += `<details class="also"><summary>Also looked at (${other.length}, not used)</summary>${srcCards(other.slice(0, 10), true)}</details>`;
@@ -297,18 +405,38 @@ const Chat = (() => {
     }
     return `#/read/${encodeURIComponent(s.doc_id)}?${s.page ? 'p=' + s.page + '&' : ''}from=${encodeURIComponent(here())}`;
   }
-  function srcCards(list, compact) {
+  // What a source is, for the filter above an answer's sources: a page (manuals, PDFs, saved pages), a video, an encyclopedia article or a place on the map.
+  const SRC_TYPES = [['page', 'Pages'], ['video', 'Videos'], ['wiki', 'Encyclopedias'], ['place', 'Places']];
+  const srcType = s => s.kind === 'video' ? 'video' : s.kind === 'zim' || s.zim ? 'wiki' : s.kind === 'place' ? 'place' : 'page';
+  function srcCards(list, compact, type) {
     return `<div class="srccards ${compact ? 'compact' : ''}">${list.map(s => {
       let pv;
       if (s.kind === 'video') pv = `<span class="pv v">${s.thumb ? `<img loading="lazy" alt="" src="${fileUrl(s.thumb)}">` : ''}<span class="pg">${s.t != null ? clock(s.t) : 'video'}</span></span>`;
       else if (s.kind === 'pdf' && s.page) pv = `<span class="pv"><img loading="lazy" alt="" src="/api/page/${encodeURIComponent(s.doc_id)}/${s.page}.png?w=300" onerror="this.remove()"><span class="pg">p. ${s.page}</span></span>`;
       else pv = `<span class="pv w">${ico(s.kind === 'zim' || s.zim ? 'wiki' : s.kind === 'place' ? 'pin' : 'page')}</span>`;
       const where = s.kind === 'video' ? (s.t != null ? 'at ' + clock(s.t) : '') : s.page ? `page ${s.page}${s.pages ? ' of ' + s.pages : ''}` : '';
-      return `<a class="srccard" href="${esc(srcHref(s))}" id="src-${esc(s.key || '')}">${pv}<span class="sc-body">${s.key ? `<span class="sc-key">${esc(s.key.replace(/^S/, ''))}</span>` : ''}<b>${esc(s.title)}</b>
+      return `<a class="srccard" href="${esc(srcHref(s))}" id="src-${esc(s.key || '')}" data-type="${srcType(s)}"${type && srcType(s) !== type ? ' hidden' : ''}>${pv}<span class="sc-body">${s.key ? `<span class="sc-key">${esc(s.key.replace(/^S/, ''))}</span>` : ''}<b>${esc(s.title)}</b>
         <small>${esc(s.publisher || '')}${s.year ? ' · ' + esc(s.year) : ''}${where ? ' · ' + where : ''}${s.trust ? ' · ' + esc(s.trust) : ''}</small>
         ${!compact && s.excerpt ? `<span class="sc-ex">“${esc(s.excerpt.slice(0, 220))}${s.excerpt.length > 220 ? '…' : ''}”</span>` : ''}
         ${s.image ? '<span class="sc-tag">diagram viewed</span>' : ''}</span></a>`;
     }).join('')}</div>`;
+  }
+  // Buttons that show one type of source at a time, with how many of each. Only when the sources are of two types or more.
+  function srcFilter(list, type, i) {
+    const n = {}; for (const s of list) n[srcType(s)] = (n[srcType(s)] || 0) + 1;
+    const types = SRC_TYPES.filter(([t]) => n[t]);
+    if (types.length < 2) return '';
+    const on = type || '';
+    const btn = (t, label, count) => `<button type="button" class="chip" data-type="${t}" aria-pressed="${t === on ? 'true' : 'false'}">${label} <small>${count}</small></button>`;
+    return `<div class="srcfilter" role="group" aria-label="Show sources by type"${i != null ? ` data-i="${i}"` : ''}>${btn('', 'All', list.length)}${types.map(([t, label]) => btn(t, label, n[t])).join('')}</div>`;
+  }
+  // Show only the cards of one type (or all of them, for ''), in the cards that follow this filter.
+  function showType(filter, type) {
+    $$('button', filter).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.type === type)));
+    const cards = filter.nextElementSibling;
+    if (cards) $$('.srccard', cards).forEach(c => { c.hidden = !!type && c.dataset.type !== type });
+    const m = cur && cur.messages[+filter.dataset.i];
+    if (m) m.srcType = type;
   }
 
   /* markdown-lite with citation chips; sentences without a citation are marked as the model's own wording */
@@ -386,8 +514,10 @@ const Chat = (() => {
       if (b.dataset.act === 'export') exportChat(cur);
       if (b.dataset.act === 'retry') { const q = cur.messages[cur.messages.length - 2]?.content; cur.messages.splice(-2, 2); send(q) }
     });
-    // citation chips scroll to their card instead of changing the route
-    $$('a.cite', el).forEach(a => a.onclick = e => { e.preventDefault(); const c = $('#src-' + a.dataset.key, el.closest('.msg') || el); if (c) { c.scrollIntoView({ block: 'center', behavior: 'smooth' }); c.classList.add('flash'); setTimeout(() => c.classList.remove('flash'), 1200) } });
+    $$('.srcfilter button', el).forEach(b => b.onclick = () => { showType(b.parentNode, b.dataset.type); persist() });
+    // citation chips scroll to their card instead of changing the route; a card the filter hides comes back with all the others
+    $$('a.cite', el).forEach(a => a.onclick = e => { e.preventDefault(); const c = $('#src-' + a.dataset.key, el.closest('.msg') || el); if (c && c.hidden) { const f = c.parentNode.previousElementSibling; if (f && f.matches('.srcfilter')) { showType(f, ''); persist() } } if (c) { c.scrollIntoView({ block: 'center', behavior: 'smooth' }); c.classList.add('flash'); setTimeout(() => c.classList.remove('flash'), 1200) } });
+    $$('.srcfilter', el).forEach(f => { const type = (cur && cur.messages[+f.dataset.i] && cur.messages[+f.dataset.i].srcType) || ''; if (type) showType(f, type) });
   }
   function plain(m) {
     const map = Object.fromEntries((m.cited || []).map(s => [s.key, s]));
@@ -431,10 +561,30 @@ const Chat = (() => {
     renderSide(); renderCtx(); renderLog(); setBusy(true); scrollEnd(true);
     const idx = c.messages.length - 1, ctl = new AbortController();
     live[c.id] = { running: true, abort: () => ctl.abort() };
-    const redraw = throttle(() => { if (cur === c) { updateBot(idx); scrollEnd() } }, 80);
+    // The view follows the end of the answer (see follow) until the reader moves it. Each redraw first reads where the
+    // page is now: moved up from where it was left, the reader went back to read; moved down, it keeps following only
+    // while the answer's end is still in view. A wheel or a key upward stops it at once, before the page has moved.
+    let stick = true, left = null;
+    const sc = document.scrollingElement;
+    sc.style.overflowAnchor = 'none';   // so the browser does not move the page itself as the answer grows
+    const up = e => { if (e.type === 'wheel' ? e.deltaY < 0 : /^(ArrowUp|PageUp|Home)$/.test(e.key) && !(e.target.closest && e.target.closest('textarea,input,select,[contenteditable]'))) stick = false };
+    const seen = ['wheel', 'keydown'];
+    seen.forEach(t => addEventListener(t, up, { passive: true }));
+    const look = () => {
+      const y = scrollY, shorter = y < left && y >= sc.scrollHeight - innerHeight - 1;   // the page got shorter, not the reader
+      if (left != null && y !== left && !shorter) stick = y > left && following(idx);
+      left = y;
+      return stick ? answerEnd(idx) : null;
+    };
+    // what is above the answer can get shorter (the progress goes away when it is done): the answer's end stays where it was
+    const keep = was => {
+      if (stick) { const b = answerEnd(idx); if (was != null && b != null && b < was) scrollBy(0, b - was); follow(idx) }
+      left = scrollY;
+    };
+    const redraw = throttle(() => { if (cur === c) { const was = look(); updateBot(idx); keep(was) } }, 80);
     try {
       const st = await getStatus();
-      if (!st.online) throw Object.assign(new Error('offline'), { offline: true, why: st.local && localLine(st.local)[1] });
+      if (!st.online) throw Object.assign(new Error('offline'), { offline: true, why: st.local ? localLine(st.local)[1] : st.server && `The model server at ${st.server.address} is not answering. Check that it is running.` });
       const r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history_(c).slice(0, -1).concat([{ role: 'user', content: text }]), about: c.about }), signal: ctl.signal });
       if (!r.ok || !r.body) throw new Error('The server refused the question (' + r.status + ').');
       const rd = r.body.getReader(), dec = new TextDecoder();
@@ -453,16 +603,22 @@ const Chat = (() => {
         }
       }
       if (m.running && !m.content && !m.error) m.error = 'The answer stopped unexpectedly.';
+      if (m.offline && !m.fallback) await fallback(m, text);   // the model went away: the matching pages, before the answer is saved and drawn
     } catch (e) {
       if (e.name === 'AbortError') { m.stopped = true; if (!m.content) m.error = 'Stopped.' }
       else if (e.offline || /model_unavailable/.test(e.message)) { m.offline = true; m.error = e.why || 'The local assistant model isn’t running right now.'; await fallback(m, text) }
-      else m.error = e.message || 'Something went wrong.';
+      else m.error = e instanceof TypeError ? 'The connection was lost before the answer finished.' : e.message || 'Something went wrong.';   // the browser's own words ("network error") say nothing to the person
     }
+    seen.forEach(t => removeEventListener(t, up, { passive: true }));
     m.running = false; delete m.state;
     if (m.stopped && m.content) m.content += '\n\n(Stopped.)';
+    // Stopped or cut off by an error, the `done` event never arrives, so `cited` would be empty and the finished view
+    // would say the answer is unverified. Keep the sources already received.
+    if (m.content && m.cited == null && (m.sources || []).length) m.cited = m.sources;
     live[c.id].running = false;
+    if (!Object.values(live).some(l => l.running)) sc.style.overflowAnchor = '';   // another chat's answer may still be written
     c.updated = Date.now(); persist();
-    if (cur === c) { updateBot(idx); setBusy(false); scrollEnd(); const t = $('#chatIn'); if (t && matchMedia('(hover:hover)').matches) t.focus({ preventScroll: true }) }
+    if (cur === c) { const was = look(); updateBot(idx); setBusy(false); keep(was); const t = $('#chatIn'); if (t && matchMedia('(hover:hover)').matches) t.focus({ preventScroll: true }) }
   }
   function onEvent(m, ev) {
     if (ev.type === 'state') { m.state = ev.state; m.pct = ev.pct }
@@ -473,14 +629,15 @@ const Chat = (() => {
     else if (ev.type === 'reset') m.content = '';
     else if (ev.type === 'done') { m.content = ev.answer; m.cited = ev.sources; m.consulted = ev.consulted; m.invalid = ev.invalid; m.latency = ev.latency; m.content = m.content.replace(/\[([SM]\d+)\]/g, (x, k) => (ev.invalid || []).includes(k) ? '' : x) }
     else if (ev.type === 'error') {
-      if (ev.error === 'model_unavailable') { m.offline = true; m.error = ev.text; fallback(m, (cur.messages[cur.messages.length - 2] || {}).content || '') }
+      if (ev.error === 'model_unavailable') { m.offline = true; m.error = ev.text }
       else { m.error = ev.text; if (ev.sources) m.fallback = ev.sources.slice(0, 8) }
     }
     else if (ev.type === 'stopped') m.stopped = true;
   }
   async function fallback(m, q) {
-    try { const d = await api('/api/retrieve?q=' + encodeURIComponent(q) + '&k=8'); m.fallback = d.results.map((r, i) => ({ ...r, key: '' })); if (!m.fallback.length) m.error += ' The library search also found nothing for this question.' }
-    catch { m.fallback = [] }
+    // the server reads the first 200 characters only, and a whole long question would make the address too long to send
+    try { const d = await api('/api/retrieve?q=' + encodeURIComponent([...q].slice(0, 200).join('')) + '&k=8'); m.fallback = d.results.map((r, i) => ({ ...r, key: '' })); if (!m.fallback.length) m.error += ' The library search also found nothing for this question.' }
+    catch { m.fallback = []; m.error += ' The library search did not work either.' }
   }
   function stop() { if (cur && live[cur.id]) live[cur.id].abort() }
   function setBusy(on) {
@@ -489,6 +646,13 @@ const Chat = (() => {
     b.setAttribute('aria-label', on ? 'Stop the answer' : 'Send');
     b.classList.toggle('stop', on);
   }
+  // While an answer is written, the view follows the end of the answer, not the end of the page: the sources come after
+  // the answer, and following the page's end scrolled the answer out of view once they were drawn.
+  function viewBottom() { const c = $('.composer'), t = c ? c.getBoundingClientRect().top : innerHeight; return t > 0 && t < innerHeight ? t : innerHeight }
+  function answerEnd(i) { const el = $('#m' + i); if (!el) return null; return ($('.answer', el) || $('.working', el) || el).getBoundingClientRect().bottom }
+  // the answer's end is in view, or just below the question box
+  function following(i) { const b = answerEnd(i); return b != null && b > 0 && b < viewBottom() + 40 }
+  function follow(i) { const b = answerEnd(i), v = viewBottom(); if (b != null && b > v) scrollTo(0, scrollY + b - v + 8) }
   function scrollEnd(force) {
     const near = innerHeight + scrollY > document.body.scrollHeight - 260;
     if (force || near) requestAnimationFrame(() => scrollTo(0, document.body.scrollHeight));
