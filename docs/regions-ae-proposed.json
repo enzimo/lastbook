@@ -64,7 +64,7 @@
     },
     "Dubai-Open-Data-Licence": {
       "name": "Open Data Licence (Dubai Data Establishment)",
-      "url": "https://www.dubaipulse.gov.ae/docs/DDE%20_%20DRAFT_Open_Data%20Licence_LONG_Form_English%203.pdf",
+      "url": "https://data.dubai/documents/20117/0/Open+Data+License+-+English+%284%29.pdf/b4116590-0abb-ee75-5d74-ca33eca79b64",
       "attribution": "Name the originator, keep any copyright notice, link the original where practicable. No fixed wording.",
       "share_alike": true,
       "conditions": "Worldwide, royalty-free, non-exclusive; commercial use allowed. Adapted material must be offered under the same licence; original information may not be sold; no use of the licensor's or the Dubai Government's name to suggest a link; images, logos, trademarks and personal data are excluded. UAE law as applied in Dubai.",
@@ -188,11 +188,12 @@
       },
       {
         "dataset": "Dubai communities and sectors (dm_community-open, dm_sectors-open)",
-        "publisher": "Dubai Municipality on Dubai Pulse",
-        "url": "https://www.dubaipulse.gov.ae/organisation/dubai-municipality/service/dm-location",
+        "publisher": "Dubai Municipality on Data Dubai (formerly Dubai Pulse)",
+        "url": "https://data.dubai/en/l/461494",
         "licence": "Dubai-Open-Data-Licence",
         "verified": "search only; files not opened",
-        "role": "supplement, Dubai only"
+        "role": "supplement, Dubai only",
+        "notes": "The URL is dm_community. dm_sectors is https://data.dubai/en/l/469026."
       }
     ],
     "roads": [
@@ -217,8 +218,8 @@
       },
       {
         "dataset": "Makani building entrances (dm_dmgisnet_enterances-open)",
-        "publisher": "Dubai Municipality on Dubai Pulse",
-        "url": "https://www.dubaipulse.gov.ae/organisation/dubai-municipality/service/dm-location",
+        "publisher": "Dubai Municipality on Data Dubai (formerly Dubai Pulse)",
+        "url": "https://data.dubai/en/l/462928",
         "licence": "Dubai-Open-Data-Licence",
         "verified": "search only; file not opened",
         "role": "candidate, Dubai only",
@@ -260,9 +261,9 @@
         "role": "cross-check"
       },
       {
-        "dataset": "Dubai Pulse point datasets (public transport stations, schools, parks and beaches)",
+        "dataset": "Data Dubai point datasets (public transport stations, schools, parks and beaches)",
         "publisher": "Dubai government entities",
-        "url": "https://www.dubaipulse.gov.ae/data/organisation",
+        "url": "https://data.dubai/en/",
         "licence": "Dubai-Open-Data-Licence",
         "verified": "search only; some datasets show a Request Permission step",
         "role": "supplement, Dubai only"

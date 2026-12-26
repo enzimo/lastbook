@@ -27,8 +27,8 @@ Three findings shape the rest:
   margin every emirate's box reaches into all six others. See "What a region is".
 - **There are no postcodes, and no open address points were found.** Post goes to P.O. Boxes. Two official systems
   identify buildings instead, Makani and Onwani, and neither was found as a file that plainly fits an offline build.
-- **Open data exists at three levels with three licences**: federal (bayanat.ae, CC BY 4.0), Dubai (Dubai Pulse, its
-  own licence) and the other emirates. Few of the geographic files could be opened.
+- **Open data exists at three levels with three licences**: federal (bayanat.ae, CC BY 4.0), Dubai (Data Dubai, formerly
+  Dubai Pulse, its own licence) and the other emirates. Few of the geographic files could be opened.
 
 So for the UAE the dependable base is OpenStreetMap plus global open datasets, as for Thailand and Guyana.
 
@@ -136,7 +136,7 @@ here takes a side; these are listed only so the decision is made once.
 | Licensed medical facilities, all emirates | Facilities by emirate, sector, type and location (2023) | Ministry of Health and Prevention | not known | federal licence | search only |
 | Dams, national | 109 dams with over 90 million m³ of storage, by the government portal | Ministry of Energy and Infrastructure | no list with coordinates found | | search only |
 | Wells, springs and dams, national | Hydrogeological map and geodatabase (December 2023) | Ministry of Energy and Infrastructure; Environment Agency – Abu Dhabi | by the announcement | no open download found | search only |
-| Dubai transport stations, schools, parks and beaches | Point datasets on Dubai Pulse | Dubai government entities | yes for parks and beaches, by title | Dubai's Open Data Licence | search only; some show a "Request Permission" step |
+| Dubai transport stations, schools, parks and beaches | Point datasets on Data Dubai | Dubai government entities | yes for parks and beaches, by title | Dubai's Open Data Licence | search only; some show a "Request Permission" step |
 | Shelters | none found | | | | not searched in depth |
 
 Notes:
@@ -157,7 +157,7 @@ Notes:
   South-East Asia, and Latin America and the Caribbean (opened). Microsoft's README gives 1.4 billion buildings and a
   file index of 13 August 2026 with 225 regions; the index could not be reached, so nothing is known about the UAE's
   share. Its README says CDLA Permissive 2.0, while Overture's attribution page lists the same source under ODbL, the
-  question REGIONS.md raises for Guyana. Dubai Municipality publishes building tables on Dubai Pulse (usage, floors,
+  question REGIONS.md raises for Guyana. Dubai Municipality publishes building tables on Data Dubai (usage, floors,
   community); whether any has outlines was not checked.
 - **Addresses.** Overture's address theme lists 41 countries and territories, and the UAE is not one of them (opened;
   page last updated 15 May 2026). See "How addresses are written" for what exists instead.
@@ -201,7 +201,8 @@ people copy for each other is for the maintainers; REGIONS.md turned down HydroR
   of five: "30032 95320". The app's own description calls it the official geographic addressing system of Dubai,
   Ajman, Umm Al Quwain, Fujairah and Ras Al Khaimah, and a trade press report says five digits are an easting and
   five a northing (both search only). Dubai Municipality offers Makani as an online service, which does not fit an
-  offline build, and Dubai Pulse lists a building entrances file dated 23 April 2024 that was not opened.
+  offline build, and Dubai Pulse (now Data Dubai) listed a building entrances file dated 23 April 2024 that was
+  not opened.
 - **Onwani (Abu Dhabi).** Building number, street name and city: "26, Al Seray Street, Khalifa City, Abu Dhabi".
   News reports give about 200,000 numbered buildings, 19,000 named streets and 240 districts, and say each location
   also has a postal code (search only). No open file of these addresses was found.
@@ -266,3 +267,20 @@ Each of these needs the maintainers' decision before any code changes. The first
   tile for the UAE is public; the contents of any Dubai Pulse file; Sharjah's addressing; Abu Dhabi's open data
   platform and its licence; the positions and status of the islands and enclaves, which are from general knowledge;
   and the size of any download.
+
+### Dubai portal check, 21 December 2026
+
+The [archived Dubai Pulse list](https://web.archive.org/web/20251215092223/https://www.dubaipulse.gov.ae/organisation/dubai-municipality/service/dm-location)
+gives the old dataset keys. The English pages on Data Dubai returned these titles. This check covers the
+catalogue pages only. The contents of the three data files remain unverified.
+
+| Dubai Pulse key | Data Dubai page title |
+| --- | --- |
+| `dm_community-open` | [Communities - Data Dubai](https://data.dubai/en/l/461494) |
+| `dm_sectors-open` | [Sectors - Data Dubai](https://data.dubai/en/l/469026) |
+| `dm_dmgisnet_enterances-open` | [Entrances as per Geographic Information System Network (GIS Net) of Dubai Municipality - Data Dubai](https://data.dubai/en/l/462928) |
+
+The [Dubai Pulse licence archived on 7 July 2022](https://web.archive.org/web/20220707105909id_/https://www.dubaipulse.gov.ae/docs/DDE%20_%20DRAFT_Open_Data%20Licence_LONG_Form_English%203.pdf)
+and the [Data Dubai licence](https://data.dubai/documents/20117/0/Open+Data+License+-+English+%284%29.pdf/b4116590-0abb-ee75-5d74-ca33eca79b64)
+were identical byte for byte. Both PDFs were 92,998 bytes and had the same SHA-256 digest
+`f380f9fe755c9f298bba40f94bf2638abd06de851dc813a0c35ad8a9adacbadc`.
