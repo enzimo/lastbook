@@ -1,0 +1,1732 @@
+{
+  "about": "One detailed map of Switzerland (CH), with all 26 canton boxes for comparison. Proposal for discussion in docs/REGIONS-CH.md. No code reads this JSON and nothing here ships. Country and cantons share bbox_source and country_layers.",
+  "status": "proposal",
+  "checked": "2026-12-28",
+  "how_checked": "AI-assisted, anonymous HTTP reads. 'opened' covers only the page, file or range described. 'search only' means only a search result was readable. 'not checked' identifies missing evidence. Counts are from these snapshots and local probes at a6f85ba. There was no complete map build.",
+  "codes": {
+    "proposal": "CH for the country, mapped to the existing eu-ch packaging entry. Retain the full ISO 3166-2:CH codes in regions for subdivisions.",
+    "why": "Both STATE_CODES in engine/address_search.py and NAMES in packaging/state_maps.py have 52 keys. Each intersects the 26 suffixes only at AR (Arkansas) and NE (Nebraska). CH is absent in both.",
+    "index_names": "engine/setup/manifest.py accepts map ids with hyphens. Its address id check and engine/setup/install.py carry-over still require two uppercase letters. CH fits, CH-AR does not. No Swiss search rule exists.",
+    "verified": "opened — ISO 3166-2:CH - Wikipedia and Administrative Division of Switzerland — GeoNames UI, corroborated by 26 ISO3166-2 tags in the Geofabrik PBF and the canton names in swissBOUNDARIES3D. ISO's own table not checked (403 and JavaScript shell).",
+    "sources": [
+      "https://en.wikipedia.org/wiki/ISO_3166-2:CH",
+      "https://www.geonames.org/CH/administrative-division-switzerland.html"
+    ],
+    "iso_url": "https://www.iso.org/obp/ui/#iso:code:3166:CH",
+    "language_source": "https://www.aboutswitzerland.eda.admin.ch/en/multilingualism",
+    "names": "name is the canton name from swissBOUNDARIES3D. name_de, name_fr, name_it and name_rm are observed OSM name:* labels on the cited admin_level=4 relations (© OpenStreetMap contributors, ODbL-1.0). These include exonyms. Only languages in local_languages are used here for local canton names."
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (nid part today)",
+    "crops": "crops.sqlite",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (OSM today)",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "swisstopo-OGD": {
+      "name": "Terms of use for free geodata and geoservices (OGD) from swisstopo",
+      "url": "https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices",
+      "attribution": "©swisstopo",
+      "share_alike": false,
+      "verified": "opened — version 1.3.2021, section 2. One prescribed reference is mandatory, including for adapted publications and distribution. The English alternative is Federal Office of Topography swisstopo. Commercial processing and redistribution allowed. The exceptions swissALTI Regio and swissEO are outside this proposal.",
+      "guidance": "https://www.swisstopo.admin.ch/en/source-reference-ogd-swisstopo",
+      "conditions_url": "https://www.swisstopo.admin.ch/en/conditions-geodata",
+      "service_terms": "https://www.geo.admin.ch/de/allgemeine-nutzungsbedingungen-bgdi/",
+      "conditions": "Use the download service for offline use and observe fair use. Product pages link to these OGD terms even where STAC labels the licence proprietary."
+    },
+    "ODbL-1.0": {
+      "name": "Open Data Commons Open Database License (ODbL) v1.0 — Open Data Commons: legal tools for open data",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors",
+      "share_alike": true,
+      "verified": "opened — Copyright and License | OpenStreetMap, Licence/Attribution Guidelines - OpenStreetMap Foundation and ODbL 4.2–4.6. Accepted credit. Name and link ODbL, retain notices, provide licence text or URL, offer a publicly used derivative database or the qualifying changes under ODbL.",
+      "credits_url": "https://www.openstreetmap.org/copyright",
+      "guidance": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines"
+    },
+    "terms_by": {
+      "name": "Open use. Must provide the source.",
+      "url": "https://opendata.swiss/en/terms-of-use#terms_by",
+      "attribution": "You must provide the source (author, title and link to the dataset).",
+      "share_alike": false,
+      "verified": "opened — opendata.swiss, Terms of use. Commercial use allowed. See the dataset entries for proposed credits."
+    },
+    "terms_open": {
+      "name": "Open use",
+      "url": "https://opendata.swiss/en/terms-of-use#terms_open",
+      "attribution": "You are recommended to provide the source (author, title and link to the dataset).",
+      "share_alike": false,
+      "verified": "opened — opendata.swiss, Terms of use. Commercial use allowed. Confirmed for the Schaffhausen parcel ZIP in README_de.txt. Do not extrapolate to other cantons."
+    },
+    "GWR-A": {
+      "name": "Freie Nutzung. Quellenangabe ist Pflicht.",
+      "url": "https://www.gwr.admin.ch/de/data/supply/public_content.html",
+      "attribution": "Bundesamt für Statistik; Eidg. Gebäude- und Wohnungsregister",
+      "dataset_link": "https://www.gwr.admin.ch/de/data/supply/public.html",
+      "share_alike": false,
+      "verified": "opened — level A only. Include the dataset link with the credit from license.pdf (DISCLAIMER (DE)) in the AI ZIP. Public and commercial use allowed. Level B excluded."
+    },
+    "Natural-Earth": {
+      "name": "Natural Earth public domain",
+      "url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "attribution": "Made with Natural Earth.",
+      "share_alike": false,
+      "verified": "opened — Terms of Use. Credit optional. Independent extent check only."
+    },
+    "unverified": {
+      "name": "No verified nationwide reuse terms",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "not checked — no single grant established for every source file. Do not ship. See the specific limitations in country_layers."
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "swissALTI3D",
+        "publisher": "Federal Office of Topography swisstopo",
+        "url": "https://www.swisstopo.admin.ch/en/height-model-swissalti3d",
+        "licence": "swisstopo-OGD",
+        "role": "primary",
+        "verified": "opened — anonymous STAC and full 177,030-byte 2 m GeoTIFF sample, tile 2485-1109 (2019). Country mosaic not checked.",
+        "notes": "Ground elevations, 0.5 m and 2 m grids in 1 km² tiles. Pin each tile edition, reproject and downsample the 2 m grid.",
+        "stac": "https://data.geo.admin.ch/api/stac/v1/collections/ch.swisstopo.swissalti3d",
+        "items": "https://data.geo.admin.ch/api/stac/v0.9/collections/ch.swisstopo.swissalti3d/items?limit=1",
+        "sample": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2019_2485-1109/swissalti3d_2019_2485-1109_2_2056_5728.tif",
+        "sample_sha256": "f71b0f548e42556e095017914f91509324d03af5eda212818a4a4b84df355f2f"
+      }
+    ],
+    "water": [
+      {
+        "dataset": "swissTLM3D",
+        "publisher": "Federal Office of Topography swisstopo",
+        "url": "https://www.swisstopo.admin.ch/en/landscape-model-swisstlm3d",
+        "licence": "swisstopo-OGD",
+        "role": "primary",
+        "verified": "opened — anonymous STAC and ZIP byte ranges. See topographic_model.",
+        "notes": "Watercourse lines and lake contours. Verify surface classes separately for fills."
+      },
+      {
+        "dataset": "River Typology for Switzerland",
+        "publisher": "Federal Office for the Environment FOEN",
+        "url": "https://data.geo.admin.ch/api/stac/v0.9/collections/ch.bafu.typisierung-fliessgewaesser",
+        "licence": "terms_by",
+        "role": "cross-check",
+        "verified": "opened — anonymous STAC and bytes 0–4095 of 279,220,224 (SQLite header). Full contents not checked.",
+        "notes": "2013 ecological classification. No indication of potability.",
+        "items": "https://data.geo.admin.ch/api/stac/v0.9/collections/ch.bafu.typisierung-fliessgewaesser/items",
+        "sample": "https://data.geo.admin.ch/ch.bafu.typisierung-fliessgewaesser/typisierung-fliessgewaesser/typisierung-fliessgewaesser_2056.gpkg",
+        "attribution": "Federal Office for the Environment FOEN — River Typology for Switzerland — https://data.geo.admin.ch/api/stac/v0.9/collections/ch.bafu.typisierung-fliessgewaesser"
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "Stauanlagen unter Bundesaufsicht | opendata.swiss",
+        "publisher": "Bundesamt für Energie BFE",
+        "url": "https://opendata.swiss/de/dataset/stauanlagen-unter-bundesaufsicht",
+        "licence": "terms_by",
+        "role": "primary",
+        "verified": "opened — full anonymous GeoPackage, 249,856 bytes. Catalogue and CKAN terms_by.",
+        "notes": "225 Dam points in EPSG:2056, 203 Facility rows and 203 Reservoir rows. Limited to direct federal supervision.",
+        "attribution": "Bundesamt für Energie BFE — Stauanlagen unter Bundesaufsicht — https://opendata.swiss/de/dataset/stauanlagen-unter-bundesaufsicht",
+        "metadata": "https://ckan.opendata.swiss/api/3/action/package_show?id=stauanlagen-unter-bundesaufsicht",
+        "download": "https://data.geo.admin.ch/ch.bfe.stauanlagen-bundesaufsicht/stauanlagen-bundesaufsicht/stauanlagen-bundesaufsicht_2056.gpkg",
+        "sha256": "4891be9bfb8ac78797db3f6d8a5bc444a4f62f60955a773b0d99268d6251cac8"
+      },
+      {
+        "dataset": "swissTLM3D",
+        "publisher": "Federal Office of Topography swisstopo",
+        "url": "https://www.swisstopo.admin.ch/en/landscape-model-swisstlm3d",
+        "licence": "swisstopo-OGD",
+        "role": "supplement",
+        "verified": "opened — anonymous STAC and ZIP byte ranges. See topographic_model.",
+        "notes": "tlm_bauten_staubaute polygons. Do not equate every structure with a federally supervised dam."
+      },
+      {
+        "dataset": "Surface runoff hazard map",
+        "publisher": "Federal Office for the Environment FOEN",
+        "url": "https://www.bafu.admin.ch/en/surface-runoff",
+        "licence": "unverified",
+        "role": "not usable as found",
+        "verified": "opened — anonymous catalogue, product page, rights sheet and AG ZIP bytes 0–2047. Lucerne terms not checked (JavaScript shell).",
+        "notes": "Modelled flow, no river or lake flooding or defences. STAC lists 25 cantons and Liechtenstein (asset code FL), no LU. Despite terms_open in the catalogue, the product sheet requires credit to BAFU, VKG and SVV outside Lucerne. Separate owners in LU.",
+        "catalogue_title": "Gefährdungskarte Oberflächenabfluss | opendata.swiss",
+        "catalogue": "https://opendata.swiss/de/dataset/gefahrdungskarte-oberflachenabfluss",
+        "stac": "https://data.geo.admin.ch/api/stac/v0.9/collections/ch.bafu.gefaehrdungskarte-oberflaechenabfluss",
+        "items": "https://data.geo.admin.ch/api/stac/v0.9/collections/ch.bafu.gefaehrdungskarte-oberflaechenabfluss/items",
+        "sample": "https://data.geo.admin.ch/ch.bafu.gefaehrdungskarte-oberflaechenabfluss/gefaehrdungskarte-oberflaechenabfluss_ag/gefaehrdungskarte-oberflaechenabfluss_ag_2056.gdb.zip",
+        "terms_url": "https://www.bafu.admin.ch/dam/en/sd-web/Wlfmwz4tg9TC/datenherren-und-datennutzung-oberflaechenabfluss.pdf",
+        "lucerne": "https://map.geo.lu.ch/naturgefahren/oberflaechenabfluss/"
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "Landwirtschaftliche Nutzungsflächen Schweiz | opendata.swiss",
+        "publisher": "Bundesamt für Landwirtschaft BLW and the cantons",
+        "url": "https://opendata.swiss/de/dataset/landwirtschaftliche-nutzungsflachen-schweiz",
+        "licence": "unverified",
+        "role": "not usable as found",
+        "verified": "opened — anonymous BLW metadata, geodienste.ch terms and 26 STAC items. Only SH file checked.",
+        "notes": "The federal record says terms_by. Canton conditions govern original downloads. WFS lists registration for NE/TI and approval for NW/OW/VD. ZIP access elsewhere not checked.",
+        "catalogue_licence": "terms_by",
+        "schema": "https://api3.geo.admin.ch/rest/services/api/MapServer/ch.blw.landwirtschaftliche-nutzungsflaechen",
+        "service": "https://www.geodienste.ch/services/lwb_nutzungsflaechen",
+        "terms_url": "https://www.geodienste.ch/terms-of-use",
+        "items": "https://www.geodienste.ch/stac/collections/lwb_nutzungsflaechen/items"
+      },
+      {
+        "dataset": "Nutzungsflächen - Kanton SH - EPSG:2056 (GPKG ZIP)",
+        "publisher": "Kanton Schaffhausen",
+        "url": "https://www.geodienste.ch/downloads/geopackage/lwb_nutzungsflaechen/SH/deu/lwb_nutzungsflaechen_v3_0_SH_gpkg_lv95.zip",
+        "licence": "terms_open",
+        "role": "sample, CH-SH only",
+        "verified": "opened — anonymous complete 7,668,904-byte ZIP including README_de.txt. Prepared 2026-12-17.",
+        "notes": "25,500 nutzungsflaechen rows for 2026. Examples of lnf_code below are counts of records, not areas or an exhaustive class mapping.",
+        "attribution": "Kanton Schaffhausen — Nutzungsflächen — https://www.geodienste.ch/downloads/geopackage/lwb_nutzungsflaechen/SH/deu/lwb_nutzungsflaechen_v3_0_SH_gpkg_lv95.zip",
+        "sha256": "c8c2eea46a8760aa753182988b6b6642982f6740e428682c5db16e5ae65bc9d8",
+        "sample_rows_by_code": {
+          "551": 5,
+          "701": 768,
+          "702": 26,
+          "703": 15,
+          "704": 20,
+          "705": 17,
+          "717": 846
+        }
+      },
+      {
+        "dataset": "swissTLM3D",
+        "publisher": "Federal Office of Topography swisstopo",
+        "url": "https://www.swisstopo.admin.ch/en/landscape-model-swisstlm3d",
+        "licence": "swisstopo-OGD",
+        "role": "alternative",
+        "verified": "opened — anonymous STAC and ZIP byte ranges. See topographic_model.",
+        "notes": "tlm_bb_bodenbedeckung polygons for land cover only. No crop assignment inferred."
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "swissTLM3D",
+        "publisher": "Federal Office of Topography swisstopo",
+        "url": "https://www.swisstopo.admin.ch/en/landscape-model-swisstlm3d",
+        "licence": "swisstopo-OGD",
+        "role": "primary",
+        "verified": "opened — anonymous STAC and ZIP byte ranges. See topographic_model.",
+        "notes": "tlm_bauten_gebaeude_footprint polygons. Feature counts and usable above-ground heights not checked."
+      }
+    ],
+    "places": [
+      {
+        "dataset": "Download OpenStreetMap for Switzerland | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/switzerland.html",
+        "licence": "ODbL-1.0",
+        "role": "pilot",
+        "verified": "opened — anonymous full PBF. See osm_extract.",
+        "notes": "Named places. Keep name plus distinct de/fr/it/rm aliases."
+      },
+      {
+        "dataset": "swissNAMES3D",
+        "publisher": "Federal Office of Topography swisstopo",
+        "url": "https://www.swisstopo.admin.ch/en/landscape-model-swissnames3d",
+        "licence": "swisstopo-OGD",
+        "role": "national gazetteer",
+        "verified": "opened — anonymous full 2026 CSV ZIP, 32,619,390 bytes. Counted all three files.",
+        "notes": "Includes LI. Point, line and polygon name rows can describe the same place. Keep NAME, SPRACHCODE, STATUS, NAMEN_TYP and group aliases by NAMENGRUPPE_UUID where present.",
+        "stac": "https://data.geo.admin.ch/api/stac/v1/collections/ch.swisstopo.swissnames3d",
+        "items": "https://data.geo.admin.ch/api/stac/v0.9/collections/ch.swisstopo.swissnames3d/items",
+        "download": "https://data.geo.admin.ch/ch.swisstopo.swissnames3d/swissnames3d_2026/swissnames3d_2026_2056.csv.zip",
+        "sha256": "e488e19f10a392e75aec35f7dc0a915dde1fe859b16e86eb36756854424f96dd",
+        "rows": {
+          "PKT": 391582,
+          "LIN": 12639,
+          "PLY": 95501
+        }
+      },
+      {
+        "dataset": "swissBOUNDARIES3D",
+        "publisher": "Federal Office of Topography swisstopo",
+        "url": "https://www.swisstopo.admin.ch/en/landscape-model-swissboundaries3d",
+        "licence": "swisstopo-OGD",
+        "role": "boundaries",
+        "verified": "opened — anonymous complete GeoPackage ZIP. See bbox_source.",
+        "notes": "Administrative membership, CH polygon with holes and the 26 canton boxes."
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "Download OpenStreetMap for Switzerland | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/switzerland.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened — anonymous full PBF. See osm_extract.",
+        "notes": "Swiss PBF for road geometry and tags. The pilot builds no road layer."
+      },
+      {
+        "dataset": "swissTLM3D",
+        "publisher": "Federal Office of Topography swisstopo",
+        "url": "https://www.swisstopo.admin.ch/en/landscape-model-swisstlm3d",
+        "licence": "swisstopo-OGD",
+        "role": "alternative",
+        "verified": "opened — anonymous STAC and ZIP byte ranges. See topographic_model.",
+        "notes": "National roads and tracks. Keep a separate source if used."
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "Official directory of building addresses",
+        "publisher": "Federal Office of Topography swisstopo",
+        "url": "https://www.swisstopo.admin.ch/en/official-directory-of-building-addresses",
+        "licence": "swisstopo-OGD",
+        "role": "primary",
+        "verified": "opened — anonymous STAC and full CH CSV ZIP. SHA-256 matched the STAC multihash. LI file not checked.",
+        "notes": "Daily, supplemented from cadastral surveying. Semicolon-delimited UTF-8 with BOM and quoted fields. Use entrance points and preserve numbers as text. See addressing.",
+        "stac": "https://data.geo.admin.ch/api/stac/v1/collections/ch.swisstopo.amtliches-gebaeudeadressverzeichnis",
+        "items": "https://data.geo.admin.ch/api/stac/v1/collections/ch.swisstopo.amtliches-gebaeudeadressverzeichnis/items",
+        "download": "https://data.geo.admin.ch/ch.swisstopo.amtliches-gebaeudeadressverzeichnis/amtliches-gebaeudeadressverzeichnis_ch/amtliches-gebaeudeadressverzeichnis_ch_2056.csv.zip",
+        "datetime": "2026-12-28T00:00:00Z",
+        "bytes": 143748624,
+        "sha256": "82d1890061baee0ecefaf8326711e6970610dbad02471ee6389a0c0343e43b4c",
+        "data_dictionary": "https://www.swisstopo.admin.ch/dam/en/sd-web/fb0eJ1WiRYrq/Geb%C3%A4udeadressen%20Technical%20Documentation.pdf"
+      },
+      {
+        "dataset": "Administrative Daten aus dem GWR | Bundesamt für Statistik",
+        "publisher": "Bundesamt für Statistik",
+        "url": "https://www.bfs.admin.ch/de/administrative-daten-gwr",
+        "licence": "GWR-A",
+        "role": "level A cross-check only",
+        "verified": "opened — anonymous AI ZIP including licence and entrance table, MADD XML sample. Nationwide GWR file not checked.",
+        "notes": "EGAID, STRNAME, DEINR, DPLZ4, DPLZZ and DPLZNAME. Distinguish entrance coordinates from building coordinates. Restricted level B needs an application and is not usable as found.",
+        "sample": "https://public.madd.bfs.admin.ch/ai.zip",
+        "api_sample": "https://madd.bfs.admin.ch/eCH-0206?egid=20"
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "Download OpenStreetMap for Switzerland | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/switzerland.html",
+        "licence": "ODbL-1.0",
+        "role": "pilot",
+        "verified": "opened — anonymous full PBF. See osm_extract.",
+        "notes": "Hospitals, clinics, pharmacies, police, fire, drinking water and huts. AED nodes counted separately. No current-access guarantee and no standalone national AED registry checked."
+      }
+    ]
+  },
+  "topographic_model": {
+    "dataset": "swissTLM3D",
+    "version": "2.4",
+    "stac": "https://data.geo.admin.ch/api/stac/v1/collections/ch.swisstopo.swisstlm3d",
+    "items": "https://data.geo.admin.ch/api/stac/v0.9/collections/ch.swisstopo.swisstlm3d/items",
+    "download": "https://data.geo.admin.ch/ch.swisstopo.swisstlm3d/swisstlm3d_2026-02/swisstlm3d_2026-02_2056_5728.gpkg.zip",
+    "licence": "swisstopo-OGD",
+    "bytes": 4795840706,
+    "verified": "opened — HTTP 206. Read the first 4,096 then 524,288 bytes of the 2026-02 ZIP. Inflated the prefix of SWISSTLM3D_2026_LV95_LN02.gpkg. Geometry metadata includes tlm_gewaesser_fliessgewaesser and tlm_gewaesser_stehendes_gewaesser as LINESTRING and tlm_bauten_gebaeude_footprint as POLYGON. Full feature data not checked."
+  },
+  "osm_extract": {
+    "dataset": "Download OpenStreetMap for Switzerland | Geofabrik Download Server",
+    "url": "https://download.geofabrik.de/europe/switzerland/index.html",
+    "licence": "ODbL-1.0",
+    "data_up_to": "2026-12-27T21:21:36Z",
+    "pbf": {
+      "latest": "https://download.geofabrik.de/europe/switzerland/switzerland-latest.osm.pbf",
+      "url": "https://download.geofabrik.de/europe/switzerland/switzerland-261227.osm.pbf",
+      "bytes": 554333256,
+      "modified": "2026-12-28T00:24:46Z",
+      "sha256": "f94bc7892fc0990420e0352dd6dc07413fee652ef63b8790222b047c28be7d63",
+      "verified": "opened — complete file and publisher MD5 match."
+    },
+    "gpkg_zip": {
+      "latest": "https://download.geofabrik.de/europe/switzerland/switzerland-latest-free.gpkg.zip",
+      "url": "https://download.geofabrik.de/europe/switzerland/switzerland-261227-free.gpkg.zip",
+      "bytes": 968409486,
+      "modified": "2026-12-28T00:33:10Z",
+      "verified": "opened — HTTP 206 bytes 0–2047 including the compressed README with the same cutoff and licence. Total from Content-Range. Tables not checked."
+    },
+    "mask": {
+      "url": "https://download.geofabrik.de/europe/switzerland/switzerland.poly",
+      "bbox": [
+        5.954418,
+        45.81642,
+        10.49584,
+        47.81126
+      ],
+      "verified": "opened — one ring, 856 positions. Extent comparison only. Separate reuse terms for the mask not checked."
+    }
+  },
+  "addressing": {
+    "order": "Addressee, full street followed by house number and any addition, four-digit postcode and postal locality. Swiss Post example: Bahnhofstrasse 4a/8, 8001 Zurich. A P.O. Box belongs on the penultimate line and does not locate a building.",
+    "postal_code": {
+      "format": "Four digits. Observed 1000–9658 across 3,177 distinct values in the CH ZIP. Do not validate by interval. Preserve the locality after the first space, including any number.",
+      "example_pattern": "^[0-9]{4}$",
+      "source": {
+        "dataset": "Addressing letters correctly",
+        "publisher": "Swiss Post",
+        "url": "https://www.post.ch/en/sending-letters/addressing-and-designing/addressing-consignments-correctly",
+        "licence": "n/a",
+        "verified": "opened — postal format only. Range and counts measured in the CH CSV."
+      }
+    },
+    "directory": {
+      "rows": 3313545,
+      "real_official": 2437519,
+      "real_nonofficial": 824864,
+      "planned_official": 28280,
+      "planned_nonofficial": 22882,
+      "real_official_detail": {
+        "distinct_egaid": 2437519,
+        "distinct_postcodes": 3134,
+        "postcodes_in_multiple_cantons": 158,
+        "number_missing": 6266,
+        "of_missing_with_building_name": 1775,
+        "number_digits_then_one_letter": 479494,
+        "number_contains_dot": 352584,
+        "number_contains_slash": 49,
+        "street_label_contains_slash": 9949
+      },
+      "verified": "opened — complete CH CSV. Status from ADR_STATUS and ADR_OFFICIAL. Numbers are ADR_NUMBER strings. Postcode is the first token of ZIP_LABEL."
+    },
+    "fields": "ADR_EGAID identifies an address. Preserve BDG_EGID, ADR_EDID, STN_LABEL, ADR_NUMBER, BDG_NAME, ZIP_LABEL, COM_FOSNR, COM_NAME and COM_CANTON. Transform ADR_EASTING and ADR_NORTHING from EPSG:2056. Keep status and official flag.",
+    "examples": [
+      "Mittelstrasse 24a, 8008 Zürich",
+      "Rue de la Navigation 27, 1201 Genève",
+      "Via Gemmo 7, 6900 Lugano",
+      "Gassa Cascharia 2b, 7157 Siat",
+      "Weidstrasse / Rue du Pâturage 39, 2503 Biel/Bienne",
+      "Pintenmatte 33/7, 6022 Grosswangen",
+      "Markgräflerstrasse 20.2, 4057 Basel"
+    ],
+    "notes": "Propose a separate ch-1 rule. Search exact house strings before treating a slash as a unit. Keep multilingual display labels and aliases, fold accents on search keys, and handle ß/ss, umlauts and German -strasse. Both existing norms assume five-digit postcodes. _parts_de takes 8001 as the house in the Swiss Post example. find_addresses has no ch-1 branch."
+  },
+  "bbox_source": {
+    "dataset": "swissBOUNDARIES3D",
+    "publisher": "Federal Office of Topography swisstopo",
+    "url": "https://www.swisstopo.admin.ch/en/landscape-model-swissboundaries3d",
+    "edition": "2026-01",
+    "release_notes": "https://www.swisstopo.admin.ch/en/landscape-model-swissboundaries3d-update-20260101",
+    "stac": "https://data.geo.admin.ch/api/stac/v1/collections/ch.swisstopo.swissboundaries3d",
+    "items": "https://data.geo.admin.ch/api/stac/v0.9/collections/ch.swisstopo.swissboundaries3d/items",
+    "download": "https://data.geo.admin.ch/ch.swisstopo.swissboundaries3d/swissboundaries3d_2026-01/swissboundaries3d_2026-01_2056_5728.gpkg.zip",
+    "licence": "swisstopo-OGD",
+    "attribution": "©swisstopo",
+    "verified": "opened — full anonymous ZIP, SHA-256 agrees with STAC checksum:multihash after the 1220 prefix. Latest effective item on the check date. The listed 2027-01 edition is future-dated.",
+    "bytes": 37361779,
+    "sha256": "68e922353c76fa5db3cef06a32f9711c0198faa6fbd2b5bcde9edc88b0f8999f",
+    "member": "swissBOUNDARIES3D_1_5_LV95_LN02.gpkg",
+    "member_bytes": 74231808,
+    "member_sha256": "1f122cb7a06f2d312a84b7c0a91116348ba907054d487f0a70b9d2302984e6fc",
+    "layer": "tlm_kantonsgebiet",
+    "filter": "icc = 'CH'",
+    "features": 26,
+    "polygons": 50,
+    "vertices_including_closures": 194880,
+    "method": "Join kantonsnummer and name to the ISO list. Count MultiPolygon components, excluding holes. Transform all XY vertices from EPSG:2056 to EPSG:4326 with pyproj 3.8.0, PROJ 9.8.1, always_xy=True (CH1903+ to WGS 84 (1)). Take extrema before rounding. Subtract 0.15 from west and south and floor to hundredths. Add 0.15 to east and north and ceil to hundredths. The combined extent equals that of tlm_landesgebiet where icc = 'CH'.",
+    "cross_check": {
+      "dataset": "Natural Earth, Admin 0 – Countries, 1:10m",
+      "publisher": "Natural Earth",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "download": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+      "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+      "licence": "Natural-Earth",
+      "bbox": {
+        "west": 5.954809,
+        "south": 45.820718,
+        "east": 10.466627,
+        "north": 47.801166
+      },
+      "verified": "opened — full GeoJSON, ADM0_A3 = CHE. The largest absolute difference is 0.0255443° in the east. See osm_extract.mask for the Geofabrik comparison."
+    }
+  },
+  "country": {
+    "code": "CH",
+    "name": "Switzerland",
+    "name_de": "Schweiz",
+    "name_fr": "Suisse",
+    "name_it": "Svizzera",
+    "name_rm": "Svizra",
+    "admin_level": "country",
+    "members": [
+      "CH-AG",
+      "CH-AI",
+      "CH-AR",
+      "CH-BE",
+      "CH-BL",
+      "CH-BS",
+      "CH-FR",
+      "CH-GE",
+      "CH-GL",
+      "CH-GR",
+      "CH-JU",
+      "CH-LU",
+      "CH-NE",
+      "CH-NW",
+      "CH-OW",
+      "CH-SG",
+      "CH-SH",
+      "CH-SO",
+      "CH-SZ",
+      "CH-TG",
+      "CH-TI",
+      "CH-UR",
+      "CH-VD",
+      "CH-VS",
+      "CH-ZG",
+      "CH-ZH"
+    ],
+    "packaging_id": "eu-ch",
+    "polygons_in_source": 1,
+    "interior_rings": 2,
+    "bbox": {
+      "west": 5.955901955081972,
+      "south": 45.81795848580136,
+      "east": 10.492171268460236,
+      "north": 47.808454307544
+    },
+    "bbox_with_margin": {
+      "west": 5.8,
+      "south": 45.66,
+      "east": 10.65,
+      "north": 47.96
+    },
+    "boundary_source": "bbox_source, tlm_landesgebiet (icc = 'CH')",
+    "layers": "country_layers"
+  },
+  "boundary_notes": [
+    "Keep the two holes around Büsingen am Hochrhein (DE) and Campione d'Italia (IT). The rectangle also contains Liechtenstein (LI), a separate feature. No neighbouring territory is proposed for CH.",
+    "Moutier belongs to Jura in this edition. The line in Lake Constance is technical. The boxes imply no position on legal boundaries.",
+    "margin_box_contains lists other entire canton geometries inside the padded box. other_cantons_intersected counts all other canton geometries it meets, including those contained."
+  ],
+  "box_overlap": {
+    "source": "Official directory of building addresses, 2026-12-28 CH CSV (country_layers.addresses[0]), ©swisstopo",
+    "method": "Count each row once per inclusive box using the same XY transform. Own canton comes from COM_CANTON. Per-canton counts cover ADR_STATUS=real regardless of official flag, with the real and official subset given separately. These are row memberships, not file sizes.",
+    "real": {
+      "rows": 3262383,
+      "raw_matches": 6070066,
+      "padded_matches": 12918893,
+      "rows_in_multiple_padded_boxes": 3091265,
+      "maximum_padded_matches_per_row": 10,
+      "outside_own_raw_box": 1,
+      "outside_own_padded_box": 0,
+      "outside_country_polygon": 4
+    },
+    "real_and_official": {
+      "rows": 2437519,
+      "raw_matches": 4676859,
+      "padded_matches": 10155284,
+      "rows_in_multiple_padded_boxes": 2354105,
+      "maximum_padded_matches_per_row": 10,
+      "outside_own_raw_box": 1,
+      "outside_own_padded_box": 0,
+      "outside_country_polygon": 2
+    }
+  },
+  "regions": [
+    {
+      "code": "CH-AG",
+      "name": "Aargau",
+      "name_de": "Aargau",
+      "name_fr": "Argovie",
+      "name_it": "Argovia",
+      "name_rm": "Argovia",
+      "local_languages": [
+        "de"
+      ],
+      "osm_relation": 1686359,
+      "country": "Switzerland",
+      "country_iso": "CH",
+      "admin_level": "canton",
+      "kantonsnummer": 19,
+      "polygons_in_source": 2,
+      "bbox": {
+        "west": 7.713528459090835,
+        "south": 47.137478288254705,
+        "east": 8.455110913170456,
+        "north": 47.621081571531114
+      },
+      "bbox_with_margin": {
+        "west": 7.56,
+        "south": 46.98,
+        "east": 8.61,
+        "north": 47.78
+      },
+      "boundary_source": "swissBOUNDARIES3D 2026-01, tlm_kantonsgebiet (see bbox_source)",
+      "boundary_sha256": "68e922353c76fa5db3cef06a32f9711c0198faa6fbd2b5bcde9edc88b0f8999f",
+      "margin_box_contains": [],
+      "other_cantons_intersected": 12,
+      "addresses": {
+        "real": 275995,
+        "other_cantons_in_box": 190644,
+        "other_cantons_in_margin_box": 646345,
+        "own_outside_box": 0,
+        "real_and_official": 262221,
+        "other_real_and_official_in_margin_box": 549409
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "CH-AI",
+      "name": "Appenzell Innerrhoden",
+      "name_de": "Appenzell Innerrhoden",
+      "name_fr": "Appenzell Rhodes-Intérieures",
+      "name_it": "Appenzello Interno",
+      "name_rm": "Appenzell Dadens",
+      "local_languages": [
+        "de"
+      ],
+      "osm_relation": 1686666,
+      "country": "Switzerland",
+      "country_iso": "CH",
+      "admin_level": "canton",
+      "kantonsnummer": 16,
+      "polygons_in_source": 5,
+      "bbox": {
+        "west": 9.309722067570013,
+        "south": 47.23399322958461,
+        "east": 9.618402988472406,
+        "north": 47.44369036542796
+      },
+      "bbox_with_margin": {
+        "west": 9.15,
+        "south": 47.08,
+        "east": 9.77,
+        "north": 47.6
+      },
+      "boundary_source": "swissBOUNDARIES3D 2026-01, tlm_kantonsgebiet (see bbox_source)",
+      "boundary_sha256": "68e922353c76fa5db3cef06a32f9711c0198faa6fbd2b5bcde9edc88b0f8999f",
+      "margin_box_contains": [
+        "CH-AR"
+      ],
+      "other_cantons_intersected": 4,
+      "addresses": {
+        "real": 9832,
+        "other_cantons_in_box": 54092,
+        "other_cantons_in_margin_box": 195606,
+        "own_outside_box": 0,
+        "real_and_official": 9716,
+        "other_real_and_official_in_margin_box": 167087
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "CH-AR",
+      "name": "Appenzell Ausserrhoden",
+      "name_de": "Appenzell Ausserrhoden",
+      "name_fr": "Appenzell Rhodes-Extérieures",
+      "name_it": "Appenzello Esterno",
+      "name_rm": "Appenzell Dadora",
+      "local_languages": [
+        "de"
+      ],
+      "osm_relation": 1686649,
+      "country": "Switzerland",
+      "country_iso": "CH",
+      "admin_level": "canton",
+      "kantonsnummer": 15,
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 9.191098403736673,
+        "south": 47.24702182638978,
+        "east": 9.63096735963573,
+        "north": 47.46904055775292
+      },
+      "bbox_with_margin": {
+        "west": 9.04,
+        "south": 47.09,
+        "east": 9.79,
+        "north": 47.62
+      },
+      "boundary_source": "swissBOUNDARIES3D 2026-01, tlm_kantonsgebiet (see bbox_source)",
+      "boundary_sha256": "68e922353c76fa5db3cef06a32f9711c0198faa6fbd2b5bcde9edc88b0f8999f",
+      "margin_box_contains": [
+        "CH-AI"
+      ],
+      "other_cantons_intersected": 4,
+      "addresses": {
+        "real": 28201,
+        "other_cantons_in_box": 73168,
+        "other_cantons_in_margin_box": 236749,
+        "own_outside_box": 0,
+        "real_and_official": 20259,
+        "other_real_and_official_in_margin_box": 204190
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "CH-BE",
+      "name": "Bern",
+      "name_de": "Bern",
+      "name_fr": "Berne",
+      "name_it": "Berna",
+      "name_rm": "Berna",
+      "local_languages": [
+        "de",
+        "fr"
+      ],
+      "osm_relation": 1686344,
+      "country": "Switzerland",
+      "country_iso": "CH",
+      "admin_level": "canton",
+      "kantonsnummer": 2,
+      "polygons_in_source": 3,
+      "bbox": {
+        "west": 6.861491377181455,
+        "south": 46.32647122776124,
+        "east": 8.455163261582216,
+        "north": 47.345312551228226
+      },
+      "bbox_with_margin": {
+        "west": 6.71,
+        "south": 46.17,
+        "east": 8.61,
+        "north": 47.5
+      },
+      "boundary_source": "swissBOUNDARIES3D 2026-01, tlm_kantonsgebiet (see bbox_source)",
+      "boundary_sha256": "68e922353c76fa5db3cef06a32f9711c0198faa6fbd2b5bcde9edc88b0f8999f",
+      "margin_box_contains": [
+        "CH-FR",
+        "CH-LU",
+        "CH-NW",
+        "CH-OW"
+      ],
+      "other_cantons_intersected": 16,
+      "addresses": {
+        "real": 462241,
+        "other_cantons_in_box": 611298,
+        "other_cantons_in_margin_box": 1299603,
+        "own_outside_box": 0,
+        "real_and_official": 415035,
+        "other_real_and_official_in_margin_box": 952391
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "CH-BL",
+      "name": "Basel-Landschaft",
+      "name_de": "Basel-Landschaft",
+      "name_fr": "Bâle-Campagne",
+      "name_it": "Basilea Campagna",
+      "name_rm": "Basilea-Champagna",
+      "local_languages": [
+        "de"
+      ],
+      "osm_relation": 1686366,
+      "country": "Switzerland",
+      "country_iso": "CH",
+      "admin_level": "canton",
+      "kantonsnummer": 13,
+      "polygons_in_source": 2,
+      "bbox": {
+        "west": 7.3251923159087955,
+        "south": 47.33788445442234,
+        "east": 7.961840197213816,
+        "north": 47.564366624210486
+      },
+      "bbox_with_margin": {
+        "west": 7.17,
+        "south": 47.18,
+        "east": 8.12,
+        "north": 47.72
+      },
+      "boundary_source": "swissBOUNDARIES3D 2026-01, tlm_kantonsgebiet (see bbox_source)",
+      "boundary_sha256": "68e922353c76fa5db3cef06a32f9711c0198faa6fbd2b5bcde9edc88b0f8999f",
+      "margin_box_contains": [
+        "CH-BS"
+      ],
+      "other_cantons_intersected": 6,
+      "addresses": {
+        "real": 119325,
+        "other_cantons_in_box": 81612,
+        "other_cantons_in_margin_box": 323183,
+        "own_outside_box": 0,
+        "real_and_official": 115693,
+        "other_real_and_official_in_margin_box": 270297
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "CH-BS",
+      "name": "Basel-Stadt",
+      "name_de": "Basel-Stadt",
+      "name_fr": "Bâle-Ville",
+      "name_it": "Basilea Città",
+      "name_rm": "Basilea-Citad",
+      "local_languages": [
+        "de"
+      ],
+      "osm_relation": 1699639,
+      "country": "Switzerland",
+      "country_iso": "CH",
+      "admin_level": "canton",
+      "kantonsnummer": 12,
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 7.554659522884046,
+        "south": 47.51929723836034,
+        "east": 7.693801740420693,
+        "north": 47.600918123170054
+      },
+      "bbox_with_margin": {
+        "west": 7.4,
+        "south": 47.36,
+        "east": 7.85,
+        "north": 47.76
+      },
+      "boundary_source": "swissBOUNDARIES3D 2026-01, tlm_kantonsgebiet (see bbox_source)",
+      "boundary_sha256": "68e922353c76fa5db3cef06a32f9711c0198faa6fbd2b5bcde9edc88b0f8999f",
+      "margin_box_contains": [],
+      "other_cantons_intersected": 4,
+      "addresses": {
+        "real": 31878,
+        "other_cantons_in_box": 21337,
+        "other_cantons_in_margin_box": 138996,
+        "own_outside_box": 1,
+        "real_and_official": 28068,
+        "other_real_and_official_in_margin_box": 129270
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "CH-FR",
+      "name": "Fribourg",
+      "name_de": "Freiburg",
+      "name_fr": "Fribourg",
+      "name_it": "Friburgo",
+      "name_rm": "Friburg",
+      "local_languages": [
+        "fr",
+        "de"
+      ],
+      "osm_relation": 1698314,
+      "country": "Switzerland",
+      "country_iso": "CH",
+      "admin_level": "canton",
+      "kantonsnummer": 10,
+      "polygons_in_source": 6,
+      "bbox": {
+        "west": 6.741869073227614,
+        "south": 46.43790899438049,
+        "east": 7.380209827969113,
+        "north": 47.006805938656804
+      },
+      "bbox_with_margin": {
+        "west": 6.59,
+        "south": 46.28,
+        "east": 7.54,
+        "north": 47.16
+      },
+      "boundary_source": "swissBOUNDARIES3D 2026-01, tlm_kantonsgebiet (see bbox_source)",
+      "boundary_sha256": "68e922353c76fa5db3cef06a32f9711c0198faa6fbd2b5bcde9edc88b0f8999f",
+      "margin_box_contains": [],
+      "other_cantons_intersected": 6,
+      "addresses": {
+        "real": 159369,
+        "other_cantons_in_box": 111995,
+        "other_cantons_in_margin_box": 432717,
+        "own_outside_box": 0,
+        "real_and_official": 145800,
+        "other_real_and_official_in_margin_box": 320288
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "CH-GE",
+      "name": "Genève",
+      "name_de": "Genf",
+      "name_fr": "Genève",
+      "name_it": "Ginevra",
+      "name_rm": "Genevra",
+      "local_languages": [
+        "fr"
+      ],
+      "osm_relation": 1702419,
+      "country": "Switzerland",
+      "country_iso": "CH",
+      "admin_level": "canton",
+      "kantonsnummer": 25,
+      "polygons_in_source": 3,
+      "bbox": {
+        "west": 5.955901955081972,
+        "south": 46.12855032724718,
+        "east": 6.310282313659858,
+        "north": 46.36457845650716
+      },
+      "bbox_with_margin": {
+        "west": 5.8,
+        "south": 45.97,
+        "east": 6.47,
+        "north": 46.52
+      },
+      "boundary_source": "swissBOUNDARIES3D 2026-01, tlm_kantonsgebiet (see bbox_source)",
+      "boundary_sha256": "68e922353c76fa5db3cef06a32f9711c0198faa6fbd2b5bcde9edc88b0f8999f",
+      "margin_box_contains": [],
+      "other_cantons_intersected": 1,
+      "addresses": {
+        "real": 83903,
+        "other_cantons_in_box": 8101,
+        "other_cantons_in_margin_box": 43727,
+        "own_outside_box": 0,
+        "real_and_official": 83784,
+        "other_real_and_official_in_margin_box": 28810
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "CH-GL",
+      "name": "Glarus",
+      "name_de": "Glarus",
+      "name_fr": "Glaris",
+      "name_it": "Glarona",
+      "name_rm": "Glaruna",
+      "local_languages": [
+        "de"
+      ],
+      "osm_relation": 1685673,
+      "country": "Switzerland",
+      "country_iso": "CH",
+      "admin_level": "canton",
+      "kantonsnummer": 8,
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 8.871236122948844,
+        "south": 46.796466909597356,
+        "east": 9.252585467100452,
+        "north": 47.17398732788055
+      },
+      "bbox_with_margin": {
+        "west": 8.72,
+        "south": 46.64,
+        "east": 9.41,
+        "north": 47.33
+      },
+      "boundary_source": "swissBOUNDARIES3D 2026-01, tlm_kantonsgebiet (see bbox_source)",
+      "boundary_sha256": "68e922353c76fa5db3cef06a32f9711c0198faa6fbd2b5bcde9edc88b0f8999f",
+      "margin_box_contains": [],
+      "other_cantons_intersected": 7,
+      "addresses": {
+        "real": 27489,
+        "other_cantons_in_box": 12415,
+        "other_cantons_in_margin_box": 169777,
+        "own_outside_box": 0,
+        "real_and_official": 18660,
+        "other_real_and_official_in_margin_box": 112483
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "CH-GR",
+      "name": "Graubünden",
+      "name_de": "Graubünden",
+      "name_fr": "Grisons",
+      "name_it": "Grigioni",
+      "name_rm": "Grischun",
+      "local_languages": [
+        "de",
+        "rm",
+        "it"
+      ],
+      "osm_relation": 1686631,
+      "country": "Switzerland",
+      "country_iso": "CH",
+      "admin_level": "canton",
+      "kantonsnummer": 18,
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 8.651067264786871,
+        "south": 46.169149455343984,
+        "east": 10.492171268460236,
+        "north": 47.06514619429871
+      },
+      "bbox_with_margin": {
+        "west": 8.5,
+        "south": 46.01,
+        "east": 10.65,
+        "north": 47.22
+      },
+      "boundary_source": "swissBOUNDARIES3D 2026-01, tlm_kantonsgebiet (see bbox_source)",
+      "boundary_sha256": "68e922353c76fa5db3cef06a32f9711c0198faa6fbd2b5bcde9edc88b0f8999f",
+      "margin_box_contains": [
+        "CH-GL"
+      ],
+      "other_cantons_intersected": 10,
+      "addresses": {
+        "real": 143313,
+        "other_cantons_in_box": 129379,
+        "other_cantons_in_margin_box": 334644,
+        "own_outside_box": 0,
+        "real_and_official": 12541,
+        "other_real_and_official_in_margin_box": 228338
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "CH-JU",
+      "name": "Jura",
+      "name_de": "Jura",
+      "name_fr": "Jura",
+      "name_it": "Giura",
+      "name_rm": "Giura",
+      "local_languages": [
+        "fr"
+      ],
+      "osm_relation": 1697347,
+      "country": "Switzerland",
+      "country_iso": "CH",
+      "admin_level": "canton",
+      "kantonsnummer": 26,
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 6.840730318292262,
+        "south": 47.15040926873644,
+        "east": 7.558345882362373,
+        "north": 47.50446804455706
+      },
+      "bbox_with_margin": {
+        "west": 6.69,
+        "south": 47,
+        "east": 7.71,
+        "north": 47.66
+      },
+      "boundary_source": "swissBOUNDARIES3D 2026-01, tlm_kantonsgebiet (see bbox_source)",
+      "boundary_sha256": "68e922353c76fa5db3cef06a32f9711c0198faa6fbd2b5bcde9edc88b0f8999f",
+      "margin_box_contains": [
+        "CH-BS"
+      ],
+      "other_cantons_intersected": 6,
+      "addresses": {
+        "real": 51704,
+        "other_cantons_in_box": 79518,
+        "other_cantons_in_margin_box": 363808,
+        "own_outside_box": 0,
+        "real_and_official": 47848,
+        "other_real_and_official_in_margin_box": 306297
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "CH-LU",
+      "name": "Luzern",
+      "name_de": "Luzern",
+      "name_fr": "Lucerne",
+      "name_it": "Lucerna",
+      "name_rm": "Lucerna",
+      "local_languages": [
+        "de"
+      ],
+      "osm_relation": 1685677,
+      "country": "Switzerland",
+      "country_iso": "CH",
+      "admin_level": "canton",
+      "kantonsnummer": 3,
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 7.836419715496667,
+        "south": 46.774989178771946,
+        "east": 8.514062270595778,
+        "north": 47.287193599844805
+      },
+      "bbox_with_margin": {
+        "west": 7.68,
+        "south": 46.62,
+        "east": 8.67,
+        "north": 47.44
+      },
+      "boundary_source": "swissBOUNDARIES3D 2026-01, tlm_kantonsgebiet (see bbox_source)",
+      "boundary_sha256": "68e922353c76fa5db3cef06a32f9711c0198faa6fbd2b5bcde9edc88b0f8999f",
+      "margin_box_contains": [
+        "CH-NW",
+        "CH-OW"
+      ],
+      "other_cantons_intersected": 12,
+      "addresses": {
+        "real": 139664,
+        "other_cantons_in_box": 108551,
+        "other_cantons_in_margin_box": 616415,
+        "own_outside_box": 0,
+        "real_and_official": 94759,
+        "other_real_and_official_in_margin_box": 540971
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "CH-NE",
+      "name": "Neuchâtel",
+      "name_de": "Neuenburg",
+      "name_fr": "Neuchâtel",
+      "name_it": "Neuchâtel",
+      "name_rm": "Neuchâtel",
+      "local_languages": [
+        "fr"
+      ],
+      "osm_relation": 1702420,
+      "country": "Switzerland",
+      "country_iso": "CH",
+      "admin_level": "canton",
+      "kantonsnummer": 24,
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 6.432689762283788,
+        "south": 46.84659292144992,
+        "east": 7.087653751195452,
+        "north": 47.16574123520641
+      },
+      "bbox_with_margin": {
+        "west": 6.28,
+        "south": 46.69,
+        "east": 7.24,
+        "north": 47.32
+      },
+      "boundary_source": "swissBOUNDARIES3D 2026-01, tlm_kantonsgebiet (see bbox_source)",
+      "boundary_sha256": "68e922353c76fa5db3cef06a32f9711c0198faa6fbd2b5bcde9edc88b0f8999f",
+      "margin_box_contains": [],
+      "other_cantons_intersected": 4,
+      "addresses": {
+        "real": 64391,
+        "other_cantons_in_box": 27595,
+        "other_cantons_in_margin_box": 198306,
+        "own_outside_box": 0,
+        "real_and_official": 35238,
+        "other_real_and_official_in_margin_box": 168281
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "CH-NW",
+      "name": "Nidwalden",
+      "name_de": "Nidwalden",
+      "name_fr": "Nidwald",
+      "name_it": "Nidvaldo",
+      "name_rm": "Sutsilvania",
+      "local_languages": [
+        "de"
+      ],
+      "osm_relation": 1686449,
+      "country": "Switzerland",
+      "country_iso": "CH",
+      "admin_level": "canton",
+      "kantonsnummer": 7,
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 8.218102209946474,
+        "south": 46.77151403366565,
+        "east": 8.57495445428081,
+        "north": 47.019953758854
+      },
+      "bbox_with_margin": {
+        "west": 8.06,
+        "south": 46.62,
+        "east": 8.73,
+        "north": 47.17
+      },
+      "boundary_source": "swissBOUNDARIES3D 2026-01, tlm_kantonsgebiet (see bbox_source)",
+      "boundary_sha256": "68e922353c76fa5db3cef06a32f9711c0198faa6fbd2b5bcde9edc88b0f8999f",
+      "margin_box_contains": [],
+      "other_cantons_intersected": 10,
+      "addresses": {
+        "real": 15358,
+        "other_cantons_in_box": 19274,
+        "other_cantons_in_margin_box": 170837,
+        "own_outside_box": 0,
+        "real_and_official": 12147,
+        "other_real_and_official_in_margin_box": 116028
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "CH-OW",
+      "name": "Obwalden",
+      "name_de": "Obwalden",
+      "name_fr": "Obwald",
+      "name_it": "Obvaldo",
+      "name_rm": "Sursilvania",
+      "local_languages": [
+        "de"
+      ],
+      "osm_relation": 1686448,
+      "country": "Switzerland",
+      "country_iso": "CH",
+      "admin_level": "canton",
+      "kantonsnummer": 6,
+      "polygons_in_source": 2,
+      "bbox": {
+        "west": 8.042202125232206,
+        "south": 46.75316900707402,
+        "east": 8.506886077939274,
+        "north": 46.980363700083295
+      },
+      "bbox_with_margin": {
+        "west": 7.89,
+        "south": 46.6,
+        "east": 8.66,
+        "north": 47.14
+      },
+      "boundary_source": "swissBOUNDARIES3D 2026-01, tlm_kantonsgebiet (see bbox_source)",
+      "boundary_sha256": "68e922353c76fa5db3cef06a32f9711c0198faa6fbd2b5bcde9edc88b0f8999f",
+      "margin_box_contains": [
+        "CH-NW"
+      ],
+      "other_cantons_intersected": 9,
+      "addresses": {
+        "real": 20360,
+        "other_cantons_in_box": 14637,
+        "other_cantons_in_margin_box": 176918,
+        "own_outside_box": 0,
+        "real_and_official": 14585,
+        "other_real_and_official_in_margin_box": 122643
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "CH-SG",
+      "name": "St. Gallen",
+      "name_de": "St. Gallen",
+      "name_fr": "Saint-Gall",
+      "name_it": "San Gallo",
+      "name_rm": "Son Gagl",
+      "local_languages": [
+        "de"
+      ],
+      "osm_relation": 1687006,
+      "country": "Switzerland",
+      "country_iso": "CH",
+      "admin_level": "canton",
+      "kantonsnummer": 17,
+      "polygons_in_source": 2,
+      "bbox": {
+        "west": 8.795622409726898,
+        "south": 46.872883396874705,
+        "east": 9.674139874625723,
+        "north": 47.54973939757901
+      },
+      "bbox_with_margin": {
+        "west": 8.64,
+        "south": 46.72,
+        "east": 9.83,
+        "north": 47.7
+      },
+      "boundary_source": "swissBOUNDARIES3D 2026-01, tlm_kantonsgebiet (see bbox_source)",
+      "boundary_sha256": "68e922353c76fa5db3cef06a32f9711c0198faa6fbd2b5bcde9edc88b0f8999f",
+      "margin_box_contains": [
+        "CH-AI",
+        "CH-AR",
+        "CH-GL",
+        "CH-TG"
+      ],
+      "other_cantons_intersected": 10,
+      "addresses": {
+        "real": 213206,
+        "other_cantons_in_box": 194284,
+        "other_cantons_in_margin_box": 488092,
+        "own_outside_box": 0,
+        "real_and_official": 179644,
+        "other_real_and_official_in_margin_box": 358357
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "CH-SH",
+      "name": "Schaffhausen",
+      "name_de": "Schaffhausen",
+      "name_fr": "Schaffhouse",
+      "name_it": "Sciaffusa",
+      "name_rm": "Schaffusa",
+      "local_languages": [
+        "de"
+      ],
+      "osm_relation": 1696112,
+      "country": "Switzerland",
+      "country_iso": "CH",
+      "admin_level": "canton",
+      "kantonsnummer": 14,
+      "polygons_in_source": 3,
+      "bbox": {
+        "west": 8.404644646715727,
+        "south": 47.55236074703945,
+        "east": 8.876232400854448,
+        "north": 47.808454307544
+      },
+      "bbox_with_margin": {
+        "west": 8.25,
+        "south": 47.4,
+        "east": 9.03,
+        "north": 47.96
+      },
+      "boundary_source": "swissBOUNDARIES3D 2026-01, tlm_kantonsgebiet (see bbox_source)",
+      "boundary_sha256": "68e922353c76fa5db3cef06a32f9711c0198faa6fbd2b5bcde9edc88b0f8999f",
+      "margin_box_contains": [],
+      "other_cantons_intersected": 4,
+      "addresses": {
+        "real": 35214,
+        "other_cantons_in_box": 38710,
+        "other_cantons_in_margin_box": 271678,
+        "own_outside_box": 0,
+        "real_and_official": 26935,
+        "other_real_and_official_in_margin_box": 250044
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "CH-SO",
+      "name": "Solothurn",
+      "name_de": "Solothurn",
+      "name_fr": "Soleure",
+      "name_it": "Soletta",
+      "name_rm": "Soloturn",
+      "local_languages": [
+        "de"
+      ],
+      "osm_relation": 1701133,
+      "country": "Switzerland",
+      "country_iso": "CH",
+      "admin_level": "canton",
+      "kantonsnummer": 11,
+      "polygons_in_source": 4,
+      "bbox": {
+        "west": 7.340416856832413,
+        "south": 47.074343724554474,
+        "east": 8.031376180564399,
+        "north": 47.50270066241157
+      },
+      "bbox_with_margin": {
+        "west": 7.19,
+        "south": 46.92,
+        "east": 8.19,
+        "north": 47.66
+      },
+      "boundary_source": "swissBOUNDARIES3D 2026-01, tlm_kantonsgebiet (see bbox_source)",
+      "boundary_sha256": "68e922353c76fa5db3cef06a32f9711c0198faa6fbd2b5bcde9edc88b0f8999f",
+      "margin_box_contains": [
+        "CH-BL",
+        "CH-BS"
+      ],
+      "other_cantons_intersected": 8,
+      "addresses": {
+        "real": 114050,
+        "other_cantons_in_box": 215363,
+        "other_cantons_in_margin_box": 627113,
+        "own_outside_box": 0,
+        "real_and_official": 82132,
+        "other_real_and_official_in_margin_box": 563768
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "CH-SZ",
+      "name": "Schwyz",
+      "name_de": "Schwyz",
+      "name_fr": "Schwyz",
+      "name_it": "Svitto",
+      "name_rm": "Sviz",
+      "local_languages": [
+        "de"
+      ],
+      "osm_relation": 1688583,
+      "country": "Switzerland",
+      "country_iso": "CH",
+      "admin_level": "canton",
+      "kantonsnummer": 5,
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 8.388751536973889,
+        "south": 46.8852832385324,
+        "east": 9.004724966914674,
+        "north": 47.22256276951663
+      },
+      "bbox_with_margin": {
+        "west": 8.23,
+        "south": 46.73,
+        "east": 9.16,
+        "north": 47.38
+      },
+      "boundary_source": "swissBOUNDARIES3D 2026-01, tlm_kantonsgebiet (see bbox_source)",
+      "boundary_sha256": "68e922353c76fa5db3cef06a32f9711c0198faa6fbd2b5bcde9edc88b0f8999f",
+      "margin_box_contains": [
+        "CH-ZG"
+      ],
+      "other_cantons_intersected": 12,
+      "addresses": {
+        "real": 58075,
+        "other_cantons_in_box": 62931,
+        "other_cantons_in_margin_box": 439276,
+        "own_outside_box": 0,
+        "real_and_official": 38820,
+        "other_real_and_official_in_margin_box": 367721
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "CH-TG",
+      "name": "Thurgau",
+      "name_de": "Thurgau",
+      "name_fr": "Thurgovie",
+      "name_it": "Turgovia",
+      "name_rm": "Turgovia",
+      "local_languages": [
+        "de"
+      ],
+      "osm_relation": 1693811,
+      "country": "Switzerland",
+      "country_iso": "CH",
+      "admin_level": "canton",
+      "kantonsnummer": 20,
+      "polygons_in_source": 2,
+      "bbox": {
+        "west": 8.667987697449997,
+        "south": 47.37591508999463,
+        "east": 9.506947440197239,
+        "north": 47.69540534593811
+      },
+      "bbox_with_margin": {
+        "west": 8.51,
+        "south": 47.22,
+        "east": 9.66,
+        "north": 47.85
+      },
+      "boundary_source": "swissBOUNDARIES3D 2026-01, tlm_kantonsgebiet (see bbox_source)",
+      "boundary_sha256": "68e922353c76fa5db3cef06a32f9711c0198faa6fbd2b5bcde9edc88b0f8999f",
+      "margin_box_contains": [
+        "CH-AI",
+        "CH-AR"
+      ],
+      "other_cantons_intersected": 7,
+      "addresses": {
+        "real": 117950,
+        "other_cantons_in_box": 167479,
+        "other_cantons_in_margin_box": 520973,
+        "own_outside_box": 0,
+        "real_and_official": 99903,
+        "other_real_and_official_in_margin_box": 468405
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "CH-TI",
+      "name": "Ticino",
+      "name_de": "Tessin",
+      "name_fr": "Tessin",
+      "name_it": "Ticino",
+      "name_rm": "Tessin",
+      "local_languages": [
+        "it"
+      ],
+      "osm_relation": 1687730,
+      "country": "Switzerland",
+      "country_iso": "CH",
+      "admin_level": "canton",
+      "kantonsnummer": 21,
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 8.382190025288718,
+        "south": 45.81795848580136,
+        "east": 9.159685205679907,
+        "north": 46.632483937871264
+      },
+      "bbox_with_margin": {
+        "west": 8.23,
+        "south": 45.66,
+        "east": 9.31,
+        "north": 46.79
+      },
+      "boundary_source": "swissBOUNDARIES3D 2026-01, tlm_kantonsgebiet (see bbox_source)",
+      "boundary_sha256": "68e922353c76fa5db3cef06a32f9711c0198faa6fbd2b5bcde9edc88b0f8999f",
+      "margin_box_contains": [],
+      "other_cantons_intersected": 6,
+      "addresses": {
+        "real": 197020,
+        "other_cantons_in_box": 8622,
+        "other_cantons_in_margin_box": 46252,
+        "own_outside_box": 0,
+        "real_and_official": 121993,
+        "other_real_and_official_in_margin_box": 7610
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "CH-UR",
+      "name": "Uri",
+      "name_de": "Uri",
+      "name_fr": "Uri",
+      "name_it": "Uri",
+      "name_rm": "Uri",
+      "local_languages": [
+        "de"
+      ],
+      "osm_relation": 1693971,
+      "country": "Switzerland",
+      "country_iso": "CH",
+      "admin_level": "canton",
+      "kantonsnummer": 4,
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 8.397363074537271,
+        "south": 46.52761407404489,
+        "east": 8.957809703216817,
+        "north": 46.99340694003958
+      },
+      "bbox_with_margin": {
+        "west": 8.24,
+        "south": 46.37,
+        "east": 9.11,
+        "north": 47.15
+      },
+      "boundary_source": "swissBOUNDARIES3D 2026-01, tlm_kantonsgebiet (see bbox_source)",
+      "boundary_sha256": "68e922353c76fa5db3cef06a32f9711c0198faa6fbd2b5bcde9edc88b0f8999f",
+      "margin_box_contains": [],
+      "other_cantons_intersected": 12,
+      "addresses": {
+        "real": 22748,
+        "other_cantons_in_box": 21577,
+        "other_cantons_in_margin_box": 190669,
+        "own_outside_box": 0,
+        "real_and_official": 10874,
+        "other_real_and_official_in_margin_box": 121011
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "CH-VD",
+      "name": "Vaud",
+      "name_de": "Waadt",
+      "name_fr": "Vaud",
+      "name_it": "Vaud",
+      "name_rm": "Vad",
+      "local_languages": [
+        "fr"
+      ],
+      "osm_relation": 1702421,
+      "country": "Switzerland",
+      "country_iso": "CH",
+      "admin_level": "canton",
+      "kantonsnummer": 22,
+      "polygons_in_source": 2,
+      "bbox": {
+        "west": 6.063857070604613,
+        "south": 46.18707178498206,
+        "east": 7.249184900528727,
+        "north": 46.98690905656163
+      },
+      "bbox_with_margin": {
+        "west": 5.91,
+        "south": 46.03,
+        "east": 7.4,
+        "north": 47.14
+      },
+      "boundary_source": "swissBOUNDARIES3D 2026-01, tlm_kantonsgebiet (see bbox_source)",
+      "boundary_sha256": "68e922353c76fa5db3cef06a32f9711c0198faa6fbd2b5bcde9edc88b0f8999f",
+      "margin_box_contains": [
+        "CH-FR",
+        "CH-GE"
+      ],
+      "other_cantons_intersected": 6,
+      "addresses": {
+        "real": 250111,
+        "other_cantons_in_box": 255415,
+        "other_cantons_in_margin_box": 505669,
+        "own_outside_box": 0,
+        "real_and_official": 162358,
+        "other_real_and_official_in_margin_box": 357772
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "CH-VS",
+      "name": "Valais",
+      "name_de": "Wallis",
+      "name_fr": "Valais",
+      "name_it": "Vallese",
+      "name_rm": "Vallais",
+      "local_languages": [
+        "fr",
+        "de"
+      ],
+      "osm_relation": 1686699,
+      "country": "Switzerland",
+      "country_iso": "CH",
+      "admin_level": "canton",
+      "kantonsnummer": 23,
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 6.770579249243483,
+        "south": 45.8581850876947,
+        "east": 8.478518652522576,
+        "north": 46.654047154587126
+      },
+      "bbox_with_margin": {
+        "west": 6.62,
+        "south": 45.7,
+        "east": 8.63,
+        "north": 46.81
+      },
+      "boundary_source": "swissBOUNDARIES3D 2026-01, tlm_kantonsgebiet (see bbox_source)",
+      "boundary_sha256": "68e922353c76fa5db3cef06a32f9711c0198faa6fbd2b5bcde9edc88b0f8999f",
+      "margin_box_contains": [],
+      "other_cantons_intersected": 8,
+      "addresses": {
+        "real": 211321,
+        "other_cantons_in_box": 147014,
+        "other_cantons_in_margin_box": 380534,
+        "own_outside_box": 0,
+        "real_and_official": 5986,
+        "other_real_and_official_in_margin_box": 305210
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "CH-ZG",
+      "name": "Zug",
+      "name_de": "Zug",
+      "name_fr": "Zoug",
+      "name_it": "Zugo",
+      "name_rm": "Zug",
+      "local_languages": [
+        "de"
+      ],
+      "osm_relation": 1686447,
+      "country": "Switzerland",
+      "country_iso": "CH",
+      "admin_level": "canton",
+      "kantonsnummer": 9,
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 8.39484558663076,
+        "south": 47.0810303314579,
+        "east": 8.701168713058125,
+        "north": 47.248374574869494
+      },
+      "bbox_with_margin": {
+        "west": 8.24,
+        "south": 46.93,
+        "east": 8.86,
+        "north": 47.4
+      },
+      "boundary_source": "swissBOUNDARIES3D 2026-01, tlm_kantonsgebiet (see bbox_source)",
+      "boundary_sha256": "68e922353c76fa5db3cef06a32f9711c0198faa6fbd2b5bcde9edc88b0f8999f",
+      "margin_box_contains": [],
+      "other_cantons_intersected": 8,
+      "addresses": {
+        "real": 29075,
+        "other_cantons_in_box": 25147,
+        "other_cantons_in_margin_box": 376669,
+        "own_outside_box": 0,
+        "real_and_official": 26042,
+        "other_real_and_official_in_margin_box": 328023
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "CH-ZH",
+      "name": "Zürich",
+      "name_de": "Zürich",
+      "name_fr": "Zurich",
+      "name_it": "Zurigo",
+      "name_rm": "Turitg",
+      "local_languages": [
+        "de"
+      ],
+      "osm_relation": 1690227,
+      "country": "Switzerland",
+      "country_iso": "CH",
+      "admin_level": "canton",
+      "kantonsnummer": 1,
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 8.357693371703132,
+        "south": 47.15943562186938,
+        "east": 8.984950976912558,
+        "north": 47.69446974624388
+      },
+      "bbox_with_margin": {
+        "west": 8.2,
+        "south": 47,
+        "east": 9.14,
+        "north": 47.85
+      },
+      "boundary_source": "swissBOUNDARIES3D 2026-01, tlm_kantonsgebiet (see bbox_source)",
+      "boundary_sha256": "68e922353c76fa5db3cef06a32f9711c0198faa6fbd2b5bcde9edc88b0f8999f",
+      "margin_box_contains": [
+        "CH-SH",
+        "CH-ZG"
+      ],
+      "other_cantons_intersected": 9,
+      "addresses": {
+        "real": 380590,
+        "other_cantons_in_box": 127526,
+        "other_cantons_in_margin_box": 461954,
+        "own_outside_box": 0,
+        "real_and_official": 366478,
+        "other_real_and_official_in_margin_box": 373061
+      },
+      "layers": "country_layers"
+    }
+  ],
+  "place_probe": {
+    "verified": "opened — unmodified tools/build_places_region.py at a6f85ba, Python 3.13.13, pyosmium 4.4.0, SQLite 3.50.4. Full Switzerland PBF, --region CH, fresh output directory, no bbox. Both PRAGMA quick_check results were ok. Count stored rows after insert, not candidates.",
+    "method": "Shapely 2.2.0 intersects_xy on stored points or centroids and the transformed CH country polygon, boundary included. No rows outside the padded country box. Canton overlap counted on the polygon subset.",
+    "places": {
+      "file": "places.sqlite",
+      "bytes": 13463552,
+      "rows": 76740,
+      "inside": 76346,
+      "outside": 394,
+      "padded_canton_matches": 309219,
+      "inside_in_multiple_boxes": 72665
+    },
+    "pois": {
+      "file": "national.sqlite",
+      "bytes": 4665344,
+      "rows": 47445,
+      "inside": 47144,
+      "outside": 301,
+      "padded_canton_matches": 190480,
+      "inside_in_multiple_boxes": 43616,
+      "selected_classes_inside": {
+        "hospital": 293,
+        "clinic": 466,
+        "pharmacy": 1646,
+        "police": 615,
+        "fire_station": 1268,
+        "ambulance_station": 133,
+        "drinking_water": 15078,
+        "shelter": 1483,
+        "water_tank": 295,
+        "water_point": 215
+      }
+    },
+    "combined_bytes": 18128896,
+    "search_probe": "Direct place_fts prefix searches found Zürich for Zurich and Biel/Bienne for both Biel and Bienne. Zuerich, Turitg, Genf and Cuira returned no rows.",
+    "limits": "The two SQLite files are for place search and help points only. No roads, complete pack or installed-app test. City names can occur more than once. Keep the POI database isolated because it lacks feat and feat_idx."
+  },
+  "help_points_osm_counts": {
+    "source": "osm_extract.pbf (© OpenStreetMap contributors)",
+    "verified": "opened — separate tag count on the full extract. Objects may represent the same site. No check of operating status.",
+    "raw": {
+      "emergency=defibrillator": 18162,
+      "tourism=alpine_hut": 670,
+      "tourism=wilderness_hut": 252
+    },
+    "aed_nodes_inside_ch": {
+      "count": 18115,
+      "access_yes": 9893,
+      "access_no": 862,
+      "access_private": 791,
+      "access_missing": 4274,
+      "opening_hours_missing": 5155,
+      "padded_canton_matches": 79776
+    },
+    "aed_nodes_outside_ch": 47
+  },
+  "pilot": {
+    "region": "CH",
+    "inputs": [
+      "osm_extract.pbf",
+      "bbox_source"
+    ],
+    "scope": "Place finder and help points only, using the existing regional builder with a Swiss mask and multiple language aliases. No publication.",
+    "estimated_output": "About 18–25 MiB for the two SQLite files with aliases, based on the 18,128,896-byte unfiltered probe. Remeasure after clipping and indexing."
+  }
+}

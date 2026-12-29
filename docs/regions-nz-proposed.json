@@ -1,0 +1,1497 @@
+{
+  "about": "Proposed detailed maps for New Zealand. One NZ map with two longitude windows, plus alternatives for the two main islands, 16 regions and Chatham Islands Territory. See docs/REGIONS-NZ.md for discussion. No code reads this file and nothing ships.",
+  "status": "proposal",
+  "checked": "2026-12-28",
+  "how_checked": "An AI assistant opened publisher pages, service metadata and anonymous responses. 'opened' covers just the item described. 'search only' means only a search result was readable. 'not checked' identifies missing evidence. Calculations use the downloaded files and repository revision a6f85ba. No authenticated exports or installed map were tested.",
+  "codes": {
+    "proposal": "NZ as the install id. Keep the 17 ISO 3166-2:NZ identifiers intact for subdivision choices. The two island groupings have no proposed code.",
+    "why": "STATE_CODES in engine/address_search.py and NAMES in packaging/state_maps.py have the same 52 keys. NZ, NI, SI, all full codes and all three-letter suffixes miss both. Truncating CAN to CA gives California. The first two characters of every full id are NZ.",
+    "verified": "opened two secondary lists. GeoNames agrees on all suffixes but has older labels. English and Māori subdivision forms follow the Wikipedia ISO table, including its blank for Marlborough. ISO OBP not checked (403). NZ-N and NZ-S were deleted in 2015 according to the change table.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/ISO_3166-2:NZ",
+      "https://www.geonames.org/NZ/administrative-division-new-zealand.html",
+      "https://www.iso.org/obp/ui/#iso:code:3166:NZ"
+    ],
+    "index_names": "The manifest and carry-over path still require two uppercase letters for address indexes. Setup and the US or eu-* publishers do not offer these NZ maps."
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (nid part today)",
+    "crops": "crops.sqlite",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (OSM today)",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "CC-BY-4.0-Stats-NZ": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "This work is based on/includes Stats NZ’s data which are licensed by Stats NZ for reuse under the Creative Commons Attribution 4.0 International licence.",
+      "credit_source": "https://www.stats.govt.nz/about-us/copyright/",
+      "share_alike": false,
+      "verified": "opened both Stats NZ ArcGIS item licences and Copyright | Stats NZ. Adaptation or collection statement. Credit Stats NZ in words, keep Crown copyright and indicate changes.",
+      "legal_code": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "unmodified": "Source: Stats NZ and licensed by Stats NZ for reuse under the Creative Commons Attribution 4.0 International licence."
+    },
+    "CC-BY-4.0-LINZ": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Sourced from the LINZ Data Service and licensed for reuse under CC BY 4.0",
+      "adapted_guidance": "Contains data sourced from the LINZ Data Service licensed for reuse under CC BY 4.0",
+      "credit_source": "https://www.linz.govt.nz/products-services/data/licensing-and-using-data/attributing-linz-data",
+      "share_alike": false,
+      "verified": "opened layer-specific ISO metadata for addresses, building outlines and all five Topo50 layers. Generic adapted guidance search only. Preserve layer notices and disclaimers and identify changes. Each checked ArcGIS item names 4.0 in text despite an older icon.",
+      "arcgis_credit": "Copyright 2016 Crown copyright (c) - Land Information New Zealand",
+      "topo_notice": "Copyright 2011 Crown copyright (c) Land Information New Zealand and the New Zealand Government. All rights reserved",
+      "conditions": "Keep the applicable source's notices, including the six Topo disclaimers. The 2016 ArcGIS credit applies to the checked addresses, buildings and lakes items."
+    },
+    "CC-BY-4.0-NZGB": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Contains data sourced from the LINZ Data Service and licensed for reuse under CC BY 4.0.",
+      "unmodified": "CC BY 4.0 Land Information New Zealand",
+      "credit_source": "https://data.linz.govt.nz/services/api/v1.x/layers/51681/versions/452822/metadata/iso/",
+      "share_alike": false,
+      "verified": "opened NZ Place Names ISO metadata and ArcGIS item. The collection credit includes 'and'. Keep copyright, provenance and accuracy notices.",
+      "arcgis_credit": "Crown copyright (c) - Land Information New Zealand",
+      "conditions": "Retain the source's applicable copyright and disclaimer text. The 2011 NZGB metadata notice differs from the ArcGIS item."
+    },
+    "CC-BY-4.0-elevation": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "New Zealand Elevation was accessed on `DATE` from https://registry.opendata.aws/nz-elevation. Licensed by (insert the licensor) for re-use under CC-BY-4.0.",
+      "credit_source": "https://registry.opendata.aws/nz-elevation/",
+      "share_alike": false,
+      "verified": "opened New Zealand Elevation - Registry of Open Data on AWS and collection records. Fill in the actual date and each collection's licensor. Link CC BY 4.0 and state changes."
+    },
+    "CC-BY-4.0-imagery": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "New Zealand Imagery was accessed on `DATE` from https://registry.opendata.aws/nz-imagery. Licensed by (insert the licensor) for re-use under CC-BY-4.0.",
+      "credit_source": "https://registry.opendata.aws/nz-imagery/",
+      "share_alike": false,
+      "verified": "opened New Zealand Imagery - Registry of Open Data on AWS and the Nelson collection. Fill in date and licensor, link licence and state changes. Imagery only."
+    },
+    "ODbL-1.0": {
+      "name": "Open Data Commons Open Database License (ODbL) v1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors",
+      "credit_source": "https://www.openstreetmap.org/copyright",
+      "guidelines": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+      "share_alike": true,
+      "verified": "opened OSM copyright, OSMF attribution guidelines and ODbL sections 4.2–4.6. Display credit, name and link the licence, preserve notices and offer the public derivative database under ODbL or provide the corresponding changes as specified in 4.6."
+    },
+    "public-domain-NE": {
+      "name": "Natural Earth public domain",
+      "url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "attribution": "Made with Natural Earth.",
+      "share_alike": false,
+      "verified": "opened terms via web. Optional credit. Cross-check only."
+    },
+    "LCDB-unresolved": {
+      "name": "CC BY version unresolved",
+      "url": null,
+      "catalogue_licence": "https://creativecommons.org/licenses/by/4.0/",
+      "resource_link": "https://creativecommons.org/licenses/by/4.0/nz/",
+      "attribution": null,
+      "share_alike": false,
+      "verified": "opened LRIS record and XML. Catalogue and metadata say 4.0 International, resource paragraph says 3.0 New Zealand but links a different URL. Neither version has share-alike. Confirm version, LINZ coastline notice and credit before use. not usable as found.",
+      "resource_text_licence_url": "https://creativecommons.org/licenses/by/3.0/nz/"
+    },
+    "not-specified": {
+      "name": "No verified permission for offline redistribution",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "opened AED Locations – About and NZ Post postcode guidance. Neither establishes open redistribution rights. Not usable as found."
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "New Zealand LiDAR 1m DEM",
+        "url": "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/new-zealand/new-zealand/dem_1m/2193/collection.json",
+        "licensor": "Toitū Te Whenua Land Information New Zealand",
+        "listing": "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/?list-type=2&prefix=new-zealand/new-zealand/dem_1m/2193/",
+        "items": 424,
+        "tiff_bytes": 376633292895,
+        "sample_item": "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/new-zealand/new-zealand/dem_1m/2193/BP26.json",
+        "sample_tiff": "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/new-zealand/new-zealand/dem_1m/2193/BP26.tiff",
+        "publisher": "Toitū Te Whenua Land Information New Zealand",
+        "licence": "CC-BY-4.0-elevation",
+        "verified": "opened STAC collection and item, anonymous S3 listing and 206 TIFF header. Full raster not checked.",
+        "role": "primary",
+        "notes": "EPSG:2193, ground elevations, multiple survey years. Check coverage and preserve NoData before resampling. Chathams outside extent.",
+        "collection_sha256": "e05634a054ad7cd4d66cbe00b44a98f402551fc35f1e21609d8e0a69be538695"
+      },
+      {
+        "dataset": "Nelson LiDAR 1m DEM (2025)",
+        "url": "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/nelson/nelson_2025/dem_1m/2193/collection.json",
+        "licensor": "Nelson City Council",
+        "listing": "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/?list-type=2&prefix=nelson/nelson_2025/dem_1m/2193/",
+        "items": 26,
+        "tiff_bytes": 793198337,
+        "sample_item": "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/nelson/nelson_2025/dem_1m/2193/BP26_10000_0505.json",
+        "sample_tiff": "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/nelson/nelson_2025/dem_1m/2193/BP26_10000_0505.tiff",
+        "publisher": "Toitū Te Whenua Land Information New Zealand",
+        "licence": "CC-BY-4.0-elevation",
+        "verified": "opened STAC collection and item, anonymous S3 listing and 206 TIFF header. Full raster not checked.",
+        "role": "alternative",
+        "notes": "Nelson City Council survey covers part of the Nelson window.",
+        "collection_sha256": "ccbd9159fec47ebc2690e43b05e2f8264a367d627943274f3d7b5c741cbb3d14"
+      },
+      {
+        "dataset": "New Zealand Contour-Interpolated 8m DEM",
+        "url": "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/new-zealand/new-zealand-contour/dem_8m/2193/collection.json",
+        "licensor": "Toitū Te Whenua Land Information New Zealand",
+        "listing": "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/?list-type=2&prefix=new-zealand/new-zealand-contour/dem_8m/2193/",
+        "items": 449,
+        "tiff_bytes": 8562566649,
+        "sample_item": "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/new-zealand/new-zealand-contour/dem_8m/2193/AS21.json",
+        "sample_tiff": "https://nz-elevation.s3.ap-southeast-2.amazonaws.com/new-zealand/new-zealand-contour/dem_8m/2193/AS21.tiff",
+        "publisher": "Toitū Te Whenua Land Information New Zealand",
+        "licence": "CC-BY-4.0-elevation",
+        "verified": "opened STAC collection and item, anonymous S3 listing and 206 TIFF header. Full raster not checked.",
+        "role": "cartography only",
+        "notes": "Contour interpolation for visualisation, unsuitable for terrain analysis. Chathams outside extent."
+      }
+    ],
+    "water": [
+      {
+        "dataset": "OSM rivers, lakes and reservoirs",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/australia-oceania/new-zealand.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened listing, polygon, checksum and whole public PBF without a key. See osm_extract.",
+        "role": "primary",
+        "notes": "Geometry alone says nothing about potability. Separate map features and resources."
+      },
+      {
+        "dataset": "NZ River Centrelines (Topo, 1:50k)",
+        "url": "https://data.linz.govt.nz/layer/50327-nz-river-centrelines-topo-150k/",
+        "page_title": "NZ River Centrelines (Topo, 1:50k) | LINZ Data Service",
+        "api": "https://data.linz.govt.nz/services/api/v1.x/layers/50327/",
+        "version": 448226,
+        "metadata": "https://data.linz.govt.nz/services/api/v1.x/layers/50327/versions/448226/metadata/iso/",
+        "listed_features": 711574,
+        "publisher": "Toitū Te Whenua Land Information New Zealand",
+        "licence": "CC-BY-4.0-LINZ",
+        "role": "alternative",
+        "verified": "opened catalogue page, API metadata and ISO record. Portal bulk download requires registration. Anonymous bulk geometry not verified.",
+        "notes": "River lines. Do not assume offshore coverage."
+      },
+      {
+        "dataset": "NZ Lake Polygons (Topo, 1:50k)",
+        "url": "https://data.linz.govt.nz/layer/50293-nz-lake-polygons-topo-150k/",
+        "page_title": "NZ Lake Polygons (Topo, 1:50k) | LINZ Data Service",
+        "api": "https://data.linz.govt.nz/services/api/v1.x/layers/50293/",
+        "version": 448192,
+        "metadata": "https://data.linz.govt.nz/services/api/v1.x/layers/50293/versions/448192/metadata/iso/",
+        "listed_features": 61440,
+        "publisher": "Toitū Te Whenua Land Information New Zealand",
+        "licence": "CC-BY-4.0-LINZ",
+        "role": "alternative",
+        "verified": "opened catalogue page, API metadata and ISO record. Portal bulk download requires registration. Anonymous ArcGIS count and one GeoJSON feature opened, full national export not checked.",
+        "arcgis": {
+          "item": "https://linz.maps.arcgis.com/sharing/rest/content/items/f7e67340a0d442d1b71b1ad9374262a2?f=json",
+          "service": "https://services.arcgis.com/xdsHIIxuCWByZiCB/arcgis/rest/services/NZ_Lake_Polygons_Topo_1_50k/FeatureServer?f=json",
+          "count_url": "https://services.arcgis.com/xdsHIIxuCWByZiCB/arcgis/rest/services/NZ_Lake_Polygons_Topo_1_50k/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
+          "features": 61440,
+          "sample": "https://services.arcgis.com/xdsHIIxuCWByZiCB/arcgis/rest/services/NZ_Lake_Polygons_Topo_1_50k/FeatureServer/0/query?where=1%3D1&outFields=t50_fid%2Cname&outSR=4326&resultRecordCount=1&f=geojson"
+        },
+        "notes": "Lake polygons. A sample returned a transfer limit flag."
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "NZ Dam Centrelines (Topo, 1:50k)",
+        "url": "https://data.linz.govt.nz/layer/50260-nz-dam-centrelines-topo-150k/",
+        "page_title": "NZ Dam Centrelines (Topo, 1:50k) | LINZ Data Service",
+        "api": "https://data.linz.govt.nz/services/api/v1.x/layers/50260/",
+        "version": 448161,
+        "metadata": "https://data.linz.govt.nz/services/api/v1.x/layers/50260/versions/448161/metadata/iso/",
+        "listed_features": 311,
+        "publisher": "Toitū Te Whenua Land Information New Zealand",
+        "licence": "CC-BY-4.0-LINZ",
+        "role": "candidate",
+        "verified": "opened catalogue page, API metadata and ISO record. Portal bulk download requires registration. Anonymous bulk geometry not verified.",
+        "notes": "Mapped dam lines. No hazard rating inferred."
+      },
+      {
+        "dataset": "NZ Embankment Centrelines (Topo, 1:50k)",
+        "url": "https://data.linz.govt.nz/layer/50266-nz-embankment-centrelines-topo-150k/",
+        "page_title": "NZ Embankment Centrelines (Topo, 1:50k) | LINZ Data Service",
+        "api": "https://data.linz.govt.nz/services/api/v1.x/layers/50266/",
+        "version": 448167,
+        "metadata": "https://data.linz.govt.nz/services/api/v1.x/layers/50266/versions/448167/metadata/iso/",
+        "listed_features": 2952,
+        "publisher": "Toitū Te Whenua Land Information New Zealand",
+        "licence": "CC-BY-4.0-LINZ",
+        "role": "candidate",
+        "verified": "opened catalogue page, API metadata and ISO record. Portal bulk download requires registration. Anonymous bulk geometry not verified.",
+        "notes": "Filter embkmt_use=stopbank. Do not label every raised bank as flood protection.",
+        "dictionary": "https://docs.topo.linz.govt.nz/data-dictionary/tdd-class-embankment_cl.html"
+      },
+      {
+        "dataset": "OSM waterway=dam and man_made=dyke",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/australia-oceania/new-zealand.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened listing, polygon, checksum and whole public PBF without a key. See osm_extract.",
+        "role": "fallback",
+        "notes": "Tag completeness not checked. No engineering inventory."
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "LCDB v6.0 - Land Cover Database version 6.0, Mainland, New Zealand",
+        "url": "https://lris.scinfo.org.nz/layer/123148-lcdb-v60-land-cover-database-version-60-mainland-new-zealand/",
+        "page_title": "LCDB v6.0 - Land Cover Database version 6.0, Mainland, New Zealand | LRIS Portal",
+        "api": "https://lris.scinfo.org.nz/services/api/v1.x/layers/123148/",
+        "version": 431930,
+        "metadata": "https://lris.scinfo.org.nz/services/api/v1.x/layers/123148/versions/431930/metadata/iso/",
+        "listed_features": 542789,
+        "publisher": "Landcare Research New Zealand Ltd (Manaaki Whenua), LRIS Portal",
+        "licence": "LCDB-unresolved",
+        "role": "not usable as found",
+        "verified": "opened catalogue page, API metadata and ISO record. Portal bulk download requires registration. Anonymous bulk geometry not verified.",
+        "notes": "Mainland only. Summer 2023/24 Class_2023 30 includes short-rotation crops and 33 groups perennial crops. Cannot infer individual orchard, vineyard and berry kinds.",
+        "class_guide": "https://lris.scinfo.org.nz/services/api/v1.x/layers/123148/versions/431930/attachments/25903/download/"
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "NZ Building Outlines",
+        "url": "https://data.linz.govt.nz/layer/101290-nz-building-outlines/",
+        "page_title": "NZ Building Outlines | LINZ Data Service",
+        "api": "https://data.linz.govt.nz/services/api/v1.x/layers/101290/",
+        "version": 451535,
+        "metadata": "https://data.linz.govt.nz/services/api/v1.x/layers/101290/versions/451535/metadata/iso/",
+        "listed_features": 3236138,
+        "publisher": "Toitū Te Whenua Land Information New Zealand",
+        "licence": "CC-BY-4.0-LINZ",
+        "role": "primary",
+        "verified": "opened catalogue page, API metadata and ISO record. Portal bulk download requires registration. Anonymous ArcGIS count and one GeoJSON feature opened, full national export not checked.",
+        "arcgis": {
+          "item": "https://www.arcgis.com/sharing/rest/content/items/ef40ae8beaff4b6eb43f3c6971b34d1b?f=json",
+          "service": "https://services.arcgis.com/xdsHIIxuCWByZiCB/arcgis/rest/services/LINZ_NZ_Building_Outlines/FeatureServer?f=json",
+          "count_url": "https://services.arcgis.com/xdsHIIxuCWByZiCB/arcgis/rest/services/LINZ_NZ_Building_Outlines/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
+          "features": 3236141,
+          "sample": "https://services.arcgis.com/xdsHIIxuCWByZiCB/arcgis/rest/services/LINZ_NZ_Building_Outlines/FeatureServer/0/query?where=1%3D1&outFields=*&resultRecordCount=1&outSR=4326&f=geojson"
+        },
+        "notes": "2D roofs, including garages and sheds of at least 10 m². Source excludes parts of the Southern Alps, Fiordland, Stewart Island and Chathams. Nelson window intersects 56,086 features."
+      },
+      {
+        "dataset": "OSM building outlines and heights",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/australia-oceania/new-zealand.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened listing, polygon, checksum and whole public PBF without a key. See osm_extract.",
+        "role": "alternative",
+        "notes": "Use where present. Keep the ODbL data separate."
+      }
+    ],
+    "places": [
+      {
+        "dataset": "OSM place=*",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/australia-oceania/new-zealand.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened listing, polygon, checksum and whole public PBF without a key. See osm_extract.",
+        "role": "primary",
+        "notes": "Measure with build_places_region.py. Keep name:mi alongside name and name:en in a future builder."
+      },
+      {
+        "dataset": "NZ Place Names (NZGB)",
+        "url": "https://data.linz.govt.nz/layer/51681-nz-place-names-nzgb/",
+        "page_title": "NZ Place Names (NZGB) | LINZ Data Service",
+        "api": "https://data.linz.govt.nz/services/api/v1.x/layers/51681/",
+        "version": 452822,
+        "metadata": "https://data.linz.govt.nz/services/api/v1.x/layers/51681/versions/452822/metadata/iso/",
+        "listed_features": 54796,
+        "publisher": "New Zealand Geographic Board Ngā Pou Taunaha o Aotearoa via LINZ",
+        "licence": "CC-BY-4.0-NZGB",
+        "role": "supplement",
+        "verified": "opened catalogue page, API metadata and ISO record. Portal bulk download requires registration. Anonymous ArcGIS count and one GeoJSON feature opened, full national export not checked.",
+        "arcgis": {
+          "item": "https://www.arcgis.com/sharing/rest/content/items/f2a61f4158454e61baa55b8aa4b914e9?f=json",
+          "service": "https://services.arcgis.com/xdsHIIxuCWByZiCB/arcgis/rest/services/LINZ_NZ_Place_Names/FeatureServer?f=json",
+          "count_url": "https://services.arcgis.com/xdsHIIxuCWByZiCB/arcgis/rest/services/LINZ_NZ_Place_Names/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
+          "features": 54747,
+          "sample": "https://services.arcgis.com/xdsHIIxuCWByZiCB/arcgis/rest/services/LINZ_NZ_Place_Names/FeatureServer/0/query?where=1%3D1&outFields=*&resultRecordCount=1&outSR=4326&f=geojson"
+        },
+        "notes": "Group by feat_id, retain name_id, status and feature type. Exclude out-of-scope historic, undersea and Antarctic records."
+      },
+      {
+        "dataset": "Regional Council 2025",
+        "publisher": "Stats NZ – Tatauranga Aotearoa",
+        "url": "https://www.arcgis.com/sharing/rest/content/items/e83157765acf4fca90a255888a368182?f=json",
+        "licence": "CC-BY-4.0-Stats-NZ",
+        "role": "boundaries",
+        "verified": "opened metadata and complete GeoJSON. See bbox_source."
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "OSM highway=* and ferry routes",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/australia-oceania/new-zealand.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened listing, polygon, checksum and whole public PBF without a key. See osm_extract.",
+        "role": "primary",
+        "notes": "Check islands and access tags separately. The place-builder run did not build roads."
+      },
+      {
+        "dataset": "NZ Road Centrelines (Topo, 1:50k)",
+        "url": "https://data.linz.govt.nz/layer/50329-nz-road-centrelines-topo-150k/",
+        "page_title": "NZ Road Centrelines (Topo, 1:50k) | LINZ Data Service",
+        "api": "https://data.linz.govt.nz/services/api/v1.x/layers/50329/",
+        "version": 450184,
+        "metadata": "https://data.linz.govt.nz/services/api/v1.x/layers/50329/versions/450184/metadata/iso/",
+        "listed_features": 153971,
+        "publisher": "Toitū Te Whenua Land Information New Zealand",
+        "licence": "CC-BY-4.0-LINZ",
+        "role": "cross-check",
+        "verified": "opened catalogue page, API metadata and ISO record. Portal bulk download requires registration. Anonymous bulk geometry not verified.",
+        "notes": "Topographic centrelines do not establish public access or routability."
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "NZ Addresses",
+        "url": "https://data.linz.govt.nz/layer/123113-nz-addresses/",
+        "page_title": "NZ Addresses | LINZ Data Service",
+        "api": "https://data.linz.govt.nz/services/api/v1.x/layers/123113/",
+        "version": 454817,
+        "metadata": "https://data.linz.govt.nz/services/api/v1.x/layers/123113/versions/454817/metadata/iso/",
+        "listed_features": 2443353,
+        "publisher": "Toitū Te Whenua Land Information New Zealand",
+        "licence": "CC-BY-4.0-LINZ",
+        "role": "primary",
+        "verified": "opened catalogue page, API metadata and ISO record. Portal bulk download requires registration. Anonymous ArcGIS count and one GeoJSON feature opened, full national export not checked.",
+        "arcgis": {
+          "item": "https://www.arcgis.com/sharing/rest/content/items/3632c8130f034ff8bbfb122a50533550?f=json",
+          "service": "https://services.arcgis.com/xdsHIIxuCWByZiCB/arcgis/rest/services/LINZ_NZ_Addresses/FeatureServer?f=json",
+          "count_url": "https://services.arcgis.com/xdsHIIxuCWByZiCB/arcgis/rest/services/LINZ_NZ_Addresses/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
+          "features": 2440245,
+          "sample": "https://services.arcgis.com/xdsHIIxuCWByZiCB/arcgis/rest/services/LINZ_NZ_Addresses/FeatureServer/0/query?where=1%3D1&outFields=*&resultRecordCount=1&outSR=4326&f=geojson"
+        },
+        "notes": "Point addresses with units, suffixes, ranges, territorial authority and ASCII variants. No postcode or RD field seen. ArcGIS returned all 468 distinct ids and points in the Chatham box. The LDS metadata extent reaches 183.8000001° longitude. Convert the longitude convention before filtering."
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "OSM amenities, emergency points, shops and huts",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/australia-oceania/new-zealand.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened listing, polygon, checksum and whole public PBF without a key. See osm_extract.",
+        "role": "primary",
+        "notes": "Defibrillator nodes counted separately. Access and currency not checked."
+      },
+      {
+        "dataset": "AED Locations - About",
+        "publisher": "AED Locations",
+        "url": "https://aedlocations.co.nz/about/",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened About. No reusable open file confirmed. Availability and working order are not guaranteed."
+      }
+    ]
+  },
+  "access": {
+    "lds_terms": "https://data.linz.govt.nz/terms-of-use/",
+    "lris_terms": "https://lris.scinfo.org.nz/terms-of-use/",
+    "verified": "opened Koordinates Terms of Use, section 1. Anonymous metadata differs from a registered download. WFS and spatial queries require an API key on the services inspected.",
+    "services": [
+      "https://data.linz.govt.nz/services/api/v1.x/layers/123113/services/",
+      "https://data.linz.govt.nz/services/api/v1.x/layers/101290/services/",
+      "https://data.linz.govt.nz/services/api/v1.x/layers/51681/services/",
+      "https://data.linz.govt.nz/services/api/v1.x/layers/50260/services/",
+      "https://lris.scinfo.org.nz/services/api/v1.x/layers/123148/services/"
+    ],
+    "basemaps": {
+      "dataset": "Technical documentation and specifications - LINZ Basemaps",
+      "url": "https://basemaps.linz.govt.nz/docs/user-guide/technical-documentation/",
+      "verified": "opened. Free standard key, 90 days. No-key tile returned HTTP 400. Excluded from offline proposal."
+    },
+    "imagery": {
+      "dataset": "Nelson 0.2m Rural Aerial Photos (2026)",
+      "url": "https://nz-imagery.s3.ap-southeast-2.amazonaws.com/nelson/nelson_2026_0.2m/rgb/2193/collection.json",
+      "licensor": "Nelson City Council",
+      "listing": "https://nz-imagery.s3.ap-southeast-2.amazonaws.com/?list-type=2&prefix=nelson/nelson_2026_0.2m/rgb/2193/",
+      "items": 80,
+      "tiff_bytes": 23032104596,
+      "sample_item": "https://nz-imagery.s3.ap-southeast-2.amazonaws.com/nelson/nelson_2026_0.2m/rgb/2193/BP26_5000_0910.json",
+      "sample_tiff": "https://nz-imagery.s3.ap-southeast-2.amazonaws.com/nelson/nelson_2026_0.2m/rgb/2193/BP26_5000_0910.tiff",
+      "licence": "CC-BY-4.0-imagery",
+      "verified": "opened STAC, listing and anonymous TIFF header. Access comparison only."
+    }
+  },
+  "osm_extract": {
+    "dataset": "Download OpenStreetMap for New Zealand | Geofabrik Download Server",
+    "url": "https://download.geofabrik.de/australia-oceania/new-zealand.html",
+    "polygon": "https://download.geofabrik.de/australia-oceania/new-zealand/new-zealand.poly",
+    "licence": "ODbL-1.0",
+    "file": "https://download.geofabrik.de/australia-oceania/new-zealand/new-zealand-261227.osm.pbf",
+    "checksum": "https://download.geofabrik.de/australia-oceania/new-zealand/new-zealand-261227.osm.pbf.md5",
+    "bytes": 408859731,
+    "sha256": "1c6721e7834f92bd9d10c481af8eaafc8c7a387e6ca9280a0b4d1f0118d88054",
+    "data_up_to": "2026-12-27T21:21:36Z",
+    "verified": "opened anonymously and read entire file. MD5 agrees with publisher. Timestamp from PBF. Two extract rings, wider than the proposed national windows."
+  },
+  "addressing": {
+    "order": "Optional unit and slash, house number with any suffix, street, suburb, town and postcode. For rural delivery replace suburb with RD and route number, then mailtown and postcode.",
+    "postal_code": {
+      "format": "Four digits including leading zeroes, kept as text.",
+      "example_pattern": "0772",
+      "source": {
+        "dataset": "Postcodes | NZ Post",
+        "url": "https://www.nzpost.co.nz/personal/sending-in-nz/postcodes",
+        "publisher": "NZ Post",
+        "licence": "not-specified",
+        "verified": "opened for guidance only. Directories restricted to personal use without permission."
+      }
+    },
+    "references": [
+      {
+        "title": "Addressing standards | NZ Post",
+        "url": "https://www.nzpost.co.nz/business/shipping-in-nz/addressing-standards",
+        "verified": "opened for writing conventions only"
+      },
+      {
+        "title": "Selwyn District Council - Rural RAPID Numbering",
+        "url": "https://www.selwyn.govt.nz/property-And-building/property-numbering/rural-rapid-numbering",
+        "verified": "opened for writing conventions only"
+      },
+      {
+        "title": "Te reo Māori and bilingual content",
+        "url": "https://at.govt.nz/about-us/web-style-guide/te-reo-maori-and-bilingual-content",
+        "verified": "opened for writing conventions only"
+      },
+      {
+        "title": "Name of registry in English & te reo Māori | New Zealand Ministry of Justice",
+        "url": "https://www.justice.govt.nz/courts/going-to-court/te-reo-court-names/",
+        "verified": "opened for writing conventions only"
+      }
+    ],
+    "examples": [
+      "2/45 Queen Street",
+      "Flat 2, 45 Queen Street",
+      "21A Main Street",
+      "1234 State Highway 1, RD 1, New Lynn 0772"
+    ],
+    "test_scope": "Synthetic queries. Keep unit separate, RD route separate from the highway number and postcode separate from the town. Never infer a physical point from a mail route.",
+    "current_code": "is_address_query rejects both unit forms. _parts leaves four-digit postcodes in street/town words. normalize drops macron vowels. find_addresses handles us and de-1 only. tools/build_addresses.py filters US rows and cuts state to two characters.",
+    "proposed_search": "Preserve originals in NFC. In search keys only, case-fold and remove combining macrons after decomposition. Prefer supplied ASCII fields. Link alternate names by feature and status. Whangārei is the official city form in the sample. Whāngārei is a test query.",
+    "spelling_queries": [
+      "https://services.arcgis.com/xdsHIIxuCWByZiCB/arcgis/rest/services/LINZ_NZ_Place_Names/FeatureServer/0/query?where=name%20IN%20(%27T%C4%81maki%20Makaurau%27%2C%27%C5%8Ctautahi%27%2C%27Taup%C5%8D%27%2C%27Wh%C4%81ng%C4%81rei%27)&outFields=name_id,name,status,feat_type&returnGeometry=false&f=json",
+      "https://services.arcgis.com/xdsHIIxuCWByZiCB/arcgis/rest/services/LINZ_NZ_Place_Names/FeatureServer/0/query?where=name%20LIKE%20%27Wh%C4%81ng%C4%81rei%25%27%20OR%20name%20LIKE%20%27T%C4%81maki%20Makaurau%25%27%20OR%20name%20IN%20(%27Whangarei%27%2C%27Auckland%27%2C%27Christchurch%27)&outFields=name_id,name,status,feat_type&returnGeometry=false&f=json",
+      "https://services.arcgis.com/xdsHIIxuCWByZiCB/arcgis/rest/services/LINZ_NZ_Addresses/FeatureServer/0/query?where=town_city_ascii%3D%27Whangarei%27&outFields=town_city,town_city_ascii&resultRecordCount=1&returnGeometry=false&f=json",
+      "https://services.arcgis.com/xdsHIIxuCWByZiCB/arcgis/rest/services/LINZ_NZ_Place_Names/FeatureServer/0/query?where=name%3D%27Whang%C4%81rei%27&outFields=name_id,name,status,feat_type&returnGeometry=false&f=json"
+    ],
+    "arcgis_checks": {
+      "verified": "opened count, grouping, one record at offset 2000 in the Nelson box and the complete ids and points response for the Chatham box. No national export.",
+      "nelson": {
+        "address_count_url": "https://services.arcgis.com/xdsHIIxuCWByZiCB/arcgis/rest/services/LINZ_NZ_Addresses/FeatureServer/0/query?where=1%3D1&geometry=173.02%2C-41.55%2C173.75%2C-40.65&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnCountOnly=true&f=json",
+        "addresses": 41804,
+        "by_authority_url": "https://services.arcgis.com/xdsHIIxuCWByZiCB/arcgis/rest/services/LINZ_NZ_Addresses/FeatureServer/0/query?where=1%3D1&geometry=173.02%2C-41.55%2C173.75%2C-40.65&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&groupByFieldsForStatistics=territorial_authority&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22address_id%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&returnGeometry=false&f=json",
+        "nelson_city": 24678,
+        "tasman_district": 16143,
+        "marlborough_district": 983,
+        "page": "https://services.arcgis.com/xdsHIIxuCWByZiCB/arcgis/rest/services/LINZ_NZ_Addresses/FeatureServer/0/query?where=1%3D1&geometry=173.02%2C-41.55%2C173.75%2C-40.65&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=*&returnGeometry=false&resultRecordCount=1&resultOffset=2000&f=json",
+        "buildings_url": "https://services.arcgis.com/xdsHIIxuCWByZiCB/arcgis/rest/services/LINZ_NZ_Building_Outlines/FeatureServer/0/query?where=1%3D1&geometry=173.02%2C-41.55%2C173.75%2C-40.65&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnCountOnly=true&f=json",
+        "buildings": 56086
+      },
+      "chathams": {
+        "address_count_url": "https://services.arcgis.com/xdsHIIxuCWByZiCB/arcgis/rest/services/LINZ_NZ_Addresses/FeatureServer/0/query?where=1%3D1&geometry=-177.51%2C-44.76%2C-175.35%2C-43.19&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnCountOnly=true&f=json",
+        "by_authority_url": "https://services.arcgis.com/xdsHIIxuCWByZiCB/arcgis/rest/services/LINZ_NZ_Addresses/FeatureServer/0/query?where=1%3D1&geometry=-177.51%2C-44.76%2C-175.35%2C-43.19&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&groupByFieldsForStatistics=territorial_authority&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22address_id%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&returnGeometry=false&f=json",
+        "points_url": "https://services.arcgis.com/xdsHIIxuCWByZiCB/arcgis/rest/services/LINZ_NZ_Addresses/FeatureServer/0/query?where=1%3D1&geometry=-177.51%2C-44.76%2C-175.35%2C-43.19&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=address_id%2Cterritorial_authority&outSR=4326&f=geojson",
+        "distinct_ids": 468,
+        "sha256": "e891b2e7dda4943ba48c02a13e95760e10e53d7b26f2bd30f1851d5c6ca4d973"
+      }
+    }
+  },
+  "emergency": {
+    "number": "111",
+    "use": "Police, Fire or Ambulance",
+    "source": "111 Emergency Services | New Zealand Police",
+    "url": "https://www.police.govt.nz/call-111",
+    "verified": "opened via web. Direct GET 403."
+  },
+  "bbox_source": {
+    "dataset": "Regional Council 2025",
+    "layer": "Regional Council - 2025",
+    "publisher": "Stats NZ – Tatauranga Aotearoa",
+    "url": "https://services2.arcgis.com/vKb0s8tBIA3bdocZ/ArcGIS/rest/services/Regional_Council_2025/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson",
+    "item": "https://www.arcgis.com/sharing/rest/content/items/e83157765acf4fca90a255888a368182?f=json",
+    "licence": "CC-BY-4.0-Stats-NZ",
+    "verified": "opened. Two unauthenticated downloads agreed byte for byte. Effective 1 January 2025. No claim of latest vintage.",
+    "bytes": 9478397,
+    "sha256": "533edfc3d4420681cc9c1c9fe408d2d886700e2adac62f7c03485bc969e82ffe",
+    "crs": "EPSG:4326",
+    "features": 17,
+    "polygons": 18,
+    "coordinate_pairs": 257563,
+    "method": "Take extrema of all vertices in the selected polygons by REGC2025_V1_00, longitude first. Subtract 0.15 from minima and add 0.15 to maxima, then floor minima and ceil maxima to hundredths of a degree. Decimal arithmetic on the raw GeoJSON. Counts include marine polygons, not a count of islands.",
+    "territory_check": {
+      "dataset": "Territorial Authority 2025",
+      "layer": "Territorial Authority - 2025",
+      "publisher": "Stats NZ – Tatauranga Aotearoa",
+      "item": "https://www.arcgis.com/sharing/rest/content/items/d3d3d1c8fb2142f6b222a4233360be16?f=json",
+      "url": "https://services2.arcgis.com/vKb0s8tBIA3bdocZ/ArcGIS/rest/services/Territorial_Authority_2025/FeatureServer/0/query?where=TA2025_V1_00_NAME%20LIKE%20%27Chatham%25%27&outFields=*&outSR=4326&f=geojson",
+      "licence": "CC-BY-4.0-Stats-NZ",
+      "bytes": 11442,
+      "sha256": "5920f2829c8f55f3716e1059bdcf88d3dfeaab4439ea774a9ded1e3d6c6efbc0",
+      "verified": "opened. Coordinates of TA2025_V1_00 067 are identical to the western-longitude component of REGC 99."
+    },
+    "cross_check": {
+      "dataset": "ne_10m_admin_0_countries.geojson",
+      "publisher": "Natural Earth",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+      "licence": "public-domain-NE",
+      "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+      "verified": "opened. ADMIN = New Zealand. Compare component envelopes intersecting each raw Stats NZ window. Unfiltered feature includes eight additional polygons and has different scope.",
+      "all_polygons": 26,
+      "unfiltered_extrema_only": [
+        -177.957997,
+        -52.600313,
+        178.843923,
+        -8.543227
+      ],
+      "positive_longitudes": {
+        "intersecting_polygons": 16,
+        "bbox": {
+          "west": 166.466482,
+          "south": -47.277602,
+          "east": 178.566173,
+          "north": -34.144252
+        }
+      },
+      "chathams": {
+        "intersecting_polygons": 2,
+        "bbox": {
+          "west": -176.85497,
+          "south": -44.341241,
+          "east": -176.113881,
+          "north": -43.703383
+        }
+      }
+    }
+  },
+  "boundary_notes": [
+    "Use country.parts as a union. The naive 356.19-degree envelope of all vertices is deliberately omitted as a working box. Each part already fits [-180,180]. Clip once per part into a shared deduplicated output.",
+    "Grouped island alternatives cover the regions only. Keep Chathams and Manawatāwhi explicit. Raoul Island in the Kermadecs and remote subantarctic islands are outside the proposed windows.",
+    "Thirty-four pairs of padded subdivision rectangles overlap. Marlborough's includes all of Nelson's raw extent. Rectangle membership does not define administrative membership."
+  ],
+  "geographic_checks": {
+    "licence": "CC-BY-4.0-NZGB",
+    "urls": [
+      "https://services.arcgis.com/xdsHIIxuCWByZiCB/arcgis/rest/services/LINZ_NZ_Place_Names/FeatureServer/0/query?where=name%20IN%20(%27Kermadec%20Islands%27%2C%27East%20Cape%27%2C%27North%20Island%27%2C%27South%20Island%27%2C%27Raoul%20Island%27%2C%27Aotearoa%27%2C%27Te%20Waipounamu%27%2C%27Te%20Ika-a-M%C4%81ui%27%2C%27Stewart%20Island%20%2F%20Rakiura%27)&outFields=name,status,feat_type&outSR=4326&f=geojson",
+      "https://services.arcgis.com/xdsHIIxuCWByZiCB/arcgis/rest/services/LINZ_NZ_Place_Names/FeatureServer/0/query?where=1%3D1&geometry=171.63%2C-34.55%2C172.56%2C-33.8&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=name,status,feat_type&outSR=4326&f=geojson"
+    ],
+    "verified": "opened. Point-in-polygon checks on named features against Stats NZ regional rings in 4326.",
+    "east_cape": {
+      "lon": 178.549888889,
+      "lat": -37.690944444,
+      "regc": "05"
+    },
+    "raoul_island": {
+      "lon": -177.922005763,
+      "lat": -29.271703349,
+      "regc": null
+    },
+    "three_kings": {
+      "lon": 172.0922910777,
+      "lat": -34.1587477715228,
+      "regc": "99"
+    },
+    "island_names": {
+      "title": "Rēkohu | Chatham Islands | Te Papa",
+      "url": "https://www.tepapa.govt.nz/digital-museum/explore-digital-museum/rekohu-chatham-islands",
+      "verified": "opened for naming context only"
+    }
+  },
+  "country": {
+    "code": "NZ",
+    "name": "New Zealand",
+    "name_mi": "Aotearoa",
+    "admin_level": "country",
+    "members": [
+      "NZ-NTL",
+      "NZ-AUK",
+      "NZ-WKO",
+      "NZ-BOP",
+      "NZ-GIS",
+      "NZ-HKB",
+      "NZ-TKI",
+      "NZ-MWT",
+      "NZ-WGN",
+      "NZ-WTC",
+      "NZ-CAN",
+      "NZ-OTA",
+      "NZ-STL",
+      "NZ-TAS",
+      "NZ-NSN",
+      "NZ-MBH",
+      "NZ-CIT"
+    ],
+    "polygons_in_source": 18,
+    "bbox": null,
+    "bbox_with_margin": null,
+    "parts": [
+      {
+        "name": "Sixteen regions and Manawatāwhi / Three Kings Islands",
+        "polygons_in_source": 17,
+        "bbox": {
+          "west": 166.138654832636,
+          "south": -47.7240455156585,
+          "east": 178.836207917658,
+          "north": -33.958498098459
+        },
+        "bbox_with_margin": {
+          "west": 165.98,
+          "south": -47.88,
+          "east": 178.99,
+          "north": -33.8
+        },
+        "osm_in_margin_box": {
+          "places": 8229,
+          "pois": 21104,
+          "aed_nodes": 421
+        }
+      },
+      {
+        "name": "Chatham Islands Territory",
+        "polygons_in_source": 1,
+        "bbox": {
+          "west": -177.35790204531,
+          "south": -44.6084878794595,
+          "east": -175.500024183012,
+          "north": -43.3465334479833
+        },
+        "bbox_with_margin": {
+          "west": -177.51,
+          "south": -44.76,
+          "east": -175.35,
+          "north": -43.19
+        },
+        "osm_in_margin_box": {
+          "places": 66,
+          "pois": 26,
+          "aed_nodes": 0
+        }
+      }
+    ],
+    "layers": "country_layers"
+  },
+  "grouped": [
+    {
+      "code": null,
+      "name": "North Island",
+      "name_mi": "Te Ika-a-Māui",
+      "members": [
+        "NZ-NTL",
+        "NZ-AUK",
+        "NZ-WKO",
+        "NZ-BOP",
+        "NZ-GIS",
+        "NZ-HKB",
+        "NZ-TKI",
+        "NZ-MWT",
+        "NZ-WGN"
+      ],
+      "polygons_in_source": 9,
+      "bbox": {
+        "west": 172.392389050014,
+        "south": -41.8151116318342,
+        "east": 178.836207917658,
+        "north": -34.1935116318341
+      },
+      "bbox_with_margin": {
+        "west": 172.24,
+        "south": -41.97,
+        "east": 178.99,
+        "north": -34.04
+      },
+      "osm_in_margin_box": {
+        "places": 5196,
+        "pois": 15066,
+        "aed_nodes": 268
+      }
+    },
+    {
+      "code": null,
+      "name": "South Island",
+      "name_mi": "Te Waipounamu",
+      "members": [
+        "NZ-WTC",
+        "NZ-CAN",
+        "NZ-OTA",
+        "NZ-STL",
+        "NZ-TAS",
+        "NZ-NSN",
+        "NZ-MBH"
+      ],
+      "polygons_in_source": 7,
+      "bbox": {
+        "west": 166.138654832636,
+        "south": -47.7240455156585,
+        "east": 174.603475650612,
+        "north": -40.2982130988625
+      },
+      "bbox_with_margin": {
+        "west": 165.98,
+        "south": -47.88,
+        "east": 174.76,
+        "north": -40.14
+      },
+      "osm_in_margin_box": {
+        "places": 3506,
+        "pois": 7293,
+        "aed_nodes": 170
+      }
+    }
+  ],
+  "unassigned": [
+    {
+      "code": null,
+      "name": "Manawatāwhi / Three Kings Islands",
+      "stats_nz_code": "99",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 171.789496383758,
+        "south": -34.3905440820766,
+        "east": 172.408102683136,
+        "north": -33.958498098459
+      },
+      "bbox_with_margin": {
+        "west": 171.63,
+        "south": -34.55,
+        "east": 172.56,
+        "north": -33.8
+      }
+    }
+  ],
+  "regions": [
+    {
+      "code": "NZ-NTL",
+      "name": "Northland",
+      "name_mi": "Te Tai tokerau",
+      "country": "New Zealand",
+      "country_iso": "NZ",
+      "admin_level": "region",
+      "stats_nz_code": "01",
+      "stats_nz_name": "Northland Region",
+      "land_km2": 12506.92,
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 172.392389050014,
+        "south": -36.5585061992981,
+        "east": 174.993537466442,
+        "north": -34.1935116318341
+      },
+      "bbox_with_margin": {
+        "west": 172.24,
+        "south": -36.71,
+        "east": 175.15,
+        "north": -34.04
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "osm_in_margin_box": {
+        "places": 1061,
+        "pois": 1543,
+        "aed_nodes": 39
+      }
+    },
+    {
+      "code": "NZ-AUK",
+      "name": "Auckland",
+      "name_mi": "Tāmaki-Makaurau",
+      "country": "New Zealand",
+      "country_iso": "NZ",
+      "admin_level": "region",
+      "stats_nz_code": "02",
+      "stats_nz_name": "Auckland",
+      "land_km2": 4940.288,
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 173.896630632619,
+        "south": -37.36345358185,
+        "east": 175.903300083901,
+        "north": -35.6984792487756
+      },
+      "bbox_with_margin": {
+        "west": 173.74,
+        "south": -37.52,
+        "east": 176.06,
+        "north": -35.54
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "osm_in_margin_box": {
+        "places": 1360,
+        "pois": 6443,
+        "aed_nodes": 99
+      }
+    },
+    {
+      "code": "NZ-WKO",
+      "name": "Waikato",
+      "name_mi": "Waikato",
+      "country": "New Zealand",
+      "country_iso": "NZ",
+      "admin_level": "region",
+      "stats_nz_code": "03",
+      "stats_nz_name": "Waikato Region",
+      "land_km2": 23901.322,
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 174.313775933571,
+        "south": -39.3003262155852,
+        "east": 176.505324767122,
+        "north": -36.2582848822176
+      },
+      "bbox_with_margin": {
+        "west": 174.16,
+        "south": -39.46,
+        "east": 176.66,
+        "north": -36.1
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "osm_in_margin_box": {
+        "places": 2304,
+        "pois": 8858,
+        "aed_nodes": 115
+      }
+    },
+    {
+      "code": "NZ-BOP",
+      "name": "Bay of Plenty",
+      "name_mi": "Toi Moana",
+      "country": "New Zealand",
+      "country_iso": "NZ",
+      "admin_level": "region",
+      "stats_nz_code": "04",
+      "stats_nz_name": "Bay of Plenty Region",
+      "land_km2": 12071.59,
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 175.80592081709,
+        "south": -39.0050852655343,
+        "east": 178.107554900509,
+        "north": -36.8936346156107
+      },
+      "bbox_with_margin": {
+        "west": 175.65,
+        "south": -39.16,
+        "east": 178.26,
+        "north": -36.74
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "osm_in_margin_box": {
+        "places": 1005,
+        "pois": 2235,
+        "aed_nodes": 17
+      }
+    },
+    {
+      "code": "NZ-GIS",
+      "name": "Gisborne",
+      "name_mi": "Te Tairāwhiti",
+      "country": "New Zealand",
+      "country_iso": "NZ",
+      "admin_level": "region",
+      "stats_nz_code": "05",
+      "stats_nz_name": "Gisborne Region",
+      "land_km2": 8385.061,
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 177.122170799748,
+        "south": -39.001627766304,
+        "east": 178.836207917658,
+        "north": -37.33137208198
+      },
+      "bbox_with_margin": {
+        "west": 176.97,
+        "south": -39.16,
+        "east": 178.99,
+        "north": -37.18
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "osm_in_margin_box": {
+        "places": 333,
+        "pois": 479,
+        "aed_nodes": 3
+      }
+    },
+    {
+      "code": "NZ-HKB",
+      "name": "Hawke's Bay",
+      "name_mi": "Te Matau-a-Māui",
+      "country": "New Zealand",
+      "country_iso": "NZ",
+      "admin_level": "region",
+      "stats_nz_code": "06",
+      "stats_nz_name": "Hawke's Bay Region",
+      "land_km2": 14139.288,
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 176.042936250155,
+        "south": -40.4931390657754,
+        "east": 178.263068984268,
+        "north": -38.5839209326135
+      },
+      "bbox_with_margin": {
+        "west": 175.89,
+        "south": -40.65,
+        "east": 178.42,
+        "north": -38.43
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "osm_in_margin_box": {
+        "places": 596,
+        "pois": 1261,
+        "aed_nodes": 4
+      }
+    },
+    {
+      "code": "NZ-TKI",
+      "name": "Taranaki",
+      "name_mi": "Taranaki",
+      "country": "New Zealand",
+      "country_iso": "NZ",
+      "admin_level": "region",
+      "stats_nz_code": "07",
+      "stats_nz_name": "Taranaki Region",
+      "land_km2": 7254.404,
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 173.49256671656,
+        "south": -40.0689590158164,
+        "east": 174.991764666591,
+        "north": -38.7017476817922
+      },
+      "bbox_with_margin": {
+        "west": 173.34,
+        "south": -40.22,
+        "east": 175.15,
+        "north": -38.55
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "osm_in_margin_box": {
+        "places": 296,
+        "pois": 737,
+        "aed_nodes": 9
+      }
+    },
+    {
+      "code": "NZ-MWT",
+      "name": "Manawatū-Whanganui",
+      "name_mi": "Manawatū Whanganui",
+      "country": "New Zealand",
+      "country_iso": "NZ",
+      "admin_level": "region",
+      "stats_nz_code": "08",
+      "stats_nz_name": "Manawatū-Whanganui Region",
+      "land_km2": 22220.599,
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 174.675164933177,
+        "south": -40.8111103824501,
+        "east": 176.892078867646,
+        "north": -38.4703271991771
+      },
+      "bbox_with_margin": {
+        "west": 174.52,
+        "south": -40.97,
+        "east": 177.05,
+        "north": -38.32
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "osm_in_margin_box": {
+        "places": 1093,
+        "pois": 2566,
+        "aed_nodes": 22
+      }
+    },
+    {
+      "code": "NZ-WGN",
+      "name": "Greater Wellington",
+      "name_mi": "Te Pane Matua Taiao",
+      "country": "New Zealand",
+      "country_iso": "NZ",
+      "admin_level": "region",
+      "stats_nz_code": "09",
+      "stats_nz_name": "Wellington Region",
+      "land_km2": 8049.441,
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 174.388038183201,
+        "south": -41.8151116318342,
+        "east": 176.564060066004,
+        "north": -40.6285913825622
+      },
+      "bbox_with_margin": {
+        "west": 174.23,
+        "south": -41.97,
+        "east": 176.72,
+        "north": -40.47
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "osm_in_margin_box": {
+        "places": 536,
+        "pois": 1786,
+        "aed_nodes": 101
+      }
+    },
+    {
+      "code": "NZ-WTC",
+      "name": "West Coast",
+      "name_mi": "Te Tai o Poutini",
+      "country": "New Zealand",
+      "country_iso": "NZ",
+      "admin_level": "region",
+      "stats_nz_code": "12",
+      "stats_nz_name": "West Coast Region",
+      "land_km2": 23246.622,
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 167.83811798286,
+        "south": -44.4990660987665,
+        "east": 172.692102083141,
+        "north": -40.6283522318955
+      },
+      "bbox_with_margin": {
+        "west": 167.68,
+        "south": -44.65,
+        "east": 172.85,
+        "north": -40.47
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "osm_in_margin_box": {
+        "places": 1570,
+        "pois": 3758,
+        "aed_nodes": 132
+      }
+    },
+    {
+      "code": "NZ-CAN",
+      "name": "Canterbury",
+      "name_mi": "Waitaha",
+      "country": "New Zealand",
+      "country_iso": "NZ",
+      "admin_level": "region",
+      "stats_nz_code": "13",
+      "stats_nz_name": "Canterbury Region",
+      "land_km2": 44505.675,
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 169.542497533853,
+        "south": -45.0809293485293,
+        "east": 174.264102583983,
+        "north": -41.9073730988408
+      },
+      "bbox_with_margin": {
+        "west": 169.39,
+        "south": -45.24,
+        "east": 174.42,
+        "north": -41.75
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "osm_in_margin_box": {
+        "places": 1634,
+        "pois": 3985,
+        "aed_nodes": 135
+      }
+    },
+    {
+      "code": "NZ-OTA",
+      "name": "Otago",
+      "name_mi": "Ō Tākou",
+      "country": "New Zealand",
+      "country_iso": "NZ",
+      "admin_level": "region",
+      "stats_nz_code": "14",
+      "stats_nz_name": "Otago Region",
+      "land_km2": 31185.003,
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 168.116393283542,
+        "south": -46.8393788151607,
+        "east": 171.406800983025,
+        "north": -43.9554109327889
+      },
+      "bbox_with_margin": {
+        "west": 167.96,
+        "south": -46.99,
+        "east": 171.56,
+        "north": -43.8
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "osm_in_margin_box": {
+        "places": 1608,
+        "pois": 2551,
+        "aed_nodes": 19
+      }
+    },
+    {
+      "code": "NZ-STL",
+      "name": "Southland",
+      "name_mi": "Te Taiao Tonga",
+      "country": "New Zealand",
+      "country_iso": "NZ",
+      "admin_level": "region",
+      "stats_nz_code": "15",
+      "stats_nz_name": "Southland Region",
+      "land_km2": 31233.783,
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 166.138654832636,
+        "south": -47.7240455156585,
+        "east": 169.342055399971,
+        "north": -44.1270576987248
+      },
+      "bbox_with_margin": {
+        "west": 165.98,
+        "south": -47.88,
+        "east": 169.5,
+        "north": -43.97
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "osm_in_margin_box": {
+        "places": 1046,
+        "pois": 1581,
+        "aed_nodes": 13
+      }
+    },
+    {
+      "code": "NZ-TAS",
+      "name": "Tasman",
+      "name_mi": "Te tai o Aorere",
+      "country": "New Zealand",
+      "country_iso": "NZ",
+      "admin_level": "region",
+      "stats_nz_code": "16",
+      "stats_nz_name": "Tasman Region",
+      "land_km2": 9615.562,
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 172.03069633403,
+        "south": -42.3055738994267,
+        "east": 173.361031083373,
+        "north": -40.2982130988625
+      },
+      "bbox_with_margin": {
+        "west": 171.88,
+        "south": -42.46,
+        "east": 173.52,
+        "north": -40.14
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "osm_in_margin_box": {
+        "places": 353,
+        "pois": 1018,
+        "aed_nodes": 12
+      }
+    },
+    {
+      "code": "NZ-NSN",
+      "name": "Nelson",
+      "name_mi": "Whakatū",
+      "country": "New Zealand",
+      "country_iso": "NZ",
+      "admin_level": "region",
+      "stats_nz_code": "17",
+      "stats_nz_name": "Nelson Region",
+      "land_km2": 422.2,
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 173.176422433252,
+        "south": -41.393427698847,
+        "east": 173.598761766436,
+        "north": -40.8053751320462
+      },
+      "bbox_with_margin": {
+        "west": 173.02,
+        "south": -41.55,
+        "east": 173.75,
+        "north": -40.65
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "osm_in_margin_box": {
+        "places": 97,
+        "pois": 450,
+        "aed_nodes": 6
+      }
+    },
+    {
+      "code": "NZ-MBH",
+      "name": "Marlborough",
+      "name_mi": null,
+      "country": "New Zealand",
+      "country_iso": "NZ",
+      "admin_level": "region",
+      "stats_nz_code": "18",
+      "stats_nz_name": "Marlborough Region",
+      "note": "No Māori form in the subdivision list consulted.",
+      "land_km2": 10458.39,
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 172.718530433608,
+        "south": -42.4881292151116,
+        "east": 174.603475650612,
+        "north": -40.4607618487045
+      },
+      "bbox_with_margin": {
+        "west": 172.56,
+        "south": -42.64,
+        "east": 174.76,
+        "north": -40.31
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "NZ-NSN"
+      ],
+      "osm_in_margin_box": {
+        "places": 511,
+        "pois": 1407,
+        "aed_nodes": 18
+      }
+    },
+    {
+      "code": "NZ-CIT",
+      "name": "Chatham Islands Territory",
+      "name_mi": "Wharekauri",
+      "country": "New Zealand",
+      "country_iso": "NZ",
+      "admin_level": "special island authority",
+      "stats_nz_code": "99",
+      "stats_nz_name": "Area Outside Region",
+      "territorial_authority_code": "067",
+      "selection": "Only the negative-longitude polygon of 99, identical to TA 067. The other polygon is Manawatāwhi / Three Kings Islands.",
+      "island_names": {
+        "Chatham Island": {
+          "moriori": "Rēkohu",
+          "mi": "Wharekauri"
+        },
+        "Pitt Island": {
+          "moriori": "Rangihaute",
+          "mi": "Rangiāuria"
+        }
+      },
+      "land_km2": 794.558,
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": -177.35790204531,
+        "south": -44.6084878794595,
+        "east": -175.500024183012,
+        "north": -43.3465334479833
+      },
+      "bbox_with_margin": {
+        "west": -177.51,
+        "south": -44.76,
+        "east": -175.35,
+        "north": -43.19
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "osm_in_margin_box": {
+        "places": 66,
+        "pois": 26,
+        "aed_nodes": 0
+      }
+    }
+  ],
+  "measurements": {
+    "method": "Opened the complete Geofabrik extract with tools/build_places_region.py at a6f85ba (osmium 4.4.0). Counted stored place and poi rows after insertion. Each row, including area centroids, counted once in every closed padded rectangle containing its point. No matching by name. Separate PBF tag scan for emergency=defibrillator returned 421 nodes and no ways or relations. AEDs are outside the builder's help-point selection.",
+    "overlapping_pairs": 34,
+    "raw_extract_candidates": {
+      "places": 8438,
+      "pois": 21151
+    },
+    "stored_outputs": {
+      "nelson": {
+        "bytes": {
+          "places": 53248,
+          "national": 69632
+        },
+        "places": 97,
+        "pois": 450,
+        "classes": {
+          "supermarket": 51,
+          "fuel": 28,
+          "camp_site": 37,
+          "toilets": 123,
+          "shelter": 33,
+          "community_centre": 20,
+          "pharmacy": 13,
+          "police": 4,
+          "dentist": 15,
+          "doctors": 36,
+          "fire_station": 13,
+          "drinking_water": 28,
+          "clinic": 11,
+          "ranger_station": 1,
+          "water_point": 5,
+          "doityourself": 7,
+          "hardware": 11,
+          "social_facility": 10,
+          "hospital": 4
+        }
+      },
+      "extract": {
+        "bytes": {
+          "places": 1552384,
+          "national": 2162688
+        },
+        "places": 8438,
+        "pois": 21146,
+        "classes": {
+          "pharmacy": 762,
+          "supermarket": 2942,
+          "toilets": 4788,
+          "fuel": 1495,
+          "community_centre": 1527,
+          "camp_site": 1336,
+          "doityourself": 350,
+          "hospital": 238,
+          "drinking_water": 1526,
+          "fire_station": 662,
+          "police": 279,
+          "doctors": 720,
+          "shelter": 2240,
+          "dentist": 598,
+          "hardware": 211,
+          "ambulance_station": 125,
+          "clinic": 506,
+          "ranger_station": 7,
+          "social_facility": 720,
+          "water_point": 75,
+          "water_tank": 39
+        }
+      },
+      "chatham": {
+        "bytes": {
+          "places": 45056,
+          "national": 20480
+        },
+        "places": 66,
+        "pois": 26,
+        "classes": {
+          "shelter": 2,
+          "supermarket": 2,
+          "toilets": 14,
+          "fuel": 2,
+          "police": 1,
+          "community_centre": 1,
+          "hardware": 1,
+          "camp_site": 1,
+          "clinic": 1,
+          "fire_station": 1
+        }
+      }
+    },
+    "comparison": {
+      "places": {
+        "regional": {
+          "rows": 15469,
+          "distinct": 8286,
+          "repeated_rows": 7183,
+          "outside": 152,
+          "max_boxes": 4
+        },
+        "islands_and_CIT": {
+          "rows": 8768,
+          "distinct": 8286,
+          "repeated_rows": 482,
+          "outside": 152,
+          "max_boxes": 2
+        },
+        "national": {
+          "rows": 8295,
+          "distinct": 8295,
+          "repeated_rows": 0,
+          "outside": 143,
+          "max_boxes": 1
+        }
+      },
+      "pois": {
+        "regional": {
+          "rows": 40684,
+          "distinct": 21130,
+          "repeated_rows": 19554,
+          "outside": 16,
+          "max_boxes": 4
+        },
+        "islands_and_CIT": {
+          "rows": 22385,
+          "distinct": 21130,
+          "repeated_rows": 1255,
+          "outside": 16,
+          "max_boxes": 2
+        },
+        "national": {
+          "rows": 21130,
+          "distinct": 21130,
+          "repeated_rows": 0,
+          "outside": 16,
+          "max_boxes": 1
+        }
+      },
+      "aed_nodes": {
+        "regional": {
+          "rows": 744,
+          "distinct": 421,
+          "repeated_rows": 323,
+          "outside": 0,
+          "max_boxes": 3
+        },
+        "islands_and_CIT": {
+          "rows": 438,
+          "distinct": 421,
+          "repeated_rows": 17,
+          "outside": 0,
+          "max_boxes": 2
+        },
+        "national": {
+          "rows": 421,
+          "distinct": 421,
+          "repeated_rows": 0,
+          "outside": 0,
+          "max_boxes": 1
+        }
+      }
+    },
+    "notes": "Extract is unfiltered. Regional and island cuts include CIT and omit the extra 99 polygon. The national cut uses country.parts. Files named national.sqlite hold only POIs and builder metadata. Six databases passed SQLite quick_check. Estimates for full packs not checked."
+  },
+  "pilot": {
+    "code": "NZ-CIT",
+    "region_argument": "Chatham Islands Territory",
+    "bbox_argument": "--bbox=-177.51,-44.76,-175.35,-43.19",
+    "inputs": [
+      "bbox_source",
+      "bbox_source.territory_check",
+      "osm_extract"
+    ],
+    "expected_bytes": 65536,
+    "scope": "Place finder and help points only. Reproduce the two SQLite files under measurements.stored_outputs.chatham. Check FTS hits for Waitangi, Pitt and Rēkohu, all longitudes negative, no Manawatāwhi. No changes to the runtime, Setup or publishing."
+  }
+}

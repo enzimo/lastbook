@@ -1,0 +1,1156 @@
+{
+  "about": "One detailed map of Czechia (CZ), with all 14 first-level regions as a possible split. For discussion alongside docs/REGIONS-CZ.md. No code reads this file and nothing here ships. Country-wide sources are listed once under country_layers.",
+  "status": "proposal",
+  "checked": "2026-12-28",
+  "how_checked": "opened = named page, response or stated byte sample read. search only = a search result without a readable source page. not checked = unverified step. All successful downloads below were anonymous, without keys. Counts describe the pinned snapshots only.",
+  "codes": {
+    "proposal": "CZ for Czechia, eu-cz for the existing map packaging key. ISO 3166-2:CZ alternatives CZ-10, CZ-20, CZ-31, CZ-32, CZ-41, CZ-42, CZ-51, CZ-52, CZ-53, CZ-63, CZ-64, CZ-71, CZ-72, CZ-80.",
+    "why": "Compared with all 52 STATE_CODES in engine/address_search.py and all 52 NAMES keys in packaging/state_maps.py at a6f85ba. Neither set contains CZ, any full regional code or any numeric suffix. Keep the prefix.",
+    "verified": "opened: shapeISO and the UK PCGN and Slovak mapping authority tables agree. ISO OBP not checked (403).",
+    "references": [
+      {
+        "url": "https://assets.publishing.service.gov.uk/media/6941572c58a21370f58f2fcd/Czechia_Toponymic_Factfile.pdf",
+        "title": "TOPONYMIC FACTFILE — Czechia",
+        "verified": "opened"
+      },
+      {
+        "url": "https://www.gku.sk/files/sk/slovensky/ugkk/geodezia-kartografia/standardizacia-geografickeho-nazvoslovia/nazvy-statov/cesko.pdf",
+        "title": "Česko / Česká republika",
+        "verified": "opened"
+      }
+    ],
+    "iso_url": "https://www.iso.org/obp/ui/#iso:code:3166:CZ",
+    "index_names": "CZ fits the two-capital address index rule. CZ-10 through CZ-80 and eu-cz do not. packaging/country-publication.json has no countries enabled."
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (nid part today)",
+    "crops": "crops.sqlite",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (OSM today)",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "CC-BY-4.0-CUZK": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.cs",
+      "terms": "https://cuzk.gov.cz/Predpisy/Podminky-poskytovani-prostor-dat-a-sitovych-sluzeb/Podminky-poskytovani-prostorovych-dat-CUZK.aspx",
+      "service_terms": "https://cuzk.gov.cz/Predpisy/Podminky-poskytovani-prostor-dat-a-sitovych-sluzeb/Podminky-poskytovani-sitovych-sluzeb-CUZK.aspx",
+      "provider_policy": "https://geoportal.cuzk.gov.cz/Dokumenty/Podminky.pdf",
+      "attribution": "ČÚZK, [rok]",
+      "example": "ČÚZK, 2026",
+      "share_alike": false,
+      "verified": "opened: spatial and network terms, RÚIAN dataset metadata, ZÚ product records and CC BY 4.0. Use the data year on prints and views. Include corresponding metadata, links to terms, source and licence, supplied notices and a description of modifications. The Atom rights field alone is insufficient.",
+      "page_title": "Právní ujednání - Uveďte původ 4.0 Mezinárodní - Creative Commons",
+      "terms_title": "ČÚZK - Podmínky poskytování prostorových dat ČÚZK",
+      "service_terms_title": "ČÚZK - Podmínky poskytování síťových služeb ČÚZK",
+      "provider_policy_title": "ZÁSADY UŽÍVÁNÍ DAT A SLUŽEB ZEMĚMĚŘICKÉHO ÚŘADU"
+    },
+    "CC-BY-4.0-geoBoundaries": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "legal_code": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "guidance": "https://www.geoboundaries.org/",
+      "attribution": "geoBoundaries (https://www.geoboundaries.org/) · ČÚZK, 2021 · CC BY 4.0 · extents calculated and padded by Lastbook",
+      "share_alike": false,
+      "verified": "opened: CZE ADM1 API record and licence. Proposed line with the required geoBoundaries name and URL for offline credits. Use the reference year, retain source information and note the transformation.",
+      "page_title": "Deed - Attribution 4.0 International - Creative Commons",
+      "guidance_title": "Open administrative boundary data | geoBoundaries"
+    },
+    "ODbL-1.0": {
+      "name": "Open Data Commons Open Database License 1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "credit_url": "https://www.openstreetmap.org/copyright",
+      "guidance": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+      "attribution": "© OpenStreetMap contributors",
+      "share_alike": true,
+      "verified": "opened: OpenStreetMap copyright, OSMF attribution guidelines and ODbL 4.2–4.6. State ODbL 1.0, retain notices, offer publicly used derivative databases or the permitted change set in machine-readable form.",
+      "page_title": "Open Data Commons Open Database License (ODbL) v1.0 — Open Data Commons: legal tools for open data",
+      "guidance_title": "Licence/Attribution Guidelines - OpenStreetMap Foundation",
+      "credit_title": "Copyright and License | OpenStreetMap"
+    },
+    "Natural-Earth": {
+      "name": "Public domain",
+      "url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "attribution": "Made with Natural Earth.",
+      "share_alike": false,
+      "verified": "opened: terms via web reader after direct HTTP 406. Credit optional. Cross-check only.",
+      "page_title": "Natural Earth » Terms of Use - Free vector and raster map data at 1:10m, 1:50m, and 1:110m scales"
+    },
+    "not-specified": {
+      "name": "No verified right to redistribute",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "opened: dataset pages, but no applicable redistribution terms verified. LPIS and channel inventory catalogue rights search only. Exclude these sources."
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "ZABAGED® - Výškopis - DMR 5G. Digitální model reliéfu České republiky 5. generace v ETRS89-TMzn, EVRS",
+        "publisher": "Zeměměřický úřad",
+        "url": "https://geoportal.cuzk.gov.cz/Default.aspx?metadataID=CZ-CUZK-DMR5G-ETRS89-V&mode=TextMeta&side=vyskopis",
+        "licence": "CC-BY-4.0-CUZK",
+        "role": "primary",
+        "verified": "opened: product record, service and dataset feeds, first 4,096 bytes of ZIP (HTTP 206). Full data not checked.",
+        "atom": "https://atom.cuzk.gov.cz/DMR5G-ETRS89/DMR5G-ETRS89.xml",
+        "feed": "https://atom.cuzk.gov.cz/DMR5G-ETRS89/datasetFeeds/CZ-00025712-CUZK_DMR5G-ETRS89_302_5550.xml",
+        "download": "https://openzu.cuzk.gov.cz/opendata/DMR5G/epsg-3045/302_5550.zip",
+        "zip_bytes": 191035,
+        "notes": "One of 20,308 entries sampled (302_5550.laz). Rasterize the ground TIN, respect axis order and vertical datum, then downsample. Size is for this tile only.",
+        "page_title": "ČÚZK: Geoportál",
+        "atom_title": "Stahovací služba Atom pro Digitální model reliéfu České republiky 5. generace (DMR 5G) - LAZ, ETRS89/TM33N",
+        "feed_title": "Digitální model reliéfu České republiky 5. generace (DMR 5G) - ETRS89/TM33N - mapový list: 302_5550"
+      }
+    ],
+    "water": [
+      {
+        "dataset": "OSM waterways, water areas and reservoirs",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/czech-republic.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened: see osm_extract for the shared anonymous download.",
+        "notes": "Draw geometry separately from potable water points."
+      },
+      {
+        "dataset": "ZABAGED® - Polohopis",
+        "publisher": "Zeměměřický úřad",
+        "url": "https://geoportal.cuzk.gov.cz/Default.aspx?lng=CZ&mapid=8&menu=241&metadataID=CZ-CUZK-ZABAGED-VP&mode=TextMeta&side=zabaged",
+        "licence": "CC-BY-4.0-CUZK",
+        "role": "alternative",
+        "verified": "opened: product record, service and dataset feeds, first 4,096 bytes of ZIP (HTTP 206). Full data not checked.",
+        "atom": "https://atom.cuzk.gov.cz/ZABAGED-GPKG/ZABAGED-GPKG.xml",
+        "feed": "https://atom.cuzk.gov.cz/ZABAGED-GPKG/datasetFeeds/CZ-00025712-CUZK_ZABAGED-GPKG_1.xml",
+        "download": "https://openzu.cuzk.gov.cz/opendata/ZABAGED-GPKG/epsg-5514/ZABAGED-5514-gpkg-20261220.zip",
+        "zip_bytes": 5814077418,
+        "notes": "Quarterly national topography including hydrography and transport. EPSG:5514 GPKG sample. Check the feature mapping before substitution.",
+        "page_title": "ČÚZK: Geoportál",
+        "atom_title": "Stahovací služba Atom pro ZABAGED® - GPKG",
+        "feed_title": "ZABAGED® - GPKG"
+      },
+      {
+        "dataset": "DIBAVOD A05 – vodní nádrže",
+        "publisher": "VÚV T. G. Masaryka",
+        "url": "https://www.dibavod.cz/27/id_dib-5.html",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened: catalogue, project and usage pages and first 8,192 ZIP bytes. No licence found on the inspected pages.",
+        "notes": "2010 listing. Includes lakes, ponds and reservoirs. Project requests contact and gives a paper citation. No verified redistribution terms.",
+        "download": "https://www.dibavod.cz/data/download/dib_A05_Vodni_nadrze.zip",
+        "project": "https://www.dibavod.cz/",
+        "usage": "https://www.dibavod.cz/20/vyuziti-dat-dibavod.html",
+        "page_title": "VÚV T.G.Masaryka - Oddělení GIS - Struktura DIBAVOD"
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "OSM waterway=dam and man_made=dyke",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/czech-republic.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened: see osm_extract for the shared anonymous download.",
+        "notes": "Keep weirs separate. These features carry no guarantee of inventory completeness, operating status or protection."
+      },
+      {
+        "dataset": "DIBAVOD D06, D07 and I10",
+        "publisher": "VÚV T. G. Masaryka",
+        "url": "https://www.dibavod.cz/27/id_dib_zpet-36_katobj_id-4.html",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened: index, D06 and I10. Availability elsewhere not checked.",
+        "notes": "No ZIP in this listing for dikes, polders or dam walls. I01 covers weirs.",
+        "dikes": "https://www.dibavod.cz/27/id_dib-40.html",
+        "dam_walls": "https://www.dibavod.cz/27/id_dib-70.html",
+        "weirs_sample": "https://www.dibavod.cz/data/download/dib_I01zvm_Jezy.zip",
+        "page_title": "VÚV T.G.Masaryka - Oddělení GIS - Struktura DIBAVOD"
+      },
+      {
+        "dataset": "Objekty v korytě",
+        "publisher": "Ministerstvo zemědělství",
+        "url": "https://data.gov.cz/datov%C3%A1-sada?iri=https%3A%2F%2Fdata.gov.cz%2Fzdroj%2Fdatov%C3%A9-sady%2F00020478%2Fe644b1e76e9ff5274ba89ac4d2d3de3b",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "search only: catalogue failed with HTTP 504. Distribution and rights not checked."
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "OSM landuse=orchard and landuse=vineyard",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/czech-republic.html",
+        "licence": "ODbL-1.0",
+        "role": "fallback",
+        "verified": "opened: see osm_extract for the shared anonymous download.",
+        "notes": "Partial land-use fallback only. Omit unsupported classes including generic berry inference."
+      },
+      {
+        "dataset": "Data LPIS - SHP za celou ČR",
+        "publisher": "Ministerstvo zemědělství",
+        "url": "https://mze.gov.cz/public/portal/mze/farmar/agrigis-mapovy-a-datovy-portal-mze/data-z-lpis-ke-stazeni",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened: public AgriGIS JSON and first 8,192 bytes of each 2026 archive. Search only for catalogue rights (HTTP 504).",
+        "notes": "1 August 2026 crop declarations and agricultural blocks, EPSG:4258. Check PLODINA_ID and PLOD_NAZE against the crop classes. Omit operator identifiers.",
+        "item": "https://agrigis.gov.cz/portal/sharing/rest/content/items/99ddc665f57a4843b878e86c23e99b31?f=json",
+        "links": "https://agrigis.gov.cz/portal/sharing/rest/content/items/99ddc665f57a4843b878e86c23e99b31/data?f=json",
+        "crops": "https://agrigis.gov.cz/download/lpis/plodiny/GPZ_DP_2026-08-01_epsg4258.zip",
+        "blocks": "https://agrigis.gov.cz/download/lpis/dpb/2026/DPB_VEREJNY_GUI_2026-08-01_epsg4258.zip",
+        "catalogue": [
+          "https://data.gov.cz/datov%C3%A1-sada?iri=https%3A%2F%2Fdata.gov.cz%2Fzdroj%2Fdatov%C3%A9-sady%2F00020478%2F2477d8bf852458bd1b51a2cf67f31ea6",
+          "https://data.gov.cz/datov%C3%A1-sada?iri=https%3A%2F%2Fdata.gov.cz%2Fzdroj%2Fdatov%C3%A9-sady%2F00020478%2Fcfeefeb9ad2e0156b6ae6260c69c7340"
+        ],
+        "page_title": "Data z LPIS ke stažení | MZe"
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "Současná stavová data RÚIAN v kompletní datové sadě poskytovaná po obcích ve formátu VFR",
+        "publisher": "Český úřad zeměměřický a katastrální",
+        "url": "https://geoportal.cuzk.gov.cz/SDIProCSW/service.svc/get?REQUEST=GetRecordById&SERVICE=CSW&VERSION=2.0.2&OUTPUTSCHEMA=http://www.isotc211.org/2005/gmd&ELEMENTSETNAME=full&Id=CZ-00025712-CUZK_SERIES-MD_RUIAN-S-K-U",
+        "licence": "CC-BY-4.0-CUZK",
+        "role": "primary",
+        "verified": "opened: CC BY 4.0 in dataset metadata, both feed levels and the full linked ZIP.",
+        "atom": "https://atom.cuzk.gov.cz/RUIAN-S-K-U/RUIAN-S-K-U.xml",
+        "feed": "https://atom.cuzk.cz/RUIAN-S-K-U/datasetFeeds/CZ-00025712-CUZK_RUIAN-S-K-U_553484.xml",
+        "download": "https://vdp.cuzk.gov.cz/vymenny_format/soucasna/20261130_OB_553484_UKSH.xml.zip",
+        "bytes": 1067165,
+        "sha256": "0062a33dd8fca6580c4365824683e61be043a2f50335a42c7720f3289f3eceb8",
+        "data_as_of": "2026-11-30",
+        "notes": "Municipal VFR sample only. Skorošice 553484 had 493 building objects, 492 containing a GML Polygon, and two street definitions. Country totals not checked.",
+        "atom_title": "Stahovací služba Atom pro současná stavová data RUIAN - kompletní datová sada - VFR",
+        "feed_title": "RÚIAN současná stavová data-kompletní datová sada - obec: Skorošice [553484]"
+      },
+      {
+        "dataset": "OSM building outlines and heights",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/czech-republic.html",
+        "licence": "ODbL-1.0",
+        "role": "alternative",
+        "verified": "opened: see osm_extract for the shared anonymous download.",
+        "notes": "Separate ODbL option. Avoid treating storeys as measured heights."
+      }
+    ],
+    "places": [
+      {
+        "dataset": "OSM named places",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/czech-republic.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened: see osm_extract for the shared anonymous download.",
+        "notes": "Use tools/build_places_region.py. Keep the local name. A later change could add supplied Czech and Polish aliases."
+      },
+      {
+        "dataset": "Databáze geografických jmen České republiky (Geonames)",
+        "publisher": "Zeměměřický úřad",
+        "url": "https://geoportal.cuzk.gov.cz/Default.aspx?menu=261&metadataID=CZ-CUZK-GEONAMES-V&mode=TextMeta&side=Geonames",
+        "licence": "CC-BY-4.0-CUZK",
+        "role": "alternative",
+        "verified": "opened: product record, service and dataset feeds, first 4,096 bytes of ZIP (HTTP 206). Full data not checked.",
+        "atom": "https://atom.cuzk.gov.cz/GEONAMES-GPKG/GEONAMES-GPKG.xml",
+        "feed": "https://atom.cuzk.gov.cz/GEONAMES-GPKG/datasetFeeds/CZ-00025712-CUZK_GEONAMES-GPKG_1.xml",
+        "download": "https://openzu.cuzk.gov.cz/opendata/GEONAMES-GPKG/epsg-5514/GEONAMES-5514-gpkg-20261217.zip",
+        "zip_bytes": 36233669,
+        "notes": "National standardized names. Some point locations serve cartographic labelling.",
+        "page_title": "ČÚZK: Geoportál",
+        "atom_title": "Stahovací služba Atom pro GEONAMES - GPKG",
+        "feed_title": "GEONAMES - GPKG"
+      },
+      {
+        "dataset": "Současná stavová data RÚIAN v kompletní datové sadě poskytovaná po obcích ve formátu VFR",
+        "publisher": "Český úřad zeměměřický a katastrální",
+        "url": "https://geoportal.cuzk.gov.cz/SDIProCSW/service.svc/get?REQUEST=GetRecordById&SERVICE=CSW&VERSION=2.0.2&OUTPUTSCHEMA=http://www.isotc211.org/2005/gmd&ELEMENTSETNAME=full&Id=CZ-00025712-CUZK_SERIES-MD_RUIAN-S-K-U",
+        "licence": "CC-BY-4.0-CUZK",
+        "role": "cross-check",
+        "verified": "opened: CC BY 4.0 in dataset metadata, both feed levels and the full linked ZIP.",
+        "atom": "https://atom.cuzk.gov.cz/RUIAN-S-K-U/RUIAN-S-K-U.xml",
+        "feed": "https://atom.cuzk.cz/RUIAN-S-K-U/datasetFeeds/CZ-00025712-CUZK_RUIAN-S-K-U_1.xml",
+        "download": "https://vdp.cuzk.gov.cz/vymenny_format/soucasna/20261130_ST_UKSH.xml.zip",
+        "bytes": 35782790,
+        "sha256": "1533039df2c574b74bc4bbbf467e7cebb3276fa849098b8d7d9801a2642bb40e",
+        "data_as_of": "2026-11-30",
+        "notes": "National H file. Read VÚSC names and codes and checked vertex extents. Use municipal files for detailed objects.",
+        "atom_title": "Stahovací služba Atom pro současná stavová data RUIAN - kompletní datová sada - VFR",
+        "feed_title": "RÚIAN současná stavová data-kompletní datová sada - stát [H]"
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "OSM road network and base map",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/czech-republic.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened: see osm_extract for the shared anonymous download.",
+        "notes": "The pilot covers the place finder and help points only."
+      },
+      {
+        "dataset": "ZABAGED® - Polohopis",
+        "publisher": "Zeměměřický úřad",
+        "url": "https://geoportal.cuzk.gov.cz/Default.aspx?lng=CZ&mapid=8&menu=241&metadataID=CZ-CUZK-ZABAGED-VP&mode=TextMeta&side=zabaged",
+        "licence": "CC-BY-4.0-CUZK",
+        "role": "alternative",
+        "verified": "opened: same GPKG sample as water. Road classes not checked.",
+        "page_title": "ČÚZK: Geoportál"
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "Data RÚIAN o adresách poskytovaná pro stát ve formátu CSV",
+        "publisher": "Český úřad zeměměřický a katastrální",
+        "url": "https://geoportal.cuzk.gov.cz/SDIProCSW/service.svc/get?REQUEST=GetRecordById&SERVICE=CSW&VERSION=2.0.2&OUTPUTSCHEMA=http://www.isotc211.org/2005/gmd&ELEMENTSETNAME=full&Id=CZ-00025712-CUZK_SERIES-MD_RUIAN-CSV-ADR-ST",
+        "licence": "CC-BY-4.0-CUZK",
+        "role": "primary",
+        "verified": "opened: CC BY 4.0 in dataset metadata, both feed levels and the full linked ZIP.",
+        "atom": "https://atom.cuzk.gov.cz/RUIAN-CSV-ADR-ST/RUIAN-CSV-ADR-ST.xml",
+        "feed": "https://atom.cuzk.cz/RUIAN-CSV-ADR-ST/datasetFeeds/CZ-00025712-CUZK_RUIAN-CSV-ADR-ST_1.xml",
+        "download": "https://vdp.cuzk.gov.cz/vymenny_format/csv/20261130_OB_ADR_csv.zip",
+        "bytes": 63413243,
+        "sha256": "848fbd4a65792f41dfcbc74f90446fb45bed735cfd1a0d05ccc9b9c156f5effb",
+        "data_as_of": "2026-11-30",
+        "notes": "6,258 files. Semicolon-separated Windows-1250, coordinates in metres. See addressing.",
+        "atom_title": "Stahovací služba Atom pro data RÚIAN ve formátu csv - adresy pro stát",
+        "feed_title": "RÚIAN csv - adresy - stát"
+      },
+      {
+        "dataset": "Data RÚIAN o hierarchii prvků poskytovaná pro stát ve formátu CSV",
+        "publisher": "Český úřad zeměměřický a katastrální",
+        "url": "https://geoportal.cuzk.gov.cz/SDIProCSW/service.svc/get?REQUEST=GetRecordById&SERVICE=CSW&VERSION=2.0.2&OUTPUTSCHEMA=http://www.isotc211.org/2005/gmd&ELEMENTSETNAME=full&Id=CZ-00025712-CUZK_SERIES-MD_RUIAN-CSV-HIE-ST",
+        "licence": "CC-BY-4.0-CUZK",
+        "role": "region lookup",
+        "verified": "opened: CC BY 4.0 in dataset metadata, both feed levels and the full linked ZIP.",
+        "atom": "https://atom.cuzk.gov.cz/RUIAN-CSV-HIE-ST/RUIAN-CSV-HIE-ST.xml",
+        "feed": "https://atom.cuzk.cz/RUIAN-CSV-HIE-ST/datasetFeeds/CZ-00025712-CUZK_RUIAN-CSV-HIE-ST_1.xml",
+        "download": "https://vdp.cuzk.gov.cz/vymenny_format/csv/20261130_strukt_ADR.csv.zip",
+        "bytes": 34259994,
+        "sha256": "5bc700cbfe25305c61ddafdb3cd51e9075a06e5d66ca5df24373ce0e86aa024e",
+        "data_as_of": "2026-11-30",
+        "notes": "Joined ADM_KOD to Kód ADM to get VUSC_KOD. Use the same vintage as the address snapshot.",
+        "atom_title": "Stahovací služba Atom pro data RÚIAN ve formátu csv - hierarchie prvků pro stát",
+        "feed_title": "RÚIAN csv - hierarchie prvků - stát"
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "OSM help points",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/czech-republic.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened: see osm_extract for the shared anonymous download.",
+        "notes": "Keep shelter and water filters. No defibrillator class in tools/build_places_region.py. Inspect access and opening hours before adding AEDs."
+      },
+      {
+        "dataset": "AED",
+        "publisher": "Záchranka, z.s.",
+        "url": "https://www.zachrankaapp.cz/cs/aed",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened: searchable public map. An anonymous bulk distribution and licence were not found on that page. Other access routes not checked.",
+        "notes": "No open export licence verified. Do not copy the map."
+      }
+    ]
+  },
+  "bbox_source": {
+    "dataset": "geoBoundaries gbOpen CZE ADM1 (CZE-ADM1-73172107)",
+    "publisher": "William & Mary geoLab and contributors, from Czech Office for Surveying",
+    "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/CZE/ADM1/geoBoundaries-CZE-ADM1.geojson",
+    "metadata": "https://www.geoboundaries.org/api/current/gbOpen/CZE/ADM1/",
+    "licence": "CC-BY-4.0-geoBoundaries",
+    "verified": "opened: full CRS84 GeoJSON, 14 features. The snapshot describes 2021 boundaries and was built 2026-11-02.",
+    "bytes": 17203601,
+    "sha256": "a18d9c300d6c27de9f09d8ad897581c6ad9cf59a9e8f422e3c861b7db421ccf4",
+    "method": "Min and max longitude and latitude over all ring vertices in the full file. Union of extents for CZ. Subtract 0.15 degrees west and south, add 0.15 east and north, round outward to hundredths in decimal arithmetic. Cross-check arrays are also west, south, east, north.",
+    "cross_check": [
+      {
+        "dataset": "RÚIAN VÚSC, all gml:posList vertices, S-JTSK / Krovak East North to WGS 84",
+        "url": "https://vdp.cuzk.gov.cz/vymenny_format/soucasna/20261130_ST_UKSH.xml.zip",
+        "sha256": "1533039df2c574b74bc4bbbf467e7cebb3276fa849098b8d7d9801a2642bb40e",
+        "licence": "CC-BY-4.0-CUZK",
+        "verified": "opened: 2026-11-30, no interpolation between vertices.",
+        "bbox": [
+          12.090571256850845,
+          48.551809321818745,
+          18.859256887963504,
+          51.05570018633913
+        ]
+      },
+      {
+        "dataset": "Natural Earth 1:10m Admin 0 – Countries, ADM0_A3 = CZE",
+        "page": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+        "url": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_admin_0_countries.zip",
+        "sha256": "ce1ac7036499a0edd641fbc093cd209a98f96a49d2eca8480aaacad35138a7f6",
+        "licence": "Natural-Earth",
+        "verified": "opened: full ZIP. Catalogue via web reader after direct HTTP 406.",
+        "bbox": [
+          12.076140991000045,
+          48.557915752,
+          18.837433716000106,
+          51.04001230900009
+        ],
+        "page_title": "Natural Earth » Blog Archive » Admin 0 – Countries - Free vector and raster map data at 1:10m, 1:50m, and 1:110m scales"
+      }
+    ],
+    "source_year": 2021,
+    "reference_year_source": "ČÚZK, 2021"
+  },
+  "country": {
+    "code": "CZ",
+    "name": "Czechia",
+    "name_cs": "Česko",
+    "official_name_cs": "Česká republika",
+    "admin_level": "country",
+    "members": [
+      "CZ-10",
+      "CZ-20",
+      "CZ-31",
+      "CZ-32",
+      "CZ-41",
+      "CZ-42",
+      "CZ-51",
+      "CZ-52",
+      "CZ-53",
+      "CZ-63",
+      "CZ-64",
+      "CZ-71",
+      "CZ-72",
+      "CZ-80"
+    ],
+    "packaging_id": "eu-cz",
+    "polygons_in_source": 16,
+    "bbox": {
+      "west": 12.09057140100618,
+      "south": 48.551809348410508,
+      "east": 18.859246689187344,
+      "north": 51.055700255363313
+    },
+    "bbox_with_margin": {
+      "west": 11.94,
+      "south": 48.40,
+      "east": 19.01,
+      "north": 51.21
+    },
+    "layers": "country_layers"
+  },
+  "boundary_notes": [
+    "The Central Bohemian polygon has an interior ring matching Prague. The padded boxes of CZ-20 and CZ-42 each cover all of Prague.",
+    "The second polygons in CZ-51 and CZ-72 fit holes in CZ-20 and CZ-71. The 2026 VFR records have one exterior per region, with the Prague hole only. Do not infer legal exclaves from the older geometry.",
+    "These are selection windows. No overseas component occurs in the file. The national window includes parts of Germany, Poland, Slovakia and Austria."
+  ],
+  "regions": [
+    {
+      "code": "CZ-10",
+      "name": "Prague",
+      "name_cs": "Hlavní město Praha",
+      "country": "Czechia",
+      "country_iso": "CZ",
+      "admin_level": "capital city",
+      "vusc_code": 19,
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 14.224436554826953,
+        "south": 49.941900263572151,
+        "east": 14.706787112850375,
+        "north": 50.177429866513449
+      },
+      "bbox_with_margin": {
+        "west": 14.07,
+        "south": 49.79,
+        "east": 14.86,
+        "north": 50.33
+      },
+      "layers": "country_layers",
+      "margin_box_intersects_other_regions": [
+        "CZ-20",
+        "CZ-42"
+      ],
+      "addresses": {
+        "rows": 134796,
+        "with_coordinates": 134790,
+        "other_regions_in_box": 52359,
+        "other_regions_in_margin_box": 242275,
+        "own_points_outside_box": 0
+      }
+    },
+    {
+      "code": "CZ-20",
+      "name": "Central Bohemia",
+      "name_cs": "Středočeský kraj",
+      "country": "Czechia",
+      "country_iso": "CZ",
+      "admin_level": "kraj",
+      "vusc_code": 27,
+      "polygons_in_source": 1,
+      "interior_rings": 2,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 13.396459554052671,
+        "south": 49.501345401666185,
+        "east": 15.53545732066077,
+        "north": 50.618950454206612
+      },
+      "bbox_with_margin": {
+        "west": 13.24,
+        "south": 49.35,
+        "east": 15.69,
+        "north": 50.77
+      },
+      "layers": "country_layers",
+      "margin_box_intersects_other_regions": [
+        "CZ-10",
+        "CZ-31",
+        "CZ-32",
+        "CZ-41",
+        "CZ-42",
+        "CZ-51",
+        "CZ-52",
+        "CZ-53",
+        "CZ-63"
+      ],
+      "addresses": {
+        "rows": 518894,
+        "with_coordinates": 518719,
+        "other_regions_in_box": 398487,
+        "other_regions_in_margin_box": 721927,
+        "own_points_outside_box": 0
+      }
+    },
+    {
+      "code": "CZ-31",
+      "name": "South Bohemia",
+      "name_cs": "Jihočeský kraj",
+      "country": "Czechia",
+      "country_iso": "CZ",
+      "admin_level": "kraj",
+      "vusc_code": 35,
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 13.535969743181699,
+        "south": 48.551809348410508,
+        "east": 15.604205088882475,
+        "north": 49.621113351876922
+      },
+      "bbox_with_margin": {
+        "west": 13.38,
+        "south": 48.40,
+        "east": 15.76,
+        "north": 49.78
+      },
+      "layers": "country_layers",
+      "margin_box_intersects_other_regions": [
+        "CZ-20",
+        "CZ-32",
+        "CZ-53",
+        "CZ-63",
+        "CZ-64"
+      ],
+      "addresses": {
+        "rows": 224744,
+        "with_coordinates": 224693,
+        "other_regions_in_box": 103832,
+        "other_regions_in_margin_box": 243130,
+        "own_points_outside_box": 0
+      }
+    },
+    {
+      "code": "CZ-32",
+      "name": "Plzeň",
+      "name_cs": "Plzeňský kraj",
+      "country": "Czechia",
+      "country_iso": "CZ",
+      "admin_level": "kraj",
+      "vusc_code": 43,
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 12.400501879153378,
+        "south": 48.94125862172038,
+        "east": 13.840350817544611,
+        "north": 50.104422815671697
+      },
+      "bbox_with_margin": {
+        "west": 12.25,
+        "south": 48.79,
+        "east": 14.00,
+        "north": 50.26
+      },
+      "layers": "country_layers",
+      "margin_box_intersects_other_regions": [
+        "CZ-20",
+        "CZ-31",
+        "CZ-41",
+        "CZ-42"
+      ],
+      "addresses": {
+        "rows": 191685,
+        "with_coordinates": 191680,
+        "other_regions_in_box": 34946,
+        "other_regions_in_margin_box": 143176,
+        "own_points_outside_box": 0
+      }
+    },
+    {
+      "code": "CZ-41",
+      "name": "Karlovy Vary",
+      "name_cs": "Karlovarský kraj",
+      "country": "Czechia",
+      "country_iso": "CZ",
+      "admin_level": "kraj",
+      "vusc_code": 51,
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 12.09057140100618,
+        "south": 49.890404040331234,
+        "east": 13.301752593873712,
+        "north": 50.460291158547612
+      },
+      "bbox_with_margin": {
+        "west": 11.94,
+        "south": 49.74,
+        "east": 13.46,
+        "north": 50.62
+      },
+      "layers": "country_layers",
+      "margin_box_intersects_other_regions": [
+        "CZ-20",
+        "CZ-32",
+        "CZ-42"
+      ],
+      "addresses": {
+        "rows": 70559,
+        "with_coordinates": 70553,
+        "other_regions_in_box": 15051,
+        "other_regions_in_margin_box": 82326,
+        "own_points_outside_box": 0
+      }
+    },
+    {
+      "code": "CZ-42",
+      "name": "Ústí nad Labem",
+      "name_cs": "Ústecký kraj",
+      "country": "Czechia",
+      "country_iso": "CZ",
+      "admin_level": "kraj",
+      "vusc_code": 60,
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 12.940344645689239,
+        "south": 50.0769496538826,
+        "east": 14.652850224165912,
+        "north": 51.055700255363313
+      },
+      "bbox_with_margin": {
+        "west": 12.79,
+        "south": 49.92,
+        "east": 14.81,
+        "north": 51.21
+      },
+      "layers": "country_layers",
+      "margin_box_intersects_other_regions": [
+        "CZ-10",
+        "CZ-20",
+        "CZ-32",
+        "CZ-41",
+        "CZ-51"
+      ],
+      "addresses": {
+        "rows": 214625,
+        "with_coordinates": 214567,
+        "other_regions_in_box": 211769,
+        "other_regions_in_margin_box": 439946,
+        "own_points_outside_box": 0
+      }
+    },
+    {
+      "code": "CZ-51",
+      "name": "Liberec",
+      "name_cs": "Liberecký kraj",
+      "country": "Czechia",
+      "country_iso": "CZ",
+      "admin_level": "kraj",
+      "vusc_code": 78,
+      "polygons_in_source": 2,
+      "interior_rings": 0,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 14.342644040581412,
+        "south": 50.471900471025222,
+        "east": 15.63263366104114,
+        "north": 51.023221300787121
+      },
+      "bbox_with_margin": {
+        "west": 14.19,
+        "south": 50.32,
+        "east": 15.79,
+        "north": 51.18
+      },
+      "layers": "country_layers",
+      "margin_box_intersects_other_regions": [
+        "CZ-20",
+        "CZ-42",
+        "CZ-52"
+      ],
+      "addresses": {
+        "rows": 127070,
+        "with_coordinates": 127026,
+        "other_regions_in_box": 44835,
+        "other_regions_in_margin_box": 143187,
+        "own_points_outside_box": 0
+      }
+    },
+    {
+      "code": "CZ-52",
+      "name": "Hradec Králové",
+      "name_cs": "Královéhradecký kraj",
+      "country": "Czechia",
+      "country_iso": "CZ",
+      "admin_level": "kraj",
+      "vusc_code": 86,
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 15.104230913664846,
+        "south": 50.038396894892486,
+        "east": 16.585520379490127,
+        "north": 50.780457708111072
+      },
+      "bbox_with_margin": {
+        "west": 14.95,
+        "south": 49.88,
+        "east": 16.74,
+        "north": 50.94
+      },
+      "layers": "country_layers",
+      "margin_box_intersects_other_regions": [
+        "CZ-20",
+        "CZ-51",
+        "CZ-53",
+        "CZ-71"
+      ],
+      "addresses": {
+        "rows": 176634,
+        "with_coordinates": 176595,
+        "other_regions_in_box": 111152,
+        "other_regions_in_margin_box": 283603,
+        "own_points_outside_box": 0
+      }
+    },
+    {
+      "code": "CZ-53",
+      "name": "Pardubice",
+      "name_cs": "Pardubický kraj",
+      "country": "Czechia",
+      "country_iso": "CZ",
+      "admin_level": "kraj",
+      "vusc_code": 94,
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 15.362810960029233,
+        "south": 49.572126501452559,
+        "east": 16.867396107442996,
+        "north": 50.207644041991912
+      },
+      "bbox_with_margin": {
+        "west": 15.21,
+        "south": 49.42,
+        "east": 17.02,
+        "north": 50.36
+      },
+      "layers": "country_layers",
+      "margin_box_intersects_other_regions": [
+        "CZ-20",
+        "CZ-52",
+        "CZ-63",
+        "CZ-64",
+        "CZ-71"
+      ],
+      "addresses": {
+        "rows": 169218,
+        "with_coordinates": 169205,
+        "other_regions_in_box": 95150,
+        "other_regions_in_margin_box": 273690,
+        "own_points_outside_box": 0
+      }
+    },
+    {
+      "code": "CZ-63",
+      "name": "Vysočina",
+      "name_cs": "Kraj Vysočina",
+      "country": "Czechia",
+      "country_iso": "CZ",
+      "admin_level": "kraj",
+      "vusc_code": 108,
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 14.888180879485576,
+        "south": 48.937589394853589,
+        "east": 16.41830434365372,
+        "north": 49.86122183613265
+      },
+      "bbox_with_margin": {
+        "west": 14.73,
+        "south": 48.78,
+        "east": 16.57,
+        "north": 50.02
+      },
+      "layers": "country_layers",
+      "margin_box_intersects_other_regions": [
+        "CZ-20",
+        "CZ-31",
+        "CZ-53",
+        "CZ-64"
+      ],
+      "addresses": {
+        "rows": 191227,
+        "with_coordinates": 191073,
+        "other_regions_in_box": 119676,
+        "other_regions_in_margin_box": 349405,
+        "own_points_outside_box": 0
+      }
+    },
+    {
+      "code": "CZ-64",
+      "name": "South Moravia",
+      "name_cs": "Jihomoravský kraj",
+      "country": "Czechia",
+      "country_iso": "CZ",
+      "admin_level": "kraj",
+      "vusc_code": 116,
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 15.542426180637969,
+        "south": 48.616539304683549,
+        "east": 17.646931589819502,
+        "north": 49.633254752493407
+      },
+      "bbox_with_margin": {
+        "west": 15.39,
+        "south": 48.46,
+        "east": 17.80,
+        "north": 49.79
+      },
+      "layers": "country_layers",
+      "margin_box_intersects_other_regions": [
+        "CZ-31",
+        "CZ-53",
+        "CZ-63",
+        "CZ-71",
+        "CZ-80",
+        "CZ-72"
+      ],
+      "addresses": {
+        "rows": 369921,
+        "with_coordinates": 369640,
+        "other_regions_in_box": 294286,
+        "other_regions_in_margin_box": 444069,
+        "own_points_outside_box": 0
+      }
+    },
+    {
+      "code": "CZ-71",
+      "name": "Olomouc",
+      "name_cs": "Olomoucký kraj",
+      "country": "Czechia",
+      "country_iso": "CZ",
+      "admin_level": "kraj",
+      "vusc_code": 124,
+      "polygons_in_source": 1,
+      "interior_rings": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 16.711995665457287,
+        "south": 49.268793615125617,
+        "east": 17.918102560969622,
+        "north": 50.449450015480096
+      },
+      "bbox_with_margin": {
+        "west": 16.56,
+        "south": 49.11,
+        "east": 18.07,
+        "north": 50.60
+      },
+      "layers": "country_layers",
+      "margin_box_intersects_other_regions": [
+        "CZ-52",
+        "CZ-53",
+        "CZ-64",
+        "CZ-80",
+        "CZ-72"
+      ],
+      "addresses": {
+        "rows": 181925,
+        "with_coordinates": 181910,
+        "other_regions_in_box": 114121,
+        "other_regions_in_margin_box": 349529,
+        "own_points_outside_box": 0
+      }
+    },
+    {
+      "code": "CZ-72",
+      "name": "Zlín",
+      "name_cs": "Zlínský kraj",
+      "country": "Czechia",
+      "country_iso": "CZ",
+      "admin_level": "kraj",
+      "vusc_code": 141,
+      "polygons_in_source": 2,
+      "interior_rings": 0,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 17.109692884190956,
+        "south": 48.854133195201669,
+        "east": 18.415559279812229,
+        "north": 49.539766223482268
+      },
+      "bbox_with_margin": {
+        "west": 16.95,
+        "south": 48.70,
+        "east": 18.57,
+        "north": 49.69
+      },
+      "layers": "country_layers",
+      "margin_box_intersects_other_regions": [
+        "CZ-64",
+        "CZ-71",
+        "CZ-80"
+      ],
+      "addresses": {
+        "rows": 182977,
+        "with_coordinates": 182942,
+        "other_regions_in_box": 88439,
+        "other_regions_in_margin_box": 247444,
+        "own_points_outside_box": 0
+      }
+    },
+    {
+      "code": "CZ-80",
+      "name": "Moravia-Silesia",
+      "name_cs": "Moravskoslezský kraj",
+      "country": "Czechia",
+      "country_iso": "CZ",
+      "admin_level": "kraj",
+      "vusc_code": 132,
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 17.146527018714771,
+        "south": 49.392588535119486,
+        "east": 18.859246689187344,
+        "north": 50.327976949129337
+      },
+      "bbox_with_margin": {
+        "west": 16.99,
+        "south": 49.24,
+        "east": 19.01,
+        "north": 50.48
+      },
+      "layers": "country_layers",
+      "margin_box_intersects_other_regions": [
+        "CZ-64",
+        "CZ-71",
+        "CZ-72"
+      ],
+      "addresses": {
+        "rows": 270606,
+        "with_coordinates": 270594,
+        "other_regions_in_box": 117317,
+        "other_regions_in_margin_box": 231831,
+        "own_points_outside_box": 0
+      }
+    }
+  ],
+  "addressing": {
+    "register_page": "https://vdp.cuzk.gov.cz/",
+    "csv_page": "https://nahlizenidokn.cuzk.gov.cz/StahniAdresniMistaRUIAN.aspx",
+    "field_definitions": "https://vdp.cuzk.gov.cz/vymenny_format/csv/ad-csv-struktura.pdf",
+    "hierarchy_definitions": "https://vdp.cuzk.gov.cz/vymenny_format/csv/hierarchie-prvku-ruian-popis.pdf",
+    "verified": "opened: postal sheet, statutory text via Zákony pro lidi, address lookup help and both RÚIAN column descriptions.",
+    "sources": [
+      {
+        "url": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/czeEn.pdf",
+        "title": "Czech Rep.",
+        "verified": "opened"
+      },
+      {
+        "url": "https://vdp.cuzk.gov.cz/help/topics/overeniadresy.htm",
+        "title": "Ověření adresy",
+        "verified": "opened"
+      },
+      {
+        "url": "https://www.zakonyprolidi.cz/cs/2011-359",
+        "title": "359/2011 Sb. Vyhláška o základním registru územní identifikace, adres a nemovitostí",
+        "verified": "opened"
+      },
+      {
+        "url": "https://www.zakonyprolidi.cz/cs/2000-326",
+        "title": "326/2000 Sb. Vyhláška Ministerstva vnitra o způsobu označování ulic a ostatních veřejných prostranství názvy, o z...",
+        "verified": "opened"
+      },
+      {
+        "url": "https://www.zakonyprolidi.cz/cs/2000-128",
+        "title": "128/2000 Sb. Zákon o obcích",
+        "verified": "opened"
+      }
+    ],
+    "example": {
+      "adm_kod": 21706484,
+      "street": "Václavské náměstí",
+      "type": "č.p.",
+      "building": "846",
+      "orientation": "1",
+      "part": "Nové Město",
+      "postcode": "11000",
+      "district": "Praha 1"
+    },
+    "number": "Street then popisné or č.ev. number and optional slash, orientation and letter. Preserve part names for streetless records. Keep flat numbers separate.",
+    "postcode": "Store five digits as text. Accept XXX XX or XXXXX. Postal office and municipality can differ.",
+    "normalisation": "Proposed cz-1. Preserve original display text. Parse the slash and number type, then case-fold and remove combining marks after NFD for alternate keys. Retain supplied multilingual names.",
+    "measurement": {
+      "verified": "opened: all records, 2026-11-30. Joined by address ID, no misses in either direction. Counted rows, including coincident points. S-JTSK CSV (-Y,-X) as EPSG:5514 to EPSG:4326 with pyproj 3.8.0, always_xy, S-JTSK to WGS 84 (4). Inclusive bounds.",
+      "rows": 3024881,
+      "popisne": 2618116,
+      "evidencni": 406765,
+      "with_orientation": 539542,
+      "with_orientation_letter": 30036,
+      "without_street_name": 1445281,
+      "missing_coordinate_pair": 894,
+      "located": 3023987,
+      "raw_box_hits": 4825407,
+      "padded_box_hits": 7219525,
+      "points_by_number_of_padded_boxes": {
+        "1": 453011,
+        "2": 1247027,
+        "3": 1053067,
+        "4": 241151,
+        "5": 29731
+      },
+      "method": "In regions, rows includes unlocated addresses and with_coordinates counts complete pairs assigned by VÚSC. Other-region counts include only located rows. The geographic coverage check uses box membership, not point-in-polygon.",
+      "other_regions_padding": "0.15 degrees with outward rounding to hundredths",
+      "ambiguous_single_numbers": {
+        "count": 18113,
+        "unit": "Municipality, street code and number with exactly one č.p. match and one unsuffixed orientation match, at different address IDs. This subset excludes keys with multiple candidates on either side.",
+        "example": {
+          "query": "Bílkova 6, 110 00 Praha 1",
+          "street_code": 443620,
+          "part": "Josefov",
+          "matches": [
+            {
+              "adm_kod": 21692807,
+              "number": "6/8"
+            },
+            {
+              "adm_kod": 21693536,
+              "number": "122/6"
+            }
+          ]
+        }
+      }
+    },
+    "csv_page_title": "Stažení adresních míst RÚIAN | Nahlížení do katastru nemovitostí",
+    "register_page_title": "Veřejný dálkový přístup k datům RÚIAN"
+  },
+  "osm_extract": {
+    "dataset": "Download OpenStreetMap for Czech Republic | Geofabrik Download Server",
+    "url": "https://download.geofabrik.de/europe/czech-republic.html",
+    "latest": "https://download.geofabrik.de/europe/czech-republic/czech-republic-latest.osm.pbf",
+    "download": "https://download.geofabrik.de/europe/czech-republic/czech-republic-261227.osm.pbf",
+    "bytes": 957393627,
+    "sha256": "416713792f0541f0ee0a9ec688f146a0cd664b81a679c1873eac5011e4c9b636",
+    "data_up_to": "2026-12-27T21:21:36Z",
+    "licence": "ODbL-1.0",
+    "verified": "opened: listing, redirect and full dated PBF. Raw tags counted over the entire extract with osmium 4.4.0, once per matching object and tag. Includes fringe. No deduplication or operational checks.",
+    "tag_counts": {
+      "waterway=weir": 6869,
+      "amenity=pharmacy": 2569,
+      "amenity=shelter": 17517,
+      "amenity=hospital": 308,
+      "emergency=ambulance_station": 138,
+      "waterway=dam": 1174,
+      "water=reservoir": 40863,
+      "emergency=defibrillator": 392,
+      "landuse=orchard": 13855,
+      "landuse=vineyard": 10890,
+      "man_made=dyke": 311
+    },
+    "defibrillator_nodes": {
+      "all": 392,
+      "with_access_key": 142,
+      "with_opening_hours_key": 88,
+      "with_indoor_key": 312
+    },
+    "public_transport_shelter_objects": 8939
+  },
+  "pilot": {
+    "code": "CZ",
+    "tool": "tools/build_places_region.py",
+    "inputs": [
+      "osm_extract",
+      "bbox_source"
+    ],
+    "region": "Czechia",
+    "bbox": "11.94,48.40,19.01,51.21",
+    "scope": "Place finder and help points only. No packaging, publication, road rendering, addresses, additional databases or runtime changes.",
+    "verified": "opened: ran tools/build_places_region.py at a6f85ba with osmium 4.4.0. Both SQLite integrity checks returned ok. No points outside the proposed box. Counts are database rows, not distinct facilities.",
+    "places": {
+      "file": "places.sqlite",
+      "count": 61054,
+      "bytes": 10407936
+    },
+    "national": {
+      "file": "national.sqlite",
+      "table": "poi",
+      "count": 37277,
+      "bytes": 3710976
+    },
+    "total_bytes": 14118912,
+    "poi_candidates": 37284,
+    "unnamed_poi_rows": 14816,
+    "poi_rows_by_class": {
+      "ambulance_station": 134,
+      "camp_site": 1152,
+      "clinic": 605,
+      "community_centre": 804,
+      "dentist": 612,
+      "doctors": 1505,
+      "doityourself": 407,
+      "drinking_water": 1511,
+      "fire_station": 6839,
+      "fuel": 3628,
+      "hardware": 449,
+      "hospital": 306,
+      "pharmacy": 2569,
+      "police": 1150,
+      "ranger_station": 12,
+      "shelter": 1248,
+      "social_facility": 934,
+      "supermarket": 9734,
+      "toilets": 3371,
+      "water_point": 101,
+      "water_tank": 206
+    },
+    "place_search": "Both Český Těšín and Cesky Tesin returned two town rows with different coordinates in direct place_fts phrase searches. No app test."
+  }
+}

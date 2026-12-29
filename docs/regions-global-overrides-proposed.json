@@ -1,0 +1,831 @@
+{
+  "status": "proposal",
+  "planning_only": true,
+  "provisional": true,
+  "checked": "2026-12-29",
+  "about": "Planning-only proposal for discussion in REGIONS-GLOBAL-BASE.md. No code reads this file. All per-country and per-source checks are provisional; retain exact dated snapshots before building, and run every actual build and search offline after explicit source acquisition.",
+  "inventory": {
+    "checked": "2026-12-29",
+    "main": "2ec41fbaaff490e63fbc0a6e9e9342c90163e3f1",
+    "regions_files": 43,
+    "main_plans": [
+      "AE", "AR", "AT", "BE", "BO", "BR", "CA", "CH", "CL", "CR", "CZ", "DE", "DK", "ES", "FI", "FR",
+      "GB", "GY", "IE", "IN", "IT", "JP", "LK", "MX", "NL", "NO", "NZ", "PK", "PL", "PT", "PY", "TH"
+    ],
+    "open_map_prs": ["AU", "TR", "ZA"],
+    "open_pr_examples": {"AU": 38, "CA": 39, "GY": 41, "TR": 646, "ZA": 696},
+    "local_plans_outside_main": ["EE", "HR", "HU", "IS", "KR", "SE", "SG", "SI", "SK", "TW"],
+    "local_plans_note": "Pending source reviews for national address data (EE HR IS SE SI SK), elevation models (HU SK), dams (SE) or shelter feeds (KR SG TW). Access, reuse and coverage still need checking.",
+    "baseline": "US",
+    "primary": "193 UN members, two observers and TW. Of 196, count 46 once across baseline, main_plans, open_map_prs and local_plans_outside_main. The screen covers the rest. CA and GY in open_pr_examples already count on main.",
+    "screened": 150,
+    "country_overrides": 130,
+    "with_checks": 110,
+    "no_extra_check": 20,
+    "local_candidates": 20,
+    "additional_iso": {"total": 53, "with_checks": 37, "no_extra_check": 11, "local_candidates": 5},
+    "excluded": ["XK"],
+    "iso_codes": {
+      "url": "https://raw.githubusercontent.com/pycountry/pycountry/main/src/pycountry/databases/iso3166-1.json",
+      "sha256": "f01b812b57fba9f31ff621bf33e7c7570a01964dbeb5be2167e94decf538c89f"
+    },
+    "screening_outlines": [
+      {
+        "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+        "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_map_units.geojson",
+        "sha256": "57da82be755f4afccd8f3b14251bb2752f5df1395f47d2d86f817470c4a48862"
+      }
+    ],
+    "regions_files_pattern": "docs/REGIONS-*.md at the main commit, excluding REGIONS.md"
+  },
+  "global_base_layers": {
+    "osm": {
+      "source": "OpenStreetMap via Geofabrik",
+      "layers": ["roads", "buildings", "2D water", "POIs", "places"],
+      "licence": "ODbL-1.0",
+      "version": "Index v1, 2026-12-28. Dated PBFs identify prior trials only. No build input selected.",
+      "index": {
+        "url": "https://download.geofabrik.de/index-v1.json",
+        "sha256": "4bf996ad80e471e72bf9b057b35ebbbe37c3afb92ef76536effdc74c4a87a836"
+      },
+      "properties": {
+        "url": "https://download.geofabrik.de/index-v1-nogeom.json",
+        "sha256": "255821483ad8b3bbb43f63cf555f8b00c0e8da5458b90d7c198c92eac399fd31"
+      },
+      "method": "https://download.geofabrik.de/technical.html",
+      "use": "Resolve extract IDs in the index. Pin a dated PBF, data cutoff and hash. Clip to the reviewed mask even for a dedicated extract.",
+      "index_entries": 554,
+      "screened": {"dedicated": 127, "shared": 13, "parent": 10}
+    },
+    "terrain": {
+      "file": "terrain.sqlite",
+      "source": "Copernicus DEM GLO-30",
+      "version": "2023_1 DGED via OpenTopography",
+      "licence": "WorldDEM-30",
+      "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+      "distribution": "https://portal.opentopography.org/datasetMetadata?otCollectionID=OT.032021.4326.1",
+      "datum": "WGS 84 horizontal, EGM2008 heights in metres (EPSG:3855). Surface model.",
+      "use": "Use one release and datum. Retain exact dated snapshots, validate land pixels and seams before encoding. Withhold unresolved terrain. Never replace missing land with sea level."
+    },
+    "administrative_boundaries": {
+      "cod_ab": {
+        "source": "OCHA COD-AB via HDX",
+        "version": "2026-12-28 package search",
+        "screening_kind": "catalogue_matches",
+        "catalogue": {
+          "url": "https://data.humdata.org/api/3/action/package_search?q=name:cod-ab-*&rows=1000",
+          "sha256": "7cfe7138486759d57a9376ceb93968e801513f33f97f344893c819d26a2dd754"
+        },
+        "licence": "cod-ab-per-resource",
+        "licence_note": "Catalogue matches only, not a single reusable layer licence. Perform a per-resource and original-provider licence check before reuse.",
+        "missing_in_screen": ["VA"],
+        "matched": 149
+      },
+      "gb_open": {
+        "source": "geoBoundaries gbOpen",
+        "version": "2026-12-28 catalogue",
+        "catalogue": {
+          "url": "https://www.geoboundaries.org/api/current/gbOpen/ALL/ALL/",
+          "sha256": "adf31baa79c62f575097cf5d42c5b66e3aea9de1af1fd3e71f3080efb2c7ce5b"
+        },
+        "snapshot": "1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc",
+        "licence": "gbOpen-per-layer",
+        "guidance": "https://www.geoboundaries.org/api",
+        "matched": {"ADM0": 150, "ADM1": 149, "ADM2": 131}
+      },
+      "use": "Provisional catalogue matches only. Retain the exact dated snapshot of the actual resource, publisher, administrative level, year represented, revision and verified per-resource/provider licence evidence. Check onward terms and the boundary policy before clipping."
+    },
+    "land_cover": {
+      "source": "ESA WorldCover",
+      "version": "2021 v200",
+      "licence": "CC-BY-4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "doi": "https://doi.org/10.5281/zenodo.7254221",
+      "grid": {
+        "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/esa_worldcover_grid.geojson",
+        "sha256": "eeb5074bf182c411b3872b2494f6514401ecd9ba8ba0c353fe282f1e2b822f5b"
+      },
+      "use": "10 m, 11 classes. General land cover only. No crop species.",
+      "map_tiles": 2651,
+      "listing": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/?list-type=2&prefix=v200/2021/map/"
+    },
+    "optional_buildings": {
+      "microsoft": {
+        "source": "Microsoft Global ML Building Footprints (direct release)",
+        "distribution": "direct Microsoft release, distinct from Overture's compiled Buildings theme",
+        "version": "2026-11-12",
+        "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+        "licence": "CDLA-Permissive-2.0"
+      },
+      "overture": {
+        "source": "Overture Maps compiled Buildings theme",
+        "distribution": "compiled theme combining OSM, Microsoft and other sources; distinct from Microsoft's direct CDLA-Permissive-2.0 release",
+        "version": "2026-12-16.0",
+        "url": "https://docs.overturemaps.org/blog/2026/12/16/release-notes/",
+        "credits": "https://docs.overturemaps.org/attribution/#buildings",
+        "licence": "ODbL-1.0",
+        "example_credit": "© OpenStreetMap contributors, Overture Maps Foundation",
+        "input_check": "Verify individual upstream inputs, licences and required credits for the chosen release and region before reuse."
+      },
+      "use": "Keep Microsoft's direct release (CDLA-Permissive-2.0) clearly separate from Overture's compiled Buildings theme (ODbL-1.0). Retain exact dated snapshots and verify individual inputs, licences and credits for any selected source before building. Compare to OSM, preserve source IDs and remove duplicates. No address inference."
+    }
+  },
+  "licences": {
+    "ODbL-1.0": {
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "osm_attribution": "© OpenStreetMap contributors",
+      "osm_url": "https://www.openstreetmap.org/copyright",
+      "guidance": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+      "conditions": "Name and link the licence, keep notices and offer a publicly used derivative database or qualifying changes under ODbL. Add upstream credits for other providers."
+    },
+    "WorldDEM-30": {
+      "url": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+      "unchanged": "© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+      "modified": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+      "liability": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30",
+      "conditions": "Article 6. Include the applicable credit and liability notice, pass the obligations on and imply no endorsement."
+    },
+    "cod-ab-per-resource": {
+      "scope": "catalogue-matches-only (not a single reusable layer licence)",
+      "common_catalogue_label": "HDX CC BY-IGO (CC BY 3.0 IGO)",
+      "url": "https://creativecommons.org/licenses/by/3.0/igo/",
+      "hdx": "https://centre.humdata.org/ufaqs/data-licenses/",
+      "conditions": "Catalogue matches require a per-resource and original-provider licence check before reuse. Where CC BY 3.0 IGO applies, give clear credit to OCHA and named providers (title, edition, resource and licence URLs, retained notices and changes) and make no suggestion of endorsement."
+    },
+    "gbOpen-per-layer": {
+      "url": "https://www.geoboundaries.org/",
+      "app_credit": "geoBoundaries — https://www.geoboundaries.org/",
+      "conditions": "Check CC BY 4.0 or ODbL compatibility, original licences, attribution and permissions for each layer. Do not assume blanket clearance."
+    },
+    "CC-BY-4.0": {
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "worldcover_attribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "conditions": "Include source and licence links, retain notices and describe changes."
+    },
+    "CDLA-Permissive-2.0": {
+      "url": "https://cdla.dev/permissive-2-0/",
+      "applies_to": "Microsoft Global ML Building Footprints direct release (distinct from Overture's compiled Buildings theme under ODbL-1.0)",
+      "suggested_credit": "Microsoft Global ML Building Footprints, 2026-11-12",
+      "conditions": "Include agreement text with redistributed data, including modifications. No fixed credit; verify the selected release documentation and snapshot before building."
+    }
+  },
+  "namespace": "Keep country and subdivision explicit. Preserve legacy US and mapped eu-xx keys. Never infer country from a bare pair of letters.",
+  "us_code_collisions": {
+    "AL": {"iso": "Albania", "us": "Alabama"},
+    "AR": {"iso": "Argentina", "us": "Arkansas"},
+    "AZ": {"iso": "Azerbaijan", "us": "Arizona"},
+    "CA": {"iso": "Canada", "us": "California"},
+    "CO": {"iso": "Colombia", "us": "Colorado"},
+    "DE": {"iso": "Germany", "us": "Delaware"},
+    "GA": {"iso": "Gabon", "us": "Georgia"},
+    "ID": {"iso": "Indonesia", "us": "Idaho"},
+    "IL": {"iso": "Israel", "us": "Illinois"},
+    "IN": {"iso": "India", "us": "Indiana"},
+    "KY": {"iso": "Cayman Islands", "us": "Kentucky"},
+    "LA": {"iso": "Laos", "us": "Louisiana"},
+    "MA": {"iso": "Morocco", "us": "Massachusetts"},
+    "MD": {"iso": "Moldova", "us": "Maryland"},
+    "ME": {"iso": "Montenegro", "us": "Maine"},
+    "MN": {"iso": "Mongolia", "us": "Minnesota"},
+    "MO": {"iso": "Macao", "us": "Missouri"},
+    "MS": {"iso": "Montserrat", "us": "Mississippi"},
+    "MT": {"iso": "Malta", "us": "Montana"},
+    "NC": {"iso": "New Caledonia", "us": "North Carolina"},
+    "NE": {"iso": "Niger", "us": "Nebraska"},
+    "PA": {"iso": "Panama", "us": "Pennsylvania"},
+    "PR": {"iso": "Puerto Rico", "us": "Puerto Rico"},
+    "SC": {"iso": "Seychelles", "us": "South Carolina"},
+    "SD": {"iso": "Sudan", "us": "South Dakota"},
+    "TN": {"iso": "Tunisia", "us": "Tennessee"},
+    "VA": {"iso": "Holy See (Vatican City)", "us": "Virginia"}
+  },
+  "full_name_collision": {
+    "name": "Georgia",
+    "country": "GE",
+    "subdivision": "US-GA"
+  },
+  "geofabrik_clip_groups": {
+    "central-america": {
+      "codes": ["AG", "BB", "DM", "GD", "KN", "LC", "TT", "VC"],
+      "pbf": "https://download.geofabrik.de/central-america/central-america-latest.osm.pbf"
+    },
+    "gcc-states": {
+      "codes": ["BH", "KW", "OM", "QA", "SA"],
+      "pbf": "https://download.geofabrik.de/asia/gcc-states/gcc-states-latest.osm.pbf"
+    },
+    "haiti-and-domrep": {
+      "codes": ["DO", "HT"],
+      "pbf": "https://download.geofabrik.de/central-america/haiti-and-domrep/haiti-and-domrep-latest.osm.pbf"
+    },
+    "israel-and-palestine": {
+      "codes": ["IL", "PS"],
+      "pbf": "https://download.geofabrik.de/asia/israel-and-palestine/israel-and-palestine-latest.osm.pbf"
+    },
+    "italy": {"codes": ["SM", "VA"], "pbf": "https://download.geofabrik.de/europe/italy/italy-latest.osm.pbf"},
+    "malaysia-singapore-brunei": {
+      "codes": ["BN", "MY"],
+      "pbf": "https://download.geofabrik.de/asia/malaysia-singapore-brunei/malaysia-singapore-brunei-latest.osm.pbf"
+    },
+    "senegal-and-gambia": {
+      "codes": ["GM", "SN"],
+      "pbf": "https://download.geofabrik.de/africa/senegal-and-gambia/senegal-and-gambia-latest.osm.pbf"
+    }
+  },
+  "boundary_policy_review": ["AM", "AZ", "BA", "BZ", "CN", "CY", "GE", "GT", "IL", "KP", "MA", "MD", "PS", "RS", "RU", "SD", "SO", "SS", "UA", "VE"],
+  "iso_without_standalone_mask": ["BV", "CC", "CX", "GS", "HK", "HM", "IO", "MO", "NF", "TF"],
+  "gb_open_adm0_inputs": {
+    "odbl": [
+      "BH", "BZ", "CD", "CU", "CV", "CY", "DZ", "EG", "ER", "ET", "FJ", "GD", "GQ", "GT", "GW", "HN",
+      "HT", "ID", "IL", "KG", "KH", "KI", "KM", "KW", "KZ", "LA", "LI", "LS", "LT", "MA", "MC", "ME",
+      "MG", "MH", "MN", "MU", "MW", "MY", "MZ", "NR", "OM", "PG", "PW", "QA", "RS", "RU", "SA", "SM",
+      "SR", "ST", "SY", "SZ", "TG", "TJ", "TL", "TN", "TO", "TT", "TV", "UA", "UG", "UY", "UZ", "VC",
+      "VU", "WS", "YE"
+    ],
+    "by_sa_2": ["AO", "GE", "GN", "MM", "NE"],
+    "by_sa_3": ["GA"]
+  },
+  "terrain_exceptions": {
+    "mirror": "https://registry.opendata.aws/copernicus-dem/",
+    "version": "2021",
+    "glo30": {
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/tileList.txt",
+      "sha256": "10604e3052c98a09e9216f1a8f0a555a04148419757575f783d4937fd44316dc",
+      "tiles": 26450
+    },
+    "glo90": {
+      "url": "https://copernicus-dem-90m.s3.amazonaws.com/tileList.txt",
+      "sha256": "e5a5efe088e70506bc1007d22006bdcb09b0ec03177b62f9652363c13f49ed97",
+      "tiles": 26475
+    },
+    "missing_cells": [
+      "N38E045", "N38E046", "N38E048", "N38E049", "N39E044", "N39E045", "N39E046", "N39E047", "N39E048", "N39E049",
+      "N40E043", "N40E044", "N40E045", "N40E046", "N40E047", "N40E048", "N40E049", "N40E050", "N41E043", "N41E044",
+      "N41E045", "N41E046", "N41E047", "N41E048", "N41E049"
+    ],
+    "by_country": {
+      "AM": {
+        "missing": 10,
+        "intersecting": 10,
+        "cells": ["N38E046", "N39E044", "N39E045", "N39E046", "N40E043", "N40E044", "N40E045", "N41E043", "N41E044", "N41E045"]
+      },
+      "AZ": {
+        "missing": 22,
+        "intersecting": 23,
+        "cells": [
+          "N38E045", "N38E046", "N38E048", "N38E049", "N39E044", "N39E045", "N39E046", "N39E047", "N39E048", "N39E049",
+          "N40E045", "N40E046", "N40E047", "N40E048", "N40E049", "N40E050", "N41E044", "N41E045", "N41E046", "N41E047",
+          "N41E048", "N41E049"
+        ]
+      },
+      "GE": {"missing": 4, "intersecting": 18, "cells": ["N41E043", "N41E044", "N41E045", "N41E046"]},
+      "IR": {
+        "missing": 8,
+        "intersecting": 198,
+        "cells": ["N38E045", "N38E046", "N38E048", "N39E044", "N39E045", "N39E046", "N39E047", "N39E048"]
+      },
+      "RU": {"missing": 3, "intersecting": 3496, "cells": ["N41E046", "N41E047", "N41E048"]},
+      "TR": {"missing": 4, "intersecting": 117, "cells": ["N39E044", "N40E043", "N40E044", "N41E043"]}
+    },
+    "recovery": "All 25 byte ranges returned HTTP 206 with TIFF headers. Validate full COP30 rasters. Avoid mixing COP30_E ellipsoidal heights. Check GLO-90 terms and label any 90 m fallback.",
+    "island_review": ["FJ", "FM", "KI"],
+    "sample_url": "https://opentopography.s3.sdsc.edu/raster/COP30/COP30_hh/Copernicus_DSM_10_N38_00_E045_00_DEM.tif"
+  },
+  "worldcover_partial_footprints": ["FJ", "FM", "GQ", "KI", "MU", "PW", "SC"],
+  "search": {
+    "territory_info": {
+      "url": "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-core/supplemental/territoryInfo.json",
+      "sha256": "c8aa7654c87de234118f14ada0e1466eb09467bed4048da7eab3e7e63ffe335d"
+    },
+    "likely_subtags": {
+      "url": "https://raw.githubusercontent.com/unicode-org/cldr-json/main/cldr-json/cldr-core/supplemental/likelySubtags.json",
+      "sha256": "95447c75a7e54f7f9900f696ca96881aa2f6fab26d3c1f897f5f3c2a21e876fb"
+    },
+    "script": [
+      "AF", "AM", "AZ", "BA", "BD", "BG", "BH", "BN", "BT", "BY", "CN", "CY", "DJ", "DZ", "EG", "ER",
+      "ET", "FJ", "GE", "GR", "ID", "IL", "IQ", "IR", "JO", "KG", "KH", "KM", "KP", "KW", "KZ", "LA",
+      "LB", "LY", "MA", "ME", "MK", "MM", "MN", "MR", "MV", "MY", "NP", "OM", "PS", "QA", "RS", "RU",
+      "SA", "SD", "SO", "SY", "TD", "TJ", "TM", "TN", "UA", "UZ", "YE"
+    ],
+    "rtl": [
+      "AF", "BH", "BN", "CN", "DJ", "DZ", "EG", "ER", "IL", "IQ", "IR", "JO", "KM", "KW", "LB", "LY",
+      "MA", "MR", "MV", "OM", "PS", "QA", "SA", "SD", "SO", "SY", "TD", "TN", "YE"
+    ],
+    "address_cases": [
+      "BD", "BF", "BG", "BJ", "CI", "CM", "CO", "CU", "EC", "FM", "GH", "GN", "GR", "GT", "HN", "ID",
+      "IL", "KE", "KZ", "LT", "LV", "MG", "MH", "ML", "MN", "MR", "MV", "MZ", "NI", "PE", "PH", "PS",
+      "PW", "QA", "RO", "RW", "SA", "SV", "TG", "UA", "UY", "VE", "VN"
+    ],
+    "openaddresses": "https://github.com/openaddresses/openaddresses/tree/6a208ce515a6f372fb466a9376c08dba7be10d5a/sources",
+    "openaddresses_unresolved": [
+      "BG", "BY", "CN", "CO", "EG", "GR", "JM", "KW", "KZ", "LT", "LV", "MC", "PE", "QA", "RO", "SA",
+      "TT", "UA", "UY"
+    ]
+  },
+  "reading_rows": "All per-country and per-source checks in this file are provisional screening notes for a planning-only spec. Retain exact dated snapshots and verify licences before building, and run every actual build and search offline after explicit source acquisition. The 150 primary results split between country_overrides and the 20 primary local candidates. Shared checks apply to both. Empty checks mean no extra audit flag. The other ISO entries are separate.",
+  "consolidation": {
+    "drafts": ["BD", "CO", "GR", "ID", "KE", "PE", "PH", "RO", "UA", "VN"],
+    "former_placeholders": ["BG", "LT", "LV", "UY"],
+    "evidence": "28–29 December 2026. Each screen uses the 28 December indexes and Natural Earth outlines. COD-AB URLs are catalogue matches only under cod-ab-per-resource. gbOpen terms describe the ADM0 input only. GLO-30, GLO-90 and WorldCover counts measure tile intersections, not pixels.",
+    "trials": "The dated OSM extracts identify earlier local checks at 7abe0b4 (GR at a6f85ba). Counts of places and help points are stored rows unless marked as probes. Raw OSM tags can overlap. Padded boxes extend by 0.15° on each side and round outwards to 0.01°. None of these trials establishes coverage, current availability or safety."
+  },
+  "separated_local_candidates": [
+    {"code": "LU", "extract": "luxembourg", "map_id": "eu-lu", "checks": [], "scope": "primary",
+      "source": "BD-Adresses",
+      "url": "https://data.public.lu/fr/datasets/adresses-georeferencees-bd-adresses/",
+      "reference": "https://download.data.public.lu/resources/adresses-georeferencees-bd-adresses/20261221-033127/addresses.csv",
+      "review": "CC0. The audit parsed 179,871 CSV rows. Several addresses can share a centroid. Test entrances and omissions."},
+    {"code": "RS", "extract": "serbia", "map_id": "eu-rs", "checks": ["boundary", "script"], "scripts": ["Cyrl", "Latn"], "scope": "primary",
+      "source": "RGZ address register",
+      "url": "https://data.gov.rs/sr/datasets/adresni-registar/",
+      "reference": "https://data.gov.rs/sr/terms/",
+      "review": "Weekly house numbers and streets. Export failed. Check both scripts, extent and the Serbian terms for credit, URL, date and changes."},
+    {"code": "LI", "extract": "liechtenstein", "map_id": "eu-li", "checks": [], "scope": "primary",
+      "source": "ATG building addresses",
+      "url": "https://service.geo.llv.li/download/",
+      "reference": "https://service.geo.llv.li/download/ogd.txt",
+      "review": "Official SHP and CSV. Confirm OGD BY credit and onward conditions on the download."},
+    {"code": "BS", "extract": "bahamas", "checks": [], "scope": "primary",
+      "source": "GBPA, Freeport",
+      "url": "https://github.com/GBPA/gis-datafiles",
+      "reference": "https://github.com/GBPA/gis-datafiles/blob/c6948ec529edba90f3d6cf8680fd7dfe7ac360b8/CSV/addresses.csv",
+      "review": "61,722 rows parsed from the CC BY 4.0 archive. It covers one city. Check the separate ArcGIS service afresh."},
+    {"code": "CY", "extract": "cyprus", "map_id": "eu-cy", "checks": ["boundary", "script"], "scripts": ["Grek", "Latn"], "scope": "primary",
+      "source": "DLS addresses",
+      "url": "https://www.data.gov.cy/en/dataset/543",
+      "review": "CC BY 4.0. The service counted 80,934 points. The publisher reports 4% geographic coverage. Check buildings and terrain separately."},
+    {"code": "IL", "extract": "israel-and-palestine", "checks": ["US-code", "address", "boundary", "clip", "script"], "scripts": ["Arab", "Hebr"], "rtl": true, "address": "entrance letters", "scope": "primary",
+      "source": "Tel Aviv–Yafo municipal addresses",
+      "url": "https://gisn.tel-aviv.gov.il/arcgis/rest/services/WM/IView2MapHebWM/MapServer/1",
+      "reference": "https://opendatasource.tel-aviv.gov.il/en/Pages/FAQ.aspx",
+      "review": "Hebrew and English streets with entrances. Schema read, count blocked. Check municipal credit and scope."},
+    {"code": "NG", "extract": "nigeria", "checks": [], "scope": "primary",
+      "source": "GRID3 settlement names",
+      "url": "https://www.arcgis.com/sharing/rest/content/items/73d8522d1c4d4c75be6c10fa790c685c/info/metadata/metadata.xml?format=default&output=html",
+      "review": "2021 points, CC BY 4.0. Distinguish names from settlement extents and the separate REA database under ODbL."},
+    {"code": "CD", "extract": "congo-democratic-republic", "checks": [], "scope": "primary",
+      "source": "GRID3 settlement names v10",
+      "url": "https://www.arcgis.com/sharing/rest/content/items/40854ce3cb21438fb456e2874e835e3e/info/metadata/metadata.xml",
+      "review": "CC BY 4.0 with separate ODC-By 1.0 obligations for IPIS inputs. Preserve their provenance."},
+    {"code": "ZM", "extract": "zambia", "checks": [], "scope": "primary",
+      "source": "GRID3 operational settlements",
+      "url": "https://www.arcgis.com/sharing/rest/content/items/a0293a6e84c143298227518eb3418d23?f=json",
+      "review": "CC BY 4.0 beta with 2010 census inputs. Check which names and positions are still current."},
+    {"code": "SL", "extract": "sierra-leone", "checks": [], "scope": "primary",
+      "source": "GRID3 settlement names v1",
+      "url": "https://www.arcgis.com/sharing/rest/content/items/ff8b35a55804402b86f9040f352b0a60?f=json",
+      "review": "CC BY 4.0. Match aliases and check point accuracy against the places already in OSM."},
+    {"code": "MT", "extract": "malta", "map_id": "eu-mt", "checks": ["US-code"], "scope": "primary",
+      "source": "Street directory",
+      "url": "https://portal.data.gov.mt/dataset/streets-dataset/resource/0fa48b58-287e-46c2-808b-0c59e2c53f4b",
+      "reference": "https://data.gov.mt/address-localities/streets",
+      "review": "CC BY 4.0. Keep zero-padded street IDs. The list has no coordinates. Check the separate building service before joining."},
+    {"code": "MH", "extract": "marshall-islands", "checks": ["address"], "address": "USPS-style routing", "scope": "primary",
+      "source": "USGS Majuro topobathymetry",
+      "url": "https://www.usgs.gov/data/one-meter-topobathymetric-digital-elevation-model-majuro-atoll-republic-marshall-islands-1944",
+      "reference": "https://data.usgs.gov/datacatalog/data/USGS:59557881e4b04e08be532c9a",
+      "review": "CC0, 1 m for one atoll. Reconcile datums and surveys from 1944–2016."},
+    {"code": "VE", "extract": "venezuela", "checks": ["address", "boundary"], "address": "cross streets", "scope": "primary",
+      "source": "Provita roads and rail",
+      "url": "https://geoportal.provita.org.ve/",
+      "reference": "https://geoportal.provita.org.ve/faq/",
+      "review": "2021 vectors. Verify which features fall under Provita’s CC BY 4.0 terms and review the boundary separately."},
+    {"code": "MY", "extract": "malaysia-singapore-brunei", "checks": ["clip", "script"], "scripts": ["Latn", "Hans", "Taml"], "scope": "primary",
+      "source": "Federal postcode directory",
+      "url": "https://data.gov.my/data-catalogue/poskod",
+      "reference": "https://storage.data.gov.my/dictionaries/postcodes.csv",
+      "review": "CC BY 4.0. Codes, cities and states without coordinates. Keep leading zeros and check gazetteer rights separately."},
+    {"code": "RU", "extract": "russia", "checks": ["AWS30", "boundary", "script"], "scripts": ["Cyrl"], "scope": "primary",
+      "source": "GAR/FIAS",
+      "url": "https://www.nalog.gov.ru/opendata/7707329152-fias/",
+      "reference": "https://www.nalog.gov.ru/opendata/",
+      "review": "Weekly address XML. Coordinates unverified. Review reuse, reprocessing, compliance and geographic scope first."},
+    {"code": "HN", "extract": "honduras", "checks": ["address"], "address": "postcode variants", "scope": "primary",
+      "source": "UNAH village polygons",
+      "url": "https://territoriosenriesgo.unah.edu.hn/layers/geonode_data%3Ageonode%3Alimite_aldeas_hn",
+      "reference": "https://www.upu.int/UPU/media/upu/documents/PostCode/General-Addressing-Issues.pdf",
+      "review": "Geocodes and names. Publisher says public domain and illustrative. Check precision and postcode variants."},
+    {"code": "NP", "extract": "nepal", "checks": ["script"], "scripts": ["Deva"], "scope": "primary",
+      "source": "Open Knowledge Nepal boundaries",
+      "url": "https://localboundries.oknp.org/download/",
+      "reference": "https://localboundries.oknp.org/about/",
+      "review": "Community CC BY 4.0 polygons. Verify dates and compare edges with COD-AB."},
+    {"code": "SR", "extract": "suriname", "checks": [], "scope": "primary",
+      "source": "MapBiomas annual land cover",
+      "url": "https://suriname.mapbiomas.org/en/veelgestelde-vragen/?tema=gegevens",
+      "reference": "https://suriname.mapbiomas.org/downloads/kaarten-downloaden-geotiff/",
+      "review": "30 m series. Confirm the CC BY-SA version and downstream terms before adapting."},
+    {"code": "TO", "extract": "tonga", "checks": [], "scope": "primary",
+      "source": "SPC 2021 census units",
+      "url": "https://pacificdata.org/data/dataset/2021_tonga_phc_admin_boundaries",
+      "review": "Check village levels against COD-AB and confirm the attribution licence version."},
+    {"code": "VU", "extract": "vanuatu", "checks": [], "scope": "primary",
+      "source": "SPC 2016 census units",
+      "url": "https://pacificdata.org/data/dataset/2016_vut_phc_admin_boundaries",
+      "review": "Reconcile island and enumeration areas with later boundaries. Attribution licence version unclear."},
+    {"code": "HK", "extract": "hong-kong", "checks": ["no-ADM0-or-COD", "script"], "scripts": ["Hant", "Latn"], "scope": "additional_iso",
+      "source": "Hong Kong ALS",
+      "url": "https://data.gov.hk/en-data/dataset/hk-dpo-als_01-als",
+      "reference": "https://data.gov.hk/en/terms-and-conditions",
+      "review": "183,984 point features parsed across 19 files with bilingual fields. Flat and floor detail varies. Check custom redistribution terms and a separate mask."},
+    {"code": "FO", "extract": "faroe-islands", "map_id": "eu-fo", "checks": [], "scope": "additional_iso",
+      "source": "Faroese house numbers",
+      "url": "https://www.foroyakort.fo/tak-datur-nidur/tak-nidur-strikukort/",
+      "reference": "https://www.foroyakort.fo/um-foeroyakort/terms-and-conditions-in-english",
+      "review": "Join points to the unit table. Check provider and date credits and the nautical-use exclusion."},
+    {"code": "GL", "extract": "greenland", "checks": [], "scope": "additional_iso",
+      "source": "Asiaq settlement maps",
+      "url": "https://www.asiaq.gl/the-technical-base-map/",
+      "reference": "https://kortforsyning.asiaq.gl/Downloads/EN_Terms%20of%20use.pdf",
+      "review": "Separate building IDs from house numbers. Check custom terms for adaptation and redistribution."},
+    {"code": "NC", "extract": "new-caledonia", "checks": ["US-code"], "scope": "additional_iso",
+      "source": "New Caledonia addresses",
+      "url": "https://data.gouv.nc/explore/dataset/adresses_nouvelle_caledonie/",
+      "reference": "https://data.gouv.nc/api/explore/v2.1/catalog/datasets/adresses_nouvelle_caledonie",
+      "review": "Licence Ouverte 2.0 in metadata. Seven municipalities represented out of 33. Check the gaps."},
+    {"code": "PF", "extract": "polynesie-francaise", "checks": [], "scope": "additional_iso",
+      "source": "Pirae addresses",
+      "url": "https://www.data.gouv.fr/datasets/base-adresses-locales",
+      "reference": "https://www.data.gouv.fr/datasets/base-de-donnees-cartographique-vectorielle",
+      "review": "Lots and metric numbers, Licence Ouverte 2.0. Verify the separate territory-wide layer’s terms."}
+  ],
+  "country_overrides": [
+    {"code": "AD", "extract": "andorra", "map_id": "eu-ad", "checks": []},
+    {"code": "AF", "extract": "afghanistan", "checks": ["script"], "scripts": ["Arab"], "rtl": true},
+    {"code": "AG", "extract": "central-america", "checks": ["clip"]},
+    {"code": "AL", "extract": "albania", "map_id": "eu-al", "checks": ["US-code"]},
+    {"code": "AM", "extract": "armenia", "checks": ["AWS30", "boundary", "script"], "scripts": ["Armn"]},
+    {"code": "AO", "extract": "angola", "checks": []},
+    {"code": "AZ", "extract": "azerbaijan", "checks": ["AWS30", "US-code", "boundary", "script"], "scripts": ["Cyrl", "Latn"]},
+    {"code": "BA", "extract": "bosnia-herzegovina", "map_id": "eu-ba", "checks": ["boundary", "script"], "scripts": ["Cyrl", "Latn"]},
+    {"code": "BB", "extract": "central-america", "checks": ["clip"]},
+    {"code": "BD", "extract": "bangladesh", "checks": ["address", "extent-review", "script"], "scripts": ["Beng", "Latn"],
+      "screen": {
+        "osm_overlap_pct": 99.754, "cod_ab": "https://data.humdata.org/dataset/cod-ab-bgd",
+        "gb_levels": ["ADM0", "ADM1", "ADM2", "ADM3", "ADM4"], "gb_adm0_year": 2015, "gb_adm0_input_licence": "CC0 1.0 Universal (CC0 1.0) Public Domain Dedication",
+        "glo30": 27, "glo90": 27, "dem_union_pct": 100, "worldcover": 5, "worldcover_pct": 100, "oa_json": 0
+      },
+      "trial_pbf": {"url": "https://download.geofabrik.de/asia/bangladesh/bangladesh-261228.osm.pbf", "sha256": "d43d690366fad76fa74a3a8a982e2c1c2fb7f920c05c18893c295a5a8961bfd0"},
+      "cut": "Keep one map. BBS via HDX has eight divisions (BD-A to BD-H, 398 parts) and 64 districts. Join on adm1_pcode and retain parent and level. BD10 is Barishal division, BD-10 Chattogram district. Reconcile 495 upazilas plus 12 city corporations at ADM3 with the portal’s 502 upazilas. Check the post-2015 border, both Rangpur parts including Dahagram–Angarpota and the Teknaf islands south to 20.585249° N, beyond Natural Earth.",
+      "trial": "6,636 places and 20,177 help points (3.82 MiB) become 44,512 combined rows across eight padded boxes. Check the 354 outside the division polygons. The BBS outline touched 27 listed GLO-30 cells.",
+      "names": "Keep Bengali vowel signs and virama in NFC. Tokenization conflated ঢাকা and ঢেকে. The trial selected Chinese over English and missed city aliases. Match ঢাকা/Dhaka, চট্টগ্রাম/Chattogram/Chittagong and বরিশাল/Barishal/Barisal. Fold digits for lookup only.",
+      "address": "Test ১০০০/1000 as four digits, 12/A vs 12A vs 12, flat, holding, road, block and sector. Allow Genda village, Savar post office, Dhaka 1340 without a street. Keep union and thana when present. Only 22,116 OSM objects had both street and number.",
+      "review": "No verified national address or cyclone-refuge feed. Resolve SOB, LGED, GeoDASH and BWDB polder rights separately. Keep canals, dams, dykes and potable water distinct. Of 291 shelters, 242 lacked a type and 13 had public transport tags.",
+      "postal_reference": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/bgdEn.pdf"},
+    {"code": "BF", "extract": "burkina-faso", "checks": ["address"], "address": "dotted street ID"},
+    {"code": "BG", "extract": "bulgaria", "map_id": "eu-bg", "checks": ["OA-unresolved", "address", "script"], "scripts": ["Cyrl", "Latn"],
+      "screen": {
+        "osm_overlap_pct": 98.972, "cod_ab": "https://data.humdata.org/dataset/cod-ab-bgr",
+        "gb_levels": ["ADM0", "ADM1", "ADM2"], "gb_adm0_year": 2019, "gb_adm0_input_licence": "Public Domain",
+        "glo30": 25, "glo90": 25, "dem_union_pct": 100, "worldcover": 6, "worldcover_pct": 100, "oa_json": 2
+      },
+      "address": "Test Bulgarian Cyrillic and supplied international Latin spellings. Keep the four digits before the locality, the street and number or the housing estate, block, entrance, floor and apartment. Allow a rural province and village.",
+      "review": "Former placeholder. Check the extract edge and the Sofia and countrywide OpenAddresses definitions against their publishers before use.",
+      "postal_reference": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/bgrEn.pdf"},
+    {"code": "BH", "extract": "gcc-states", "checks": ["clip", "script"], "scripts": ["Arab"], "rtl": true},
+    {"code": "BI", "extract": "burundi", "checks": []},
+    {"code": "BJ", "extract": "benin", "checks": ["address"], "address": "block + plot"},
+    {"code": "BN", "extract": "malaysia-singapore-brunei", "checks": ["clip", "script"], "scripts": ["Arab", "Latn"], "rtl": true},
+    {"code": "BT", "extract": "bhutan", "checks": ["script"], "scripts": ["Tibt"]},
+    {"code": "BW", "extract": "botswana", "checks": []},
+    {"code": "BY", "extract": "belarus", "map_id": "eu-by", "checks": ["OA-unresolved", "script"], "scripts": ["Cyrl"]},
+    {"code": "BZ", "extract": "belize", "checks": ["boundary"]},
+    {"code": "CF", "extract": "central-african-republic", "checks": []},
+    {"code": "CG", "extract": "congo-brazzaville", "checks": []},
+    {"code": "CI", "extract": "ivory-coast", "checks": ["address"], "address": "zone + street code"},
+    {"code": "CM", "extract": "cameroon", "checks": ["address"], "address": "dotted street ID"},
+    {"code": "CN", "extract": "china", "checks": ["OA-unresolved", "boundary", "script"], "scripts": ["Hans", "Arab", "Mong", "Tibt"], "rtl": true},
+    {"code": "CO", "extract": "colombia", "checks": ["OA-unresolved", "US-code", "address", "extent-review"], "scripts": ["Latn"],
+      "screen": {
+        "osm_overlap_pct": 99.96, "cod_ab": "https://data.humdata.org/dataset/cod-ab-col",
+        "gb_levels": ["ADM0", "ADM1", "ADM2"], "gb_adm0_year": 2022, "gb_adm0_input_licence": "CC0 1.0 Universal (CC0 1.0) Public Domain Dedication",
+        "glo30": 136, "glo90": 136, "dem_union_pct": 100, "worldcover": 25, "worldcover_pct": 99.99933, "oa_json": 4
+      },
+      "trial_pbf": {"url": "https://download.geofabrik.de/south-america/colombia/colombia-261227.osm.pbf", "sha256": "ec5e35511c7bd812db5a94677832e179b99ba6addcb20a5d3b0912684a7e9177"},
+      "cut": "Keep CO apart from Colorado (US-CO) and Bogotá CO-DC from the District of Columbia (US-DC). IGAC 2024 via gbOpen has 32 departments plus Bogotá, 35 polygons and only ADM1 in shapeISO. Join DANE codes explicitly. Of 528 padded pairs, 122 overlap. Both Meta and Cundinamarca boxes enclose Bogotá. Record the Huila–Cauca choice.",
+      "trial": "Split CO-SAP (San Andrés, Providencia and Santa Catalina). Including these Caribbean islands adds about 29% to the padded rectangle. The island node probe stored 86 places including three offshore dispute markers and 47 help points. Separate the markers and check Pacific Malpelo outside all 33 padded boxes. The national PBF had eight AED tags and the builder has no AED class.",
+      "names": "Keep accents, ñ and supplied Raizal Creole and English aliases such as Providencia/Old Providence. The IGAC service counted 342,113 records. Skip the placeholder Sin información.",
+      "address": "Parse Calle 72 # 10-34 as street Calle 72, cross street 10 and door 34. The trial misread Bogotá postcode 110111 as a house number. Preserve letters, Bis and quadrant markers Sur and Este on the correct component. Accept No. and spaces, CL/KR/AV/DG/TV, interior and AP units, barrio and rural vereda. Six digits optional. Check prefixes before restoring zeros lost in 460 of 3,681 old 4-72 zone values.",
+      "review": "UAECD PDOM (CC BY 4.0) is urban Bogotá only. Of 1,804,478 plaques, 1,120,249 were principal. Check secondary entrances, 1,790,772 distinct non-null codes and missing labels. PDOM has no postcode field. The construction sample leaves height units open. DANE MGN 2025 had no verified address licence and its service failed TLS. No reusable nationwide door file confirmed. Hold XM reservoir and IDEAM layers pending verification. The IDEAM basin sample supplies neither river lines nor dam locations.",
+      "sources": [
+        "https://datosabiertos.bogota.gov.co/dataset/placa-domiciliaria",
+        "https://cdge.dane.gov.co/maps/f4da68d803fe4e998885f940cb92e283",
+        "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/s42/colEn.pdf",
+        "https://mapas.igac.gov.co/server/rest/services/carto/nombresgeograficos/MapServer"
+      ],
+      "terrain": "The IGAC SRTM map service stops east of San Andrés and renders images. Raw heights and upstream terms remain unverified.",
+      "postal_reference": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/colEn.pdf"},
+    {"code": "CU", "extract": "cuba", "checks": ["address"], "address": "cross streets"},
+    {"code": "CV", "extract": "cape-verde", "checks": []},
+    {"code": "DJ", "extract": "djibouti", "checks": ["script"], "scripts": ["Arab", "Latn"], "rtl": true},
+    {"code": "DM", "extract": "central-america", "checks": ["clip"]},
+    {"code": "DO", "extract": "haiti-and-domrep", "checks": ["clip"]},
+    {"code": "DZ", "extract": "algeria", "checks": ["script"], "scripts": ["Arab", "Latn"], "rtl": true},
+    {"code": "EC", "extract": "ecuador", "checks": ["address"], "address": "intersection"},
+    {"code": "EG", "extract": "egypt", "checks": ["OA-unresolved", "script"], "scripts": ["Arab"], "rtl": true},
+    {"code": "ER", "extract": "eritrea", "checks": ["script"], "scripts": ["Arab", "Ethi", "Latn"], "rtl": true},
+    {"code": "ET", "extract": "ethiopia", "checks": ["script"], "scripts": ["Ethi", "Latn"]},
+    {"code": "FJ", "extract": "fiji", "checks": ["DEM-review", "WC-review", "script"], "scripts": ["Deva", "Latn"]},
+    {"code": "FM", "extract": "micronesia", "checks": ["DEM-review", "WC-review", "address"], "address": "USPS-style routing"},
+    {"code": "GA", "extract": "gabon", "checks": ["US-code"]},
+    {"code": "GD", "extract": "central-america", "checks": ["clip"]},
+    {"code": "GE", "extract": "georgia", "map_id": "eu-ge", "checks": ["AWS30", "boundary", "script"], "scripts": ["Geor"]},
+    {"code": "GH", "extract": "ghana", "checks": ["address"], "address": "digital grid"},
+    {"code": "GM", "extract": "senegal-and-gambia", "checks": ["clip"]},
+    {"code": "GN", "extract": "guinea", "checks": ["address"], "address": "dotted street ID"},
+    {"code": "GQ", "extract": "equatorial-guinea", "checks": ["WC-review"]},
+    {"code": "GR", "extract": "greece", "map_id": "eu-gr", "checks": ["OA-unresolved", "address", "extent-review", "script"], "scripts": ["Grek", "Latn"],
+      "screen": {
+        "osm_overlap_pct": 99.794, "cod_ab": "https://data.humdata.org/dataset/cod-ab-grc",
+        "gb_levels": ["ADM0", "ADM1", "ADM2", "ADM3"], "gb_adm0_year": 2016, "gb_adm0_input_licence": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+        "glo30": 52, "glo90": 52, "dem_union_pct": 100, "worldcover": 10, "worldcover_pct": 100, "oa_json": 15
+      },
+      "trial_pbf": {"url": "https://download.geofabrik.de/europe/greece/greece-261227.osm.pbf", "sha256": "1a1d59a6e8483e143ad58f5ae29f35d76e7382d8913048d304f76731386eafa1"},
+      "cut": "Keep one map for 13 regions and Mount Athos (GR-69). gbOpen has eight ADM1 and 14 ADM2 features with blank shapeISO at ADM2. Compare ELSTAT census geometry separately. All 13,584 settlement points fell inside the Geofabrik polygon. Natural Earth’s raw box missed 12 east and 18 west, gbOpen’s missed four east. Check Μεγίστη/Kastellorizo, Στρογγυλή, Othonoi, Kythira (Attica) and Gavdos.",
+      "trial": "Crete had 2,034 places and 2,520 help points. Greece had 19,039 and 32,397. The 14 padded boxes produced 57,915 help-point hits and 25,402 ELSTAT settlement hits. The ELSTAT polygons touched 54 listed GLO-30 cells.",
+      "names": "Keep monotonic Greek NFC. Fold final sigma and offer a tonos-free key retaining diaeresis. The trial found Αθήνα but missed Αθηνα, romanised Athina and English Athens. Index all three alternatives and distinguish Ηράκλειο in Crete and Attica.",
+      "address": "Accept both street orders, Ερμού 12Α with the letter intact, floor and unit separately and 105 57 or 10557 before the locality. Separate PO boxes. Of 171,241 house-number objects with a street, 103,203 had an absent or empty postcode.",
+      "review": "Check ELSTAT third-party exclusions and the gbOpen archive’s CC BY 4.0 vs upstream IGO labels. Cadastre resale restrictions and YPEN river/flood approval remain unresolved. The 67 Domokos hydrants have conflicting terms and cannot establish drinking water access.",
+      "sources": [
+        "https://www.statistics.gr/digital-cartographical-data",
+        "https://www.geoboundaries.org/api/current/gbOpen/GRC/ADM2/"
+      ],
+      "postal_reference": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/grcEn.pdf"},
+    {"code": "GT", "extract": "guatemala", "checks": ["address", "boundary"], "address": "zone + hyphen + km"},
+    {"code": "GW", "extract": "guinea-bissau", "checks": []},
+    {"code": "HT", "extract": "haiti-and-domrep", "checks": ["clip"]},
+    {"code": "ID", "extract": "indonesia", "checks": ["US-code", "address", "extent-review", "script"], "scripts": ["Latn", "Bali", "Hani"],
+      "screen": {
+        "osm_overlap_pct": 99.998, "cod_ab": "https://data.humdata.org/dataset/cod-ab-idn",
+        "gb_levels": ["ADM0", "ADM1", "ADM2"], "gb_adm0_year": 2017, "gb_adm0_input_licence": "Open Data Commons Open Database License 1.0",
+        "glo30": 387, "glo90": 387, "dem_union_pct": 100, "worldcover": 69, "worldcover_pct": 100, "oa_json": 0
+      },
+      "trial_pbf": {"url": "https://download.geofabrik.de/asia/indonesia/maluku/maluku-261227.osm.pbf", "sha256": "1fa60a7bde0fcfd74ee73707a483ebc0f0723656c0a72d93447dc3be22c589ec"},
+      "trial_supplement": {"url": "https://download.geofabrik.de/asia/indonesia/papua/papua-261227.osm.pbf", "sha256": "d58349a557ee8ca717fd557815857a3b9e5211ca35956686ee74ff2389411755"},
+      "cut": "ID collides with Idaho (US-ID). Keep KS, LA, MA, PA and RI qualified. Test seven island groups across 46° (46.31° padded) with ID-SM, ID-JW, ID-KA, ID-SL, ID-NU including Bali, ID-ML (Maluku group, distinct from ID-MA province) and ID-PP. Nine of 21 padded pairs overlap. Measure Java separately (901 MB of source data vs 1.75 GB nationally).",
+      "boundaries": "The national file includes Timor-Leste. Check Oecusse and the MY, PG and TL borders. Check northern Aceh and Sulawesi edges. Recover Bangka Belitung and parts of Riau Islands from the Kalimantan cut for Sumatra. Compare gbOpen for Kalimantan and Nusa Tenggara where HDX falls short, and HDX for the other five groups.",
+      "trial": "Maluku stored 3,855 places and 511 help points from 513 POI candidates, including nearby Sonit among the places. A Papua pass added Pulau Piyai, Pulau Sain and Pulau Kiyas (3,858 places, stable on rerun). The first two were named ways that a node-only pass would miss. Keep 241 evacuation recommendations separate from confirmed sites.",
+      "names": "Keep Indonesian, Javanese and Balinese aliases, Balinese street signs and mixed labels such as Jalan Tambang（丹邦路）.",
+      "address": "Test Jl./Jalan, Gg./Gang, No.12 RT.2/RW.4 Gambir 10110. Keep both RT/RW values and zeros (RT 01/001), five-digit postcode, 28B, 41-43, block and unit. Allow a village without a street. Of 219 Maluku house-number objects with a street, only 33 had a postcode.",
+      "review": "BPS and BIG list 38 provinces or equivalents vs 34 in each older COD-AB and gbOpen ADM1 file. Group all six Papua provinces. Codes 91 and 94 changed meaning. No cleared 38-way cut. Verify BIG, DEMNAS, RBI and Pos Indonesia bulk terms.",
+      "sources": [
+        "https://download.geofabrik.de/asia/indonesia.html",
+        "https://sirusa.web.bps.go.id/metadata/variabel/fefa8471-d2d2-3c76-132d-cd40fe774e78"
+      ],
+      "postal_reference": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/idnEn.pdf"},
+    {"code": "IQ", "extract": "iraq", "checks": ["script"], "scripts": ["Arab"], "rtl": true},
+    {"code": "IR", "extract": "iran", "checks": ["AWS30", "script"], "scripts": ["Arab"], "rtl": true},
+    {"code": "JM", "extract": "jamaica", "checks": ["OA-unresolved"]},
+    {"code": "JO", "extract": "jordan", "checks": ["script"], "scripts": ["Arab"], "rtl": true},
+    {"code": "KE", "extract": "kenya", "checks": ["address", "extent-review"], "scripts": ["Latn"],
+      "screen": {
+        "osm_overlap_pct": 99.237, "cod_ab": "https://data.humdata.org/dataset/cod-ab-ken",
+        "gb_levels": ["ADM0", "ADM1", "ADM2", "ADM3"], "gb_adm0_year": 2020, "gb_adm0_input_licence": "Public Domain",
+        "glo30": 70, "glo90": 70, "dem_union_pct": 100, "worldcover": 11, "worldcover_pct": 100, "oa_json": 0
+      },
+      "trial_pbf": {"url": "https://download.geofabrik.de/africa/kenya/kenya-261228.osm.pbf", "sha256": "040ecb0e4748b7d2cccc74d1a97bebe2854a8dafc85a0177052bd6bccf357a66"},
+      "cut": "Keep one map. Select 47 KEN counties (85 parts) from the IEBC operational layer via HDX and review level-0 XIT (Ilemi Triangle) separately. Northern limits differ at 4.62023° N (KEN), 4.629931° (extract) and 5.43065° (gbOpen). Preserve islands of Kwale, Lamu and Mombasa. KEN.001 is Mombasa KE-28, while KE-01 is Baringo.",
+      "trial": "11,180 places and 36,947 help points become 37,166 and 89,265 hits across padded county boxes. Of Mombasa’s 252 places and 442 help points, 112 and 154 fell outside its polygons. gbOpen polygons touched 71 GLO-30 and 11 WorldCover tiles.",
+      "names": "Keep Kiswahili and English aliases. Mji wa Kale missed Old Town in Mombasa. Test Murang’a and Buru Buru/Buruburu.",
+      "address": "P.O. Box 34567 – 00100 GPO routes mail to an office. Never infer a home there. Preserve five digits, estate, road, landmark, building, 12A, room and floor without requiring a leading number. Only 241 of 1,231 street-and-number objects had a five-digit postcode.",
+      "review": "The addressing bill establishes no usable feed. KNBS’s 307 rows lack coordinates. Check WRA fees and RCMRD terms. Keep seasonal water distinct and report the absence of AED tags in the extract.",
+      "postal_reference": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/kenEn.pdf"},
+    {"code": "KG", "extract": "kyrgyzstan", "checks": ["script"], "scripts": ["Cyrl"]},
+    {"code": "KH", "extract": "cambodia", "checks": ["script"], "scripts": ["Khmr"]},
+    {"code": "KI", "extract": "kiribati", "checks": ["DEM-review", "WC-review"]},
+    {"code": "KM", "extract": "comores", "checks": ["script"], "scripts": ["Arab", "Latn"], "rtl": true},
+    {"code": "KN", "extract": "central-america", "checks": ["clip"]},
+    {"code": "KP", "extract": "north-korea", "checks": ["boundary", "script"], "scripts": ["Kore"]},
+    {"code": "KW", "extract": "gcc-states", "checks": ["OA-unresolved", "clip", "script"], "scripts": ["Arab"], "rtl": true},
+    {"code": "KZ", "extract": "kazakhstan", "checks": ["OA-unresolved", "address", "script"], "scripts": ["Cyrl"], "address": "16-digit IDs"},
+    {"code": "LA", "extract": "laos", "checks": ["US-code", "script"], "scripts": ["Laoo"]},
+    {"code": "LB", "extract": "lebanon", "checks": ["script"], "scripts": ["Arab"], "rtl": true},
+    {"code": "LC", "extract": "central-america", "checks": ["clip"]},
+    {"code": "LR", "extract": "liberia", "checks": []},
+    {"code": "LS", "extract": "lesotho", "checks": ["layer-terms"], "permission": ["ADM2"]},
+    {"code": "LT", "extract": "lithuania", "map_id": "eu-lt", "checks": ["OA-unresolved", "address"], "scripts": ["Latn"],
+      "screen": {
+        "osm_overlap_pct": 99.467, "cod_ab": "https://data.humdata.org/dataset/cod-ab-ltu",
+        "gb_levels": ["ADM0", "ADM1", "ADM2", "ADM3"], "gb_adm0_year": 2017, "gb_adm0_input_licence": "Open Data Commons Open Database License 1.0",
+        "glo30": 19, "glo90": 19, "dem_union_pct": 100, "worldcover": 5, "worldcover_pct": 100, "oa_json": 2
+      },
+      "address": "Retain Lithuanian diacritics. Split house and apartment in 40-12. Preserve five digits including the leading zero of LT-04340, and accept domestic 04340 before the locality. Allow a village and post office without a street.",
+      "review": "Former placeholder. Check the Vilnius and countrywide OpenAddresses definitions independently and retain the gbOpen ADM0 input’s ODbL notice.",
+      "postal_reference": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/ltuEn.pdf"},
+    {"code": "LV", "extract": "latvia", "map_id": "eu-lv", "checks": ["OA-unresolved", "address"], "scripts": ["Latn"],
+      "screen": {
+        "osm_overlap_pct": 99.894, "cod_ab": "https://data.humdata.org/dataset/cod-ab-lva",
+        "gb_levels": ["ADM0", "ADM1", "ADM2"], "gb_adm0_year": 2021, "gb_adm0_input_licence": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+        "glo30": 21, "glo90": 21, "dem_union_pct": 100, "worldcover": 7, "worldcover_pct": 100, "oa_json": 2
+      },
+      "address": "Preserve Latvian diacritics and any sub-locality. Test Rīga, LV-1050 with four digits after the locality, accept a dash variant and keep dz. 1 separate from house 7.",
+      "review": "Former placeholder. Check the Rīga and countrywide OpenAddresses definitions independently of the Geoportal of Latvia boundary terms.",
+      "postal_reference": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/lvaEn.pdf"},
+    {"code": "LY", "extract": "libya", "checks": ["script"], "scripts": ["Arab"], "rtl": true},
+    {"code": "MA", "extract": "morocco", "checks": ["US-code", "boundary", "script"], "scripts": ["Arab", "Latn", "Tfng"], "rtl": true},
+    {"code": "MC", "extract": "monaco", "map_id": "eu-mc", "checks": ["OA-unresolved", "extent-review"]},
+    {"code": "MD", "extract": "moldova", "map_id": "eu-md", "checks": ["US-code", "boundary"]},
+    {"code": "ME", "extract": "montenegro", "map_id": "eu-me", "checks": ["US-code", "script"], "scripts": ["Latn", "Cyrl"]},
+    {"code": "MG", "extract": "madagascar", "checks": ["address"], "address": "parcel-based"},
+    {"code": "MK", "extract": "macedonia", "map_id": "eu-mk", "checks": ["script"], "scripts": ["Cyrl"]},
+    {"code": "ML", "extract": "mali", "checks": ["address"], "address": "dotted street ID"},
+    {"code": "MM", "extract": "myanmar", "checks": ["script"], "scripts": ["Mymr"]},
+    {"code": "MN", "extract": "mongolia", "checks": ["US-code", "address", "script"], "scripts": ["Cyrl", "Mong"], "address": "grid + admin levels"},
+    {"code": "MR", "extract": "mauritania", "checks": ["address", "script"], "scripts": ["Arab"], "rtl": true, "address": "municipality + district ID"},
+    {"code": "MU", "extract": "mauritius", "checks": ["WC-review"]},
+    {"code": "MV", "extract": "maldives", "checks": ["address", "script"], "scripts": ["Thaa"], "rtl": true, "address": "atolls"},
+    {"code": "MW", "extract": "malawi", "checks": []},
+    {"code": "MZ", "extract": "mozambique", "checks": ["address"], "address": "dotted street ID"},
+    {"code": "NA", "extract": "namibia", "checks": []},
+    {"code": "NE", "extract": "niger", "checks": ["US-code"]},
+    {"code": "NI", "extract": "nicaragua", "checks": ["address"], "address": "landmark + block offsets"},
+    {"code": "NR", "extract": "nauru", "checks": []},
+    {"code": "OM", "extract": "gcc-states", "checks": ["clip", "layer-terms", "script"], "scripts": ["Arab"], "rtl": true, "permission": ["ADM2"]},
+    {"code": "PA", "extract": "panama", "checks": ["US-code"]},
+    {"code": "PE", "extract": "peru", "checks": ["OA-unresolved", "address", "extent-review"], "scripts": ["Latn"],
+      "screen": {
+        "osm_overlap_pct": 99.999, "cod_ab": "https://data.humdata.org/dataset/cod-ab-per",
+        "gb_levels": ["ADM0", "ADM1", "ADM2"], "gb_adm0_year": 2008, "gb_adm0_input_licence": "Public Domain",
+        "glo30": 147, "glo90": 147, "dem_union_pct": 99.99991, "worldcover": 26, "worldcover_pct": 100, "oa_json": 1
+      },
+      "trial_pbf": {"url": "https://download.geofabrik.de/south-america/peru/peru-261228.osm.pbf", "sha256": "8bce52098e3624880f3e84c308f8a5812e06c4d5b42e56a2ab1882d359008d12"},
+      "cut": "Keep PE distinct from CA-PE. IGN (ODC-By) has 25 features. Use INEI UBIGEO (ODbL) to split Lima into PE-LMA (1501) and PE-LIM (1502–1510), retaining PE-CAL (07). Group all three for 24 downloads across 26 codes, avoiding 20,955 repeated help rows. Compare 1,891 districts with the older COD-AB file’s 1,873.",
+      "terrain": "Check San Lorenzo island at 77.223889° W, 12.089722° S outside both raw Callao boxes. Padding includes the point but cannot fix a polygon. All 147 IGN/HDX land cells have GLO-30 keys. S04W082 is missing off Tumbes outside those polygons. For the Andes align southwest tile names with north-edge indexing and PixelIsPoint samples before half-cell adjustments. Inspect ridges, valleys, seams and voids.",
+      "trial": "59,584 places and 34,491 help points in the extract. Tumbes had 553 and 256 in the padded box, 357 and 134 inside the polygon. The region label in every indexed detail made Tumbes match all 553 rows. Searching name:Tumbes returned only the city. Check Ecuador spillover.",
+      "names": "Keep Spanish, Quechua and Aymara aliases, accents, ñ and apostrophes. Test Cusco/Cuzco/Qusqu/Kusku.",
+      "address": "Test Av. Larco 1301, Miraflores 15074 and Calle 10 Nº 985. Preserve Jr./Ca./Psje., Urb./Mz./Lt., 123A, S/N, kilometre, floor and apartment. Keep 01001 as five digits and Lima 01 as a legacy district hint. Only 45,159 objects had number and street.",
+      "review": "The MTC postal workbook (ODC-By) had 98,378 locality rows, no street points and 13 codes for a single Lima ID. Check currency and attribution. IGN settlement and ANA dam rights remain unresolved. Four AED tags give no coverage guarantee.",
+      "sources": [
+        "https://catalogo.datosabiertos.gob.pe/dataset/limites-departamentales",
+        "https://catalogo.datosabiertos.gob.pe/dataset/mtc-codigo-postal-peru"
+      ],
+      "postal_reference": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/perEn.pdf"},
+    {"code": "PG", "extract": "papua-new-guinea", "checks": []},
+    {"code": "PH", "extract": "philippines", "checks": ["address", "extent-review"], "scripts": ["Latn"],
+      "screen": {
+        "osm_overlap_pct": 100, "cod_ab": "https://data.humdata.org/dataset/cod-ab-phl",
+        "gb_levels": ["ADM0", "ADM1", "ADM2", "ADM3"], "gb_adm0_year": 2020, "gb_adm0_input_licence": "Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)",
+        "glo30": 92, "glo90": 92, "dem_union_pct": 100, "worldcover": 19, "worldcover_pct": 100, "oa_json": 0
+      },
+      "trial_pbf": {"url": "https://download.geofabrik.de/asia/philippines/philippines-261201.osm.pbf", "sha256": "ba568cc859b9b196d0aa6eaac75180ab71e881a6c3a3db8cd4149db3cbb250cd"},
+      "cut": "Start nationally, then compare Luzon, Visayas and Mindanao if needed. PSA PSGC (30 September 2026) lists 18 regions vs 17 Philippine parents in both COD-AB and gbOpen. Keep ten-digit PSGCs apart from ISO. NCR prefix 13 maps to PH-00, while PH-13 is Caraga. Review Kalayaan and Pag-asa outside the PHL box. Keep XSI and XSR separate without territorial inference.",
+      "boundaries": "Rebuild Negros Island Region from Negros Occidental including Bacolod, Negros Oriental and Siquijor. Assign Sulu and Isabela City to IX. Keep the eight Special Geographic Area municipalities with BARMM. Avoid reusing legacy ARMM codes. Check the current register before using reconstructed cuts.",
+      "trial": "65,677 places and 75,706 help points (18.8 MiB) vs 132,462 and 170,446 hits across 18 padded boxes. Metro Manila had 5,241 and 20,523. One national box touched 109 listed GLO-30 and 26 WorldCover tiles.",
+      "names": "Keep English, Tagalog, Filipino and Cebuano aliases, preserve ñ and offer a folded key. Distinguish Manila/Maynila and Cebu City/Sugbo from province names.",
+      "address": "Keep unit, floor, phase, subdivision, street, Blk 4 Lot 8 and Brgy./Barangay with its parent. Test Sto. Niño in Samar vs South Cotabato. Allow NCR without a province and four-digit ZIP before destination (1008 MANILA) or last. Of 54,962 number-and-street objects, 34,603 also had a postcode.",
+      "review": "PSA workbook access and PHLPost bulk terms need checking. Of 3,329 shelters, 1,107 were tagged for public transport. No verified evacuation register. Separate the 5-, 25- and 100-year scenarios. The Aklan sample described the 100-year case. Credit Project NOAH and its contributors under ODbL if used.",
+      "sources": [
+        "https://psa.gov.ph/classification/psgc/regions",
+        "https://noah.up.edu.ph/"
+      ],
+      "postal_reference": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/phlEn.pdf"},
+    {"code": "PS", "extract": "israel-and-palestine", "checks": ["address", "boundary", "clip", "script"], "scripts": ["Arab"], "rtl": true, "address": "postal hierarchy"},
+    {"code": "PW", "extract": "palau", "checks": ["WC-review", "address"], "address": "USPS-style routing"},
+    {"code": "QA", "extract": "gcc-states", "checks": ["OA-unresolved", "address", "clip", "script"], "scripts": ["Arab"], "rtl": true, "address": "plate fields"},
+    {"code": "RO", "extract": "romania", "map_id": "eu-ro", "checks": ["OA-unresolved", "address", "extent-review"], "scripts": ["Latn"],
+      "screen": {
+        "osm_overlap_pct": 99.948, "cod_ab": "https://data.humdata.org/dataset/cod-ab-rou",
+        "gb_levels": ["ADM0", "ADM1", "ADM2"], "gb_adm0_year": 2018, "gb_adm0_input_licence": "Creative Commons Attribution 3.0 License",
+        "glo30": 47, "glo90": 47, "dem_union_pct": 100, "worldcover": 10, "worldcover_pct": 100, "oa_json": 2
+      },
+      "trial_pbf": {"url": "https://download.geofabrik.de/europe/romania/romania-261227.osm.pbf", "sha256": "e70b70cd5a0373df740aa8f8464fb70d0621a75721107ff323f936fc912de7b0"},
+      "cut": "Keep one map. ANCPI INSPIRE AU (20 May 2026, CC BY 4.0) gives 41 counties plus București (RO-B) in Ilfov’s hole. Ilfov and Giurgiu boxes both contain the capital. Keep AR, CT, IL and MS qualified to avoid US state collisions.",
+      "trial": "The trial stored 20,702 places and 35,086 help points before clipping, 20,329 and 34,472 inside AU. Padded boxes repeat those help points to 65,562 across eight NUTS 2 regions or 94,697 across counties and capital. The padded country box touched 59 listed GLO-30 cells out of 60 (N43E029 outside county envelopes) and 12 WorldCover tiles.",
+      "names": "Normalize legacy ş/ţ to ș/ț, add ASCII aliases for ă â î ș ț and keep Hungarian and German names. Bucuresti worked but Kolozsvár and Hermannstadt missed Cluj-Napoca and Sibiu.",
+      "address": "Keep street type and digits in Strada 1 Mai, accept either order and separate nr. 12, 12A or 6-8 from bl./sc./et./ap. Preserve village, parent commune, county or Bucharest sector. Six digits optional (010011). Of 970,517 street-and-number objects, 232,966 had postcode keys and 72,526 of those began with zero.",
+      "review": "Apele Române Hidrografie v1.0 (CC BY 4.0) yielded 2,203 dam points, 3,063 dike lines, 1,933 reservoir polygons, 4,917 river lines and 387 lake polygons. Verify Stereo 70, age and selection thresholds. RENNS urban sample counts conflict and no national address redistribution licence was verified. Exclude it and the TOPRO5 and E-terra samples. The builder skipped all 25 AED tags.",
+      "sources": [
+        "https://data.gov.ro/dataset/unitati-administrativ-teritoriale-api",
+        "https://data.gov.ro/dataset/hidrografie",
+        "https://geoportal.ancpi.ro/inspiredownload/rest/directories/arcgisforinspire/AD/AD_Download_MapServer/AD_Dataset.xml"
+      ],
+      "postal_reference": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/rouEn.pdf"},
+    {"code": "RW", "extract": "rwanda", "checks": ["address"], "address": "district + numbered street"},
+    {"code": "SA", "extract": "gcc-states", "checks": ["OA-unresolved", "address", "clip", "script"], "scripts": ["Arab"], "rtl": true, "address": "short address"},
+    {"code": "SB", "extract": "solomon-islands", "checks": ["layer-terms"], "permission": ["ADM3", "ADM4"]},
+    {"code": "SC", "extract": "seychelles", "checks": ["US-code", "WC-review"]},
+    {"code": "SD", "extract": "sudan", "checks": ["US-code", "boundary", "script"], "scripts": ["Arab", "Latn"], "rtl": true},
+    {"code": "SM", "extract": "italy", "checks": ["clip"]},
+    {"code": "SN", "extract": "senegal-and-gambia", "checks": ["clip"]},
+    {"code": "SO", "extract": "somalia", "checks": ["boundary", "script"], "scripts": ["Arab", "Latn"], "rtl": true},
+    {"code": "SS", "extract": "south-sudan", "checks": ["boundary"]},
+    {"code": "ST", "extract": "sao-tome-and-principe", "checks": []},
+    {"code": "SV", "extract": "el-salvador", "checks": ["address"], "address": "directional streets"},
+    {"code": "SY", "extract": "syria", "checks": ["script"], "scripts": ["Arab"], "rtl": true},
+    {"code": "SZ", "extract": "swaziland", "checks": []},
+    {"code": "TD", "extract": "chad", "checks": ["script"], "scripts": ["Arab", "Latn"], "rtl": true},
+    {"code": "TG", "extract": "togo", "checks": ["address"], "address": "neighbourhood + street ID"},
+    {"code": "TJ", "extract": "tajikistan", "checks": ["script"], "scripts": ["Cyrl"]},
+    {"code": "TL", "extract": "east-timor", "checks": []},
+    {"code": "TM", "extract": "turkmenistan", "checks": ["script"], "scripts": ["Latn", "Cyrl"]},
+    {"code": "TN", "extract": "tunisia", "checks": ["US-code", "script"], "scripts": ["Arab", "Latn"], "rtl": true},
+    {"code": "TT", "extract": "central-america", "checks": ["OA-unresolved", "clip"]},
+    {"code": "TV", "extract": "tuvalu", "checks": ["layer-terms"], "permission": ["ADM3"]},
+    {"code": "TZ", "extract": "tanzania", "checks": []},
+    {"code": "UA", "extract": "ukraine", "map_id": "eu-ua", "checks": ["OA-unresolved", "address", "boundary", "extent-review", "script"], "scripts": ["Cyrl", "Latn"],
+      "screen": {
+        "osm_overlap_pct": 99.856, "cod_ab": "https://data.humdata.org/dataset/cod-ab-ukr",
+        "gb_levels": ["ADM0", "ADM1", "ADM2", "ADM3"], "gb_adm0_year": 2017, "gb_adm0_input_licence": "Open Data Commons Open Database License 1.0",
+        "glo30": 104, "glo90": 104, "dem_union_pct": 100, "worldcover": 19, "worldcover_pct": 100, "oa_json": 3
+      },
+      "trial_pbf": {"url": "https://download.geofabrik.de/europe/ukraine/ukraine-261227.osm.pbf", "sha256": "79edf91df9cd7b4d3a467ad87ff5f210a9a0aaf4eecedf3e2644b2b649f22822"},
+      "cut": "Review the 27 Kartographia/OCHA units (24 oblasts, Crimea and two cities), 201 parts, nine holes and self-intersections in UA-14 and UA-23. A comparison after geometry repair found parts of seven units outside the extract. Kyiv city UA-30 fills a hole in Kyiv oblast UA-32, with two holes back in the oblast. Keep Sevastopol UA-40 distinct from Crimea UA-43. gbOpen’s 2017 Crimea extent reaches 0.202° farther south.",
+      "boundaries": "Keep HDX P-codes such as UKR.026 separate. Map source IDs UA44, UA80, UA85, UA01 and UA73 to UA-09, UA-30, UA-40, UA-43 and UA-77 respectively. Document extent without implying control or access.",
+      "trial": "Only about 17% of Kyiv’s padded city rectangle lies in the city. Exclude or relabel 840 of 1,567 places and 3,424 of 10,434 help points outside. HDX polygons touched 110/110 listed GLO-30 and 20/20 WorldCover tiles. Padded boxes gave 126/129 and 21/22. Check N44E032, N44E036, N45E031 and WorldCover N42E030.",
+      "names": "Prefer Ukrainian Cyrillic and official Latin aliases. Test Київ/Kyiv (the Latin query returned only two quarters), Львів/Lviv and Одеса/Odesa. Rank Kiev/Киев lower. Preserve і ї є ґ, distinguish г and ґ, match both apostrophes and handle зг as zgh in transliteration.",
+      "address": "Test вул. Хрещатик, 15, кв.2, Київ, 01001. Preserve street types, 12-А, 12/14, корпус, кв., raion and oblast. Five-digit postcode optional. Only 228,073 of 1,250,266 street-and-number objects had one. Include ways (1,151,085) and relations.",
+      "review": "The 48,342-row names CSV lacks coordinates and has 119 current Іванівка settlements. Never join by name alone. Processing over 8.1 million addresses establishes no reusable point feed. Recheck wartime access limits, show the extract date and avoid claims about live warnings, power or service. Generic shelters are unverified as air-raid refuges.",
+      "sources": [
+        "https://data.gov.ua/dataset/553987c7-9db2-46d0-ae18-dd645bd40ed9/resource/a9c6ce26-6c41-40e4-95a8-d00cd0b48996/download/administrativeterritorialobjectsukraine.csv",
+        "https://kadastr.gov.ua/news-page/4017810294574155585"
+      ],
+      "postal_reference": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/ukrEn.pdf"},
+    {"code": "UG", "extract": "uganda", "checks": []},
+    {"code": "UY", "extract": "uruguay", "checks": ["OA-unresolved", "address"], "scripts": ["Latn"],
+      "screen": {
+        "osm_overlap_pct": 99.973, "cod_ab": "https://data.humdata.org/dataset/cod-ab-ury",
+        "gb_levels": ["ADM0", "ADM1", "ADM2"], "gb_adm0_year": 2017, "gb_adm0_input_licence": "Open Data Commons Open Database License 1.0",
+        "glo30": 27, "glo90": 27, "dem_union_pct": 100, "worldcover": 6, "worldcover_pct": 100, "oa_json": 21
+      },
+      "address": "Retain Spanish accents, s/n for an unnumbered premise, esquina for the cross street, floor and apartment separately. Test five digits, dash, locality and department, allowing the repeated locality name to be omitted.",
+      "review": "Former placeholder. Check the countrywide, regional and Montevideo OpenAddresses definitions for overlap and terms. Retain the gbOpen ADM0 input’s ODbL notice.",
+      "postal_reference": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/uryEn.pdf"},
+    {"code": "UZ", "extract": "uzbekistan", "checks": ["script"], "scripts": ["Cyrl", "Latn"]},
+    {"code": "VA", "extract": "italy", "checks": ["US-code", "clip"]},
+    {"code": "VC", "extract": "central-america", "checks": ["clip"]},
+    {"code": "VN", "extract": "vietnam", "checks": ["address", "extent-review"], "scripts": ["Latn"],
+      "screen": {
+        "osm_overlap_pct": 99.923, "cod_ab": "https://data.humdata.org/dataset/cod-ab-vnm",
+        "gb_levels": ["ADM0", "ADM1", "ADM2"], "gb_adm0_year": 2016, "gb_adm0_input_licence": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+        "glo30": 60, "glo90": 60, "dem_union_pct": 100, "worldcover": 13, "worldcover_pct": 100, "oa_json": 0
+      },
+      "trial_pbf": {"url": "https://download.geofabrik.de/asia/vietnam/vietnam-261227.osm.pbf", "sha256": "7eb1020ed70d97bca2144d09bf4667e01e95b8e7aa392aeb40fc713adcf88edd"},
+      "cut": "Keep one map. The 2025 reorganisation reduced 63 units to 34 (25 provinces and nine cities after the 2026 conversions). Select VNM level 1 in COD-AB (34 of 36 features, 2,089 parts). Keep XPI and XSI level 0 separate. Check Cà Mau islets. gbOpen ADM1 represents 64 units in 2008.",
+      "boundaries": "Join current national codes and HDX P-codes, retaining predecessor aliases. Hà Nội 01 differs from historical VN-01 Lai Châu. Khánh Hòa is 56 vs source 4221. Keep historical VN-CT (Cần Thơ) apart from US-CT. Recheck the 3,317 ADM2 records before using them as current communes.",
+      "trial": "24,022 places and 24,603 help points in the national box vs 66,060 and 73,810 hits across 34 padded boxes, missing seven island labels including Hòn Chuối and Hòn Hải. Huế (46, VNM.011) retained 310 of 623 places and 362 of 1,449 help points inside. The local raster check covered vertex cells only (63 GLO-30 and 14 WorldCover).",
+      "names": "Rank exact Vietnamese NFC first. Preserve diacritics and all five tone marks. For a secondary key case-fold, map đ to d explicitly, decompose and remove combining marks. Test Huế/Hue and Đắk Lắk/dak lak. Never merge IDs on the folded key.",
+      "address": "Keep the ngách/ngõ or hẻm/kiệt hierarchy, 294/15, 20A, 20-1, floor and unit distinct. Of 86,042 house numbers, 7,528 contained a slash. Allow hamlets, wards, communes or special zones, city/province and an optional former district. Keep zeros in current five-digit codes (2,381 tags), preserve legacy six-digit input (2,323) and review 418 other forms. Never truncate.",
+      "review": "The UPU examples predate the two-tier reform. No verified national address feed. In the extract, 76,298 objects had street and number. DOSM reuse and MAE irrigation downloads remain unverified. A simulated reservoir listing cannot establish current conditions.",
+      "sources": [
+        "https://danhmuchanhchinh.nso.gov.vn/TongHop.aspx",
+        "https://mst.gov.vn/sua-doi-ma-buu-chinh-quoc-gia-theo-he-thong-don-vi-hanh-chinh-2-cap-19725101515084996.htm",
+        "https://mabuuchinh.vn/default.aspx?newsid=10049&page=newsdetail"
+      ],
+      "postal_reference": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/vnmEn.pdf"},
+    {"code": "WS", "extract": "samoa", "checks": []},
+    {"code": "YE", "extract": "yemen", "checks": ["script"], "scripts": ["Arab"], "rtl": true},
+    {"code": "ZW", "extract": "zimbabwe", "checks": []}
+  ],
+  "additional_iso_checks": {
+    "AI": ["clip"],
+    "AQ": ["WC-review", "no-script-profile"],
+    "AS": ["WC-review", "clip"],
+    "AW": ["clip"],
+    "AX": ["clip"],
+    "BL": ["clip"],
+    "BM": ["OA-unresolved"],
+    "BQ": ["clip"],
+    "BV": ["WC-review", "clip", "no-ADM0-or-COD", "no-script-profile"],
+    "CC": ["WC-review", "no-ADM0-or-COD"],
+    "CK": ["WC-review"],
+    "CW": ["OA-unresolved", "clip"],
+    "CX": ["no-ADM0-or-COD"],
+    "EH": ["boundary", "clip", "script"],
+    "FK": [],
+    "GF": [],
+    "GG": ["OA-unresolved", "clip"],
+    "GI": ["clip"],
+    "GP": ["DEM-review"],
+    "GS": ["clip", "no-ADM0-or-COD"],
+    "GU": ["clip"],
+    "HM": ["no-ADM0-or-COD", "no-script-profile"],
+    "IM": [],
+    "IO": ["clip", "no-ADM0-or-COD"],
+    "JE": ["clip"],
+    "KY": ["OA-unresolved", "US-code", "clip"],
+    "MF": ["clip"],
+    "MO": ["US-code", "extent-review", "no-ADM0-or-COD", "script"],
+    "MP": ["WC-review", "clip"],
+    "MQ": [],
+    "MS": ["US-code", "clip"],
+    "NF": ["WC-review", "no-ADM0-or-COD"],
+    "NU": [],
+    "PM": ["clip"],
+    "PN": [],
+    "PR": ["US-code", "US-routing"],
+    "RE": [],
+    "SH": [],
+    "SJ": [],
+    "SX": ["clip"],
+    "TC": ["clip"],
+    "TF": ["WC-review", "clip", "no-ADM0-or-COD", "no-script-profile"],
+    "TK": ["WC-review"],
+    "UM": ["WC-review", "clip"],
+    "VG": ["OA-unresolved", "clip"],
+    "VI": ["OA-unresolved"],
+    "WF": [],
+    "YT": []
+  }
+}

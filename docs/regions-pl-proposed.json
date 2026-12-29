@@ -1,0 +1,1552 @@
+{
+  "about": "Proposed detailed maps for Poland, one per voivodeship. PL is the whole-country comparison. See docs/REGIONS-PL.md for discussion. No code reads this file and nothing here ships.",
+  "status": "proposal",
+  "checked": "2026-12-28",
+  "how_checked": "Anonymous requests on 28 December 2026. Opened means the named page, response, file or stated range was read. Search only means snippet only. Not checked marks missing evidence. Counts are for the indicated snapshots. No complete pack was built.",
+  "codes": {
+    "proposal": "ISO 3166-2:PL. Keep the PL- prefix and both digits of the voivodeship code, including a leading zero.",
+    "verified": "opened, secondary ISO lists checked against the 16 PRG kod and nazwaJednostki pairs. ISO itself not checked (HTTP 403).",
+    "sources": [
+      {
+        "title": "ISO 3166-2:PL - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/ISO_3166-2:PL",
+        "verified": "opened"
+      },
+      {
+        "title": "Poland country code: PL, POL, 616 | iso2.com",
+        "url": "https://iso2.com/pl/",
+        "verified": "opened"
+      },
+      {
+        "title": "ISO Online Browsing Platform",
+        "url": "https://www.iso.org/obp/ui/#iso:code:3166:PL",
+        "verified": "not checked, HTTP 403"
+      },
+      {
+        "title": "Podział administracyjny Polski | Statystyka regionalna | GUS - Portal Informacyjny",
+        "url": "https://statystykaregionalna.new.stat.gov.pl/jednostki-terytorialne/podzial-administracyjny-polski",
+        "verified": "opened"
+      }
+    ],
+    "why": "At a6f85ba the 52 STATE_CODES in engine/address_search.py equal the 52 NAMES keys in packaging/state_maps.py. PL, all 16 full IDs and all 16 numeric suffixes have no collisions. The former MA suffix would mean Massachusetts.",
+    "index_names": "Setup permits PL-16 as a map ID. Address indexes in engine/setup/manifest.py and carry-over in engine/setup/install.py require two capital letters. The country ID eu-pl already exists in packaging/europe-countries.json. No country is opted in for publication."
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (nid part today)",
+    "crops": "crops.sqlite",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (national.sqlite)",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "PGiK": {
+      "name": "Prawo geodezyjne i kartograficzne, statutory reuse with source credit",
+      "url": "https://eli.gov.pl/api/acts/DU/2026/1389/text/T/D20261389L.pdf",
+      "attribution": "Źródło danych: Główny Urząd Geodezji i Kartografii, www.geoportal.gov.pl (PRG, PRNG, BDOT10k, NMT).",
+      "share_alike": false,
+      "verified": "opened, Dz.U. 2026 poz. 1389, arts. 7a(1)(6), 40a(2)(1)(a,b,d,h), 40c(3),(5). GUGiK free-download list and Geoportal terms §3 opened.",
+      "conditions": "Free without an application or individual licence. State the source in published works. The credit above is proposed wording, no fixed formula found. List only the datasets actually used and record dates.",
+      "sources": [
+        {
+          "title": "Dane udostępniane bezpłatnie do pobrania z serwisu www.geoportal.gov.pl - Główny Urząd Geodezji i Kartografii - Portal Gov.pl",
+          "url": "https://www.gov.pl/web/gugik/dane-udostepniane-bez-platnie-do-pobrania-z-serwisu-wwwgeoportalgovpl",
+          "verified": "opened"
+        },
+        {
+          "title": "Regulamin – Geoportal.gov.pl",
+          "url": "https://www.geoportal.gov.pl/pl/o-geoportalu/regulamin/",
+          "verified": "opened"
+        },
+        {
+          "title": "Obwieszczenie Marszałka Sejmu Rzeczypospolitej Polskiej z dnia 18 września 2026 r. w sprawie ogłoszenia jednolitego tekstu ustawy – Prawo geodezyjne i kartograficzne",
+          "url": "https://eli.gov.pl/api/acts/DU/2026/1389/text/T/D20261389L.pdf",
+          "verified": "opened"
+        },
+        {
+          "title": "Ustawa z dnia 16 kwietnia 2020 r. o zmianie ustawy - Prawo geodezyjne i kartograficzne oraz niektórych innych ustaw",
+          "url": "https://eli.gov.pl/eli/DU/2020/782/ogl",
+          "verified": "opened"
+        },
+        {
+          "title": "Ustawa z dnia 16 kwietnia 2020 r. o zmianie ustawy - Prawo geodezyjne i kartograficzne oraz niektórych innych ustaw",
+          "url": "https://eli.gov.pl/api/acts/DU/2020/782/text.html",
+          "verified": "opened"
+        }
+      ]
+    },
+    "ODbL-1.0": {
+      "name": "Open Data Commons Open Database License (ODbL) v1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors",
+      "share_alike": true,
+      "verified": "opened, Geofabrik, OpenStreetMap copyright, OSMF attribution guidelines and ODbL §§4.2–4.6.",
+      "conditions": "Show credit and identify the ODbL. Keep notices and licence text or URI with the database. Offer publicly used derivative databases under ODbL, with machine-readable access to the derivative or all changes.",
+      "sources": [
+        {
+          "title": "Copyright and License | OpenStreetMap",
+          "url": "https://www.openstreetmap.org/copyright",
+          "verified": "opened"
+        },
+        {
+          "title": "Licence/Attribution Guidelines - OpenStreetMap Foundation",
+          "url": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+          "verified": "opened"
+        }
+      ]
+    },
+    "Copernicus-WorldDEM-30": {
+      "name": "Licence for the use of the Copernicus WorldDEM-30",
+      "url": "https://s3.waw3-1.cloudferro.com/swift/v1/portal_uploads_prod/CSCDA_ESA_Mission-specific_Annex_31_Oct_22_latest.pdf",
+      "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+      "original_attribution": "© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+      "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30",
+      "share_alike": false,
+      "conditions": "Give the applicable notice and disclaimer, pass on the obligations and imply no endorsement.",
+      "verified": "opened, Mission-specific Annex: Amendments to the CSCDA ESA – User Licence, 15 February 2024, pp. 21–23, arts. 4–6."
+    },
+    "NE-PD": {
+      "name": "Natural Earth public domain",
+      "url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "attribution": "Made with Natural Earth.",
+      "share_alike": false,
+      "verified": "opened, Terms of Use. Credit optional. Extent cross-check only."
+    },
+    "PNA-restricted": {
+      "name": "Oficjalny Spis Pocztowych Numerów Adresowych, reproduction restrictions",
+      "url": "https://www.poczta-polska.pl/wp-content/uploads/2024/05/spispna.pdf",
+      "attribution": null,
+      "share_alike": null,
+      "verified": "opened, October 2026 PDF, first page. Written permission required for database use. No open licence verified. Not usable as found."
+    }
+  },
+  "bbox_source": {
+    "dataset": "Państwowy Rejestr Granic (PRG), Granica Województwa",
+    "publisher": "Główny Urząd Geodezji i Kartografii (GUGiK)",
+    "url": "https://ogcapi.geoportal.gov.pl/res/ims/maps/PRG/apiFeatures/collections/GranicaWojewodztwa/items?limit=16&f=json",
+    "licence": "PGiK",
+    "verified": "opened, anonymous OGC API Features GET, HTTP 200 application/geo+json",
+    "collection": {
+      "title": "Granica Województwa – Kolekcje – Usługa OGC API Features dla danych Państwowego Rejestru Granic (PRG) - granic administracyjnych oraz granic specjalnych - Geoportal.gov.pl",
+      "url": "https://ogcapi.geoportal.gov.pl/res/ims/maps/PRG/apiFeatures/collections/GranicaWojewodztwa?f=html",
+      "verified": "opened"
+    },
+    "served_at": "2026-12-28T21:07:18.223+01:00",
+    "bytes": 13066803,
+    "sha256": "54a4f68e2e4810b92317ba5e1f418bb418272c8f80467e7f481e19a6932e66ef",
+    "features": 16,
+    "polygons": 19,
+    "interior_rings": 3,
+    "coordinate_pairs": 424136,
+    "method": "Longitude then latitude in degrees. Minima and maxima over all positions in all rings of each MultiPolygon by kod. Country uses all 16. Subtract 0.15 from west and south and add 0.15 to east and north, then floor minima and ceil maxima to hundredths of a degree. Decimal rounding from the unrounded bounds.",
+    "hash_scope": "SHA-256 of the response body, including a changing timeStamp. For a stable comparison use the geometry digest below.",
+    "geometry_sha256": "d86740a673eff65da632103d0d307c3df6b43138cb0371a83948586cc3956b02",
+    "geometry_encoding": "Python 3 json.loads, then json.dumps({'PL-'+f['properties']['kod']: f['geometry'] for f in features}, sort_keys=True, separators=(',',':')).encode('utf-8'), no newline.",
+    "cross_check": {
+      "dataset": "Natural Earth 1:10m Admin 0 – Countries, ADM0_A3 = POL",
+      "publisher": "Natural Earth",
+      "page": {
+        "title": "Natural Earth » Blog Archive » Admin 0 – Countries - Free vector and raster map data at 1:10m, 1:50m, and 1:110m scales",
+        "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+        "verified": "opened"
+      },
+      "licence": "NE-PD",
+      "bbox": {
+        "west": 14.123923,
+        "south": 48.994013,
+        "east": 24.143156,
+        "north": 54.838324
+      },
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+      "bytes": 13287234,
+      "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+      "verified": "opened, complete file"
+    }
+  },
+  "boundary_notes": [
+    "All 16 MultiPolygons passed the geometry validity check. Each of three outlying PL-24 polygons equals a separate interior ring of PL-26. Their approximate WGS84 geodesic areas are 46108, 10580 and 6625 square metres.",
+    "other_voivodeships_in_margin lists other PRG geometries intersecting the padded rectangle. It is not a list of shared borders.",
+    "prng_localities counts the national PRNG locality export by wojewodztwo and its single EPSG:4326 point per record. Other means another voivodeship. All 124202 own points are inside their raw boxes. The 16 padded boxes add 127652 other-region appearances.",
+    "No separate overseas component in this file. Keep coastal waters as supplied. The existing eu-pl box [13.9902,48.9864,24.161,55.2283] is an extract envelope. Neither rectangle establishes a jurisdictional boundary."
+  ],
+  "country": {
+    "code": "PL",
+    "name": "Poland",
+    "name_pl": "Polska",
+    "admin_level": "country",
+    "members": [
+      "PL-02",
+      "PL-04",
+      "PL-06",
+      "PL-08",
+      "PL-10",
+      "PL-12",
+      "PL-14",
+      "PL-16",
+      "PL-18",
+      "PL-20",
+      "PL-22",
+      "PL-24",
+      "PL-26",
+      "PL-28",
+      "PL-30",
+      "PL-32"
+    ],
+    "bbox": {
+      "west": 14.12298483,
+      "south": 49.0020432290662,
+      "east": 24.14578307,
+      "north": 54.8364166691123
+    },
+    "bbox_with_margin": {
+      "west": 13.97,
+      "south": 48.85,
+      "east": 24.3,
+      "north": 54.99
+    },
+    "layers": "country_layers",
+    "bbox_source": "bbox_source",
+    "packaging_id": "eu-pl",
+    "polygons_in_source": 19
+  },
+  "regions": [
+    {
+      "code": "PL-02",
+      "name": "Dolnośląskie",
+      "name_pl": "dolnośląskie",
+      "country": "Poland",
+      "country_iso": "PL",
+      "admin_level": "voivodeship",
+      "teryt": "02",
+      "prg_id": "ID-f1ef3856-09ba-4e3d-af9d-a876794d570f",
+      "prg_version": "20261216T101223",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 14.81737907,
+        "south": 50.0963338090719,
+        "east": 17.7952647,
+        "north": 51.8047536490836
+      },
+      "bbox_with_margin": {
+        "west": 14.66,
+        "south": 49.94,
+        "east": 17.95,
+        "north": 51.96
+      },
+      "other_voivodeships_in_margin": [
+        "PL-08",
+        "PL-16",
+        "PL-30"
+      ],
+      "layers": "country_layers",
+      "name_en": "Lower Silesian Voivodeship",
+      "bbox_source": "bbox_source",
+      "prng_localities": {
+        "own": 4267,
+        "other_in_raw": 1858,
+        "other_in_margin": 3365,
+        "own_outside_raw": 0
+      },
+      "osm_extract": {
+        "slug": "dolnoslaskie",
+        "url": "https://download.geofabrik.de/europe/poland/dolnoslaskie/",
+        "title": "Download OpenStreetMap for Województwo dolnośląskie<br />(Lower Silesian Voivodeship) | Geofabrik Download Server",
+        "licence": "ODbL-1.0",
+        "data_up_to": "2026-12-27T21:21:36+00:00",
+        "pbf": {
+          "url": "https://download.geofabrik.de/europe/poland/dolnoslaskie/dolnoslaskie-latest.osm.pbf",
+          "dated_url": "https://download.geofabrik.de/europe/poland/dolnoslaskie/dolnoslaskie-261227.osm.pbf",
+          "bytes": 183900868
+        },
+        "gpkg_zip": {
+          "url": "https://download.geofabrik.de/europe/poland/dolnoslaskie/dolnoslaskie-latest-free.gpkg.zip",
+          "dated_url": "https://download.geofabrik.de/europe/poland/dolnoslaskie/dolnoslaskie-261227-free.gpkg.zip",
+          "bytes": 327294353
+        },
+        "verified": "opened, page and byte ranges"
+      }
+    },
+    {
+      "code": "PL-04",
+      "name": "Kujawsko-Pomorskie",
+      "name_pl": "kujawsko-pomorskie",
+      "country": "Poland",
+      "country_iso": "PL",
+      "admin_level": "voivodeship",
+      "teryt": "04",
+      "prg_id": "ID-c26354a4-3043-4ca9-9105-df6f0f9c1d93",
+      "prg_version": "20261204T112835",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 17.24711527,
+        "south": 52.3306356990879,
+        "east": 19.76159525,
+        "north": 53.7810750291012
+      },
+      "bbox_with_margin": {
+        "west": 17.09,
+        "south": 52.18,
+        "east": 19.92,
+        "north": 53.94
+      },
+      "other_voivodeships_in_margin": [
+        "PL-10",
+        "PL-14",
+        "PL-22",
+        "PL-28",
+        "PL-30"
+      ],
+      "layers": "country_layers",
+      "name_en": "Kuyavian-Pomeranian Voivodeship",
+      "bbox_source": "bbox_source",
+      "prng_localities": {
+        "own": 6336,
+        "other_in_raw": 3159,
+        "other_in_margin": 6733,
+        "own_outside_raw": 0
+      },
+      "osm_extract": {
+        "slug": "kujawsko-pomorskie",
+        "url": "https://download.geofabrik.de/europe/poland/kujawsko-pomorskie/",
+        "title": "Download OpenStreetMap for Województwo kujawsko-pomorskie<br />(Kuyavian-Pomeranian Voivodeship) | Geofabrik Download Server",
+        "licence": "ODbL-1.0",
+        "data_up_to": "2026-12-27T21:21:36+00:00",
+        "pbf": {
+          "url": "https://download.geofabrik.de/europe/poland/kujawsko-pomorskie/kujawsko-pomorskie-latest.osm.pbf",
+          "dated_url": "https://download.geofabrik.de/europe/poland/kujawsko-pomorskie/kujawsko-pomorskie-261227.osm.pbf",
+          "bytes": 106495694
+        },
+        "gpkg_zip": {
+          "url": "https://download.geofabrik.de/europe/poland/kujawsko-pomorskie/kujawsko-pomorskie-latest-free.gpkg.zip",
+          "dated_url": "https://download.geofabrik.de/europe/poland/kujawsko-pomorskie/kujawsko-pomorskie-261227-free.gpkg.zip",
+          "bytes": 217385956
+        },
+        "verified": "opened, page and byte ranges"
+      }
+    },
+    {
+      "code": "PL-06",
+      "name": "Lubelskie",
+      "name_pl": "lubelskie",
+      "country": "Poland",
+      "country_iso": "PL",
+      "admin_level": "voivodeship",
+      "teryt": "06",
+      "prg_id": "ID-a1e8cdc7-d26d-4982-946f-ff3e5082eecd",
+      "prg_version": "20261204T112835",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 21.61554253,
+        "south": 50.2518135190729,
+        "east": 24.14578307,
+        "north": 52.2878414090875
+      },
+      "bbox_with_margin": {
+        "west": 21.46,
+        "south": 50.1,
+        "east": 24.3,
+        "north": 52.44
+      },
+      "other_voivodeships_in_margin": [
+        "PL-14",
+        "PL-18",
+        "PL-20",
+        "PL-26"
+      ],
+      "layers": "country_layers",
+      "name_en": "Lublin Voivodeship",
+      "bbox_source": "bbox_source",
+      "prng_localities": {
+        "own": 9752,
+        "other_in_raw": 3828,
+        "other_in_margin": 7091,
+        "own_outside_raw": 0
+      },
+      "osm_extract": {
+        "slug": "lubelskie",
+        "url": "https://download.geofabrik.de/europe/poland/lubelskie/",
+        "title": "Download OpenStreetMap for Województwo lubelskie<br />(Lublin Voivodeship) | Geofabrik Download Server",
+        "licence": "ODbL-1.0",
+        "data_up_to": "2026-12-27T21:21:36+00:00",
+        "pbf": {
+          "url": "https://download.geofabrik.de/europe/poland/lubelskie/lubelskie-latest.osm.pbf",
+          "dated_url": "https://download.geofabrik.de/europe/poland/lubelskie/lubelskie-261227.osm.pbf",
+          "bytes": 140486238
+        },
+        "gpkg_zip": {
+          "url": "https://download.geofabrik.de/europe/poland/lubelskie/lubelskie-latest-free.gpkg.zip",
+          "dated_url": "https://download.geofabrik.de/europe/poland/lubelskie/lubelskie-261227-free.gpkg.zip",
+          "bytes": 268905851
+        },
+        "verified": "opened, page and byte ranges"
+      }
+    },
+    {
+      "code": "PL-08",
+      "name": "Lubuskie",
+      "name_pl": "lubuskie",
+      "country": "Poland",
+      "country_iso": "PL",
+      "admin_level": "voivodeship",
+      "teryt": "08",
+      "prg_id": "ID-42d2335f-bd81-491e-b93c-effe1bcab872",
+      "prg_version": "20261204T112835",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 14.53406677,
+        "south": 51.3631896490803,
+        "east": 16.41684013,
+        "north": 53.1239462790949
+      },
+      "bbox_with_margin": {
+        "west": 14.38,
+        "south": 51.21,
+        "east": 16.57,
+        "north": 53.28
+      },
+      "other_voivodeships_in_margin": [
+        "PL-02",
+        "PL-30",
+        "PL-32"
+      ],
+      "layers": "country_layers",
+      "name_en": "Lubusz Voivodeship",
+      "bbox_source": "bbox_source",
+      "prng_localities": {
+        "own": 2011,
+        "other_in_raw": 1848,
+        "other_in_margin": 3063,
+        "own_outside_raw": 0
+      },
+      "osm_extract": {
+        "slug": "lubuskie",
+        "url": "https://download.geofabrik.de/europe/poland/lubuskie/",
+        "title": "Download OpenStreetMap for Województwo lubuskie<br />(Lubusz Voivodeship) | Geofabrik Download Server",
+        "licence": "ODbL-1.0",
+        "data_up_to": "2026-12-27T21:21:36+00:00",
+        "pbf": {
+          "url": "https://download.geofabrik.de/europe/poland/lubuskie/lubuskie-latest.osm.pbf",
+          "dated_url": "https://download.geofabrik.de/europe/poland/lubuskie/lubuskie-261227.osm.pbf",
+          "bytes": 63500634
+        },
+        "gpkg_zip": {
+          "url": "https://download.geofabrik.de/europe/poland/lubuskie/lubuskie-latest-free.gpkg.zip",
+          "dated_url": "https://download.geofabrik.de/europe/poland/lubuskie/lubuskie-261227-free.gpkg.zip",
+          "bytes": 123420744
+        },
+        "verified": "opened, page and byte ranges"
+      }
+    },
+    {
+      "code": "PL-10",
+      "name": "Łódzkie",
+      "name_pl": "łódzkie",
+      "country": "Poland",
+      "country_iso": "PL",
+      "admin_level": "voivodeship",
+      "teryt": "10",
+      "prg_id": "ID-7d7e4145-814d-4159-8d85-e91946e444c5",
+      "prg_version": "20261120T141323",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 18.07452152,
+        "south": 50.8432773990766,
+        "east": 20.65925825,
+        "north": 52.3940633890884
+      },
+      "bbox_with_margin": {
+        "west": 17.92,
+        "south": 50.69,
+        "east": 20.81,
+        "north": 52.55
+      },
+      "other_voivodeships_in_margin": [
+        "PL-04",
+        "PL-14",
+        "PL-16",
+        "PL-24",
+        "PL-26",
+        "PL-30"
+      ],
+      "layers": "country_layers",
+      "name_en": "Łódź Voivodeship",
+      "bbox_source": "bbox_source",
+      "prng_localities": {
+        "own": 9853,
+        "other_in_raw": 6457,
+        "other_in_margin": 11307,
+        "own_outside_raw": 0
+      },
+      "osm_extract": {
+        "slug": "lodzkie",
+        "url": "https://download.geofabrik.de/europe/poland/lodzkie/",
+        "title": "Download OpenStreetMap for Województwo łódzkie<br />(Łódź Voivodeship) | Geofabrik Download Server",
+        "licence": "ODbL-1.0",
+        "data_up_to": "2026-12-27T21:21:36+00:00",
+        "pbf": {
+          "url": "https://download.geofabrik.de/europe/poland/lodzkie/lodzkie-latest.osm.pbf",
+          "dated_url": "https://download.geofabrik.de/europe/poland/lodzkie/lodzkie-261227.osm.pbf",
+          "bytes": 134182189
+        },
+        "gpkg_zip": {
+          "url": "https://download.geofabrik.de/europe/poland/lodzkie/lodzkie-latest-free.gpkg.zip",
+          "dated_url": "https://download.geofabrik.de/europe/poland/lodzkie/lodzkie-261227-free.gpkg.zip",
+          "bytes": 285449383
+        },
+        "verified": "opened, page and byte ranges"
+      }
+    },
+    {
+      "code": "PL-12",
+      "name": "Małopolskie",
+      "name_pl": "małopolskie",
+      "country": "Poland",
+      "country_iso": "PL",
+      "admin_level": "voivodeship",
+      "teryt": "12",
+      "prg_id": "ID-dd2e3c64-f861-47cf-a3a3-e7751f272b2f",
+      "prg_version": "20261216T101223",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 19.0831232,
+        "south": 49.178475909067,
+        "east": 21.42174154,
+        "north": 50.5204986290745
+      },
+      "bbox_with_margin": {
+        "west": 18.93,
+        "south": 49.02,
+        "east": 21.58,
+        "north": 50.68
+      },
+      "other_voivodeships_in_margin": [
+        "PL-18",
+        "PL-24",
+        "PL-26"
+      ],
+      "layers": "country_layers",
+      "name_en": "Lesser Poland Voivodeship",
+      "bbox_source": "bbox_source",
+      "prng_localities": {
+        "own": 18700,
+        "other_in_raw": 4823,
+        "other_in_margin": 8889,
+        "own_outside_raw": 0
+      },
+      "osm_extract": {
+        "slug": "malopolskie",
+        "url": "https://download.geofabrik.de/europe/poland/malopolskie/",
+        "title": "Download OpenStreetMap for Województwo małopolskie<br />(Lesser Poland Voivodeship) | Geofabrik Download Server",
+        "licence": "ODbL-1.0",
+        "data_up_to": "2026-12-27T21:21:36+00:00",
+        "pbf": {
+          "url": "https://download.geofabrik.de/europe/poland/malopolskie/malopolskie-latest.osm.pbf",
+          "dated_url": "https://download.geofabrik.de/europe/poland/malopolskie/malopolskie-261227.osm.pbf",
+          "bytes": 205108257
+        },
+        "gpkg_zip": {
+          "url": "https://download.geofabrik.de/europe/poland/malopolskie/malopolskie-latest-free.gpkg.zip",
+          "dated_url": "https://download.geofabrik.de/europe/poland/malopolskie/malopolskie-261227-free.gpkg.zip",
+          "bytes": 404069446
+        },
+        "verified": "opened, page and byte ranges"
+      }
+    },
+    {
+      "code": "PL-14",
+      "name": "Mazowieckie",
+      "name_pl": "mazowieckie",
+      "country": "Poland",
+      "country_iso": "PL",
+      "admin_level": "voivodeship",
+      "teryt": "14",
+      "prg_id": "ID-4b6c492a-eb04-441d-a92a-f44359c06de7",
+      "prg_version": "20261203T100030",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 19.25916283,
+        "south": 51.0131122990778,
+        "east": 23.12840889,
+        "north": 53.4818055090982
+      },
+      "bbox_with_margin": {
+        "west": 19.1,
+        "south": 50.86,
+        "east": 23.28,
+        "north": 53.64
+      },
+      "other_voivodeships_in_margin": [
+        "PL-04",
+        "PL-06",
+        "PL-10",
+        "PL-20",
+        "PL-22",
+        "PL-24",
+        "PL-26",
+        "PL-28",
+        "PL-30"
+      ],
+      "layers": "country_layers",
+      "name_en": "Mazovian Voivodeship",
+      "bbox_source": "bbox_source",
+      "prng_localities": {
+        "own": 15748,
+        "other_in_raw": 15444,
+        "other_in_margin": 21619,
+        "own_outside_raw": 0
+      },
+      "osm_extract": {
+        "slug": "mazowieckie",
+        "url": "https://download.geofabrik.de/europe/poland/mazowieckie/",
+        "title": "Download OpenStreetMap for Województwo mazowieckie<br />(Mazovian Voivodeship) | Geofabrik Download Server",
+        "licence": "ODbL-1.0",
+        "data_up_to": "2026-12-27T21:21:36+00:00",
+        "pbf": {
+          "url": "https://download.geofabrik.de/europe/poland/mazowieckie/mazowieckie-latest.osm.pbf",
+          "dated_url": "https://download.geofabrik.de/europe/poland/mazowieckie/mazowieckie-261227.osm.pbf",
+          "bytes": 304531272
+        },
+        "gpkg_zip": {
+          "url": "https://download.geofabrik.de/europe/poland/mazowieckie/mazowieckie-latest-free.gpkg.zip",
+          "dated_url": "https://download.geofabrik.de/europe/poland/mazowieckie/mazowieckie-261227-free.gpkg.zip",
+          "bytes": 592446940
+        },
+        "verified": "opened, page and byte ranges"
+      }
+    },
+    {
+      "code": "PL-16",
+      "name": "Opolskie",
+      "name_pl": "opolskie",
+      "country": "Poland",
+      "country_iso": "PL",
+      "admin_level": "voivodeship",
+      "teryt": "16",
+      "prg_id": "ID-9bd0c42a-ca40-4b7d-9b5b-81aae3398015",
+      "prg_version": "20261202T084700",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 16.90790061,
+        "south": 49.9724885890712,
+        "east": 18.69548674,
+        "north": 51.1946138290791
+      },
+      "bbox_with_margin": {
+        "west": 16.75,
+        "south": 49.82,
+        "east": 18.85,
+        "north": 51.35
+      },
+      "other_voivodeships_in_margin": [
+        "PL-02",
+        "PL-10",
+        "PL-24",
+        "PL-30"
+      ],
+      "layers": "country_layers",
+      "name_en": "Opole Voivodeship",
+      "bbox_source": "bbox_source",
+      "prng_localities": {
+        "own": 2280,
+        "other_in_raw": 1715,
+        "other_in_margin": 3841,
+        "own_outside_raw": 0
+      },
+      "osm_extract": {
+        "slug": "opolskie",
+        "url": "https://download.geofabrik.de/europe/poland/opolskie/",
+        "title": "Download OpenStreetMap for Województwo opolskie<br />(Opole Voivodeship) | Geofabrik Download Server",
+        "licence": "ODbL-1.0",
+        "data_up_to": "2026-12-27T21:21:36+00:00",
+        "pbf": {
+          "url": "https://download.geofabrik.de/europe/poland/opolskie/opolskie-latest.osm.pbf",
+          "dated_url": "https://download.geofabrik.de/europe/poland/opolskie/opolskie-261227.osm.pbf",
+          "bytes": 55748396,
+          "sha256": "a19398aaa84389c999355cc7747c164a1b8d2478ab778951e3f30a64e6545677"
+        },
+        "gpkg_zip": {
+          "url": "https://download.geofabrik.de/europe/poland/opolskie/opolskie-latest-free.gpkg.zip",
+          "dated_url": "https://download.geofabrik.de/europe/poland/opolskie/opolskie-261227-free.gpkg.zip",
+          "bytes": 108184427
+        },
+        "verified": "opened, page and byte ranges plus complete PBF",
+        "cutline": {
+          "url": "https://download.geofabrik.de/europe/poland/opolskie/opolskie.geojson",
+          "bytes": 3812,
+          "sha256": "bb50f8a29aa27f111b04296735a7a716cf4a45689bbae096e2892e86687bf53c",
+          "verified": "opened, complete file"
+        }
+      }
+    },
+    {
+      "code": "PL-18",
+      "name": "Podkarpackie",
+      "name_pl": "podkarpackie",
+      "country": "Poland",
+      "country_iso": "PL",
+      "admin_level": "voivodeship",
+      "teryt": "18",
+      "prg_id": "ID-833fe14b-fe8e-40c7-9e4e-fc27c938bb11",
+      "prg_version": "20261202T084700",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 21.14211165,
+        "south": 49.0020432290662,
+        "east": 23.54791413,
+        "north": 50.8205483390765
+      },
+      "bbox_with_margin": {
+        "west": 20.99,
+        "south": 48.85,
+        "east": 23.7,
+        "north": 50.98
+      },
+      "other_voivodeships_in_margin": [
+        "PL-06",
+        "PL-12",
+        "PL-26"
+      ],
+      "layers": "country_layers",
+      "name_en": "Subcarpathian Voivodeship",
+      "bbox_source": "bbox_source",
+      "prng_localities": {
+        "own": 9150,
+        "other_in_raw": 3544,
+        "other_in_margin": 6917,
+        "own_outside_raw": 0
+      },
+      "osm_extract": {
+        "slug": "podkarpackie",
+        "url": "https://download.geofabrik.de/europe/poland/podkarpackie/",
+        "title": "Download OpenStreetMap for Województwo podkarpackie<br />(Subcarpathian Voivodeship) | Geofabrik Download Server",
+        "licence": "ODbL-1.0",
+        "data_up_to": "2026-12-27T21:21:36+00:00",
+        "pbf": {
+          "url": "https://download.geofabrik.de/europe/poland/podkarpackie/podkarpackie-latest.osm.pbf",
+          "dated_url": "https://download.geofabrik.de/europe/poland/podkarpackie/podkarpackie-261227.osm.pbf",
+          "bytes": 157343742
+        },
+        "gpkg_zip": {
+          "url": "https://download.geofabrik.de/europe/poland/podkarpackie/podkarpackie-latest-free.gpkg.zip",
+          "dated_url": "https://download.geofabrik.de/europe/poland/podkarpackie/podkarpackie-261227-free.gpkg.zip",
+          "bytes": 337131875
+        },
+        "verified": "opened, page and byte ranges"
+      }
+    },
+    {
+      "code": "PL-20",
+      "name": "Podlaskie",
+      "name_pl": "podlaskie",
+      "country": "Poland",
+      "country_iso": "PL",
+      "admin_level": "voivodeship",
+      "teryt": "20",
+      "prg_id": "ID-53ad7aea-d9d3-40c9-9a5c-ff737d5b076e",
+      "prg_version": "20261120T141323",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 21.59283709,
+        "south": 52.2799386290874,
+        "east": 23.94626268,
+        "north": 54.4104027791077
+      },
+      "bbox_with_margin": {
+        "west": 21.44,
+        "south": 52.12,
+        "east": 24.1,
+        "north": 54.57
+      },
+      "other_voivodeships_in_margin": [
+        "PL-06",
+        "PL-14",
+        "PL-28"
+      ],
+      "layers": "country_layers",
+      "name_en": "Podlaskie Voivodeship",
+      "bbox_source": "bbox_source",
+      "prng_localities": {
+        "own": 6359,
+        "other_in_raw": 3230,
+        "other_in_margin": 5005,
+        "own_outside_raw": 0
+      },
+      "osm_extract": {
+        "slug": "podlaskie",
+        "url": "https://download.geofabrik.de/europe/poland/podlaskie/",
+        "title": "Download OpenStreetMap for Województwo podlaskie<br />(Podlaskie Voivodeship) | Geofabrik Download Server",
+        "licence": "ODbL-1.0",
+        "data_up_to": "2026-12-27T21:21:36+00:00",
+        "pbf": {
+          "url": "https://download.geofabrik.de/europe/poland/podlaskie/podlaskie-latest.osm.pbf",
+          "dated_url": "https://download.geofabrik.de/europe/poland/podlaskie/podlaskie-261227.osm.pbf",
+          "bytes": 78365045
+        },
+        "gpkg_zip": {
+          "url": "https://download.geofabrik.de/europe/poland/podlaskie/podlaskie-latest-free.gpkg.zip",
+          "dated_url": "https://download.geofabrik.de/europe/poland/podlaskie/podlaskie-261227-free.gpkg.zip",
+          "bytes": 165878776
+        },
+        "verified": "opened, page and byte ranges"
+      }
+    },
+    {
+      "code": "PL-22",
+      "name": "Pomorskie",
+      "name_pl": "pomorskie",
+      "country": "Poland",
+      "country_iso": "PL",
+      "admin_level": "voivodeship",
+      "teryt": "22",
+      "prg_id": "ID-ece93e09-0215-42f3-8067-be0649f58d46",
+      "prg_version": "20261222T094726",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 16.6985216,
+        "south": 53.4909669690983,
+        "east": 19.64873515,
+        "north": 54.8364166691123
+      },
+      "bbox_with_margin": {
+        "west": 16.54,
+        "south": 53.34,
+        "east": 19.8,
+        "north": 54.99
+      },
+      "other_voivodeships_in_margin": [
+        "PL-04",
+        "PL-28",
+        "PL-30",
+        "PL-32"
+      ],
+      "layers": "country_layers",
+      "name_en": "Pomeranian Voivodeship",
+      "bbox_source": "bbox_source",
+      "prng_localities": {
+        "own": 4944,
+        "other_in_raw": 1408,
+        "other_in_margin": 2977,
+        "own_outside_raw": 0
+      },
+      "osm_extract": {
+        "slug": "pomorskie",
+        "url": "https://download.geofabrik.de/europe/poland/pomorskie/",
+        "title": "Download OpenStreetMap for Województwo pomorskie<br />(Pomeranian Voivodeship) | Geofabrik Download Server",
+        "licence": "ODbL-1.0",
+        "data_up_to": "2026-12-27T21:21:36+00:00",
+        "pbf": {
+          "url": "https://download.geofabrik.de/europe/poland/pomorskie/pomorskie-latest.osm.pbf",
+          "dated_url": "https://download.geofabrik.de/europe/poland/pomorskie/pomorskie-261227.osm.pbf",
+          "bytes": 119439137
+        },
+        "gpkg_zip": {
+          "url": "https://download.geofabrik.de/europe/poland/pomorskie/pomorskie-latest-free.gpkg.zip",
+          "dated_url": "https://download.geofabrik.de/europe/poland/pomorskie/pomorskie-261227-free.gpkg.zip",
+          "bytes": 217385088
+        },
+        "verified": "opened, page and byte ranges"
+      }
+    },
+    {
+      "code": "PL-24",
+      "name": "Śląskie",
+      "name_pl": "śląskie",
+      "country": "Poland",
+      "country_iso": "PL",
+      "admin_level": "voivodeship",
+      "teryt": "24",
+      "prg_id": "ID-98a63fe6-1e56-4d05-9c47-ab4233f8a6ff",
+      "prg_version": "20261216T101223",
+      "polygons_in_source": 4,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 18.03447534,
+        "south": 49.3939763390681,
+        "east": 19.97400155,
+        "north": 51.0994297390784
+      },
+      "bbox_with_margin": {
+        "west": 17.88,
+        "south": 49.24,
+        "east": 20.13,
+        "north": 51.25
+      },
+      "other_voivodeships_in_margin": [
+        "PL-10",
+        "PL-12",
+        "PL-16",
+        "PL-26",
+        "PL-30"
+      ],
+      "layers": "country_layers",
+      "name_en": "Silesian Voivodeship",
+      "bbox_source": "bbox_source",
+      "prng_localities": {
+        "own": 7280,
+        "other_in_raw": 8695,
+        "other_in_margin": 13321,
+        "own_outside_raw": 0
+      },
+      "osm_extract": {
+        "slug": "slaskie",
+        "url": "https://download.geofabrik.de/europe/poland/slaskie/",
+        "title": "Download OpenStreetMap for Województwo śląskie<br />(Silesian Voivodeship) | Geofabrik Download Server",
+        "licence": "ODbL-1.0",
+        "data_up_to": "2026-12-27T21:21:36+00:00",
+        "pbf": {
+          "url": "https://download.geofabrik.de/europe/poland/slaskie/slaskie-latest.osm.pbf",
+          "dated_url": "https://download.geofabrik.de/europe/poland/slaskie/slaskie-261227.osm.pbf",
+          "bytes": 188065469
+        },
+        "gpkg_zip": {
+          "url": "https://download.geofabrik.de/europe/poland/slaskie/slaskie-latest-free.gpkg.zip",
+          "dated_url": "https://download.geofabrik.de/europe/poland/slaskie/slaskie-261227-free.gpkg.zip",
+          "bytes": 348442848
+        },
+        "verified": "opened, page and byte ranges"
+      }
+    },
+    {
+      "code": "PL-26",
+      "name": "Świętokrzyskie",
+      "name_pl": "świętokrzyskie",
+      "country": "Poland",
+      "country_iso": "PL",
+      "admin_level": "voivodeship",
+      "teryt": "26",
+      "prg_id": "ID-d021c0dd-b22e-4fcd-8444-904c64ec3aa8",
+      "prg_version": "20261202T084700",
+      "polygons_in_source": 1,
+      "interior_rings": 3,
+      "bbox": {
+        "west": 19.70430345,
+        "south": 50.1854542990725,
+        "east": 21.8691162,
+        "north": 51.3424681990801
+      },
+      "bbox_with_margin": {
+        "west": 19.55,
+        "south": 50.03,
+        "east": 22.02,
+        "north": 51.5
+      },
+      "other_voivodeships_in_margin": [
+        "PL-06",
+        "PL-10",
+        "PL-12",
+        "PL-14",
+        "PL-18",
+        "PL-24"
+      ],
+      "layers": "country_layers",
+      "name_en": "Świętokrzyskie Voivodeship",
+      "bbox_source": "bbox_source",
+      "prng_localities": {
+        "own": 8158,
+        "other_in_raw": 5052,
+        "other_in_margin": 10389,
+        "own_outside_raw": 0
+      },
+      "osm_extract": {
+        "slug": "swietokrzyskie",
+        "url": "https://download.geofabrik.de/europe/poland/swietokrzyskie/",
+        "title": "Download OpenStreetMap for Województwo świętokrzyskie<br />(Świętokrzyskie Voivodeship) | Geofabrik Download Server",
+        "licence": "ODbL-1.0",
+        "data_up_to": "2026-12-27T21:21:36+00:00",
+        "pbf": {
+          "url": "https://download.geofabrik.de/europe/poland/swietokrzyskie/swietokrzyskie-latest.osm.pbf",
+          "dated_url": "https://download.geofabrik.de/europe/poland/swietokrzyskie/swietokrzyskie-261227.osm.pbf",
+          "bytes": 89756181
+        },
+        "gpkg_zip": {
+          "url": "https://download.geofabrik.de/europe/poland/swietokrzyskie/swietokrzyskie-latest-free.gpkg.zip",
+          "dated_url": "https://download.geofabrik.de/europe/poland/swietokrzyskie/swietokrzyskie-261227-free.gpkg.zip",
+          "bytes": 181222925
+        },
+        "verified": "opened, page and byte ranges"
+      }
+    },
+    {
+      "code": "PL-28",
+      "name": "Warmińsko-Mazurskie",
+      "name_pl": "warmińsko-mazurskie",
+      "country": "Poland",
+      "country_iso": "PL",
+      "admin_level": "voivodeship",
+      "teryt": "28",
+      "prg_id": "ID-45e7cfc6-6d8b-42ff-acbd-ef1d0a53dacb",
+      "prg_version": "20261222T094726",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 19.1276405,
+        "south": 53.139118309095,
+        "east": 22.80614482,
+        "north": 54.4532657391081
+      },
+      "bbox_with_margin": {
+        "west": 18.97,
+        "south": 52.98,
+        "east": 22.96,
+        "north": 54.61
+      },
+      "other_voivodeships_in_margin": [
+        "PL-04",
+        "PL-14",
+        "PL-20",
+        "PL-22"
+      ],
+      "layers": "country_layers",
+      "name_en": "Warmian-Masurian Voivodeship",
+      "bbox_source": "bbox_source",
+      "prng_localities": {
+        "own": 5715,
+        "other_in_raw": 2779,
+        "other_in_margin": 5370,
+        "own_outside_raw": 0
+      },
+      "osm_extract": {
+        "slug": "warminsko-mazurskie",
+        "url": "https://download.geofabrik.de/europe/poland/warminsko-mazurskie/",
+        "title": "Download OpenStreetMap for Województwo warmińsko-mazurskie<br />(Warmian-Masurian Voivodeship) | Geofabrik Download Server",
+        "licence": "ODbL-1.0",
+        "data_up_to": "2026-12-27T21:21:36+00:00",
+        "pbf": {
+          "url": "https://download.geofabrik.de/europe/poland/warminsko-mazurskie/warminsko-mazurskie-latest.osm.pbf",
+          "dated_url": "https://download.geofabrik.de/europe/poland/warminsko-mazurskie/warminsko-mazurskie-261227.osm.pbf",
+          "bytes": 86041338
+        },
+        "gpkg_zip": {
+          "url": "https://download.geofabrik.de/europe/poland/warminsko-mazurskie/warminsko-mazurskie-latest-free.gpkg.zip",
+          "dated_url": "https://download.geofabrik.de/europe/poland/warminsko-mazurskie/warminsko-mazurskie-261227-free.gpkg.zip",
+          "bytes": 171364040
+        },
+        "verified": "opened, page and byte ranges"
+      }
+    },
+    {
+      "code": "PL-30",
+      "name": "Wielkopolskie",
+      "name_pl": "wielkopolskie",
+      "country": "Poland",
+      "country_iso": "PL",
+      "admin_level": "voivodeship",
+      "teryt": "30",
+      "prg_id": "ID-c606b01a-76c8-480d-9470-f24ca0d7a613",
+      "prg_version": "20261216T101223",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 15.77634622,
+        "south": 51.1036450590784,
+        "east": 19.10500016,
+        "north": 53.6558674591
+      },
+      "bbox_with_margin": {
+        "west": 15.62,
+        "south": 50.95,
+        "east": 19.26,
+        "north": 53.81
+      },
+      "other_voivodeships_in_margin": [
+        "PL-02",
+        "PL-04",
+        "PL-08",
+        "PL-10",
+        "PL-14",
+        "PL-16",
+        "PL-22",
+        "PL-24",
+        "PL-28",
+        "PL-32"
+      ],
+      "layers": "country_layers",
+      "name_en": "Greater Poland Voivodeship",
+      "bbox_source": "bbox_source",
+      "prng_localities": {
+        "own": 9338,
+        "other_in_raw": 11004,
+        "other_in_margin": 15112,
+        "own_outside_raw": 0
+      },
+      "osm_extract": {
+        "slug": "wielkopolskie",
+        "url": "https://download.geofabrik.de/europe/poland/wielkopolskie/",
+        "title": "Download OpenStreetMap for Województwo wielkopolskie<br />(Greater Poland Voivodeship) | Geofabrik Download Server",
+        "licence": "ODbL-1.0",
+        "data_up_to": "2026-12-27T21:21:36+00:00",
+        "pbf": {
+          "url": "https://download.geofabrik.de/europe/poland/wielkopolskie/wielkopolskie-latest.osm.pbf",
+          "dated_url": "https://download.geofabrik.de/europe/poland/wielkopolskie/wielkopolskie-261227.osm.pbf",
+          "bytes": 160393093
+        },
+        "gpkg_zip": {
+          "url": "https://download.geofabrik.de/europe/poland/wielkopolskie/wielkopolskie-latest-free.gpkg.zip",
+          "dated_url": "https://download.geofabrik.de/europe/poland/wielkopolskie/wielkopolskie-261227-free.gpkg.zip",
+          "bytes": 314606957
+        },
+        "verified": "opened, page and byte ranges"
+      }
+    },
+    {
+      "code": "PL-32",
+      "name": "Zachodniopomorskie",
+      "name_pl": "zachodniopomorskie",
+      "country": "Poland",
+      "country_iso": "PL",
+      "admin_level": "voivodeship",
+      "teryt": "32",
+      "prg_id": "ID-c3f2202a-b491-49c5-a3af-d581108d939a",
+      "prg_version": "20261222T094726",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 14.12298483,
+        "south": 52.6244530590904,
+        "east": 16.98206333,
+        "north": 54.5702222191094
+      },
+      "bbox_with_margin": {
+        "west": 13.97,
+        "south": 52.47,
+        "east": 17.14,
+        "north": 54.73
+      },
+      "other_voivodeships_in_margin": [
+        "PL-08",
+        "PL-22",
+        "PL-30"
+      ],
+      "layers": "country_layers",
+      "name_en": "West Pomeranian Voivodeship",
+      "bbox_source": "bbox_source",
+      "prng_localities": {
+        "own": 4311,
+        "other_in_raw": 1612,
+        "other_in_margin": 2653,
+        "own_outside_raw": 0
+      },
+      "osm_extract": {
+        "slug": "zachodniopomorskie",
+        "url": "https://download.geofabrik.de/europe/poland/zachodniopomorskie/",
+        "title": "Download OpenStreetMap for Województwo zachodniopomorskie<br />(West Pomeranian Voivodeship) | Geofabrik Download Server",
+        "licence": "ODbL-1.0",
+        "data_up_to": "2026-12-27T21:21:36+00:00",
+        "pbf": {
+          "url": "https://download.geofabrik.de/europe/poland/zachodniopomorskie/zachodniopomorskie-latest.osm.pbf",
+          "dated_url": "https://download.geofabrik.de/europe/poland/zachodniopomorskie/zachodniopomorskie-261227.osm.pbf",
+          "bytes": 98643702
+        },
+        "gpkg_zip": {
+          "url": "https://download.geofabrik.de/europe/poland/zachodniopomorskie/zachodniopomorskie-latest-free.gpkg.zip",
+          "dated_url": "https://download.geofabrik.de/europe/poland/zachodniopomorskie/zachodniopomorskie-261227-free.gpkg.zip",
+          "bytes": 184993397
+        },
+        "verified": "opened, page and byte ranges"
+      }
+    }
+  ],
+  "osm_extract": {
+    "slug": "poland",
+    "url": "https://download.geofabrik.de/europe/poland.html",
+    "title": "Download OpenStreetMap for Poland | Geofabrik Download Server",
+    "licence": "ODbL-1.0",
+    "data_up_to": "2026-12-27T21:21:36+00:00",
+    "pbf": {
+      "url": "https://download.geofabrik.de/europe/poland/poland-latest.osm.pbf",
+      "dated_url": "https://download.geofabrik.de/europe/poland/poland-261227.osm.pbf",
+      "bytes": 2135090281
+    },
+    "gpkg_zip": null,
+    "verified": "opened, page and byte ranges",
+    "publisher": "OpenStreetMap contributors via Geofabrik",
+    "regional_pbf_bytes": 2172001255,
+    "regional_gpkg_zip_bytes": 4248183006,
+    "notes": "Anonymous HTTP 206. Read the first 128 bytes and Content-Range of every listed file plus the last 2048 bytes of each regional ZIP. The 16 directories contain .gpkg members. Database contents not checked. National GeoPackage crossed out on the page. Only the Opolskie PBF was read in full."
+  },
+  "bdot10k_sample": {
+    "licence": "PGiK",
+    "verified": "opened, anonymous WMS links and EPSG:2180 GeoPackage tables. Counts are rows in powiat 1661 only.",
+    "scope": "Opole, city with powiat rights",
+    "discovery_url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/BDOT/WMS/PobieranieBDOT10k?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=Powiaty&QUERY_LAYERS=Powiaty&SRS=EPSG:4326&BBOX=17.87,50.62,17.97,50.72&WIDTH=101&HEIGHT=101&X=50&Y=50&FORMAT=image/png&INFO_FORMAT=text/html&STYLES=",
+    "archive": {
+      "url": "https://opendata.geoportal.gov.pl/bdot10k/schemat2021/GPKG/16/1661_GPKG.zip",
+      "bytes": 19519462,
+      "sha256": "60f3ba9a8e5e0a7bdbc3e57055c45526f2cf824290452aff4ee77a6eb8f33b35",
+      "verified": "opened, complete file"
+    },
+    "voivodeship": {
+      "discovery_url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/BDOT/WMS/PobieranieBDOT10k?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=Wojewodztwa&QUERY_LAYERS=Wojewodztwa&SRS=EPSG:4326&BBOX=17.87,50.62,17.97,50.72&WIDTH=101&HEIGHT=101&X=50&Y=50&FORMAT=image/png&INFO_FORMAT=text/html&STYLES=",
+      "url": "https://opendata.geoportal.gov.pl/bdot10k/schemat2021/GPKG/16/16_GPKG.ZIP",
+      "bytes": 423433001,
+      "verified": "opened, first 2048 bytes only. TLS reset on tail request. Contents not checked."
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "Numeryczny model terenu (NMT) – Geoportal.gov.pl",
+        "publisher": "Główny Urząd Geodezji i Kartografii (GUGiK)",
+        "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-terenu-nmt/",
+        "licence": "PGiK",
+        "verified": "opened, anonymous EVRF2007 WFS index and partial ASCII sheet, KRON86 WCS example decoded. 5 m file not checked.",
+        "role": "primary",
+        "index_url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NumerycznyModelTerenuEVRF2007/WFS/Skorowidze?service=WFS&request=GetCapabilities",
+        "query_url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NumerycznyModelTerenuEVRF2007/WFS/Skorowidze?service=WFS&version=2.0.0&request=GetFeature&typenames=gugik:SkorowidzNMT2025&count=1",
+        "sample_url": "https://opendata.geoportal.gov.pl/NumDaneWys/NMT/84020/84020_1844089_N-33-58-A-d-1-4.asc",
+        "wcs_example_url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMT/GRID1/WCS/DigitalTerrainModelFormatTIFF?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&FORMAT=image/tiff&COVERAGE=DTM_PL-KRON86-NH_TIFF&BBOX=571248.45017135620582849,151377.41847871372010559,576093.411524374387227,154004.64135151711525396&CRS=EPSG:2180&RESPONSE_CRS=EPSG:2180&WIDTH=1338&HEIGHT=725",
+        "notes": "Bare earth. GUGiK describes 1 m and 5 m grids. The partial 2025 laser sheet actually sampled has 0.50 m cells. Pin PL-EVRF2007-NH, check nodata and resample."
+      },
+      {
+        "dataset": "Copernicus Digital Elevation Model (DEM) - Registry of Open Data on AWS",
+        "publisher": "ESA / Airbus via AWS",
+        "url": "https://registry.opendata.aws/copernicus-dem/",
+        "licence": "Copernicus-WorldDEM-30",
+        "verified": "opened, anonymous tile list and one complete Polish tile via AWS. Portal registration is separate.",
+        "role": "alternative",
+        "collection": {
+          "title": "Copernicus DEM - Global and European Digital Elevation Model | Copernicus Data Space Ecosystem",
+          "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+          "verified": "opened"
+        },
+        "index_url": "https://copernicus-dem-30m.s3.amazonaws.com/tileList.txt",
+        "sample": {
+          "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N50_00_E017_00_DEM/Copernicus_DSM_COG_10_N50_00_E017_00_DEM.tif",
+          "bytes": 29088710,
+          "sha256": "582595f5b17450b2b57aeb0e2ab3cea8725e9e748b90a8899f44239559a61dc8",
+          "verified": "opened, complete file"
+        },
+        "notes": "GLO-30 DSM, EGM2008, includes buildings and canopy. All 66 IDs N49–54 × E014–024 listed. Only N50 E017 decoded (2400 × 3600 pixels)."
+      }
+    ],
+    "water": [
+      {
+        "dataset": "Baza danych obiektów topograficznych (BDOT10k) – Geoportal.gov.pl",
+        "publisher": "Główny Urząd Geodezji i Kartografii (GUGiK)",
+        "url": "https://www.geoportal.gov.pl/pl/dane/baza-danych-obiektow-topograficznych-bdot10k/",
+        "licence": "PGiK",
+        "verified": "opened, see bdot10k_sample for the common Opole city test and regional range",
+        "role": "primary",
+        "notes": "OT_SWRS_L streams and rivers (407), OT_PTWP_A water polygons (265). OT_BUIT_P water intakes do not establish potability."
+      },
+      {
+        "dataset": "OSM waterways and water polygons",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/poland.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened, see osm_extract and regions[].osm_extract",
+        "role": "alternative",
+        "notes": "Water coverage not measured."
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "Baza danych obiektów topograficznych (BDOT10k) – Geoportal.gov.pl",
+        "publisher": "Główny Urząd Geodezji i Kartografii (GUGiK)",
+        "url": "https://www.geoportal.gov.pl/pl/dane/baza-danych-obiektow-topograficznych-bdot10k/",
+        "licence": "PGiK",
+        "verified": "opened, see bdot10k_sample for the common Opole city test and regional range",
+        "role": "primary",
+        "notes": "OT_BUHD_L has 3 zapora and 19 jaz. Keep weirs distinct. OT_BUZM_L has 214 rows labelled wał przeciwpowodziowy lub grobla, a mixed category. No NID-equivalent safety attributes assumed."
+      },
+      {
+        "dataset": "OSM waterway=dam and man_made=dyke",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/poland.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened, see osm_extract and regions[].osm_extract",
+        "role": "cross-check",
+        "notes": "Opolskie extract, 14 dam nodes, 20 ways, one relation and 298 dyke ways. Object counts, not sites."
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "Baza danych obiektów topograficznych (BDOT10k) – Geoportal.gov.pl",
+        "publisher": "Główny Urząd Geodezji i Kartografii (GUGiK)",
+        "url": "https://www.geoportal.gov.pl/pl/dane/baza-danych-obiektow-topograficznych-bdot10k/",
+        "licence": "PGiK",
+        "verified": "opened, see bdot10k_sample for the common Opole city test and regional range",
+        "role": "primary",
+        "notes": "OT_PTUT_A has 36 sad rows and 4 plantacja rows. Only the former are definite orchards. OT_PTTR_A has 366 arable rows without a crop type. No vineyard or berry inference."
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "Baza danych obiektów topograficznych (BDOT10k) – Geoportal.gov.pl",
+        "publisher": "Główny Urząd Geodezji i Kartografii (GUGiK)",
+        "url": "https://www.geoportal.gov.pl/pl/dane/baza-danych-obiektow-topograficznych-bdot10k/",
+        "licence": "PGiK",
+        "verified": "opened, see bdot10k_sample for the common Opole city test and regional range",
+        "role": "primary",
+        "notes": "29,829 OT_BUBD_A rows. LICZBAKONDYGNACJI counts floors. Do not treat it as metres."
+      },
+      {
+        "dataset": "OSM building heights",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/poland.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened, see osm_extract and regions[].osm_extract",
+        "role": "supplement",
+        "notes": "Coverage and footprint matching not checked. Keep separate until provenance and join rules are settled."
+      }
+    ],
+    "places": [
+      {
+        "dataset": "Państwowy Rejestr Nazw Geograficznych (PRNG) – Geoportal.gov.pl",
+        "publisher": "Główny Urząd Geodezji i Kartografii (GUGiK)",
+        "url": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-nazw-geograficznych-prng/",
+        "licence": "PGiK",
+        "verified": "opened, both 23 December GML ZIPs read anonymously.",
+        "role": "primary",
+        "discovery_url": "https://mapy.geoportal.gov.pl/wss/service/PZGIK/PRNG/WMS/DaneDoPobrania?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=PanstwowyRejestrNazwGeograficznych&QUERY_LAYERS=PanstwowyRejestrNazwGeograficznych&SRS=EPSG:4326&BBOX=17.87,50.62,17.97,50.72&WIDTH=101&HEIGHT=101&X=50&Y=50&FORMAT=image/png&INFO_FORMAT=text/html&STYLES=",
+        "localities": {
+          "url": "https://opendata.geoportal.gov.pl/prng/PRNG_MIEJSCOWOSCI_GML.zip",
+          "bytes": 20391497,
+          "sha256": "8818fa4e1a2fee2d3550329401c08ed454e585ba43b1bec7d8705e43263e1b07",
+          "verified": "opened, complete file",
+          "records": 124202,
+          "official": 101334,
+          "nonstandard": 22868
+        },
+        "physical_features": {
+          "url": "https://opendata.geoportal.gov.pl/prng/PRNG_OBIEKTY_FIZJOGRAFICZNE_GML.zip",
+          "bytes": 26425228,
+          "sha256": "58a286510c9cedcdd3e00c5a90d435a53c43eff77cf2dc928735d63409542dd4",
+          "verified": "opened, complete file",
+          "records": 131530,
+          "official": 36466,
+          "standardised": 32723,
+          "nonstandard": 62341
+        },
+        "notes": "Keep identyfikatorPRNG, nazwaGlowna, nazwaDodatkowa, statusNazwy, rodzajObiektu and wojewodztwo. Read wspolrzedneGeograficzne as latitude then longitude. Physical features may have multiple points."
+      },
+      {
+        "dataset": "Państwowy Rejestr Granic (PRG) – Geoportal.gov.pl",
+        "publisher": "Główny Urząd Geodezji i Kartografii (GUGiK)",
+        "url": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+        "licence": "PGiK",
+        "verified": "opened, see bbox_source",
+        "role": "boundaries"
+      },
+      {
+        "dataset": "OSM named places",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/poland.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened, see osm_extract and regions[].osm_extract",
+        "role": "pilot",
+        "notes": "Existing tools/build_places_region.py, see pilot."
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "OpenStreetMap roads and base map",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/poland.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened, see osm_extract and regions[].osm_extract",
+        "role": "primary",
+        "notes": "Use the regional PBF for original tags. No roads built."
+      },
+      {
+        "dataset": "Baza danych obiektów topograficznych (BDOT10k) – Geoportal.gov.pl",
+        "publisher": "Główny Urząd Geodezji i Kartografii (GUGiK)",
+        "url": "https://www.geoportal.gov.pl/pl/dane/baza-danych-obiektow-topograficznych-bdot10k/",
+        "licence": "PGiK",
+        "verified": "opened, see bdot10k_sample for the common Opole city test and regional range",
+        "role": "alternative",
+        "notes": "8,058 OT_SKDR_L road rows versus 8,944 OT_SKJZ_L carriageway rows. Avoid drawing both networks."
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "Państwowy Rejestr Granic (PRG) – Geoportal.gov.pl",
+        "publisher": "Główny Urząd Geodezji i Kartografii (GUGiK)",
+        "url": "https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/",
+        "licence": "PGiK",
+        "verified": "opened, anonymous national ZIP directory ranges, complete Opolskie GML member and current schema. Other members and SHP rows not checked.",
+        "role": "primary",
+        "update": {
+          "title": "Zmiany struktury publikowanych danych adresowych – Geoportal.gov.pl",
+          "url": "https://www.geoportal.gov.pl/aktualnosci/zmiany-struktury-publikowanych-danych-adresowych-2/",
+          "verified": "opened"
+        },
+        "schema_url": "https://opendata.geoportal.gov.pl/prg/schemas/prgad/1.0/PRGAD.xsd",
+        "gml": {
+          "url": "https://opendata.geoportal.gov.pl/prg/adresy/PRG-punkty_adresowe.zip",
+          "bytes": 807274104,
+          "gml_members": 16,
+          "sample": {
+            "member": "16_opolskie_23.12.2026_12.42.12.gml",
+            "uncompressed_bytes": 294040461,
+            "sha256": "96acbd5f944802c64624eb780d5b5a38b8c7882bccb42da3570823583e06d805",
+            "crc32": "691db3ab",
+            "scope": "Uncompressed GML member only",
+            "address_points": 231301,
+            "localities": 1437,
+            "streets_or_squares": 10027,
+            "with_street": 177604,
+            "without_street": 53697,
+            "postcode_format_matches": 231299,
+            "one_letter_suffix": 42365,
+            "contains_slash": 246,
+            "inside_raw_box": 231301,
+            "inside_prg_polygon": 231299
+          }
+        },
+        "shp": {
+          "url": "https://opendata.geoportal.gov.pl/prg/adresy/PunktyAdresowe/POLSKA.zip",
+          "bytes": 563751321,
+          "notes": "DBF ZIP method 9 (Deflate64). Check reader support."
+        },
+        "fields": "AD_PunktAdresowy: numerPorzadkowy, optional kodPocztowy, miejscowosc and optional ulica2 XLinks to local gml:id. Read EPSG:2180 gml:pos as northing then easting in this member."
+      },
+      {
+        "dataset": "Oficjalny Spis Pocztowych Numerów Adresowych",
+        "publisher": "Poczta Polska",
+        "url": "https://www.poczta-polska.pl/wp-content/uploads/2024/05/spispna.pdf",
+        "licence": "PNA-restricted",
+        "verified": "opened, public PDF. No permission for database reuse established.",
+        "role": "not usable as found"
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "OSM amenities, shops and emergency tags",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/poland.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened, see osm_extract and regions[].osm_extract",
+        "role": "primary",
+        "notes": "PL-16 counts in pilot. Preserve access restrictions, opening hours and provenance for any future AED import."
+      },
+      {
+        "dataset": "Lokalizacja defibrylatorów w serwisie www.geoportal.gov.pl - Główny Urząd Geodezji i Kartografii - Portal Gov.pl",
+        "publisher": "Główny Urząd Geodezji i Kartografii (GUGiK)",
+        "url": "https://www.gov.pl/web/gugik/lokalizacja-defibrylatorow-w-serwisie-wwwgeoportalgovpl",
+        "licence": "ODbL-1.0",
+        "verified": "opened, the article identifies OSM Polska as the source. WMS capabilities opened anonymously. No tile reuse proposed.",
+        "role": "cross-check",
+        "capabilities_url": "https://mapy.geoportal.gov.pl/wss/ext/OSM/Defibrylatory?SERVICE=WMS&REQUEST=GetCapabilities",
+        "notes": "An OSM display, not an independent AED inventory. Use the PBF directly."
+      }
+    ]
+  },
+  "addressing": {
+    "order": "Addressee, street type and name plus building or entrance and optional flat, then XX-XXX and destination locality. Without named streets use locality plus property number. Add POLAND for mail from abroad.",
+    "postal_code": {
+      "format": "Two digits, hyphen, three digits. Keep leading zeros.",
+      "example_pattern": "00-001",
+      "source": {
+        "dataset": "Poland (08/2018)",
+        "publisher": "Universal Postal Union",
+        "url": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/polEn.pdf",
+        "licence": "n/a",
+        "verified": "opened",
+        "role": "reference"
+      }
+    },
+    "sources": [
+      {
+        "title": "Zasady poprawnego adresowania i oznakowania przesyłek listowych",
+        "url": "https://www.poczta-polska.pl/wp-content/uploads/2025/09/Zasady-poprawnego-adresowania-przesylek.pdf",
+        "verified": "opened"
+      },
+      {
+        "title": "Rozporządzenie Ministra Rozwoju, Pracy i Technologii z dnia 21 lipca 2021 r. w sprawie ewidencji miejscowości, ulic i adresów",
+        "url": "https://eli.gov.pl/api/acts/DU/2021/1368/text.html",
+        "verified": "opened"
+      },
+      {
+        "title": "Główny Urząd Statystyczny",
+        "url": "https://eteryt.stat.gov.pl/eTeryt/rejestr_teryt/udostepnianie_danych/zasady_implementacji_slownikow/zasady_implementacji_slownikow.aspx",
+        "verified": "opened"
+      },
+      {
+        "title": "Nazwy w językach mniejszości w Polsce - Komisja Standaryzacji Nazw Geograficznych poza Granicami Rzeczypospolitej Polskiej - Portal Gov.pl",
+        "url": "https://www.gov.pl/web/ksng/nazwy-w-jezykach-mniejszosci-w-polsce",
+        "verified": "opened"
+      },
+      {
+        "title": "ELEKTRONICZNY NADAWCA",
+        "url": "https://e-nadawca.poczta-polska.pl/download/opis-zmian-w-elektronicznym-nadawcy.pdf",
+        "verified": "opened"
+      },
+      {
+        "title": "Kontakt Poczta Polska S.A. – Infolinia, telefon, e-mail",
+        "url": "https://www.poczta-polska.pl/kontakt/",
+        "verified": "opened"
+      }
+    ],
+    "search": "Proposed pl-1. Retain the full registered number before parsing a flat. Keep street type and locality, include streetless rows, rank original spelling first, then fold ą ć ę ł ń ó ś ź ż to a c e l n o s z z. Index attested additional names such as Altzülz for Solec, PRNG 126418.",
+    "current_code": "Measured at a6f85ba. normalize and normalize_de reduce Łódź to d. _parts_de takes 34 from 'ul. Marszałkowska 12/34' and 001 from 'ul. Marszałkowska 12/34, 00-001 Warszawa'. _parts reads '00-001 Warszawa' as number 00-001. find_addresses handles only us and de-1. The US importer requires a street and truncates postcodes to five characters."
+  },
+  "emergency_numbers": {
+    "number": "112",
+    "source": {
+      "title": "Numer alarmowy 112 - Numer alarmowy 112 - Portal Gov.pl",
+      "url": "https://www.gov.pl/web/numer-alarmowy-112/numeralarmowy112",
+      "verified": "opened"
+    }
+  },
+  "pilot": {
+    "code": "PL-16",
+    "proposal": "Local builder only. Pin the dated Opolskie PBF and PRG boundary response, use the regional extract for places and help points and test point membership in the official polygon. Keep Setup, address search, new classes, full map and publication separate.",
+    "checked": "opened, measured on the entire regional PBF without a bbox using tools/build_places_region.py at a6f85ba. Point-in-polygon counts calculated separately. No packaged build.",
+    "input_region": "PL-16",
+    "pbf_sha256": "a19398aaa84389c999355cc7747c164a1b8d2478ab778951e3f30a64e6545677",
+    "boundary_sha256": "54a4f68e2e4810b92317ba5e1f418bb418272c8f80467e7f481e19a6932e66ef",
+    "places": {
+      "file": "places.sqlite",
+      "bytes": 487424,
+      "rows": 2618,
+      "inside": 2457
+    },
+    "pois": {
+      "file": "national.sqlite",
+      "bytes": 364544,
+      "rows": 3182,
+      "inside": 3073,
+      "scope": "poi and builder metadata, no base features"
+    },
+    "raw_tags": {
+      "scope": "Unclipped Opolskie PBF. Objects can refer to the same facility.",
+      "defibrillator_nodes": 491,
+      "access": {
+        "yes": 199,
+        "private": 107,
+        "customers": 94,
+        "permit": 30,
+        "missing": 61
+      },
+      "with_opening_hours": 163,
+      "shelter_nodes_and_ways": 1125,
+      "public_transport_shelters": 413
+    },
+    "aed_inside_prg": {
+      "nodes": 481,
+      "access": {
+        "yes": 192,
+        "private": 105,
+        "customers": 94,
+        "permit": 30,
+        "missing": 60
+      },
+      "with_opening_hours": 161
+    }
+  }
+}

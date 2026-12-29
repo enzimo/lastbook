@@ -1,0 +1,1140 @@
+{
+  "about": "Proposed detailed maps for Norway's 15 mainland counties, including their coastal islands. See docs/REGIONS-NO.md for discussion. No code reads this file and nothing here ships. All regions use country_layers.",
+  "status": "proposal",
+  "checked": "2026-12-28",
+  "how_checked": "opened means a named page, record, file or indicated part of a response was read. search only means a result snippet alone. not checked marks a gap. Requests were anonymous. Counts refer to these responses, not a finished map.",
+  "codes": {
+    "proposal": "Use NO- followed by the two-digit Kartverket fylkesnummer, including the leading zero. Use the full ID in map and index names. The seven post-split IDs are provisional Lastbook IDs pending ISO confirmation.",
+    "verified": "opened the Kartverket register, county API and secondary ISO 3166-2:NO table. The latter still lists 11 counties. The primary ISO table was not checked successfully (HTTP 403 and a JavaScript shell). null in iso_3166_2 means no current match verified. Never assign a former parent code to its children.",
+    "register": "https://kartverket.no/til-lands/fakta-om-norge/norske-fylke-og-kommunar",
+    "county_api": "https://api.kartverket.no/kommuneinfo/v1/fylker",
+    "split_source": "https://unstats.un.org/unsd/ungegn/sessions/4th_session_2025/documents/GEGN.2_2025_12_item7d_e.pdf",
+    "iso_listing": "https://en.wikipedia.org/wiki/ISO_3166-2:NO",
+    "iso_primary": "https://www.iso.org/obp/ui/#iso:code:3166:NO",
+    "former_groups": {
+      "NO-30": {
+        "name": "Viken",
+        "successors": [
+          "NO-31",
+          "NO-32",
+          "NO-33"
+        ]
+      },
+      "NO-38": {
+        "name": "Vestfold og Telemark",
+        "successors": [
+          "NO-39",
+          "NO-40"
+        ]
+      },
+      "NO-54": {
+        "name": "Troms og Finnmark",
+        "successors": [
+          "NO-55",
+          "NO-56"
+        ]
+      }
+    },
+    "why": "At a6f85ba the 52 STATE_CODES in engine/address_search.py and the 52 NAMES keys in packaging/state_maps.py are identical. Neither NO nor SJ collides. No full ID or numeric suffix collides either.",
+    "index_names": "The manifest accepts map IDs like NO-03. engine/setup/manifest.py restricts address indexes to [A-Z]{2}, and engine/setup/install.py carries over only matching .sqlite and .json files.",
+    "excluded": "SJ covers Svalbard (NO-21) and Jan Mayen (NO-22) together. Neither is a mainland county. Keep separate future extents. The existing eu-no extract box includes the Arctic and is unchanged."
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (nid part today)",
+    "crops": "crops.sqlite (land cover only)",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (OSM today)",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "CC-BY-4.0-Kartverket": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "legal_code": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "terms": "https://www.kartverket.no/api-og-data/vilkar-for-bruk",
+      "attribution": "© Kartverket",
+      "ssr_example": "Alle stadnamn er henta frå SSR ©Kartverket",
+      "share_alike": false,
+      "verified": "opened Vilkår for bruk | Kartverket.no, the deed and legal code and individual dataset records. The SSR wording is the publisher's example for systematic extracts. Use it only within the SSR layer.",
+      "conditions": "Link Kartverket and the source where possible, link CC BY 4.0, retain notices and previous change information and identify modifications. Do not copy restricted Geovekst tiles."
+    },
+    "NLOD-1.0-NVE": {
+      "name": "Norsk lisens for offentlige data (NLOD) 1.0",
+      "url": "https://data.norge.no/nlod/no/1.0",
+      "terms": "https://gis3.nve.no/metadata/produktark/produktark_elvis_elvenett.pdf",
+      "attribution": "Kilde: NVE.",
+      "default_credit": "Inneholder data under Norsk lisens for offentlige data (NLOD) tilgjengeliggjort av Norges vassdrags- og energidirektorat.",
+      "share_alike": false,
+      "verified": "opened the four Geonorge records, NLOD §5 and Elvenett - ELVIS. The short credit is prescribed for ELVIS. Use the filled-in §5 default where no wording is specified.",
+      "conditions": "Name NLOD 1.0, link licence and source where practicable, label changes by Lastbook and avoid misleading use or endorsement."
+    },
+    "NLOD-1.0-NIBIO": {
+      "name": "Norsk lisens for offentlige data (NLOD) 1.0",
+      "url": "https://data.norge.no/nlod/no/1.0",
+      "terms": "https://nibio.no/tjenester/nedlasting-av-kartdata",
+      "attribution": "Kilde: NIBIO.",
+      "share_alike": false,
+      "verified": "opened the full AR50 record, Nedlasting av kartdata - Nibio and NLOD §5. Applies here to AR50.",
+      "conditions": "Name NLOD 1.0, link licence and source where practicable, label changes by Lastbook and avoid misleading use or endorsement."
+    },
+    "ODbL-1.0": {
+      "name": "Open Database License 1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors",
+      "copyright": "https://www.openstreetmap.org/copyright",
+      "guidelines": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+      "share_alike": true,
+      "verified": "opened the Geofabrik listing, Copyright and License | OpenStreetMap, OSMF attribution guidelines and ODbL 1.0.",
+      "conditions": "Show credit, point to the copyright page, identify ODbL and retain notices. Offer a publicly used derivative database under ODbL with machine-readable access to it or the required alterations. Keep independently sourced databases separate."
+    },
+    "CC-BY-NC-4.0": {
+      "name": "Creative Commons Attribution-NonCommercial 4.0 International",
+      "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "legal_code": "https://creativecommons.org/licenses/by-nc/4.0/legalcode.en",
+      "attribution": "© Kartverket",
+      "share_alike": false,
+      "verified": "opened both zone records and the deed and legal code. NonCommercial restriction. Not usable as found for unrestricted redistribution."
+    },
+    "Natural-Earth": {
+      "name": "Public domain",
+      "url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "attribution": "Made with Natural Earth.",
+      "share_alike": false,
+      "verified": "opened Terms of Use. Credit optional. Independent extent check only."
+    },
+    "not-specified": {
+      "name": "Open redistribution terms not established",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "not checked successfully for offline reuse. See each excluded source for the specific access or licence gap. Not usable as found."
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "DTM 10 Terrengmodell (UTM33) - Historisk",
+        "publisher": "Kartverket",
+        "url": "https://kartkatalog.geonorge.no/no/metadata/dddbb667-1303-4ac5-8640-7ec04c0e3918",
+        "licence": "CC-BY-4.0-Kartverket",
+        "role": "historical fallback",
+        "verified": "opened record, Atom and anonymous ZIP header (206, .tif member).",
+        "notes": "10 m, 2013, NN54. Historical terrain only. Check vertical datum and coverage before tiling.",
+        "page_title": "DTM 10 Terrengmodell (UTM33) - Historisk | Kartkatalogen",
+        "feed": "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/DTM10UTM33_AtomFeedDEM.xml",
+        "download_url": "https://nedlasting.geonorge.no/geonorge/Basisdata/DTM10UTM33/DEM/Basisdata_6400-1_Celle_25833_DTM10UTM33_DEM.zip"
+      },
+      {
+        "dataset": "DTM 50 - Historisk",
+        "publisher": "Kartverket",
+        "url": "https://kartkatalog.geonorge.no/no/metadata/e25d0104-0858-4d06-bba8-d154514c11d2",
+        "licence": "CC-BY-4.0-Kartverket",
+        "role": "coarser historical fallback",
+        "verified": "opened record, Atom and anonymous ZIP header (206, .dem member).",
+        "notes": "50 m, 2007. Neither historical grid was read in full.",
+        "page_title": "DTM 50 - Historisk | Kartkatalogen",
+        "feed": "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/DTM50_AtomFeedDEM.xml",
+        "download_url": "https://nedlasting.geonorge.no/geonorge/Basisdata/DTM50/DEM/Basisdata_6400_Celle_25833_DTM50_DEM.zip"
+      },
+      {
+        "dataset": "Nasjonal høydemodell Digital terrengmodell 25833 WCS",
+        "publisher": "Kartverket",
+        "url": "https://kartkatalog.geonorge.no/no/metadata/0f0a0f38-00c4-4213-a9e5-2d861dc4abb0",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened record, capabilities and two anonymous GeoTIFFs (200).",
+        "notes": "Current service lists 'No conditions apply to access and use'. A separate grant for redistributing bulk exports could not be verified. Samples request the same 1 km square at 10 and 50 m spacing.",
+        "page_title": "Nasjonal høydemodell Digital terrengmodell 25833 WCS | Kartkatalogen",
+        "capabilities": "https://wcs.geonorge.no/skwms1/wcs.hoyde-dtm-nhm-25833?service=wcs&request=getcapabilities",
+        "samples": [
+          "https://wcs.geonorge.no/skwms1/wcs.hoyde-dtm-nhm-25833?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=nhm_dtm_topo_25833&CRS=EPSG:25833&BBOX=262000,6649000,263000,6650000&FORMAT=GeoTIFF&WIDTH=100&HEIGHT=100",
+          "https://wcs.geonorge.no/skwms1/wcs.hoyde-dtm-nhm-25833?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=nhm_dtm_topo_25833&CRS=EPSG:25833&BBOX=262000,6649000,263000,6650000&FORMAT=GeoTIFF&WIDTH=20&HEIGHT=20"
+        ],
+        "help": "https://hoydedata.no/LaserInnsyn2/help_no/topics/idh-topic210.htm"
+      },
+      {
+        "dataset": "DTM 10 Terrengmodell (UTM32) - Historisk",
+        "publisher": "Kartverket",
+        "url": "https://kartkatalog.geonorge.no/no/metadata/fd851873-f363-46f9-9fc6-bb1b403575df",
+        "licence": "CC-BY-NC-4.0",
+        "role": "not usable as found",
+        "verified": "opened catalogue record and non-commercial licence. File access not checked.",
+        "notes": "Keep distinct from the UTM33 release.",
+        "page_title": "DTM 10 Terrengmodell (UTM32) - Historisk | Kartkatalogen"
+      },
+      {
+        "dataset": "DTM 10 Terrengmodell (UTM35) - Historisk",
+        "publisher": "Kartverket",
+        "url": "https://kartkatalog.geonorge.no/no/metadata/294c21ca-eb83-49b9-8861-bb1595ce8768",
+        "licence": "CC-BY-NC-4.0",
+        "role": "not usable as found",
+        "verified": "opened catalogue record and non-commercial licence. File access not checked.",
+        "notes": "Keep distinct from the UTM33 release.",
+        "page_title": "DTM 10 Terrengmodell (UTM35) - Historisk | Kartkatalogen"
+      }
+    ],
+    "water": [
+      {
+        "dataset": "ELVIS elvenett",
+        "publisher": "Norges vassdrags- og energidirektorat (NVE)",
+        "url": "https://kartkatalog.geonorge.no/api/getdata/3f95a194-0968-4457-a500-912958de3d39",
+        "licence": "NLOD-1.0-NVE",
+        "role": "river network",
+        "verified": "opened record, product sheet, count and one anonymous GeoJSON line (200).",
+        "notes": "Directed centre lines continue through lakes. Use N50 for surface area. Reconcile IDs across pages when fetching the full service.",
+        "product_sheet": "https://gis3.nve.no/metadata/produktark/produktark_elvis_elvenett.pdf",
+        "sample": "https://kart.nve.no/enterprise/rest/services/Elvenett1/MapServer/2/query?where=1%3D1&outFields=*&outSR=4326&resultRecordCount=1&f=geojson",
+        "count_url": "https://kart.nve.no/enterprise/rest/services/Elvenett1/MapServer/2/query?where=1%3D1&returnCountOnly=true&f=json",
+        "rows": 1954539,
+        "download_portal": {
+          "url": "https://nedlasting.nve.no/gis/",
+          "title": "NVE - Nedlasting av kartdata",
+          "verified": "opened JavaScript shell only. Order flow not checked. REST requests worked without credentials."
+        }
+      },
+      {
+        "dataset": "N50 Kartdata",
+        "publisher": "Kartverket",
+        "url": "https://kartkatalog.geonorge.no/no/metadata/ea192681-d039-42ec-b1bc-f3ce04c189ac",
+        "licence": "CC-BY-4.0-Kartverket",
+        "role": "lake outlines",
+        "verified": "opened catalogue, Atom and full Oslo municipality GML (200, no key).",
+        "notes": "Weekly, generalised at 1:50,000. Oslo sample includes 343 Innsjø and 32 InnsjøRegulert features. Use surface geometries for water.",
+        "page_title": "N50 Kartdata | Kartkatalogen",
+        "feed": "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N50Kartdata_AtomFeedGML.xml",
+        "download_url": "https://nedlasting.geonorge.no/geonorge/Basisdata/N50Kartdata/GML/Basisdata_0301_Oslo_25833_N50Kartdata_GML.zip",
+        "updated": "2026-12-25T07:05:52",
+        "bytes": 8255561,
+        "sha256": "759dccc177366bf2dd351a28aea2399259e0bd1c52b4b06197ee7d922112d407"
+      },
+      {
+        "dataset": "Innsjodatabase2 (MapServer)",
+        "publisher": "NVE",
+        "url": "https://kart.nve.no/enterprise/rest/services/Innsjodatabase2/MapServer",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened service and anonymous polygon (200).",
+        "notes": "Standalone vector grant not verified. Do not transfer the WMS licence.",
+        "sample": "https://kart.nve.no/enterprise/rest/services/Innsjodatabase2/MapServer/5/query?where=1%3D1&outFields=*&outSR=4326&resultRecordCount=1&f=geojson"
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "Vannkraft, Utbygd og ikke utbygd",
+        "publisher": "Norges vassdrags- og energidirektorat (NVE)",
+        "url": "https://kartkatalog.geonorge.no/api/getdata/f587a15a-c72a-4b21-aae9-4132df1bdd27",
+        "licence": "NLOD-1.0-NVE",
+        "role": "dams and reservoirs",
+        "verified": "opened record, anonymous counts and GeoJSON samples (200).",
+        "notes": "Contains works in different states. Keep damnr and status. Exclude planned works and duplicate scales. Service rows can be parts of the same facility.",
+        "product_sheet": "https://gis3.nve.no/metadata/produktark/produktark_vannkraft.pdf",
+        "status_source": "https://gis3.nve.no/metadata/tema/DamPunkt.html",
+        "layers": [
+          {
+            "name": "Dam",
+            "sample": "https://kart.nve.no/enterprise/rest/services/Vannkraft1/MapServer/5/query?where=1%3D1&outFields=*&outSR=4326&resultRecordCount=1&f=geojson",
+            "count_url": "https://kart.nve.no/enterprise/rest/services/Vannkraft1/MapServer/5/query?where=1%3D1&returnCountOnly=true&f=json",
+            "rows": 3329,
+            "in_service_status": "D",
+            "in_service_url": "https://kart.nve.no/enterprise/rest/services/Vannkraft1/MapServer/5/query?where=status%3D%27D%27&returnCountOnly=true&f=json",
+            "in_service_rows": 3264
+          },
+          {
+            "name": "Magasin",
+            "sample": "https://kart.nve.no/enterprise/rest/services/Vannkraft1/MapServer/6/query?where=1%3D1&outFields=*&outSR=4326&resultRecordCount=1&f=geojson",
+            "count_url": "https://kart.nve.no/enterprise/rest/services/Vannkraft1/MapServer/6/query?where=1%3D1&returnCountOnly=true&f=json",
+            "rows": 1548
+          },
+          {
+            "name": "Hydropower plants",
+            "sample": "https://kart.nve.no/enterprise/rest/services/Vannkraft1/MapServer/0/query?where=1%3D1&outFields=*&outSR=4326&resultRecordCount=1&f=geojson",
+            "count_url": "https://kart.nve.no/enterprise/rest/services/Vannkraft1/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
+            "rows": 1897
+          }
+        ]
+      },
+      {
+        "dataset": "Sikringstiltak",
+        "publisher": "Norges vassdrags- og energidirektorat (NVE)",
+        "url": "https://kartkatalog.geonorge.no/api/getdata/26e3a047-d2d3-4a6f-a24e-67c8e97e4c29",
+        "licence": "NLOD-1.0-NVE",
+        "role": "flood defences",
+        "verified": "opened record and one anonymous Flomsikring line (200).",
+        "notes": "NVE works. Filter by type and completion status. Do not treat all protection works as dams.",
+        "sample": "https://kart.nve.no/enterprise/rest/services/Sikringstiltak3/MapServer/3/query?where=1%3D1&outFields=*&outSR=4326&resultRecordCount=1&f=geojson"
+      },
+      {
+        "dataset": "Flomsoner",
+        "publisher": "Norges vassdrags- og energidirektorat (NVE)",
+        "url": "https://kartkatalog.geonorge.no/api/getdata/e95008fc-0945-4d66-8bc9-e50ab3f50401",
+        "licence": "NLOD-1.0-NVE",
+        "role": "hazard context only",
+        "verified": "opened record, count and anonymous GeoJSON polygon (200).",
+        "notes": "Selected areas only. The 200-year flood scenario is a modelled extent, separate from structures and live warnings.",
+        "sample": "https://kart.nve.no/enterprise/rest/services/Flomsoner2/MapServer/17/query?where=1%3D1&outFields=*&outSR=4326&resultRecordCount=1&f=geojson",
+        "count_url": "https://kart.nve.no/enterprise/rest/services/Flomsoner2/MapServer/17/query?where=1%3D1&returnCountOnly=true&f=json",
+        "rows": 13229
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "Arealressurskart - AR50",
+        "publisher": "NIBIO",
+        "url": "https://kartkatalog.geonorge.no/no/metadata/4bc2d1e0-f693-4bf2-820d-c11830d849a3",
+        "licence": "NLOD-1.0-NIBIO",
+        "role": "land cover",
+        "verified": "opened catalogue, Atom and full anonymous Oslo GML (200).",
+        "notes": "March 2025 edition. Generalised cultivated land and pasture. Does not distinguish orchards, vines and berries. The full record states NLOD 1.0 despite ambiguous compact API flags.",
+        "page_title": "Arealressurskart - AR50 | Kartkatalogen",
+        "classes": "https://www.nibio.no/tema/jord/arealressurser/ar50/jordbruksareal",
+        "feed": "https://kartkatalog.nibio.no/api/atom/4bc2d1e0-f693-4bf2-820d-c11830d849a3",
+        "download_url": "https://kart8.nibio.no/uttak_Download/ar50/03_4258_ar50_gml.zip",
+        "bytes": 3686554,
+        "sha256": "5f35b1cc99fdc2530589dc15bc8b94705284756c26525d85c125ff1fbc78d377",
+        "area_features": 3141
+      },
+      {
+        "dataset": "FKB-AR5",
+        "publisher": "Geovekst / NIBIO",
+        "url": "https://kartkatalog.geonorge.no/no/metadata/166382b4-82d6-4ea9-a68e-6fd0c87bf788?search=AR5",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened catalogue and access terms. Restricted file not checked.",
+        "notes": "Contracting parties only. No public redistribution grant verified.",
+        "page_title": "FKB-AR5 | Kartkatalogen",
+        "terms": "https://www.kartverket.no/geodataarbeid/norge-digitalt/partsinformasjon/avtaler-og-vilkar/norge-digitalt-lisens",
+        "publisher_page": "https://www.nibio.no/tema/jord/arealressurser/arealressurskart-ar5"
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "OpenStreetMap building polygons and tagged heights",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/norway.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened Norway listing and anonymous PBF range (206). Feature counts not checked.",
+        "notes": "Only use area geometries for outlines. Leave heights unknown where absent.",
+        "extract": "osm_extract"
+      },
+      {
+        "dataset": "N50 Kartdata",
+        "publisher": "Kartverket",
+        "url": "https://kartkatalog.geonorge.no/no/metadata/ea192681-d039-42ec-b1bc-f3ce04c189ac",
+        "licence": "CC-BY-4.0-Kartverket",
+        "role": "cross-check",
+        "verified": "opened catalogue, Atom and full Oslo municipality GML (200, no key).",
+        "notes": "Oslo has 7,897 Bygning features, 4,462 surfaces and 3,435 points. A point cannot supply an outline.",
+        "page_title": "N50 Kartdata | Kartkatalogen",
+        "feed": "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N50Kartdata_AtomFeedGML.xml",
+        "download_url": "https://nedlasting.geonorge.no/geonorge/Basisdata/N50Kartdata/GML/Basisdata_0301_Oslo_25833_N50Kartdata_GML.zip",
+        "updated": "2026-12-25T07:05:52",
+        "bytes": 8255561,
+        "sha256": "759dccc177366bf2dd351a28aea2399259e0bd1c52b4b06197ee7d922112d407"
+      }
+    ],
+    "places": [
+      {
+        "dataset": "Stedsnavn",
+        "publisher": "Kartverket",
+        "url": "https://kartkatalog.geonorge.no/no/metadata/30caed2f-454e-44be-b5cc-26bb5c0110ca",
+        "licence": "CC-BY-4.0-Kartverket",
+        "role": "primary",
+        "verified": "opened catalogue, Atom and three anonymous GML archives (200).",
+        "notes": "SSR general extract. Oslo has 5,610 Sted features including roads. Group approved parallel names by lokalId. Preserve language, spelling status and public-use flags.",
+        "page_title": "Stedsnavn | Kartkatalogen",
+        "feed": "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/Stedsnavn_AtomFeedGML.xml",
+        "download_url": "https://nedlasting.geonorge.no/geonorge/Basisdata/Stedsnavn/GML/Basisdata_03_Oslo_25832_Stedsnavn_GML.zip",
+        "bytes": 1373934,
+        "sha256": "edf96ec9668f91df255a64d0f334ff2cd0786e72d7741e560e5e16dc896cd744",
+        "examples": [
+          {
+            "url": "https://nedlasting.geonorge.no/geonorge/Basisdata/Stedsnavn/GML/Basisdata_5501_Tromso_25833_Stedsnavn_GML.zip",
+            "lokalId": "503295",
+            "names": {
+              "nor": "Tromsø",
+              "sme": "Romsa",
+              "fkv": "Tromssa"
+            }
+          },
+          {
+            "url": "https://nedlasting.geonorge.no/geonorge/Basisdata/Stedsnavn/GML/Basisdata_5001_Trondheim_25832_Stedsnavn_GML.zip",
+            "lokalId": "558690",
+            "names": {
+              "nor": "Trondheim",
+              "sma": "Tråante"
+            }
+          }
+        ]
+      },
+      {
+        "dataset": "Stedsnavn (komplett SSR)",
+        "publisher": "Kartverket",
+        "url": "https://kartkatalog.geonorge.no/no/metadata/e1c50348-962d-4047-8325-bdc265c853ed",
+        "licence": "CC-BY-4.0-Kartverket",
+        "role": "alternative",
+        "verified": "opened record, feed and anonymous national ZIP header (206).",
+        "notes": "325,574,635 bytes advertised. Contents not checked.",
+        "page_title": "Stedsnavn (komplett SSR) | Kartkatalogen",
+        "feed": "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/StedsnavnKomplettSSR_AtomFeedGML.xml",
+        "download_url": "https://nedlasting.geonorge.no/geonorge/Basisdata/StedsnavnKomplettSSR/GML/Basisdata_0000_Norge_4258_StedsnavnKomplettSSR_GML.zip"
+      },
+      {
+        "dataset": "Administrative enheter fylker",
+        "publisher": "Kartverket",
+        "url": "https://kartkatalog.geonorge.no/no/metadata/6093c8a8-fa80-11e6-bc64-92361f002671",
+        "licence": "CC-BY-4.0-Kartverket",
+        "role": "boundaries",
+        "verified": "opened record, feed and complete national GeoJSON (200, no key).",
+        "notes": "See bbox_source for version, method and digest.",
+        "page_title": "Administrative enheter fylker | Kartkatalogen",
+        "download_url": "https://nedlasting.geonorge.no/geonorge/Basisdata/Fylker/GeoJSON/Basisdata_0000_Norge_4258_Fylker_GeoJSON.zip"
+      },
+      {
+        "dataset": "Administrative enheter kommuner",
+        "publisher": "Kartverket",
+        "url": "https://kartkatalog.geonorge.no/no/metadata/041f1e6e-bdbc-4091-b48f-8a5990f3cc5b",
+        "licence": "CC-BY-4.0-Kartverket",
+        "role": "municipalities",
+        "verified": "opened record, feed and complete national GeoJSON (200, no key).",
+        "notes": "357 municipalities. First two digits of kommunenummer give the county in this edition.",
+        "page_title": "Administrative enheter kommuner | Kartkatalogen",
+        "feed": "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/AdministrativeEnheterKommuner_AtomFeedGeoJSON.xml",
+        "download_url": "https://nedlasting.geonorge.no/geonorge/Basisdata/Kommuner/GeoJSON/Basisdata_0000_Norge_4258_Kommuner_GeoJSON.zip",
+        "sha256": "7f9d23e4da3fd9347c8de7f1ba099a02ef5d3e5eb51a09abc2fe7b526b56ec1a"
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "OpenStreetMap roads, paths, ferries and base geometry",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/norway.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened Norway listing and anonymous PBF range (206). Feature counts not checked.",
+        "notes": "Use a dated PBF and retain border context. An extract envelope is not a county boundary.",
+        "extract": "osm_extract"
+      },
+      {
+        "dataset": "N50 Kartdata",
+        "publisher": "Kartverket",
+        "url": "https://kartkatalog.geonorge.no/no/metadata/ea192681-d039-42ec-b1bc-f3ce04c189ac",
+        "licence": "CC-BY-4.0-Kartverket",
+        "role": "cross-check",
+        "verified": "opened catalogue, Atom and full Oslo municipality GML (200, no key).",
+        "notes": "17,005 Veglenke features in the Oslo file. Generalisation limits street detail.",
+        "page_title": "N50 Kartdata | Kartkatalogen",
+        "feed": "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/N50Kartdata_AtomFeedGML.xml",
+        "download_url": "https://nedlasting.geonorge.no/geonorge/Basisdata/N50Kartdata/GML/Basisdata_0301_Oslo_25833_N50Kartdata_GML.zip",
+        "updated": "2026-12-25T07:05:52",
+        "bytes": 8255561,
+        "sha256": "759dccc177366bf2dd351a28aea2399259e0bd1c52b4b06197ee7d922112d407"
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "Matrikkelen - Adresse",
+        "publisher": "Kartverket",
+        "url": "https://kartkatalog.geonorge.no/no/metadata/f7df7a18-b30f-4745-bd64-d0863812350c",
+        "licence": "CC-BY-4.0-Kartverket",
+        "role": "primary",
+        "verified": "opened catalogue, feed and two full anonymous county ZIPs (200).",
+        "notes": "UTF-8 semicolon CSV. Main location in EPSG:4258 is Øst, Nord in map order. Keep kommunenummer, adressetype, adressenavn, nummer, bokstav, adresseTekst, postnummer, poststed, adresseId and uuidAdresse. Access coordinates are separate.",
+        "page_title": "Matrikkelen - Adresse | Kartkatalogen",
+        "feed": "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MatrikkelenAdresse_AtomFeedCSV.xml",
+        "download_url": "https://nedlasting.geonorge.no/geonorge/Basisdata/MatrikkelenAdresse/CSV/Basisdata_03_Oslo_4258_MatrikkelenAdresse_CSV.zip",
+        "samples": [
+          {
+            "county": "NO-03",
+            "url": "https://nedlasting.geonorge.no/geonorge/Basisdata/MatrikkelenAdresse/CSV/Basisdata_03_Oslo_4258_MatrikkelenAdresse_CSV.zip",
+            "updated": "2026-12-25T23:46:18",
+            "bytes": 5747625,
+            "sha256": "d048e20cefd4d1e6eedb2567a2535f974154458d36a9fa114d118974518ed0ac",
+            "rows": 106399,
+            "vegadresse": 106264,
+            "matrikkeladresse": 135,
+            "with_letter": 57062,
+            "in_oslo_bbox": 106399,
+            "in_oslo_bbox_with_margin": 106399
+          },
+          {
+            "county": "NO-32",
+            "url": "https://nedlasting.geonorge.no/geonorge/Basisdata/MatrikkelenAdresse/CSV/Basisdata_32_Akershus_4258_MatrikkelenAdresse_CSV.zip",
+            "updated": "2026-12-25T23:46:19",
+            "bytes": 13428050,
+            "sha256": "ac9948fc7c5f0b4c145e6837e4becfabc0257d9d463c0a3dd3fe260de85415dd",
+            "rows": 257383,
+            "in_oslo_bbox": 54400,
+            "in_oslo_bbox_with_margin": 173336
+          }
+        ]
+      },
+      {
+        "dataset": "Matrikkelen - Adresse Leilighetsnivå",
+        "publisher": "Kartverket",
+        "url": "https://kartkatalog.geonorge.no/no/metadata/365b0591-b536-42a6-a20d-22e404fbfe55",
+        "licence": "CC-BY-4.0-Kartverket",
+        "role": "optional unit edition",
+        "verified": "opened catalogue, Atom and full anonymous Oslo ZIP (200).",
+        "notes": "380,001 rows. Use adresseId with nullable bruksenhetId and preserve bruksenhetsnummerTekst. Do not append these rows to the ordinary edition.",
+        "page_title": "Matrikkelen - Adresse Leilighetsnivå | Kartkatalogen",
+        "feed": "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/MatrikkelenAdresseLeilighetsniva_AtomFeedCSV.xml",
+        "download_url": "https://nedlasting.geonorge.no/geonorge/Basisdata/MatrikkelenAdresseLeilighetsniva/CSV/Basisdata_03_Oslo_4258_MatrikkelenAdresseLeilighetsniva_CSV.zip",
+        "bytes": 18119307,
+        "sha256": "5307fd610c59c63c0602eec24999b9b88bf8312b27d28bf52bebc8ef6b698630"
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "OpenStreetMap help points",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/norway.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened Norway listing and anonymous PBF range (206). Feature counts not checked.",
+        "notes": "Keep only appropriate shelter types. Check access and opening hours for emergency=defibrillator. Norway taginfo counts not checked (HTTP 429).",
+        "extract": "osm_extract",
+        "failed_counts": [
+          "https://taginfo.geofabrik.de/europe:norway/api/4/tag/stats?key=emergency&value=defibrillator",
+          "https://taginfo.geofabrik.de/europe:norway/api/4/tag/stats?key=amenity&value=hospital",
+          "https://taginfo.geofabrik.de/europe:norway/api/4/tag/stats?key=amenity&value=pharmacy"
+        ]
+      },
+      {
+        "dataset": "Hjertestarterregisteret",
+        "publisher": "NAKOS, Oslo University Hospital",
+        "url": "https://hjertestarterregister.113.no/ords/f?p=110:1",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened public lookup page, registration terms and secondary API conditions. API not checked.",
+        "notes": "No general offline redistribution grant verified. The secondary account describes an agreement, credentials and real-time status requirements. OSM-specific permission does not cover a direct Lastbook import.",
+        "registration_terms": "https://nakos.no/course/index.php?categoryid=527",
+        "secondary": "https://wiki.openstreetmap.org/wiki/Import/Catalogue/AED_import_for_Norway"
+      }
+    ]
+  },
+  "osm_extract": {
+    "dataset": "Download OpenStreetMap for Norway | Geofabrik Download Server",
+    "publisher": "OpenStreetMap contributors via Geofabrik",
+    "url": "https://download.geofabrik.de/europe/norway.html",
+    "licence": "ODbL-1.0",
+    "verified": "opened listings, clipping outlines, published MD5 files and the first 2,048 bytes of each PBF without credentials (206, OSMHeader). Full payloads and digests not checked.",
+    "data_up_to": "2026-12-27T21:21:36Z",
+    "download_url": "https://download.geofabrik.de/europe/norway/norway-261227.osm.pbf",
+    "bytes": 1382210179,
+    "md5_url": "https://download.geofabrik.de/europe/norway/norway-261227.osm.pbf.md5",
+    "published_md5": "8d8975709293b81a5618ba6c569defcd",
+    "clip": "https://download.geofabrik.de/europe/norway/norway.geojson",
+    "clip_bbox": {
+      "west": -11.36801,
+      "south": 57.55323,
+      "east": 35.52711,
+      "north": 81.05195
+    },
+    "eastern_norway": {
+      "url": "https://download.geofabrik.de/europe/norway/ostlandet/",
+      "download_url": "https://download.geofabrik.de/europe/norway/ostlandet/ostlandet-261227.osm.pbf",
+      "bytes": 457640093,
+      "md5_url": "https://download.geofabrik.de/europe/norway/ostlandet/ostlandet-261227.osm.pbf.md5",
+      "published_md5": "f01a4067908bfb51d8d545ea1ecc7f81",
+      "clip": "https://download.geofabrik.de/europe/norway/ostlandet/ostlandet.geojson",
+      "notes": "Østlandet covers the padded Oslo box. Use a dated local copy with a computed SHA-256 if roads are added later."
+    }
+  },
+  "addressing": {
+    "order": "Recipient, optional unit line, street then number and letter, then four-digit postcode and postal town on the last domestic line. Accept 12 B and 12B.",
+    "guidance": {
+      "dataset": "Adressering i inn- og utland",
+      "publisher": "Posten",
+      "url": "https://www.posten.no/sende/adressering",
+      "verified": "opened, guidance only"
+    },
+    "unit": {
+      "dataset": "Bruksenhet og bruksenhetsnummer | Kartverket.no",
+      "url": "https://www.kartverket.no/eiendom/mine-eiendommer/adresser/finn-bruksenhetsnummer-bolignummer",
+      "verified": "opened, guidance only",
+      "format": "H, L, U or K plus two floor digits and two unit digits, e.g. H0201. Keep separate from a house letter."
+    },
+    "postal_code": {
+      "format": "String of four digits, including leading zeroes. Test membership separately. The endpoints are both box-only.",
+      "example_pattern": "^[0-9]{4}$",
+      "source": {
+        "dataset": "Postnummer og adresselister - bring.no",
+        "publisher": "Bring",
+        "url": "https://www.bring.no/tjenester/adressetjenester/postnummer",
+        "guide": "https://www.bring.no/tjenester/adressetjenester/postnummer/postnummertabeller-veiledning",
+        "download_url": "https://www.bring.no/tjenester/adressetjenester/postnummer/_/attachment/download/7f0186f6-cf90-4657-8b5b-70707abeb789:ed8459a73f8910dec4850d7529cf8ac3d122c5ad/Postnummerregister-ansi.txt",
+        "licence": "not-specified",
+        "verified": "opened listing, guide and full anonymous ANSI TSV (200). Reference only. Not usable as found for redistribution."
+      },
+      "edition": "2026-10-01",
+      "distinct": 5112,
+      "first": "0001",
+      "last": "9991",
+      "categories": {
+        "G": 3322,
+        "P": 1726,
+        "B": 60,
+        "S": 4
+      },
+      "notes": "Includes Arctic codes. A shared postcode can show only a primary municipality."
+    },
+    "examples": [
+      "Gråkamveien 12B, 0779 OSLO",
+      "Storgata 12B, 2050 JESSHEIM",
+      "Storgata 12B, 2000 LILLESTRØM",
+      "96/100-1, 0978 OSLO"
+    ],
+    "matching": "Keep official Unicode forms, distinguish street and cadastral addresses, and rank exact matches before alternative names and lossy ae/oe/aa and a/o spellings. Keep SSR language tags and name status.",
+    "current_code": "At a6f85ba the German parser treats 0779 as the house in Gråkamveien 12B, 0779 Oslo. US number-first handling takes 0779 Oslo as a house. Both normalizers drop Norwegian letters. Only us and de-1 indexes are searched. tools/build_addresses.py filters on US and keeps two region characters."
+  },
+  "emergency_numbers": {
+    "fire": "110",
+    "police": "112",
+    "medical": "113",
+    "source": "https://nkom.no/telefoni-og-telefonnummer/nodnummer-nodanrop-og-lokalisering",
+    "verified": "opened Nødnummer, nødanrop og lokalisering - Nkom. Reference only."
+  },
+  "bbox_source": {
+    "dataset": "Administrative enheter fylker",
+    "page_title": "Administrative enheter fylker | Kartkatalogen",
+    "publisher": "Kartverket",
+    "url": "https://kartkatalog.geonorge.no/no/metadata/6093c8a8-fa80-11e6-bc64-92361f002671",
+    "metadata": "https://kartkatalog.geonorge.no/api/getdata/6093c8a8-fa80-11e6-bc64-92361f002671",
+    "feed": "https://nedlasting.geonorge.no/geonorge/ATOM-feeds/AdministrativeEnheterFylker_AtomFeedGEOJSON.xml",
+    "download_url": "https://nedlasting.geonorge.no/geonorge/Basisdata/Fylker/GeoJSON/Basisdata_0000_Norge_4258_Fylker_GeoJSON.zip",
+    "licence": "CC-BY-4.0-Kartverket",
+    "verified": "opened record, feed and full anonymous ZIP (HTTP 200) on 2026-12-28. The file entry's update time has no explicit offset.",
+    "updated": "2026-12-17T15:34:36",
+    "reference_date": "2027-01-01",
+    "bytes": 1670834,
+    "sha256": "88f3e496a797232f8067b805826e5ceddabe579f205cce138a7459e9f35e6c57",
+    "member": "Basisdata_0000_Norge_4258_Fylker_GeoJSON.geojson",
+    "member_sha256": "3d0c2890e72d93d06f03a9bc8711a63f34e2247eeab15c0bb8e93184010d9664",
+    "crs": "ETRS89 (EPSG:4258), file longitude then latitude in decimal degrees",
+    "features": 4737,
+    "polygons": 15,
+    "excluded_lines": 4722,
+    "method": "Take all vertices of objtype Fylke grouped by fylkesnummer, including territorial waters. Ignore Grense lines. Preserve six-decimal source precision. Subtract 0.15 from west and south and floor to hundredths. Add 0.15 to east and north and ceil to hundredths. No datum conversion.",
+    "version_note": "The available file already reflects the Valen/Bogen change. Only Nordland and Trøndelag have gyldigFra 20270101. Do not present this as a legal snapshot for 28 December. The 2026 archive file was not checked successfully.",
+    "archive": "https://kartkatalog.geonorge.no/no/metadata/9bc064e3-6c34-4c3a-8421-00290052e9c0",
+    "cross_check": "All 357 Kommune features grouped by county give exactly the same 15 boxes. Kartverket API extents for 03, 18 and 50 also agree at six decimals. Those checks share the publisher.",
+    "api_checks": [
+      "https://api.kartverket.no/kommuneinfo/v1/fylker/03/omrade",
+      "https://api.kartverket.no/kommuneinfo/v1/fylker/18/omrade",
+      "https://api.kartverket.no/kommuneinfo/v1/fylker/50/omrade"
+    ],
+    "independent_check": {
+      "dataset": "Natural Earth, Admin 0 – Countries, 1:10m",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "download_url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+      "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+      "licence": "Natural-Earth",
+      "verified": "opened page, GeoJSON and terms. Retained the 96 ADMIN=Norway polygons wholly east of 0° and between 57° and 72° N. This generalised land outline falls inside the administrative envelope.",
+      "bbox": {
+        "west": 4.643809,
+        "south": 57.99315,
+        "east": 31.076996,
+        "north": 71.165269
+      }
+    },
+    "legacy_note": {
+      "url": "https://register.geonorge.no/data/documents/Administrative%20enheter%20Norge%202_Administrative_enheter_Norge-1.pdf",
+      "title": "Produktark: Administrative enheter Norge",
+      "verified": "opened the 2014 product sheet and its CC BY 3.0 link. This describes an older release. The current county record explicitly links CC BY 4.0.",
+      "historical_licence_url": "https://creativecommons.org/licenses/by/3.0/",
+      "legal_code": "https://creativecommons.org/licenses/by/3.0/legalcode.en"
+    },
+    "description": "https://www.kartverket.no/api-og-data/grensedata"
+  },
+  "country": {
+    "code": "NO",
+    "name": "Norway",
+    "name_nb": "Norge",
+    "name_nn": "Noreg",
+    "admin_level": "country",
+    "scope": "Union envelope of the 15 mainland counties for comparison only. Includes coastal islands and administrative waters.",
+    "members": [
+      "NO-03",
+      "NO-11",
+      "NO-15",
+      "NO-18",
+      "NO-31",
+      "NO-32",
+      "NO-33",
+      "NO-34",
+      "NO-39",
+      "NO-40",
+      "NO-42",
+      "NO-46",
+      "NO-50",
+      "NO-55",
+      "NO-56"
+    ],
+    "bbox": {
+      "west": 4.087524,
+      "south": 57.759005,
+      "east": 31.761593,
+      "north": 71.384879
+    },
+    "bbox_with_margin": {
+      "west": 3.93,
+      "south": 57.6,
+      "east": 31.92,
+      "north": 71.54
+    },
+    "layers": "country_layers"
+  },
+  "boundary_notes": [
+    "15 single polygons without holes in the file. The water between islands within a county can belong to the same polygon.",
+    "31 of 105 raw rectangle pairs have positive-area overlap, 40 after padding. The padded Akershus and Innlandet boxes each contain Oslo's entire raw box.",
+    "Use boxes for fetching and map context. Use the record's municipality for address ownership. Only Oslo and Akershus were sampled for address overlap."
+  ],
+  "regions": [
+    {
+      "code": "NO-03",
+      "name": "Oslo",
+      "name_nor": "Oslo",
+      "country": "Norway",
+      "country_iso": "NO",
+      "admin_level": "county",
+      "fylkesnummer": "03",
+      "iso_3166_2": "NO-03",
+      "municipalities": 1,
+      "polygons_in_source": 1,
+      "bbox_source": "#/bbox_source",
+      "bbox": {
+        "west": 10.489165,
+        "south": 59.809311,
+        "east": 10.951389,
+        "north": 60.135106
+      },
+      "bbox_with_margin": {
+        "west": 10.33,
+        "south": 59.65,
+        "east": 11.11,
+        "north": 60.29
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "NO-11",
+      "name": "Rogaland",
+      "name_nor": "Rogaland",
+      "country": "Norway",
+      "country_iso": "NO",
+      "admin_level": "county",
+      "fylkesnummer": "11",
+      "iso_3166_2": "NO-11",
+      "municipalities": 23,
+      "polygons_in_source": 1,
+      "bbox_source": "#/bbox_source",
+      "bbox": {
+        "west": 4.454272,
+        "south": 58.027855,
+        "east": 7.214667,
+        "north": 59.844574
+      },
+      "bbox_with_margin": {
+        "west": 4.3,
+        "south": 57.87,
+        "east": 7.37,
+        "north": 60
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "NO-15",
+      "name": "Møre og Romsdal",
+      "name_nor": "Møre og Romsdal",
+      "country": "Norway",
+      "country_iso": "NO",
+      "admin_level": "county",
+      "fylkesnummer": "15",
+      "iso_3166_2": "NO-15",
+      "municipalities": 27,
+      "polygons_in_source": 1,
+      "bbox_source": "#/bbox_source",
+      "bbox": {
+        "west": 4.816611,
+        "south": 61.923344,
+        "east": 9.364831,
+        "north": 63.768162
+      },
+      "bbox_with_margin": {
+        "west": 4.66,
+        "south": 61.77,
+        "east": 9.52,
+        "north": 63.92
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "NO-18",
+      "name": "Nordland",
+      "name_sma": "Nordlaante",
+      "name_smj": "Nordlánnda",
+      "name_sme": "Nordlánda",
+      "name_nor": "Nordland",
+      "country": "Norway",
+      "country_iso": "NO",
+      "admin_level": "county",
+      "fylkesnummer": "18",
+      "iso_3166_2": "NO-18",
+      "municipalities": 41,
+      "polygons_in_source": 1,
+      "bbox_source": "#/bbox_source",
+      "bbox": {
+        "west": 10.578061,
+        "south": 64.939497,
+        "east": 18.151355,
+        "north": 69.596703
+      },
+      "bbox_with_margin": {
+        "west": 10.42,
+        "south": 64.78,
+        "east": 18.31,
+        "north": 69.75
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "NO-31",
+      "name": "Østfold",
+      "name_nor": "Østfold",
+      "country": "Norway",
+      "country_iso": "NO",
+      "admin_level": "county",
+      "fylkesnummer": "31",
+      "iso_3166_2": null,
+      "former_parent_iso_3166_2": "NO-30",
+      "municipalities": 12,
+      "polygons_in_source": 1,
+      "bbox_source": "#/bbox_source",
+      "bbox": {
+        "west": 10.536679,
+        "south": 58.76096,
+        "east": 11.829796,
+        "north": 59.770266
+      },
+      "bbox_with_margin": {
+        "west": 10.38,
+        "south": 58.61,
+        "east": 11.98,
+        "north": 59.93
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "NO-32",
+      "name": "Akershus",
+      "name_nor": "Akershus",
+      "country": "Norway",
+      "country_iso": "NO",
+      "admin_level": "county",
+      "fylkesnummer": "32",
+      "iso_3166_2": null,
+      "former_parent_iso_3166_2": "NO-30",
+      "municipalities": 21,
+      "polygons_in_source": 1,
+      "bbox_source": "#/bbox_source",
+      "bbox": {
+        "west": 10.194273,
+        "south": 59.457327,
+        "east": 11.946004,
+        "north": 60.605148
+      },
+      "bbox_with_margin": {
+        "west": 10.04,
+        "south": 59.3,
+        "east": 12.1,
+        "north": 60.76
+      },
+      "margin_box_contains": [
+        "NO-03"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "NO-33",
+      "name": "Buskerud",
+      "name_nor": "Buskerud",
+      "country": "Norway",
+      "country_iso": "NO",
+      "admin_level": "county",
+      "fylkesnummer": "33",
+      "iso_3166_2": null,
+      "former_parent_iso_3166_2": "NO-30",
+      "municipalities": 18,
+      "polygons_in_source": 1,
+      "bbox_source": "#/bbox_source",
+      "bbox": {
+        "west": 7.438842,
+        "south": 59.407871,
+        "east": 10.601538,
+        "north": 61.09172
+      },
+      "bbox_with_margin": {
+        "west": 7.28,
+        "south": 59.25,
+        "east": 10.76,
+        "north": 61.25
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "NO-34",
+      "name": "Innlandet",
+      "name_nor": "Innlandet",
+      "name_sma": "Sisdajve",
+      "country": "Norway",
+      "country_iso": "NO",
+      "admin_level": "county",
+      "fylkesnummer": "34",
+      "iso_3166_2": "NO-34",
+      "municipalities": 46,
+      "polygons_in_source": 1,
+      "bbox_source": "#/bbox_source",
+      "bbox": {
+        "west": 7.34253,
+        "south": 59.840785,
+        "east": 12.870849,
+        "north": 62.696928
+      },
+      "bbox_with_margin": {
+        "west": 7.19,
+        "south": 59.69,
+        "east": 13.03,
+        "north": 62.85
+      },
+      "margin_box_contains": [
+        "NO-03"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "NO-39",
+      "name": "Vestfold",
+      "name_nor": "Vestfold",
+      "country": "Norway",
+      "country_iso": "NO",
+      "admin_level": "county",
+      "fylkesnummer": "39",
+      "iso_3166_2": null,
+      "former_parent_iso_3166_2": "NO-38",
+      "municipalities": 6,
+      "polygons_in_source": 1,
+      "bbox_source": "#/bbox_source",
+      "bbox": {
+        "west": 9.755336,
+        "south": 58.720455,
+        "east": 10.67502,
+        "north": 59.674011
+      },
+      "bbox_with_margin": {
+        "west": 9.6,
+        "south": 58.57,
+        "east": 10.83,
+        "north": 59.83
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "NO-40",
+      "name": "Telemark",
+      "name_nor": "Telemark",
+      "country": "Norway",
+      "country_iso": "NO",
+      "admin_level": "county",
+      "fylkesnummer": "40",
+      "iso_3166_2": null,
+      "former_parent_iso_3166_2": "NO-38",
+      "municipalities": 17,
+      "polygons_in_source": 1,
+      "bbox_source": "#/bbox_source",
+      "bbox": {
+        "west": 7.096287,
+        "south": 58.603304,
+        "east": 9.969765,
+        "north": 60.188272
+      },
+      "bbox_with_margin": {
+        "west": 6.94,
+        "south": 58.45,
+        "east": 10.12,
+        "north": 60.34
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "NO-42",
+      "name": "Agder",
+      "name_nor": "Agder",
+      "country": "Norway",
+      "country_iso": "NO",
+      "admin_level": "county",
+      "fylkesnummer": "42",
+      "iso_3166_2": "NO-42",
+      "municipalities": 25,
+      "polygons_in_source": 1,
+      "bbox_source": "#/bbox_source",
+      "bbox": {
+        "west": 6.149708,
+        "south": 57.759005,
+        "east": 9.668878,
+        "north": 59.672687
+      },
+      "bbox_with_margin": {
+        "west": 5.99,
+        "south": 57.6,
+        "east": 9.82,
+        "north": 59.83
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "NO-46",
+      "name": "Vestland",
+      "name_nor": "Vestland",
+      "country": "Norway",
+      "country_iso": "NO",
+      "admin_level": "county",
+      "fylkesnummer": "46",
+      "iso_3166_2": "NO-46",
+      "municipalities": 43,
+      "polygons_in_source": 1,
+      "bbox_source": "#/bbox_source",
+      "bbox": {
+        "west": 4.087524,
+        "south": 59.475421,
+        "east": 8.322053,
+        "north": 62.382396
+      },
+      "bbox_with_margin": {
+        "west": 3.93,
+        "south": 59.32,
+        "east": 8.48,
+        "north": 62.54
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "NO-50",
+      "name": "Trøndelag",
+      "name_sma": "Trööndelage",
+      "name_nor": "Trøndelag",
+      "country": "Norway",
+      "country_iso": "NO",
+      "admin_level": "county",
+      "fylkesnummer": "50",
+      "iso_3166_2": "NO-50",
+      "municipalities": 38,
+      "polygons_in_source": 1,
+      "bbox_source": "#/bbox_source",
+      "bbox": {
+        "west": 7.648111,
+        "south": 62.255727,
+        "east": 14.325986,
+        "north": 65.470175
+      },
+      "bbox_with_margin": {
+        "west": 7.49,
+        "south": 62.1,
+        "east": 14.48,
+        "north": 65.63
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "NO-55",
+      "name": "Troms",
+      "name_fkv": "Tromssa",
+      "name_nor": "Troms",
+      "name_sme": "Romsa",
+      "country": "Norway",
+      "country_iso": "NO",
+      "admin_level": "county",
+      "fylkesnummer": "55",
+      "iso_3166_2": null,
+      "former_parent_iso_3166_2": "NO-54",
+      "municipalities": 21,
+      "polygons_in_source": 1,
+      "bbox_source": "#/bbox_source",
+      "bbox": {
+        "west": 15.592542,
+        "south": 68.356014,
+        "east": 22.894466,
+        "north": 70.703616
+      },
+      "bbox_with_margin": {
+        "west": 15.44,
+        "south": 68.2,
+        "east": 23.05,
+        "north": 70.86
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    },
+    {
+      "code": "NO-56",
+      "name": "Finnmark",
+      "name_sme": "Finnmárku",
+      "name_nor": "Finnmark",
+      "name_fkv": "Finmarkku",
+      "country": "Norway",
+      "country_iso": "NO",
+      "admin_level": "county",
+      "fylkesnummer": "56",
+      "iso_3166_2": null,
+      "former_parent_iso_3166_2": "NO-54",
+      "municipalities": 18,
+      "polygons_in_source": 1,
+      "bbox_source": "#/bbox_source",
+      "bbox": {
+        "west": 20.479733,
+        "south": 68.554592,
+        "east": 31.761593,
+        "north": 71.384879
+      },
+      "bbox_with_margin": {
+        "west": 20.32,
+        "south": 68.4,
+        "east": 31.92,
+        "north": 71.54
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers"
+    }
+  ],
+  "pilot": {
+    "region": "NO-03",
+    "scope": "Build only derived/geo/addresses/NO-03.sqlite in an isolated output directory. Proposed meta.norm = no-1. No runtime, Setup, publication or other layers.",
+    "pins": [
+      {
+        "url": "https://nedlasting.geonorge.no/geonorge/Basisdata/Fylker/GeoJSON/Basisdata_0000_Norge_4258_Fylker_GeoJSON.zip",
+        "sha256": "88f3e496a797232f8067b805826e5ceddabe579f205cce138a7459e9f35e6c57"
+      },
+      {
+        "url": "https://nedlasting.geonorge.no/geonorge/Basisdata/MatrikkelenAdresse/CSV/Basisdata_03_Oslo_4258_MatrikkelenAdresse_CSV.zip",
+        "sha256": "d048e20cefd4d1e6eedb2567a2535f974154458d36a9fa114d118974518ed0ac"
+      }
+    ],
+    "test": "For this snapshot, keep 106,264 vegadresse records from 0301, account for 135 matrikkeladresse separately. Exclude all other municipalities even inside the padded box. Check leading zeroes, suffixes, source IDs, credits and deterministic reruns.",
+    "sizing": "In-memory SQLite in CSV order, 106,264 rows. 10,547,200 bytes for eight address columns, empty meta and (norm,num). 16,490,496 with municipality and UUID, a postcode index and NFC casefolding. Allow roughly 16–20 MiB for the latter with metadata. No alias table, map or distribution archive measured."
+  }
+}
