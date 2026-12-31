@@ -1,0 +1,1727 @@
+{
+  "about": "Proposed detailed map of Hong Kong (docs/REGIONS-HK.md). One territory-wide HK region. Districts are reference geography only. For discussion. No code reads this file and nothing ships.",
+  "status": "proposal",
+  "checked": "2026-12-29",
+  "how_checked": "UTC. Anonymous live requests and scratch measurements at 2ec41fb. Opened means the named content was read, including partial responses where indicated. Search only means snippet evidence. Not checked identifies an unverified claim or unavailable content. No account or API key used for the proposed inputs.",
+  "codes": {
+    "proposal": "HK (ISO 3166-1), Hong Kong SAR, CN-HK in ISO 3166-2:CN. No ISO 3166-2:HK districts. Keep HAD AREA_ID and AREA_CODE as local fields.",
+    "verified": "opened UN M49 and Debian iso-codes, a secondary ISO transcription. ISO OBP not checked (403). Joined HAD 地區號碼 to CSDI AREA_ID. All AREA_CODE values agree with the Digital Policy Office list.",
+    "sources": [
+      "https://unstats.un.org/unsd/methodology/m49/overview/",
+      "https://salsa.debian.org/iso-codes-team/iso-codes/-/raw/main/data/iso_3166-2.json",
+      "https://www.digitalpolicy.gov.hk/en/our_work/data_governance/policies_standards/interoperability_framework/code_lists/district_council_code_eng/index.html"
+    ],
+    "why": "Both STATE_CODES and NAMES have the same 52 US keys. HK, CN-HK, 18 single letters and 18 full local codes all miss both sets. ILD truncated to IL would mean Illinois. STH would become ST, already Sha Tin. HK fits the address ID pattern but is not a published map."
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (NID part today)",
+    "crops": "crops.sqlite (land use candidate only)",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (OSM)",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "ODbL-1.0": {
+      "name": "Open Data Commons Open Database License (ODbL) v1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors. Data available under the Open Database License (ODbL) 1.0.",
+      "share_alike": true,
+      "verified": "opened licence §§4.2–4.6, OpenStreetMap credit page, OSMF guidelines and Geofabrik distribution terms. Preserve notices, include licence text or URI and offer the derivative database or sufficient changes under ODbL.",
+      "sources": [
+        "https://www.openstreetmap.org/copyright",
+        "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+        "https://www.geofabrik.de/en/data/download.html"
+      ]
+    },
+    "DATA.GOV.HK": {
+      "name": "Terms and Conditions | DATA.GOV.HK",
+      "url": "https://data.gov.hk/en/terms-and-conditions",
+      "faq": "https://data.gov.hk/en/faq",
+      "attribution": "Source data from the Government of the Hong Kong Special Administrative Region and {provider} via DATA.GOV.HK. Intellectual property rights in the source data and copies belong to the Government and the relevant organisations.",
+      "share_alike": false,
+      "verified": "opened v1.2 and FAQ 4–5. Proposed wording, no prescribed sentence. Substitute each provider. No express share-alike or adaptation clause.",
+      "conditions": "Free commercial and non-commercial reproduction and distribution subject to source, ownership on all copies, attribution and infringement indemnity. FAQ excludes data resale. Separate terms may apply. Review adaptations, downstream use and ODbL compatibility before distribution."
+    },
+    "CSDI": {
+      "name": "Terms and Conditions of Use",
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/doc/TNC",
+      "faq": "https://portal.csdi.gov.hk/csdi-webpage/info/FAQ",
+      "attribution": "Source data from the Government of the Hong Kong Special Administrative Region and {provider} via Common Spatial Data Infrastructure (CSDI) Portal. The Government and the relevant organisations own the intellectual property rights in the data and copies. CSDI terms and conditions apply.",
+      "required_text": "Common Spatial Data Infrastructure (CSDI) Portal",
+      "share_alike": false,
+      "verified": "opened §3 and FAQ. Required portal name, readable credit and terms indication. Other wording proposed. Substitute each provider. No express share-alike or general adaptation clause.",
+      "conditions": "Free commercial and non-commercial reproduction and distribution with Government and portal credit, ownership acknowledgement on copies and indemnity. Include terms link. Check provider terms before adapting or mixing."
+    },
+    "GEO": {
+      "name": "TERMS AND CONDITIONS OF USE OF GEO DATA",
+      "url": "https://www.ginfo.cedd.gov.hk/GEOOpenData/Disclaimer_en.html",
+      "attribution": "Source data from the Government of the Hong Kong Special Administrative Region, Civil Engineering and Development Department. The Government owns the intellectual property rights in the data and copies.",
+      "share_alike": false,
+      "verified": "opened §10. Original format condition, Government credit, source, IP acknowledgement and indemnity. Proposed credit only. No express share-alike. Not usable as found for a converted layer."
+    },
+    "not-specified": {
+      "name": "No verified open permission for the proposed use",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "not checked for redistribution. Not usable as found."
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "Digital Terrain Model (DTM)",
+        "publisher": "Lands Department",
+        "url": "https://data.gov.hk/en-data/dataset/hk-landsd-openmap-5m-grid-dtm",
+        "licence": "DATA.GOV.HK",
+        "role": "candidate pending reuse review",
+        "verified": "opened",
+        "notes": "200 ZIP. 12,751 × 9,601 at 5 m, NODATA -9999, HKPD heights. Vegetation and elevated roads can remain. Review vertical datum before resampling.",
+        "download": "https://www.landsd.gov.hk/landsd_psi_data/SMO/data/Whole_HK_DTM_5m.zip",
+        "page_title": "Digital Terrain Model (DTM) | DATA.GOV.HK",
+        "metadata": "https://portal.csdi.gov.hk/csdi-webpage/metadata/landsd_rcd_1638158088368_93806/html",
+        "bytes": 28706079,
+        "sha256": "785718f462ae6de3c9e1fed2bf9fe5affe1c1d739c0a969fd62cf3680b4b33ab"
+      }
+    ],
+    "water": [
+      {
+        "dataset": "OSM waterways and water areas",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/china/hong-kong/",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened",
+        "notes": "Raw PBF has 2,866 natural=water objects and 209 waterway=river objects. Water quality not checked.",
+        "in_trial": false
+      },
+      {
+        "dataset": "Impounding Reservoirs",
+        "publisher": "Water Supplies Department",
+        "url": "https://data.gov.hk/en-data/dataset/hk-wsd-wsd9-impounding-reservoirs",
+        "licence": "CSDI",
+        "role": "candidate pending reuse review",
+        "verified": "opened",
+        "notes": "200 GeoJSON. 17 polygons with names, system and capacity.",
+        "download": "https://portal.csdi.gov.hk/csdi-webpage/file-api?dataset_id=wsd_rcd_1629267205232_96199&format=geojson&layer_name=Impounding_Reservoirs",
+        "page_title": "Impounding Reservoirs | DATA.GOV.HK"
+      },
+      {
+        "dataset": "Digital Topographic Map iB1000",
+        "publisher": "Lands Department",
+        "url": "https://data.gov.hk/en-data/dataset/hk-landsd-openmap-development-hkms-digital-b1k",
+        "licence": "CSDI",
+        "role": "candidate pending reuse review",
+        "verified": "opened",
+        "notes": "TileIndex range only (206). One zipped FGDB sheet opened via HKMS (200). Seamless request sampled only. Hydrography coverage not checked.",
+        "download": "https://portal.csdi.gov.hk/csdi-webpage/file-api?dataset_id=landsd_rcd_1637223748322_25497&format=geojson&layer_name=TileIndex",
+        "page_title": "Digital Topographic Map iB1000 | DATA.GOV.HK",
+        "sample": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB1000&sheetName=T13-SE-11B&productFormat=FGDB",
+        "terms_note": "Check DATA.GOV.HK and CSDI terms per LandsD product sheet.",
+        "product": "https://www.landsd.gov.hk/doc/en/mapping/digital-map/product.pdf"
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "OSM dams",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/china/hong-kong/",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened",
+        "notes": "91 waterway=dam objects in full extract. No inventory completeness claim.",
+        "in_trial": false
+      },
+      {
+        "dataset": "List of Facilities (Sewage Treatment Facilities, Stormwater Pumping Stations and Inflatable Dams)",
+        "publisher": "Drainage Services Department",
+        "url": "https://data.gov.hk/en-data/dataset/hk-dsd-dsd_psi_1-dsd-facilities",
+        "licence": "CSDI",
+        "role": "candidate pending reuse review",
+        "verified": "opened",
+        "notes": "200 GeoJSON. 407 points include 9 ID and 38 StormPS. Separate DATA.GOV.HK CSV has 39 StormPS and one impossible longitude.",
+        "download": "https://portal.csdi.gov.hk/csdi-webpage/file-api?dataset_id=dsd_rcd_1629267205232_11360&format=geojson&layer_name=dsd_facilities_eng",
+        "page_title": "List of Facilities (Sewage Treatment Facilities, Stormwater Pumping Stations and Inflatable Dams) | DATA.GOV.HK",
+        "csv": "https://www.dsd.gov.hk/datagovhk/data/dsd_facilities_eng.csv"
+      },
+      {
+        "dataset": "Registered Man-made Slopes",
+        "publisher": "Civil Engineering and Development Department",
+        "url": "https://data.gov.hk/en-data/dataset/hk-cedd-csu-cedd-man-made-slopes",
+        "licence": "GEO",
+        "role": "not usable as found",
+        "verified": "opened",
+        "notes": "206 GeoJSON polygon sample via CSDI. Additional GEO conditions. Separate slope inventory, no hazard forecast or dam equivalence.",
+        "download": "https://portal.csdi.gov.hk/csdi-webpage/file-api?dataset_id=cedd_rcd_1636517655915_91216&format=geojson&layer_name=Slopes",
+        "page_title": "Registered Man-made Slopes | DATA.GOV.HK",
+        "also": "CSDI"
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "Raster Grids on Land Utilization",
+        "publisher": "Planning Department",
+        "url": "https://data.gov.hk/en-data/dataset/hk-pland-pland1-land-utilization-in-hong-kong-raster-grid",
+        "licence": "CSDI",
+        "role": "candidate pending reuse review",
+        "verified": "opened",
+        "notes": "200 ZIP. 2025 BLU.tif, 6,375 × 4,800 at 10 m. Broad land use only. Check imagery rights (© AIRBUS DS 2025).",
+        "download": "https://static.csdi.gov.hk/csdi-webpage/download/common/033207986b097394353ad44a143c54e064743338ec28f784748d77bbdb33afda",
+        "page_title": "Raster Grids on Land Utilization | DATA.GOV.HK",
+        "metadata": "https://portal.csdi.gov.hk/csdi-webpage/metadata/pland_rcd_1754559265139_25057/html"
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "OSM building outlines",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/china/hong-kong/",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened",
+        "notes": "119,240 ways tagged building in the full extract. Footprint validity and height coverage not checked.",
+        "in_trial": false
+      },
+      {
+        "dataset": "Building",
+        "publisher": "Lands Department",
+        "url": "https://data.gov.hk/en-data/dataset/hk-landsd-openmap-landsd-building",
+        "licence": "CSDI",
+        "role": "candidate pending reuse review",
+        "verified": "opened",
+        "notes": "206 first 4,096 of 398,357,504 bytes. Polygon, BuildingNameEN/TC, BaseHeight and TopHeight. Storeys null in sample.",
+        "download": "https://portal.csdi.gov.hk/csdi-webpage/file-api?dataset_id=landsd_rcd_1637211194312_35158&format=geojson&layer_name=Building",
+        "page_title": "Building | DATA.GOV.HK"
+      },
+      {
+        "dataset": "3D Spatial Data 3D-BIT00",
+        "publisher": "Lands Department",
+        "url": "https://data.gov.hk/en-data/dataset/hk-landsd-openmap-development-hkms-digital-3d-bit00",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened",
+        "notes": "CSDI tile index sample 206. Linked 3DS ZIP 403. Separate API documents a key. Unkeyed tileset JSON returned 200. Mesh payload and redistribution not checked.",
+        "download": "https://portal.csdi.gov.hk/csdi-webpage/file-api?dataset_id=landsd_rcd_1637306559892_42396&format=geojson&layer_name=b1000_Tile",
+        "page_title": "3D Spatial Data 3D-BIT00 | DATA.GOV.HK",
+        "api": "https://portal.csdi.gov.hk/csdi-webpage/apidoc/3d-spatial-data-api",
+        "sample": "https://data.map.gov.hk/api/3d-data/3dsd/WGS84/building/tileset.json"
+      }
+    ],
+    "places": [
+      {
+        "dataset": "OSM named places",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/china/hong-kong/",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened",
+        "notes": "Name and at most one alternate string. Territory mask from relation 20044132 v8.",
+        "in_trial": true
+      },
+      {
+        "dataset": "District boundary",
+        "publisher": "Home Affairs Department",
+        "url": "https://data.gov.hk/en-data/dataset/hk-had-json1-hong-kong-administrative-boundaries",
+        "licence": "DATA.GOV.HK",
+        "role": "boundary cross-check",
+        "verified": "opened",
+        "notes": "18 bilingual District Council polygons, including water. QA only.",
+        "download": "https://www.had.gov.hk/psi/hong-kong-administrative-boundaries/hksar_18_district_boundary.json",
+        "page_title": "District boundary | DATA.GOV.HK"
+      },
+      {
+        "dataset": "Geographic Name",
+        "publisher": "Lands Department",
+        "url": "https://data.gov.hk/en-data/dataset/hk-landsd-openmap-landsd-geographic-name",
+        "licence": "CSDI",
+        "role": "candidate pending reuse review",
+        "verified": "opened",
+        "notes": "200 Place Name. Join GEO_NAME_ID to table 1000. All 2,706 points match, with 2,706 official names (2,702 bilingual) and 120 aliases.",
+        "download": "https://portal.csdi.gov.hk/server/rest/services/common/landsd_rcd_1648571595120_89752/MapServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson",
+        "page_title": "Geographic Name | DATA.GOV.HK",
+        "csdi_page": "https://portal.csdi.gov.hk/csdi-webpage/dataset/landsd_rcd_1648571595120_89752",
+        "names": "https://portal.csdi.gov.hk/server/rest/services/common/landsd_rcd_1648571595120_89752/MapServer/1000/query?where=1%3D1&outFields=*&f=json"
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "OSM highways",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/china/hong-kong/",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened",
+        "notes": "187,424 ways tagged highway in full extract. No routing or road database built.",
+        "in_trial": false
+      },
+      {
+        "dataset": "Road Network (2nd Generation)",
+        "publisher": "Transport Department",
+        "url": "https://data.gov.hk/en-data/dataset/hk-td-tis_15-road-network-v2",
+        "licence": "DATA.GOV.HK",
+        "role": "candidate pending reuse review",
+        "verified": "opened",
+        "notes": "200 KMZ. 36,650 LineStrings, STREET_ENAME and STREET_CNAME. Check -99 placeholders.",
+        "download": "https://static.data.gov.hk/td/road-network-v2/CENTERLINE.kmz",
+        "page_title": "Road Network (2nd Generation) | DATA.GOV.HK"
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "Address Lookup Service",
+        "publisher": "Digital Policy Office",
+        "url": "https://data.gov.hk/en-data/dataset/hk-dpo-als_01-als",
+        "licence": "DATA.GOV.HK",
+        "role": "candidate pending reuse review",
+        "verified": "opened",
+        "notes": "200 monthly GeoJSON ZIP. Keep separate from OSM. No offline address index built.",
+        "download": "https://www.als.gov.hk/data/ALS-GeoJSON.zip",
+        "page_title": "Address Lookup Service | DATA.GOV.HK",
+        "resource": "https://data.gov.hk/en-data/dataset/hk-dpo-als_01-als/resource/92eed8bd-9e6f-4aac-9c9a-5ea6f5dbb4b8",
+        "schema": "https://www.als.gov.hk/docs/als-geojson.schema.json",
+        "dictionary": "https://www.als.gov.hk/docs/Data_Dictionary_for_ALS_EN.pdf",
+        "samples": [
+          "https://www.als.gov.hk/lookup?q=central%20government%20offices",
+          "https://www.als.gov.hk/galookup?ga=3508215732T20110704"
+        ]
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "OSM help points",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/china/hong-kong/",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened",
+        "notes": "See trial_build for output by class. No AED class. No claim of current service or public access.",
+        "in_trial": true
+      },
+      {
+        "dataset": "Country Parks",
+        "publisher": "Agriculture, Fisheries and Conservation Department",
+        "url": "https://data.gov.hk/en-data/dataset/hk-afcd-afcdlist-countrypark",
+        "licence": "CSDI",
+        "role": "candidate pending reuse review",
+        "verified": "opened",
+        "notes": "200 GeoJSON. 25 bilingual points, no park boundaries or confirmed entrances.",
+        "download": "https://portal.csdi.gov.hk/server/rest/services/common/afcd_rcd_1635129924112_81508/MapServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson",
+        "page_title": "Country Parks | DATA.GOV.HK",
+        "csdi_page": "https://portal.csdi.gov.hk/csdi-webpage/dataset/afcd_rcd_1635129924112_81508"
+      },
+      {
+        "dataset": "Temporary cold shelters",
+        "publisher": "Home Affairs Department",
+        "url": "https://data.gov.hk/en-data/dataset/hk-had-json1-temporary-cold-shelters",
+        "licence": "CSDI",
+        "role": "candidate pending reuse review",
+        "verified": "opened",
+        "notes": "200 GeoJSON. 18 points. 15 English venue names overlap 18 CSV names. Opening status not checked.",
+        "download": "https://portal.csdi.gov.hk/server/rest/services/common/had_rcd_1634542283356_29001/MapServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson",
+        "page_title": "Temporary cold shelters | DATA.GOV.HK",
+        "csdi_page": "https://portal.csdi.gov.hk/csdi-webpage/dataset/had_rcd_1634542283356_29001",
+        "csv": "https://www.had.gov.hk/psi/temporary-cold-shelters/temporary_cold_shelters_en.csv"
+      },
+      {
+        "dataset": "Temporary heat shelters",
+        "publisher": "Home Affairs Department",
+        "url": "https://data.gov.hk/en-data/dataset/hk-had-json1-temporary-heat-shelters",
+        "licence": "CSDI",
+        "role": "candidate pending reuse review",
+        "verified": "opened",
+        "notes": "200 GeoJSON. 19 points. All 19 names match CSV. Opening status not checked.",
+        "download": "https://portal.csdi.gov.hk/server/rest/services/common/had_rcd_1634542411218_91745/MapServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson",
+        "page_title": "Temporary heat shelters | DATA.GOV.HK",
+        "csdi_page": "https://portal.csdi.gov.hk/csdi-webpage/dataset/had_rcd_1634542411218_91745",
+        "csv": "https://www.had.gov.hk/psi/temporary-heat-shelters/temporary_heat_shelters_en.csv"
+      },
+      {
+        "dataset": "Fire Station",
+        "publisher": "Fire Services Department",
+        "url": "https://data.gov.hk/en-data/dataset/hk-fsd-fsd1-fsdfirestation",
+        "licence": "CSDI",
+        "role": "candidate pending reuse review",
+        "verified": "opened",
+        "notes": "200 GeoJSON. 95 points, bilingual names and telephone.",
+        "download": "https://portal.csdi.gov.hk/server/rest/services/common/hkfsd_rcd_1634798867463_89696/MapServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson",
+        "page_title": "Fire Station | DATA.GOV.HK",
+        "csdi_page": "https://portal.csdi.gov.hk/csdi-webpage/dataset/hkfsd_rcd_1634798867463_89696"
+      },
+      {
+        "dataset": "Ambulance Depot",
+        "publisher": "Fire Services Department",
+        "url": "https://data.gov.hk/en-data/dataset/hk-fsd-fsd1-fsdambdepot",
+        "licence": "CSDI",
+        "role": "candidate pending reuse review",
+        "verified": "opened",
+        "notes": "200 GeoJSON. 45 points. Preserve co-located services.",
+        "download": "https://portal.csdi.gov.hk/server/rest/services/common/hkfsd_rcd_1634799003993_7633/MapServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson",
+        "page_title": "Ambulance Depot | DATA.GOV.HK",
+        "csdi_page": "https://portal.csdi.gov.hk/csdi-webpage/dataset/hkfsd_rcd_1634799003993_7633"
+      },
+      {
+        "dataset": "List of Hospital Authority Hospitals/Institutions/Specialist Outpatient Clinics/Family Medicine Clinics",
+        "publisher": "Hospital Authority",
+        "url": "https://data.gov.hk/en-data/dataset/hospital-hadata-health-care-facilities",
+        "licence": "CSDI",
+        "role": "candidate pending reuse review",
+        "verified": "opened",
+        "notes": "200 Hospital Authority Hospital/Institution List. 44 points, no dedicated A&E field. Check Hospital Authority IP. Direct JSON not checked (403), not usable as found.",
+        "download": "https://portal.csdi.gov.hk/server/rest/services/common/fhb_rcd_1637028364270_14638/MapServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson",
+        "page_title": "List of Hospital Authority Hospitals/Institutions/Specialist Outpatient Clinics/Family Medicine Clinics | DATA.GOV.HK",
+        "csdi_page": "https://portal.csdi.gov.hk/csdi-webpage/dataset/fhb_rcd_1637028364270_14638",
+        "blocked": [
+          "https://www.ha.org.hk/opendata/facility-hosp.json",
+          "https://www.ha.org.hk/opendata/facility-sop.json"
+        ]
+      },
+      {
+        "dataset": "Location of Automated External Defibrillator (AED)",
+        "publisher": "Fire Services Department",
+        "url": "https://data.gov.hk/en-data/dataset/hk-fsd-fsd1-fsdaedapi",
+        "licence": "DATA.GOV.HK",
+        "role": "candidate pending reuse review",
+        "verified": "opened",
+        "notes": "200 EN and TC CSV. 4,830 rows each, 4,340 distinct pairs including (0,0). 4,826 English rows in HAD polygons. Preserve access, operator, hours and floor notes. No live availability check.",
+        "download": "https://es.hkfsd.gov.hk/aed_api/export_aed.php?lang=EN",
+        "page_title": "Location of Automated External Defibrillator (AED) | DATA.GOV.HK",
+        "download_tc": "https://es.hkfsd.gov.hk/aed_api/export_aed.php?lang=TC"
+      }
+    ]
+  },
+  "addressing": {
+    "levels": "Region, district/locality, street or village, number or range with optional letters, estate, building, block or tower, floor and flat as available.",
+    "order": "English generally small to large, number before street. Traditional Chinese generally large to small, street before number + 號. Preserve bilingual originals and aliases.",
+    "postal_code": {
+      "format": "No local postcode. Leave empty. UPU lists 999077 for the route from CHN to HKG only.",
+      "example_pattern": null,
+      "source": {
+        "dataset": "Hongkong, China",
+        "publisher": "Universal Postal Union",
+        "url": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/hkgEn.pdf",
+        "verified": "opened"
+      },
+      "route_note": "https://www.upu.int/UPU/media/upu/documents/PostCode/General-Addressing-Issues.pdf"
+    },
+    "guide": {
+      "url": "https://webapp.hongkongpost.hk/filemanager/common/sending_mail/local/local_bulk/lbm_booklet_eng.pdf",
+      "verified": "opened via web reader, p. 10. Direct GET 403."
+    },
+    "archive": {
+      "url": "https://www.als.gov.hk/data/ALS-GeoJSON.zip",
+      "bytes": 20775132,
+      "sha256": "44e0e24cffaf707096b615cd9fb63386e42846a532574ed17c4d1f56a419ed51",
+      "features": 183984,
+      "bilingual_premises": 183984,
+      "with_coordinates": 183981,
+      "distinct_lon_lat": 154397,
+      "district_files": 18,
+      "district_rows": 182274,
+      "district_rows_inside_mask": 182271,
+      "district_label_differs_from_polygon": 212,
+      "distinct_district_csu_ids": 159444,
+      "distinct_district_geoaddresses": 154469,
+      "street_and_number_en": 83960,
+      "village_and_number_en": 94738,
+      "neither": 3576,
+      "public_rental_housing_rows": 1710,
+      "public_rental_housing_distinct_csu_ids": 1646,
+      "public_rental_housing_csu_ids_already_in_districts": 1646,
+      "verified": "opened, measured. Counts are features, IDs or coordinate pairs as labelled, not households."
+    },
+    "notes": "normalize strips Han and accented letters. find_addresses uses us or de-1, with no HK rule. No US state or ZIP inference for future HK indexes."
+  },
+  "bbox_source": {
+    "dataset": "District boundary (English / Traditional Chinese) (JSON)",
+    "publisher": "Home Affairs Department",
+    "url": "https://data.gov.hk/en-data/dataset/hk-had-json1-hong-kong-administrative-boundaries",
+    "download": "https://www.had.gov.hk/psi/hong-kong-administrative-boundaries/hksar_18_district_boundary.json",
+    "licence": "DATA.GOV.HK",
+    "verified": "opened HTTP 200 without account. Last-Modified 2026-09-11. Hash over JSON bytes after HTTP decoding.",
+    "bytes": 796586,
+    "sha256": "ab2123b5a48c2e39e29ce594a0c51590cf6081922ab2c5c14ff78338b788f760",
+    "features": 18,
+    "polygons": 18,
+    "coordinate_pairs": 18910,
+    "method": "Take WGS84 longitude and latitude extrema of every exterior vertex, including closure. Subtract/add 0.15 degrees then floor west/south and ceil east/north to 0.01 degree. No simplification.",
+    "union": {
+      "polygons": 1,
+      "interior_rings": 26,
+      "note": "Computed, not a separately issued SAR file. Water included. Preserve narrow gaps. Island counts come from LandsD instead."
+    },
+    "csdi": {
+      "dataset": "District Boundary;地方行政區分界;地方行政区分界",
+      "url": "https://portal.csdi.gov.hk/csdi-webpage/dataset/had_rcd_1634523272907_75218",
+      "metadata": "https://portal.csdi.gov.hk/csdi-webpage/metadata/had_rcd_1634523272907_75218/html",
+      "licence": "CSDI",
+      "verified": "opened static ZIP and FeatureServer. Area codes keyed by AREA_ID.",
+      "download": "https://static.csdi.gov.hk/csdi-webpage/download/common/3d8545d17c23ca553c32842d7801c99f0a73727237b681c039054cae5011054b",
+      "bytes": 210045,
+      "sha256": "3fea7fd55778029b83b5f09d8aa96dd250d482846d17f5dc89ebc6a54a53e565",
+      "member": {
+        "name": "DCD_gdb_DCD_converted.geojson",
+        "bytes": 797381,
+        "sha256": "c5b284814b534afaee66707868b493ebe18d6f7dc6d40635970d8e9753dadeeb"
+      },
+      "api": "https://portal.csdi.gov.hk/server/rest/services/common/had_rcd_1634523272907_75218/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson",
+      "api_sha256": "41059eb78c13fdda2de335cff4e93ce617b59cb2914e52729954f4945799f941"
+    },
+    "cross_check": {
+      "dataset": "Land area, mid-year population and population density by District Council district",
+      "publisher": "Census and Statistics Department",
+      "url": "https://portal.csdi.gov.hk/server/rest/services/common/censtatd_rcd_1635934215448_25451/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson",
+      "licence": "CSDI",
+      "verified": "opened Density_2024, 18 polygons. Omits Loop test points.",
+      "bytes": 707604,
+      "sha256": "abd2d27b5be76f25477cbd2fcd038eb54e6c92594b7ebf4fcf6dcc8b0ef7ff79",
+      "bbox": {
+        "west": 113.81722842162472,
+        "south": 22.136718496209657,
+        "east": 114.50246898686856,
+        "north": 22.568330075358208
+      },
+      "catalogue": "https://data.gov.hk/en-data/dataset/hk-censtatd-census_geo-table110-02001-csdi/resource/d32a542e-67c4-4d97-830d-1dc607db8765"
+    },
+    "islands": {
+      "url": "https://www.landsd.gov.hk/doc/en/Pamphlet/hk_geographic_data_sheet.pdf",
+      "geography": "https://www.landsd.gov.hk/en/resources/mapping-information/hk-geographic-data.html",
+      "verified": "opened January 2026 Lands Department sheet. 261 islands of at least 500 square metres apart from Hong Kong Island and Lantau, 263 including both."
+    },
+    "specification": "https://www.had.gov.hk/datagovhk/dataspec/en/dataspec_district_boundary_en.pdf",
+    "page_title": "District boundary | DATA.GOV.HK"
+  },
+  "country": {
+    "code": "HK",
+    "name": "Hong Kong",
+    "name_zh_hant": "香港",
+    "country_iso": "HK",
+    "iso_3166_2": "CN-HK",
+    "admin_level": "special administrative region",
+    "members": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H",
+      "J",
+      "K",
+      "L",
+      "M",
+      "N",
+      "P",
+      "Q",
+      "R",
+      "S",
+      "T"
+    ],
+    "bbox": {
+      "west": 113.8171045909,
+      "south": 22.1367275272,
+      "east": 114.5024689878,
+      "north": 22.5683300756
+    },
+    "bbox_with_margin": {
+      "west": 113.66,
+      "south": 21.98,
+      "east": 114.66,
+      "north": 22.72
+    },
+    "bbox_source": "bbox_source",
+    "polygons_in_source": 18,
+    "layers": "country_layers",
+    "boundary_sha256": "ab2123b5a48c2e39e29ce594a0c51590cf6081922ab2c5c14ff78338b788f760",
+    "name_zh_hant_full": "香港特別行政區"
+  },
+  "regions": [
+    {
+      "code": "A",
+      "area_code": "CW",
+      "name": "Central and Western District",
+      "name_zh_hant": "中西區",
+      "country": "Hong Kong",
+      "country_iso": "HK",
+      "admin_level": "District Council district",
+      "iso_3166_2": null,
+      "map_id": "HK",
+      "polygons_in_source": 1,
+      "coordinate_pairs": 543,
+      "bbox": {
+        "west": 114.1098602267,
+        "south": 22.2520808983,
+        "east": 114.1682002544,
+        "north": 22.2976051419
+      },
+      "bbox_with_margin": {
+        "west": 113.95,
+        "south": 22.1,
+        "east": 114.32,
+        "north": 22.45
+      },
+      "bbox_source": "bbox_source",
+      "boundary_sha256": "ab2123b5a48c2e39e29ce594a0c51590cf6081922ab2c5c14ff78338b788f760",
+      "margin_box_contains": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "J",
+        "K",
+        "R",
+        "S"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "B",
+      "area_code": "WC",
+      "name": "Wan Chai District",
+      "name_zh_hant": "灣仔區",
+      "country": "Hong Kong",
+      "country_iso": "HK",
+      "admin_level": "District Council district",
+      "iso_3166_2": null,
+      "map_id": "HK",
+      "polygons_in_source": 1,
+      "coordinate_pairs": 692,
+      "bbox": {
+        "west": 114.1631563161,
+        "south": 22.2540368616,
+        "east": 114.2071646131,
+        "north": 22.2938674082
+      },
+      "bbox_with_margin": {
+        "west": 114.01,
+        "south": 22.1,
+        "east": 114.36,
+        "north": 22.45
+      },
+      "bbox_source": "bbox_source",
+      "boundary_sha256": "ab2123b5a48c2e39e29ce594a0c51590cf6081922ab2c5c14ff78338b788f760",
+      "margin_box_contains": [
+        "A",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "J",
+        "R",
+        "S"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "C",
+      "area_code": "EST",
+      "name": "Eastern District",
+      "name_zh_hant": "東區",
+      "country": "Hong Kong",
+      "country_iso": "HK",
+      "admin_level": "District Council district",
+      "iso_3166_2": null,
+      "map_id": "HK",
+      "polygons_in_source": 1,
+      "coordinate_pairs": 687,
+      "bbox": {
+        "west": 114.1863271305,
+        "south": 22.2457354295,
+        "east": 114.2615988694,
+        "north": 22.3002748985
+      },
+      "bbox_with_margin": {
+        "west": 114.03,
+        "south": 22.09,
+        "east": 114.42,
+        "north": 22.46
+      },
+      "bbox_source": "bbox_source",
+      "boundary_sha256": "ab2123b5a48c2e39e29ce594a0c51590cf6081922ab2c5c14ff78338b788f760",
+      "margin_box_contains": [
+        "A",
+        "B",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "J",
+        "R",
+        "S"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "D",
+      "area_code": "STH",
+      "name": "Southern District",
+      "name_zh_hant": "南區",
+      "country": "Hong Kong",
+      "country_iso": "HK",
+      "admin_level": "District Council district",
+      "iso_3166_2": null,
+      "map_id": "HK",
+      "polygons_in_source": 1,
+      "coordinate_pairs": 1119,
+      "bbox": {
+        "west": 114.1101052047,
+        "south": 22.1926441003,
+        "east": 114.3090686836,
+        "north": 22.275603753
+      },
+      "bbox_with_margin": {
+        "west": 113.96,
+        "south": 22.04,
+        "east": 114.46,
+        "north": 22.43
+      },
+      "bbox_source": "bbox_source",
+      "boundary_sha256": "ab2123b5a48c2e39e29ce594a0c51590cf6081922ab2c5c14ff78338b788f760",
+      "margin_box_contains": [
+        "A",
+        "B",
+        "C",
+        "E",
+        "F",
+        "G",
+        "H",
+        "J",
+        "K",
+        "S"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "E",
+      "area_code": "YTM",
+      "name": "Yau Tsim Mong District",
+      "name_zh_hant": "油尖旺區",
+      "country": "Hong Kong",
+      "country_iso": "HK",
+      "admin_level": "District Council district",
+      "iso_3166_2": null,
+      "map_id": "HK",
+      "polygons_in_source": 1,
+      "coordinate_pairs": 100,
+      "bbox": {
+        "west": 114.1495089876,
+        "south": 22.2880486111,
+        "east": 114.1868581824,
+        "north": 22.3267741097
+      },
+      "bbox_with_margin": {
+        "west": 113.99,
+        "south": 22.13,
+        "east": 114.34,
+        "north": 22.48
+      },
+      "bbox_source": "bbox_source",
+      "boundary_sha256": "ab2123b5a48c2e39e29ce594a0c51590cf6081922ab2c5c14ff78338b788f760",
+      "margin_box_contains": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "F",
+        "G",
+        "H",
+        "J",
+        "K",
+        "R",
+        "S"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "F",
+      "area_code": "SSP",
+      "name": "Sham Shui Po District",
+      "name_zh_hant": "深水埗區",
+      "country": "Hong Kong",
+      "country_iso": "HK",
+      "admin_level": "District Council district",
+      "iso_3166_2": null,
+      "map_id": "HK",
+      "polygons_in_source": 1,
+      "coordinate_pairs": 393,
+      "bbox": {
+        "west": 114.1303343281,
+        "south": 22.3137530271,
+        "east": 114.1768595712,
+        "north": 22.3486221036
+      },
+      "bbox_with_margin": {
+        "west": 113.98,
+        "south": 22.16,
+        "east": 114.33,
+        "north": 22.5
+      },
+      "bbox_source": "bbox_source",
+      "boundary_sha256": "ab2123b5a48c2e39e29ce594a0c51590cf6081922ab2c5c14ff78338b788f760",
+      "margin_box_contains": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "G",
+        "H",
+        "J",
+        "K",
+        "R",
+        "S"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "G",
+      "area_code": "KLC",
+      "name": "Kowloon City District",
+      "name_zh_hant": "九龍城區",
+      "country": "Hong Kong",
+      "country_iso": "HK",
+      "admin_level": "District Council district",
+      "iso_3166_2": null,
+      "map_id": "HK",
+      "polygons_in_source": 1,
+      "coordinate_pairs": 326,
+      "bbox": {
+        "west": 114.1727251108,
+        "south": 22.2941241259,
+        "east": 114.2193862235,
+        "north": 22.3493265114
+      },
+      "bbox_with_margin": {
+        "west": 114.02,
+        "south": 22.14,
+        "east": 114.37,
+        "north": 22.5
+      },
+      "bbox_source": "bbox_source",
+      "boundary_sha256": "ab2123b5a48c2e39e29ce594a0c51590cf6081922ab2c5c14ff78338b788f760",
+      "margin_box_contains": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "H",
+        "J",
+        "R",
+        "S"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "H",
+      "area_code": "WTS",
+      "name": "Wong Tai Sin District",
+      "name_zh_hant": "黃大仙區",
+      "country": "Hong Kong",
+      "country_iso": "HK",
+      "admin_level": "District Council district",
+      "iso_3166_2": null,
+      "map_id": "HK",
+      "polygons_in_source": 1,
+      "coordinate_pairs": 572,
+      "bbox": {
+        "west": 114.1794524018,
+        "south": 22.3304291113,
+        "east": 114.2240346791,
+        "north": 22.3584094173
+      },
+      "bbox_with_margin": {
+        "west": 114.02,
+        "south": 22.18,
+        "east": 114.38,
+        "north": 22.51
+      },
+      "bbox_source": "bbox_source",
+      "boundary_sha256": "ab2123b5a48c2e39e29ce594a0c51590cf6081922ab2c5c14ff78338b788f760",
+      "margin_box_contains": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "J",
+        "R",
+        "S"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "J",
+      "area_code": "KT",
+      "name": "Kwun Tong District",
+      "name_zh_hant": "觀塘區",
+      "country": "Hong Kong",
+      "country_iso": "HK",
+      "admin_level": "District Council district",
+      "iso_3166_2": null,
+      "map_id": "HK",
+      "polygons_in_source": 1,
+      "coordinate_pairs": 779,
+      "bbox": {
+        "west": 114.2017100489,
+        "south": 22.2822899639,
+        "east": 114.2455757037,
+        "north": 22.3349602813
+      },
+      "bbox_with_margin": {
+        "west": 114.05,
+        "south": 22.13,
+        "east": 114.4,
+        "north": 22.49
+      },
+      "bbox_source": "bbox_source",
+      "boundary_sha256": "ab2123b5a48c2e39e29ce594a0c51590cf6081922ab2c5c14ff78338b788f760",
+      "margin_box_contains": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "R",
+        "S"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "K",
+      "area_code": "TW",
+      "name": "Tsuen Wan District",
+      "name_zh_hant": "荃灣區",
+      "country": "Hong Kong",
+      "country_iso": "HK",
+      "admin_level": "District Council district",
+      "iso_3166_2": null,
+      "map_id": "HK",
+      "polygons_in_source": 1,
+      "coordinate_pairs": 1722,
+      "bbox": {
+        "west": 113.9945811232,
+        "south": 22.3125300052,
+        "east": 114.1691947703,
+        "north": 22.4175448507
+      },
+      "bbox_with_margin": {
+        "west": 113.84,
+        "south": 22.16,
+        "east": 114.32,
+        "north": 22.57
+      },
+      "bbox_source": "bbox_source",
+      "boundary_sha256": "ab2123b5a48c2e39e29ce594a0c51590cf6081922ab2c5c14ff78338b788f760",
+      "margin_box_contains": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "J",
+        "L",
+        "M",
+        "R",
+        "S"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "L",
+      "area_code": "TM",
+      "name": "Tuen Mun District",
+      "name_zh_hant": "屯門區",
+      "country": "Hong Kong",
+      "country_iso": "HK",
+      "admin_level": "District Council district",
+      "iso_3166_2": null,
+      "map_id": "HK",
+      "polygons_in_source": 1,
+      "coordinate_pairs": 774,
+      "bbox": {
+        "west": 113.8658643449,
+        "south": 22.3243459666,
+        "east": 114.0661962066,
+        "north": 22.4333959581
+      },
+      "bbox_with_margin": {
+        "west": 113.71,
+        "south": 22.17,
+        "east": 114.22,
+        "north": 22.59
+      },
+      "bbox_source": "bbox_source",
+      "boundary_sha256": "ab2123b5a48c2e39e29ce594a0c51590cf6081922ab2c5c14ff78338b788f760",
+      "margin_box_contains": [
+        "A",
+        "B",
+        "E",
+        "F",
+        "G",
+        "K",
+        "M",
+        "S"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "M",
+      "area_code": "YL",
+      "name": "Yuen Long District",
+      "name_zh_hant": "元朗區",
+      "country": "Hong Kong",
+      "country_iso": "HK",
+      "admin_level": "District Council district",
+      "iso_3166_2": null,
+      "map_id": "HK",
+      "polygons_in_source": 1,
+      "coordinate_pairs": 1801,
+      "bbox": {
+        "west": 113.8742174606,
+        "south": 22.3912210296,
+        "east": 114.12790925,
+        "north": 22.5294593886
+      },
+      "bbox_with_margin": {
+        "west": 113.72,
+        "south": 22.24,
+        "east": 114.28,
+        "north": 22.68
+      },
+      "bbox_source": "bbox_source",
+      "boundary_sha256": "ab2123b5a48c2e39e29ce594a0c51590cf6081922ab2c5c14ff78338b788f760",
+      "margin_box_contains": [
+        "A",
+        "B",
+        "C",
+        "E",
+        "F",
+        "G",
+        "H",
+        "J",
+        "K",
+        "L",
+        "R",
+        "S"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "N",
+      "area_code": "NTH",
+      "name": "North District",
+      "name_zh_hant": "北區",
+      "country": "Hong Kong",
+      "country_iso": "HK",
+      "admin_level": "District Council district",
+      "iso_3166_2": null,
+      "map_id": "HK",
+      "polygons_in_source": 1,
+      "coordinate_pairs": 3531,
+      "bbox": {
+        "west": 114.0780580712,
+        "south": 22.4656806043,
+        "east": 114.336189552,
+        "north": 22.5683300756
+      },
+      "bbox_with_margin": {
+        "west": 113.92,
+        "south": 22.31,
+        "east": 114.49,
+        "north": 22.72
+      },
+      "bbox_source": "bbox_source",
+      "boundary_sha256": "ab2123b5a48c2e39e29ce594a0c51590cf6081922ab2c5c14ff78338b788f760",
+      "margin_box_contains": [
+        "F",
+        "H",
+        "K",
+        "P",
+        "R"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "P",
+      "area_code": "TP",
+      "name": "Tai Po District",
+      "name_zh_hant": "大埔區",
+      "country": "Hong Kong",
+      "country_iso": "HK",
+      "admin_level": "District Council district",
+      "iso_3166_2": null,
+      "map_id": "HK",
+      "polygons_in_source": 1,
+      "coordinate_pairs": 2123,
+      "bbox": {
+        "west": 114.111939778,
+        "south": 22.3936001769,
+        "east": 114.4560373086,
+        "north": 22.5681287049
+      },
+      "bbox_with_margin": {
+        "west": 113.96,
+        "south": 22.24,
+        "east": 114.61,
+        "north": 22.72
+      },
+      "bbox_source": "bbox_source",
+      "boundary_sha256": "ab2123b5a48c2e39e29ce594a0c51590cf6081922ab2c5c14ff78338b788f760",
+      "margin_box_contains": [
+        "A",
+        "B",
+        "C",
+        "E",
+        "F",
+        "G",
+        "H",
+        "J",
+        "K",
+        "N",
+        "R",
+        "S"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "Q",
+      "area_code": "SK",
+      "name": "Sai Kung District",
+      "name_zh_hant": "西貢區",
+      "country": "Hong Kong",
+      "country_iso": "HK",
+      "admin_level": "District Council district",
+      "iso_3166_2": null,
+      "map_id": "HK",
+      "polygons_in_source": 1,
+      "coordinate_pairs": 1369,
+      "bbox": {
+        "west": 114.2211204527,
+        "south": 22.1484582588,
+        "east": 114.5024689878,
+        "north": 22.4662263001
+      },
+      "bbox_with_margin": {
+        "west": 114.07,
+        "south": 21.99,
+        "east": 114.66,
+        "north": 22.62
+      },
+      "bbox_source": "bbox_source",
+      "boundary_sha256": "ab2123b5a48c2e39e29ce594a0c51590cf6081922ab2c5c14ff78338b788f760",
+      "margin_box_contains": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "J",
+        "N",
+        "P",
+        "R",
+        "S"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "R",
+      "area_code": "ST",
+      "name": "Sha Tin District",
+      "name_zh_hant": "沙田區",
+      "country": "Hong Kong",
+      "country_iso": "HK",
+      "admin_level": "District Council district",
+      "iso_3166_2": null,
+      "map_id": "HK",
+      "polygons_in_source": 1,
+      "coordinate_pairs": 1652,
+      "bbox": {
+        "west": 114.1413093698,
+        "south": 22.34416564,
+        "east": 114.2544441748,
+        "north": 22.4389922221
+      },
+      "bbox_with_margin": {
+        "west": 113.99,
+        "south": 22.19,
+        "east": 114.41,
+        "north": 22.59
+      },
+      "bbox_source": "bbox_source",
+      "boundary_sha256": "ab2123b5a48c2e39e29ce594a0c51590cf6081922ab2c5c14ff78338b788f760",
+      "margin_box_contains": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "J",
+        "K",
+        "N",
+        "S"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "S",
+      "area_code": "KC",
+      "name": "Kwai Tsing District",
+      "name_zh_hant": "葵青區",
+      "country": "Hong Kong",
+      "country_iso": "HK",
+      "admin_level": "District Council district",
+      "iso_3166_2": null,
+      "map_id": "HK",
+      "polygons_in_source": 1,
+      "coordinate_pairs": 634,
+      "bbox": {
+        "west": 114.0724254784,
+        "south": 22.2974776618,
+        "east": 114.1499544213,
+        "north": 22.3845195294
+      },
+      "bbox_with_margin": {
+        "west": 113.92,
+        "south": 22.14,
+        "east": 114.3,
+        "north": 22.54
+      },
+      "bbox_source": "bbox_source",
+      "boundary_sha256": "ab2123b5a48c2e39e29ce594a0c51590cf6081922ab2c5c14ff78338b788f760",
+      "margin_box_contains": [
+        "A",
+        "B",
+        "C",
+        "E",
+        "F",
+        "G",
+        "H",
+        "J",
+        "K",
+        "R"
+      ],
+      "layers": "country_layers"
+    },
+    {
+      "code": "T",
+      "area_code": "ILD",
+      "name": "Islands District",
+      "name_zh_hant": "離島區",
+      "country": "Hong Kong",
+      "country_iso": "HK",
+      "admin_level": "District Council district",
+      "iso_3166_2": null,
+      "map_id": "HK",
+      "polygons_in_source": 1,
+      "coordinate_pairs": 93,
+      "bbox": {
+        "west": 113.8171045909,
+        "south": 22.1367275272,
+        "east": 114.3092437251,
+        "north": 22.3246351133
+      },
+      "bbox_with_margin": {
+        "west": 113.66,
+        "south": 21.98,
+        "east": 114.46,
+        "north": 22.48
+      },
+      "bbox_source": "bbox_source",
+      "boundary_sha256": "ab2123b5a48c2e39e29ce594a0c51590cf6081922ab2c5c14ff78338b788f760",
+      "margin_box_contains": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "J",
+        "K",
+        "L",
+        "R",
+        "S"
+      ],
+      "layers": "country_layers"
+    }
+  ],
+  "boundary_notes": [
+    "Regions are local district keys only, never ISO or proposed separate installs. Source district totals overlap by box. 55 of 153 pairs intersect before padding, 153 after.",
+    "The HAD revision places the Loop locality in Yuen Long. See the 2027 election note in the proposal. This is a geometric test, not a ruling on commencement or jurisdiction.",
+    "14 POIs outside both masks, 11 around Shenzhen Bay and three along the northern border. No place or POI in the Macau extract envelope."
+  ],
+  "osm_extract": {
+    "dataset": "Download OpenStreetMap for Hong Kong | Geofabrik Download Server",
+    "publisher": "OpenStreetMap contributors via Geofabrik",
+    "url": "https://download.geofabrik.de/asia/china/hong-kong/",
+    "download": "https://download.geofabrik.de/asia/china/hong-kong/hong-kong-261228.osm.pbf",
+    "bytes": 38136986,
+    "sha256": "8baa63d0da7ab48396c932bb760d8f163f3c0d890942efb7a6f3fc0aef7e44e1",
+    "data_up_to": "2026-12-28T21:21:02Z",
+    "licence": "ODbL-1.0",
+    "verified": "opened anonymous dated PBF via latest redirect. Cache by digest. Availability of older daily files not guaranteed.",
+    "mask": {
+      "relation": 20044132,
+      "version": 8,
+      "outer_ways": 80,
+      "ring_points": 1314,
+      "bbox": {
+        "west": 113.8171111,
+        "south": 22.1367222,
+        "east": 114.5024444,
+        "north": 22.5683333
+      },
+      "notes": "Assembled closed ring. 33 way members missing for alternative relation 913110. No use of parent extract or foreign relations."
+    },
+    "poly": {
+      "url": "https://download.geofabrik.de/asia/china/hong-kong/hong-kong.poly",
+      "sha256": "4dbdf6b7ed151a44d0de4edf8c034331b7e88ee84dd0eb23ee69a929cbe5667f",
+      "bbox": {
+        "west": 113.813,
+        "south": 22.13041,
+        "east": 114.506,
+        "north": 22.56904
+      }
+    },
+    "macau_poly": {
+      "url": "https://download.geofabrik.de/asia/china/macau/macau.poly",
+      "sha256": "11c49e1516925b1f951e45cd807c7ffa49f059682f87d899d5849f3c7cb44ca9",
+      "bbox": {
+        "west": 113.5272,
+        "south": 22.07546,
+        "east": 113.6325,
+        "north": 22.21708
+      }
+    }
+  },
+  "trial_build": {
+    "verified": "measured on 2026-12-29 UTC, 2ec41fb. Python 3.13.13, osmium 4.4.0, SQLite 3.50.4, pages of 4096 bytes.",
+    "command": "python -B tools/build_places_region.py \"$INPUT/hk.osm.pbf\" --region \"Hong Kong\" --out \"$OUTPUT\"",
+    "raw": {
+      "place_rows": 2955,
+      "poi_rows": 6132,
+      "places_sqlite_bytes": 700416,
+      "national_sqlite_bytes": 811008
+    },
+    "filtered": {
+      "place_rows": 2955,
+      "poi_rows": 6118,
+      "places_sqlite_bytes": 700416,
+      "national_sqlite_bytes": 811008,
+      "unnamed_pois": 1728,
+      "by_class": {
+        "supermarket": 1594,
+        "toilets": 1933,
+        "shelter": 218,
+        "fuel": 182,
+        "drinking_water": 324,
+        "clinic": 330,
+        "police": 124,
+        "hospital": 65,
+        "camp_site": 92,
+        "pharmacy": 269,
+        "fire_station": 97,
+        "social_facility": 186,
+        "doityourself": 42,
+        "doctors": 84,
+        "community_centre": 334,
+        "hardware": 87,
+        "dentist": 62,
+        "ambulance_station": 41,
+        "water_point": 10,
+        "ranger_station": 35,
+        "water_tank": 9
+      },
+      "places_by_kind": {
+        "city": 1,
+        "suburb": 209,
+        "quarter": 185,
+        "town": 20,
+        "village": 239,
+        "hamlet": 929,
+        "neighbourhood": 153,
+        "locality": 880,
+        "island": 38,
+        "isolated_dwelling": 16,
+        "islet": 272,
+        "farm": 11,
+        "archipelago": 2
+      },
+      "total_bytes": 1511424
+    },
+    "method": "No bbox. Tested stored points and area centroids against HAD polygons, repacked the retained rows in source ID order into new builder schemas and rebuilt FTS. Independent OSM ring gives identical membership. POI-only national.sqlite. No packaged map.",
+    "search_method": "Each entry is the all-token FTS prefix count and first three place names at most from isolated server.places with no home, water, national features or address indexes. Relaxed search can return names for zero strict hits.",
+    "search": {
+      "Central": [
+        8,
+        [
+          "中環 Central",
+          "大山中 Tai Shan Central",
+          "沙田中 Sha Tin Central"
+        ]
+      ],
+      "中環": [
+        1,
+        [
+          "中環 Central"
+        ]
+      ],
+      "Tsim Sha Tsui": [
+        3,
+        [
+          "尖沙咀 Tsim Sha Tsui",
+          "尖沙咀東 East Tsim Sha Tsui"
+        ]
+      ],
+      "尖沙咀": [
+        3,
+        [
+          "尖沙咀 Tsim Sha Tsui",
+          "尖沙咀東 East Tsim Sha Tsui"
+        ]
+      ],
+      "Sha Tin": [
+        16,
+        [
+          "沙田 Sha Tin",
+          "沙田村 Sha Tin Tsuen",
+          "老沙田 Lo Sha Tin"
+        ]
+      ],
+      "沙田": [
+        11,
+        [
+          "沙田 Sha Tin",
+          "沙田頭 Sha Tin Tau",
+          "沙田圍 Sha Tin Wai"
+        ]
+      ],
+      "Causeway Bay": [
+        3,
+        [
+          "銅鑼灣 Causeway Bay",
+          "銅鑼灣東 Causeway Bay East"
+        ]
+      ],
+      "銅鑼灣": [
+        5,
+        [
+          "銅鑼灣 Tung Lo Wan",
+          "銅鑼灣 Causeway Bay",
+          "銅鑼灣東 Causeway Bay East"
+        ]
+      ],
+      "Wan Chai": [
+        10,
+        [
+          "柴灣 Chai Wan",
+          "灣仔 Wan Chai",
+          "柴灣角 Chai Wan Kok"
+        ]
+      ],
+      "灣仔": [
+        6,
+        [
+          "灣仔 Wan Tsai",
+          "灣仔 Wan Tsai",
+          "灣仔 Wan Chai"
+        ]
+      ],
+      "Mong Kok": [
+        1,
+        [
+          "旺角 Mong Kok"
+        ]
+      ],
+      "旺角": [
+        1,
+        [
+          "旺角 Mong Kok"
+        ]
+      ],
+      "Tsuen Wan": [
+        36,
+        [
+          "荃灣 Tsuen Wan",
+          "稔灣村 Nim Wan Tsuen",
+          "沙螺灣村 Sha Lo Wan Tsuen"
+        ]
+      ],
+      "荃灣": [
+        6,
+        [
+          "荃灣 Tsuen Wan",
+          "荃灣西約 Tsuen Wan West",
+          "荃灣市 Tsuen Wan Town"
+        ]
+      ],
+      "Tuen Mun": [
+        11,
+        [
+          "屯門 Tuen Mun",
+          "屯門新村 Tuen Mun San Tsuen",
+          "屯門南 Tuen Mun South"
+        ]
+      ],
+      "屯門": [
+        11,
+        [
+          "屯門 Tuen Mun",
+          "屯門新村 Tuen Mun San Tsuen",
+          "屯門南 Tuen Mun South"
+        ]
+      ],
+      "Lantau": [
+        1,
+        [
+          "大嶼山 Lantau Island"
+        ]
+      ],
+      "大嶼山": [
+        1,
+        [
+          "大嶼山 Lantau Island"
+        ]
+      ],
+      "Lamma": [
+        2,
+        [
+          "南丫島 Lamma Island",
+          "南丫島 Lamma Island"
+        ]
+      ],
+      "南丫島": [
+        2,
+        [
+          "南丫島 Lamma Island",
+          "南丫島 Lamma Island"
+        ]
+      ],
+      "Cheung Chau": [
+        4,
+        [
+          "長洲 Cheung Chau",
+          "長咀洲 Cheung Tsui Chau",
+          "樟木頭 Cheung Muk Chau"
+        ]
+      ],
+      "長洲": [
+        2,
+        [
+          "長洲 Cheung Chau"
+        ]
+      ],
+      "Peng Chau": [
+        2,
+        [
+          "坪洲 Peng Chau",
+          "坪洲 Peng Chau"
+        ]
+      ],
+      "坪洲": [
+        2,
+        [
+          "坪洲 Peng Chau",
+          "坪洲 Peng Chau"
+        ]
+      ],
+      "Hong Kong Island": [
+        41,
+        [
+          "奇力島 Kellett Island",
+          "老鼠洲 Mouse Island",
+          "牛尾洲 Shelter Island"
+        ]
+      ],
+      "香港島": [
+        1,
+        [
+          "香港島 Hong Kong Island"
+        ]
+      ],
+      "Kowloon": [
+        7,
+        [
+          "九龍灣 Kowloon Bay",
+          "九龍城 Kowloon City",
+          "九龍仔 Kowloon Tsai"
+        ]
+      ],
+      "九龍": [
+        10,
+        [
+          "九龍坑村 Kau Lung Hang Village",
+          "九龍灣 Kowloon Bay",
+          "九龍城 Kowloon City"
+        ]
+      ],
+      "New Territories": [
+        0,
+        [
+          "大圍新村 Tai Wai New Village",
+          "桂地新村 Kwei Tei New Village",
+          "海壩新村 Hoi Pa New Village"
+        ]
+      ],
+      "新界": [
+        0,
+        []
+      ],
+      "九龍尖沙咀": [
+        0,
+        []
+      ],
+      "新界沙田": [
+        0,
+        []
+      ],
+      "香港中環皇后大道中1號": [
+        0,
+        []
+      ],
+      "1 Queen’s Road Central": [
+        0,
+        []
+      ],
+      "Shenzhen": [
+        0,
+        []
+      ],
+      "深圳": [
+        0,
+        []
+      ],
+      "Macau": [
+        0,
+        []
+      ],
+      "Macao": [
+        0,
+        []
+      ],
+      "澳門": [
+        1,
+        [
+          "澳門村 O Mun Village"
+        ]
+      ],
+      "Shatin": [
+        0,
+        []
+      ],
+      "Tsimshatsui": [
+        0,
+        []
+      ],
+      "Mongkok": [
+        0,
+        []
+      ],
+      "Wanchai": [
+        0,
+        []
+      ],
+      "Tung Chung": [
+        9,
+        [
+          "東涌 Tung Chung",
+          "東涌坑 Tung Chung Hang",
+          "東涌東 Tung Chung East"
+        ]
+      ],
+      "東涌": [
+        8,
+        [
+          "東涌 Tung Chung",
+          "東涌坑 Tung Chung Hang",
+          "東涌東 Tung Chung East"
+        ]
+      ],
+      "Tai O": [
+        217,
+        [
+          "大澳 Tai O",
+          "大埔 Tai Po",
+          "大窩 Tai Wo"
+        ]
+      ],
+      "大澳": [
+        8,
+        [
+          "大澳 Tai O",
+          "大澳大涌 Tai O Tai Chung",
+          "大澳二涌 Tai O Yee Chung"
+        ]
+      ],
+      "Po Toi": [
+        4,
+        [
+          "蒲台 Po Toi",
+          "蒲台 Po Toi",
+          "布袋澳 Po Toi O"
+        ]
+      ],
+      "蒲台島": [
+        0,
+        []
+      ],
+      "Kat O": [
+        5,
+        [
+          "吉慶圍 Kat Hing Wai",
+          "逢吉鄉 Fung Kat Heung",
+          "吉澳漁民村 Kat O Fisherman Village"
+        ]
+      ],
+      "吉澳": [
+        3,
+        [
+          "吉澳 Crooked Island",
+          "吉澳漁民村 Kat O Fisherman Village",
+          "吉澳上圍 Kat O Sheung Wai"
+        ]
+      ],
+      "Tung Ping Chau": [
+        1,
+        [
+          "東平洲 Tung Ping Chau"
+        ]
+      ],
+      "東平洲": [
+        1,
+        [
+          "東平洲 Tung Ping Chau"
+        ]
+      ]
+    },
+    "strict_hits_note": "The search object stores [strict row count, up to three displayed names]. A displayed name may come from the fallback that drops a token."
+  },
+  "pilot": "One HK OSM-only places and help-point build. Pin osm_extract and compare independently with bbox_source. Defer government derivatives, addresses, emergency supplements, other layers and packaging."
+}

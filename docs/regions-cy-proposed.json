@@ -1,0 +1,1359 @@
+{
+  "about": "One proposed CY map for Cyprus. Six ISO districts are alternatives for comparison. See docs/REGIONS-CY.md. For discussion only. No code reads this file and nothing ships. The rectangles and source labels do not resolve boundary policy.",
+  "status": "proposal",
+  "checked": "2026-12-29",
+  "how_checked": "Anonymous HTTP GETs on 29 December 2026 UTC. Opened means read directly, search only means seen only in results, not checked flags missing evidence. Measured values come from the downloaded files, queries or code at 2ec41fb. No account or API key used.",
+  "codes": {
+    "proposal": "CY is the country identifier. Retain the existing eu-cy packaging key. CY-01 through CY-06 are ISO 3166-2:CY district references only.",
+    "why": "Neither STATE_CODES in engine/address_search.py nor NAMES in packaging/state_maps.py contains CY, eu-cy, EU-CY, CY-01 through CY-06 or the numeric suffixes 01 through 06. Both sets have the same 52 entries.",
+    "packaging": "eu-cy is already in COUNTRY_SETS and TITLES. build_packs.build_map sends CY through the state path. No countries are opted in for publication. Only CY among these identifiers fits the address index and carry-over rule [A-Z]{2}.",
+    "verified": "Measured in the checkout. Opened geoBoundaries shapeISO and the GeoNames ISO column. ISO OBP not checked beyond a 403 and a script shell.",
+    "secondary_url": "https://www.geonames.org/CY/administrative-division-cyprus.html",
+    "iso_url": "https://www.iso.org/obp/ui/#iso:code:3166:CY"
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (nid part today)",
+    "crops": "crops.sqlite (land cover and permanent crop classes)",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (OSM today)",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "ODbL-1.0": {
+      "name": "Open Data Commons Open Database License (ODbL) v1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors",
+      "share_alike": true,
+      "notice": "Data available under the Open Database License 1.0. Include the licence or its URL with the database, retain notices and offer the derivative database or qualifying changes in machine-readable form when publicly used.",
+      "copyright": "https://www.openstreetmap.org/copyright",
+      "guidance": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+      "boundary_credit": "geoBoundaries (https://www.geoboundaries.org/) · OpenStreetMap, Wambacher · © OpenStreetMap contributors · ODbL 1.0",
+      "verified": "opened 2026-12-29. OSMF accepts the quoted form. Include geoBoundaries in credits or help and spell out its URL offline. Both CYP records specify ODbL 1.0."
+    },
+    "CC-BY-4.0": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "legal_code": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "attribution": "No fixed sentence found. Retain publisher and supplied credit, copyright, licence and disclaimer notices and links, link the original and the licence, identify modifications and preserve earlier change notices. Proposed credits appear on the records.",
+      "share_alike": false,
+      "verified": "opened 2026-12-29. Checked each linked portal record, deed and legal code, especially sections 3 and 4."
+    },
+    "not-specified": {
+      "name": "Redistribution licence not verified",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "not checked beyond the linked page and separate workbook. Not usable as found."
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "Υψομετρία (INSPIRE)",
+        "publisher": "Τμήμα Κτηματολογίου και Χωρομετρίας",
+        "url": "https://www.data.gov.cy/en/dataset/486",
+        "licence": "CC-BY-4.0",
+        "verified": "opened 2026-12-29",
+        "role": "partial DTM",
+        "notes": "Directory and sample files opened. The REST service returned HTTP 200 with ArcGIS error 500. 1,070 GeoTIFF links in 2019_DTM match 1,070 of 1,677 index cells. Check actual valid pixels and edge gaps before use. A DSM is a different product.",
+        "directory": "https://eservices.dls.moi.gov.cy/inspire_downloads/EL/rasters/2019_DTM/",
+        "sample": "https://eservices.dls.moi.gov.cy/inspire_downloads/EL/rasters/2019_DTM/ETRS89_1325_3750.tif",
+        "index": "https://eservices.dls.moi.gov.cy/inspire_downloads/EL/Pancyprian_Index_2500X2500_ETRS89/Pancyprian%20Index_2500X2500_ETRS89.zip",
+        "service": "https://eservices.dls.moi.gov.cy/inspire/rest/services/INSPIRE/EL_Elevation/MapServer?f=json",
+        "listed_cell_extent_epsg4258": {
+          "west": 32.25946754368356,
+          "south": 34.5546577442248,
+          "east": 34.09572902596549,
+          "north": 35.20815543065643
+        },
+        "page_title": "Υψομετρία (INSPIRE) | National Opendata Portal",
+        "proposed_credit": "Τμήμα Κτηματολογίου και Χωρομετρίας — Υψομετρία (INSPIRE) (https://www.data.gov.cy/en/dataset/486), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Adapted for Lastbook."
+      }
+    ],
+    "water": [
+      {
+        "dataset": "Download OpenStreetMap for Cyprus | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/cyprus/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened 2026-12-29",
+        "role": "primary",
+        "notes": "Waterways and water areas. Counts are tags, without a test of seasonal flow or potability."
+      },
+      {
+        "dataset": "Υδρογραφία - Δεδομένα Τμήματος Αναπτύξεως Υδάτων (INSPIRE)",
+        "publisher": "Τμήμα Αναπτύξεως Υδάτων",
+        "url": "https://www.data.gov.cy/en/dataset/532",
+        "licence": "CC-BY-4.0",
+        "verified": "opened 2026-12-29",
+        "role": "cross-check",
+        "notes": "WFD River line and surface layers 1 and 2 have 69 and 15 features. Lake layers 4 and 5 have 161 and 6. GeoJSON read for 1 and 5. Temporal coverage field 12 November 2015.",
+        "service": "https://eservices.dls.moi.gov.cy/inspire/rest/services/INSPIRE/HY_Hydrography/MapServer?f=pjson",
+        "samples": [
+          "https://eservices.dls.moi.gov.cy/inspire/rest/services/INSPIRE/HY_Hydrography/MapServer/1/query?where=1%3D1&outFields=*&outSR=4326&f=geojson",
+          "https://eservices.dls.moi.gov.cy/inspire/rest/services/INSPIRE/HY_Hydrography/MapServer/5/query?where=1%3D1&outFields=*&outSR=4326&f=geojson"
+        ],
+        "page_title": "Υδρογραφία - Δεδομένα Τμήματος Αναπτύξεως Υδάτων (INSPIRE) | National Opendata Portal",
+        "proposed_credit": "Τμήμα Αναπτύξεως Υδάτων — Υδρογραφία - Δεδομένα Τμήματος Αναπτύξεως Υδάτων (INSPIRE) (https://www.data.gov.cy/en/dataset/532), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Adapted for Lastbook."
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "Θέσεις Φραγμάτων (Υδρογραφικά Δεδομένα)",
+        "publisher": "Τμήμα Κτηματολογίου και Χωρομετρίας",
+        "url": "https://www.data.gov.cy/en/dataset/84",
+        "licence": "CC-BY-4.0",
+        "verified": "opened 2026-12-29",
+        "role": "polygon inventory",
+        "notes": "Layer 12 returned 53 polygons, 43 populated NAMEGR values. Temporal coverage 2 January 2016. No wall point, capacity or safety assessment inferred.",
+        "download": "https://eservices.dls.moi.gov.cy/arcgis/rest/services/National/Hydrography_Data_GR/MapServer/12/query?where=1%3D1&outFields=*&outSR=4326&f=geojson",
+        "page_title": "Θέσεις Φραγμάτων (Υδρογραφικά Δεδομένα) | National Opendata Portal",
+        "proposed_credit": "Τμήμα Κτηματολογίου και Χωρομετρίας — Θέσεις Φραγμάτων (Υδρογραφικά Δεδομένα) (https://www.data.gov.cy/en/dataset/84), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Adapted for Lastbook."
+      },
+      {
+        "dataset": "Download OpenStreetMap for Cyprus | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/cyprus/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened 2026-12-29",
+        "role": "alternative",
+        "notes": "Compare waterway=dam and water=reservoir separately. Multiple features may describe one site."
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "Corine Land Cover",
+        "publisher": "Τμήμα Περιβάλλοντος",
+        "url": "https://www.data.gov.cy/en/dataset/corine-land-cover",
+        "licence": "CC-BY-4.0",
+        "verified": "opened 2026-12-29",
+        "role": "primary",
+        "notes": "CLC2018_cy.zip, ETRS89 LAEA, 2,905 DBF rows and 37 distinct Code_18 values. 25 ha minimum mapping unit and 100 m minimum width. Class 222 combines fruit trees and berries.",
+        "download": "https://www.data.gov.cy/sites/default/files/CLC2018_cy.zip",
+        "class_rows": {
+          "221": 28,
+          "222": 119,
+          "223": 56
+        },
+        "definitions": [
+          "https://land.copernicus.eu/content/corine-land-cover-nomenclature-guidelines/html/index-clc-221.html",
+          "https://land.copernicus.eu/content/corine-land-cover-nomenclature-guidelines/html/index-clc-222.html",
+          "https://land.copernicus.eu/content/corine-land-cover-nomenclature-guidelines/html/index-clc-223.html"
+        ],
+        "page_title": "Corine Land Cover | National Opendata Portal",
+        "proposed_credit": "Τμήμα Περιβάλλοντος — Corine Land Cover (https://www.data.gov.cy/en/dataset/corine-land-cover), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Adapted for Lastbook."
+      },
+      {
+        "dataset": "Κάλυψη Γης (INSPIRE)",
+        "publisher": "Τμήμα Περιβάλλοντος",
+        "url": "https://www.data.gov.cy/en/dataset/529",
+        "licence": "CC-BY-4.0",
+        "verified": "opened 2026-12-29",
+        "role": "comparison only",
+        "notes": "This separate record refers to CORINE 2012. 2,885 features reported by layer 0.",
+        "count_url": "https://eservices.dls.moi.gov.cy/inspire/rest/services/INSPIRE/LC_LandCover/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
+        "page_title": "Κάλυψη Γης (INSPIRE) | National Opendata Portal",
+        "proposed_credit": "Τμήμα Περιβάλλοντος — Κάλυψη Γης (INSPIRE) (https://www.data.gov.cy/en/dataset/529), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Adapted for Lastbook."
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "Κτίρια (INSPIRE)",
+        "publisher": "Τμήμα Κτηματολογίου και Χωρομετρίας",
+        "url": "https://www.data.gov.cy/en/dataset/536",
+        "licence": "CC-BY-4.0",
+        "verified": "opened 2026-12-29",
+        "role": "partial footprints",
+        "notes": "BU3 from 2014 imagery. Layer 6 count 564,454 polygons. Service extent about 32.28117, 34.55905, 34.08874, 35.19887 (EPSG:4258). The directory had 433 BU3 files. Only a GML prefix and REST samples were inspected.",
+        "service": "https://eservices.dls.moi.gov.cy/inspire/rest/services/INSPIRE/BU_Buildings/MapServer/6?f=json",
+        "count_url": "https://eservices.dls.moi.gov.cy/inspire/rest/services/INSPIRE/BU_Buildings/MapServer/6/query?where=1%3D1&returnCountOnly=true&f=json",
+        "directory": "https://eservices.dls.moi.gov.cy/inspire_downloads/BU/",
+        "sample": "https://eservices.dls.moi.gov.cy/inspire_downloads/BU/BU3_1000_LEFKOSIA.gml",
+        "page_title": "Κτίρια (INSPIRE) | National Opendata Portal",
+        "proposed_credit": "Τμήμα Κτηματολογίου και Χωρομετρίας — Κτίρια (INSPIRE) (https://www.data.gov.cy/en/dataset/536), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Adapted for Lastbook."
+      },
+      {
+        "dataset": "Download OpenStreetMap for Cyprus | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/cyprus/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened 2026-12-29",
+        "role": "alternative",
+        "notes": "building=* and heights where present. Raw tag counts include non-footprints. No height completeness check."
+      }
+    ],
+    "places": [
+      {
+        "dataset": "Download OpenStreetMap for Cyprus | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/cyprus/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened 2026-12-29",
+        "role": "pilot",
+        "notes": "Named place nodes and areas. One alternate name at most in detail, with Chinese before English. See trial_build."
+      },
+      {
+        "dataset": "Διοικητικές Eνότητες - Administrative Units (INSPIRE)",
+        "publisher": "Τμήμα Κτηματολογίου και Χωρομετρίας",
+        "url": "https://www.data.gov.cy/en/dataset/542",
+        "licence": "CC-BY-4.0",
+        "verified": "opened 2026-12-29",
+        "role": "boundary comparison",
+        "notes": "Opened layers 9 and 10 and the name table 12. Match IFCID to RID. Never derive ISO codes by padding the national code.",
+        "service": "https://eservices.dls.moi.gov.cy/inspire/rest/services/INSPIRE/AU_AdmUnits/MapServer",
+        "name_query": "https://eservices.dls.moi.gov.cy/inspire/rest/services/INSPIRE/AU_AdmUnits/MapServer/12/query?where=RID%3C%3D7&outFields=*&f=json",
+        "page_title": "Διοικητικές Eνότητες - Administrative Units (INSPIRE) | National Opendata Portal",
+        "proposed_credit": "Τμήμα Κτηματολογίου και Χωρομετρίας — Διοικητικές Eνότητες - Administrative Units (INSPIRE) (https://www.data.gov.cy/en/dataset/542), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Adapted for Lastbook."
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "Download OpenStreetMap for Cyprus | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/cyprus/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened 2026-12-29",
+        "role": "primary",
+        "notes": "Roads for a future base map. The trial builds no road geometry."
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "Διευθύνσεις - Addresses (INSPIRE)",
+        "publisher": "Τμήμα Κτηματολογίου και Χωρομετρίας",
+        "url": "https://www.data.gov.cy/en/dataset/543",
+        "licence": "CC-BY-4.0",
+        "verified": "opened 2026-12-29",
+        "role": "partial locator evidence only",
+        "notes": "Catalogue says 4% of Cyprus. Parcel locations, with no populated addressNumber designators. No single bulk address archive confirmed. See addressing.",
+        "layer": "https://eservices.dls.moi.gov.cy/inspire/rest/services/INSPIRE/AD_Addresses/MapServer/0",
+        "count_url": "https://eservices.dls.moi.gov.cy/inspire/rest/services/INSPIRE/AD_Addresses/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
+        "extent_url": "https://eservices.dls.moi.gov.cy/inspire/rest/services/INSPIRE/AD_Addresses/MapServer/0/query?where=1%3D1&returnExtentOnly=true&f=json",
+        "page": "https://eservices.dls.moi.gov.cy/inspire/rest/services/INSPIRE/AD_Addresses/MapServer/0/query?where=1%3D1&outFields=%2A&orderByFields=OBJECTID&resultRecordCount=1000&resultOffset=80000&f=json",
+        "relationships": "https://eservices.dls.moi.gov.cy/inspire/rest/services/INSPIRE/AD_Addresses/MapServer/10/query?where=1%3D1&outFields=%2A&resultRecordCount=1000&f=json",
+        "sample_wfs": "https://eservices.dls.moi.gov.cy/inspire/rest/services/INSPIRE/AD_Addresses/MapServer/exts/InspireFeatureDownload/service?VERSION=2.0.0&SERVICE=WFS&REQUEST=GetFeature&TYPENAMES=ad:Address&COUNT=3",
+        "page_title": "Διευθύνσεις - Addresses (INSPIRE) | National Opendata Portal",
+        "proposed_credit": "Τμήμα Κτηματολογίου και Χωρομετρίας — Διευθύνσεις - Addresses (INSPIRE) (https://www.data.gov.cy/en/dataset/543), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Adapted for Lastbook."
+      },
+      {
+        "dataset": "Οδηγός Ταχυδρομικού Κώδικα - Post Code Directory",
+        "publisher": "Τμήμα Ταχυδρομικών Υπηρεσιών",
+        "url": "https://www.data.gov.cy/en/dataset/385",
+        "licence": "CC-BY-4.0",
+        "verified": "opened 2026-12-29",
+        "role": "postcode and street reference",
+        "notes": "Greek and Latin names and some street limits. No point coordinates. The file from the catalogue differs from the direct Cyprus Post copy.",
+        "download": "https://www.data.gov.cy/sites/default/files/postal_codes%20%2870%29.xlsx",
+        "bytes": 3263480,
+        "sha256": "5e89b5768cb914af3a22e2df0438532bbfd69a5f8556e1cc2ec87d665a96db04",
+        "page_title": "Οδηγός Ταχυδρομικού Κώδικα - Post Code Directory | National Opendata Portal",
+        "proposed_credit": "Τμήμα Ταχυδρομικών Υπηρεσιών — Οδηγός Ταχυδρομικού Κώδικα - Post Code Directory (https://www.data.gov.cy/en/dataset/385), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Adapted for Lastbook."
+      },
+      {
+        "dataset": "Postal Codes Cyprus | Find Postcodes | Cyprus Post",
+        "publisher": "Cyprus Post",
+        "url": "https://www.cypruspost.post/en/find-postal-codes",
+        "licence": "not-specified",
+        "verified": "opened 2026-12-29",
+        "role": "not usable as found",
+        "notes": "Different workbook, 3,715,083 bytes. Do not extend the catalogue licence to this version without confirmation.",
+        "download": "https://www.cypruspost.post/postal_codes.xlsx",
+        "sha256": "4d5cf62a5d50ce78d2092f2cdcc9666a4672b155edd00be6fb3bd08eadd6c9f5"
+      },
+      {
+        "dataset": "Download OpenStreetMap for Cyprus | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/cyprus/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened 2026-12-29",
+        "role": "candidate only",
+        "notes": "29,839 OSM objects have both addr:housenumber and addr:street. 14,607 also have a postcode matching [1-9][0-9]{3}. No deduplication or deliverability check."
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "Download OpenStreetMap for Cyprus | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/cyprus/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened 2026-12-29",
+        "role": "pilot",
+        "notes": "Help points only. 21 emergency=defibrillator nodes before filtering and no AED class in the builder. Access, hours and current service not checked."
+      },
+      {
+        "dataset": "Πυροσβεστικοί Σταθμοί",
+        "publisher": "Πυροσβεστική Υπηρεσία",
+        "url": "https://www.data.gov.cy/en/dataset/1003",
+        "licence": "CC-BY-4.0",
+        "verified": "opened 2026-12-29",
+        "role": "cross-check",
+        "notes": "15 geocoded rows. CSV resource dated 23 April 2018, catalogue temporal field 1 January 2021. Current status not checked.",
+        "download": "https://www.data.gov.cy/en/resource/2365/download/file",
+        "page_title": "Πυροσβεστικοί Σταθμοί | National Opendata Portal",
+        "proposed_credit": "Πυροσβεστική Υπηρεσία — Πυροσβεστικοί Σταθμοί (https://www.data.gov.cy/en/dataset/1003), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Adapted for Lastbook."
+      },
+      {
+        "dataset": "Θέσεις Δημοσίων Κτιρίων και Υπηρεσιών - Landmark Areas (INSPIRE)",
+        "publisher": "Τμήμα Κτηματολογίου και Χωρομετρίας",
+        "url": "https://www.data.gov.cy/en/dataset/510",
+        "licence": "CC-BY-4.0",
+        "verified": "opened 2026-12-29",
+        "role": "cross-check",
+        "notes": "Layers 2, 7 and 8 returned ArcGIS errors. One 2016 GML sample contained 165 service records with building references, including generalHospital and policeService.",
+        "service": "https://eservices.dls.moi.gov.cy/inspire/rest/services/INSPIRE/US_UtilityAndGovernmentalServices/MapServer?f=pjson",
+        "directory": "https://eservices.dls.moi.gov.cy/inspire_downloads/US/",
+        "sample": "https://eservices.dls.moi.gov.cy/inspire_downloads/US/US1_AdministrativeAndSocialGovernmentalServices_1000_LEFKOSIA.gml",
+        "page_title": "Θέσεις Δημοσίων Κτιρίων και Υπηρεσιών - Landmark Areas (INSPIRE) | National Opendata Portal",
+        "proposed_credit": "Τμήμα Κτηματολογίου και Χωρομετρίας — Θέσεις Δημοσίων Κτιρίων και Υπηρεσιών - Landmark Areas (INSPIRE) (https://www.data.gov.cy/en/dataset/510), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Adapted for Lastbook."
+      }
+    ]
+  },
+  "bbox_source": {
+    "dataset": "geoBoundaries gbOpen CYP ADM1",
+    "boundary_id": "CYP-ADM1-96831152",
+    "publisher": "William & Mary geoLab (OpenStreetMap, Wambacher)",
+    "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/CYP/ADM1/geoBoundaries-CYP-ADM1.geojson",
+    "metadata": "https://www.geoboundaries.org/api/current/gbOpen/CYP/ADM1/",
+    "licence": "ODbL-1.0",
+    "reference_year": "2017",
+    "build_date": "2026-11-02",
+    "verified": "opened 2026-12-29",
+    "sha256": "be3a09d8f25c7db961b4ae4b49c74343fb9b1e2f636201c906629788e535638a",
+    "bytes": 584270,
+    "features": 6,
+    "polygons_in_source": 8,
+    "bbox": {
+      "west": 32.269213,
+      "south": 34.6289613,
+      "east": 34.5885402,
+      "north": 35.6959501
+    },
+    "bbox_with_margin": {
+      "west": 32.11,
+      "south": 34.47,
+      "east": 34.74,
+      "north": 35.85
+    },
+    "method": "Extrema of every polygon in the full ADM1 GeoJSON. Subtract 0.15 degrees west/south and add 0.15 east/north, then round outward to hundredths for the proposal. The existing country_box function adds the margin to its own box without rounding.",
+    "cross_check": "ADM0 agrees to seven decimals. DLS layers 9 and 10 agree with each other and extend farther south, east and north. See boundary_comparisons."
+  },
+  "boundary_comparisons": {
+    "gb0": {
+      "dataset": "geoBoundaries gbOpen CYP ADM0",
+      "boundary_id": "CYP-ADM0-39009224",
+      "publisher": "William & Mary geoLab (OpenStreetMap, Wambacher)",
+      "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/CYP/ADM0/geoBoundaries-CYP-ADM0.geojson",
+      "metadata": "https://www.geoboundaries.org/api/current/gbOpen/CYP/ADM0/",
+      "licence": "ODbL-1.0",
+      "reference_year": "2017",
+      "build_date": "2026-11-02",
+      "verified": "opened 2026-12-29",
+      "sha256": "f76c74c74ec97c7d26bc4974e2725939044e656b5c5ed77ffa872caf1d03b2e0",
+      "bytes": 701586,
+      "features": 1,
+      "polygons_in_source": 3,
+      "bbox": {
+        "west": 32.269213,
+        "south": 34.6289613,
+        "east": 34.58854020000002,
+        "north": 35.69595009999998
+      },
+      "bbox_with_margin": {
+        "west": 32.11,
+        "south": 34.47,
+        "east": 34.74,
+        "north": 35.85
+      }
+    },
+    "au9": {
+      "dataset": "INSPIRE/AU_AdmUnits, layer 9",
+      "publisher": "Τμήμα Κτηματολογίου και Χωρομετρίας",
+      "url": "https://eservices.dls.moi.gov.cy/inspire/rest/services/INSPIRE/AU_AdmUnits/MapServer/9/query?where=1%3D1&outFields=*&outSR=4326&f=geojson",
+      "metadata": "https://www.data.gov.cy/en/dataset/542",
+      "licence": "CC-BY-4.0",
+      "verified": "opened 2026-12-29",
+      "sha256": "676e676d98d4ce5f01265487c46b43a24f9149bf88d2a949815b6678a4b97974",
+      "bytes": 4080262,
+      "features": 6,
+      "polygons_in_source": 85,
+      "bbox": {
+        "west": 32.26943046300005,
+        "south": 34.56263568611821,
+        "east": 34.60631141400006,
+        "north": 35.70870579310549
+      },
+      "bbox_with_margin": {
+        "west": 32.11,
+        "south": 34.41,
+        "east": 34.76,
+        "north": 35.86
+      }
+    },
+    "au10": {
+      "dataset": "INSPIRE/AU_AdmUnits, layer 10",
+      "publisher": "Τμήμα Κτηματολογίου και Χωρομετρίας",
+      "url": "https://eservices.dls.moi.gov.cy/inspire/rest/services/INSPIRE/AU_AdmUnits/MapServer/10/query?where=1%3D1&outFields=*&outSR=4326&f=geojson",
+      "metadata": "https://www.data.gov.cy/en/dataset/542",
+      "licence": "CC-BY-4.0",
+      "verified": "opened 2026-12-29",
+      "sha256": "c75f5c46094c1a4d7356cd653728a366ebb58a90d3e92a290124bf35c0e0ca0f",
+      "bytes": 2636194,
+      "features": 1,
+      "polygons_in_source": 78,
+      "bbox": {
+        "west": 32.26943046300005,
+        "south": 34.56263568611821,
+        "east": 34.60631141400006,
+        "north": 35.70870579310549
+      },
+      "bbox_with_margin": {
+        "west": 32.11,
+        "south": 34.41,
+        "east": 34.76,
+        "north": 35.86
+      }
+    }
+  },
+  "country": {
+    "name": "Cyprus",
+    "name_el": "Κύπρος",
+    "name_tr": "Kıbrıs",
+    "admin_level": "country",
+    "members": [
+      "CY-01",
+      "CY-02",
+      "CY-03",
+      "CY-04",
+      "CY-05",
+      "CY-06"
+    ],
+    "packaging_id": "eu-cy",
+    "code": "CY",
+    "polygons_in_source": 8,
+    "bbox": {
+      "west": 32.269213,
+      "south": 34.6289613,
+      "east": 34.5885402,
+      "north": 35.6959501
+    },
+    "bbox_with_margin": {
+      "west": 32.11,
+      "south": 34.47,
+      "east": 34.74,
+      "north": 35.85
+    },
+    "bbox_source": "CYP-ADM1-96831152",
+    "boundary_sha256": "be3a09d8f25c7db961b4ae4b49c74343fb9b1e2f636201c906629788e535638a",
+    "layers": "country_layers"
+  },
+  "regions": [
+    {
+      "name": "Nicosia",
+      "name_el": "Λευκωσία",
+      "name_tr": "Lefkoşa",
+      "country": "Cyprus",
+      "country_iso": "CY",
+      "admin_level": "district",
+      "dls_national_code": 1,
+      "shape_id": "96831152B68245934251938",
+      "code": "CY-01",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 32.5678312,
+        "south": 34.8836033,
+        "east": 33.5946691,
+        "north": 35.2798216
+      },
+      "bbox_with_margin": {
+        "west": 32.41,
+        "south": 34.73,
+        "east": 33.75,
+        "north": 35.43
+      },
+      "bbox_source": "CYP-ADM1-96831152",
+      "boundary_sha256": "be3a09d8f25c7db961b4ae4b49c74343fb9b1e2f636201c906629788e535638a",
+      "layers": "country_layers",
+      "trial_rows_in_margin_box": {
+        "places": 800,
+        "pois": 3114
+      }
+    },
+    {
+      "name": "Limassol",
+      "name_el": "Λεμεσός",
+      "name_tr": "Limasol",
+      "country": "Cyprus",
+      "country_iso": "CY",
+      "admin_level": "district",
+      "dls_national_code": 5,
+      "shape_id": "96831152B93704515643255",
+      "code": "CY-02",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 32.6406672,
+        "south": 34.6289613,
+        "east": 33.2767939,
+        "north": 34.9597502
+      },
+      "bbox_with_margin": {
+        "west": 32.49,
+        "south": 34.47,
+        "east": 33.43,
+        "north": 35.11
+      },
+      "bbox_source": "CYP-ADM1-96831152",
+      "boundary_sha256": "be3a09d8f25c7db961b4ae4b49c74343fb9b1e2f636201c906629788e535638a",
+      "layers": "country_layers",
+      "trial_rows_in_margin_box": {
+        "places": 457,
+        "pois": 1448
+      }
+    },
+    {
+      "name": "Larnaca",
+      "name_el": "Λάρνακα",
+      "name_tr": "Larnaka",
+      "country": "Cyprus",
+      "country_iso": "CY",
+      "admin_level": "district",
+      "dls_national_code": 4,
+      "shape_id": "96831152B734989497708",
+      "code": "CY-03",
+      "polygons_in_source": 2,
+      "bbox": {
+        "west": 33.1286595,
+        "south": 34.7150379,
+        "east": 33.749833,
+        "north": 35.1077378
+      },
+      "bbox_with_margin": {
+        "west": 32.97,
+        "south": 34.56,
+        "east": 33.9,
+        "north": 35.26
+      },
+      "bbox_source": "CYP-ADM1-96831152",
+      "boundary_sha256": "be3a09d8f25c7db961b4ae4b49c74343fb9b1e2f636201c906629788e535638a",
+      "layers": "country_layers",
+      "trial_rows_in_margin_box": {
+        "places": 479,
+        "pois": 2884
+      }
+    },
+    {
+      "name": "Famagusta",
+      "name_el": "Αμμόχωστος",
+      "name_tr": "Gazimağusa",
+      "country": "Cyprus",
+      "country_iso": "CY",
+      "admin_level": "district",
+      "dls_national_code": 3,
+      "shape_id": "96831152B8781315468855",
+      "code": "CY-04",
+      "polygons_in_source": 2,
+      "bbox": {
+        "west": 33.541426,
+        "south": 34.9560593,
+        "east": 34.5885402,
+        "north": 35.6959501
+      },
+      "bbox_with_margin": {
+        "west": 33.39,
+        "south": 34.8,
+        "east": 34.74,
+        "north": 35.85
+      },
+      "bbox_source": "CYP-ADM1-96831152",
+      "boundary_sha256": "be3a09d8f25c7db961b4ae4b49c74343fb9b1e2f636201c906629788e535638a",
+      "layers": "country_layers",
+      "trial_rows_in_margin_box": {
+        "places": 294,
+        "pois": 1262
+      }
+    },
+    {
+      "name": "Paphos",
+      "name_el": "Πάφος",
+      "name_tr": "Baf",
+      "country": "Cyprus",
+      "country_iso": "CY",
+      "admin_level": "district",
+      "dls_national_code": 6,
+      "shape_id": "96831152B51101341403775",
+      "code": "CY-05",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 32.269213,
+        "south": 34.6576271,
+        "east": 32.7973004,
+        "north": 35.1759876
+      },
+      "bbox_with_margin": {
+        "west": 32.11,
+        "south": 34.5,
+        "east": 32.95,
+        "north": 35.33
+      },
+      "bbox_source": "CYP-ADM1-96831152",
+      "boundary_sha256": "be3a09d8f25c7db961b4ae4b49c74343fb9b1e2f636201c906629788e535638a",
+      "layers": "country_layers",
+      "trial_rows_in_margin_box": {
+        "places": 387,
+        "pois": 995
+      }
+    },
+    {
+      "name": "Kyrenia",
+      "name_el": "Κερύνεια",
+      "name_tr": "Girne",
+      "country": "Cyprus",
+      "country_iso": "CY",
+      "admin_level": "district",
+      "dls_national_code": 2,
+      "shape_id": "96831152B33829437974548",
+      "code": "CY-06",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 32.9193943,
+        "south": 35.2284331,
+        "east": 33.6721034,
+        "north": 35.4040964
+      },
+      "bbox_with_margin": {
+        "west": 32.76,
+        "south": 35.07,
+        "east": 33.83,
+        "north": 35.56
+      },
+      "bbox_source": "CYP-ADM1-96831152",
+      "boundary_sha256": "be3a09d8f25c7db961b4ae4b49c74343fb9b1e2f636201c906629788e535638a",
+      "layers": "country_layers",
+      "trial_rows_in_margin_box": {
+        "places": 343,
+        "pois": 1711
+      }
+    }
+  ],
+  "boundary_notes": [
+    "REGIONS.md item 6 remains open for maintainers. Source geometries and node names are observations only. The pilot takes the entire Geofabrik extract without drawing or clipping to any political line.",
+    "Names in Greek and Turkish use city forms from the six PBF nodes as search labels. District codes follow shapeISO, checked against GeoNames. The DLS crosswalk uses layer 9 IFCID and table 12 RID.",
+    "Nine of fifteen pairs of raw ADM1 rectangles intersect, rising to thirteen after padding. The CY-01 padded box encloses the raw CY-06 extent. Six padded boxes count 2,760 place rows and 11,414 POI rows with repetition.",
+    "Country and district polygon samples differ from a rectangular cut. An empty array in boundary_probes means no polygon covered the point. gb0/gb1 report shapeISO and au9/au10 report source national codes. Every test node occurs in the scratch places table.",
+    "The Pyla, Akrotiri and Dhekelia checks do not establish coverage of an entire zone. In ADM1, Xylotymbou is in a detached part of CY-03 and Ormideia in a detached part of CY-04. DLS places both in its Larnaka district."
+  ],
+  "boundary_probes": {
+    "Limassol": {
+      "osm_node": "n9331795",
+      "lon_lat": [
+        33.0332657,
+        34.6852901
+      ],
+      "gb0": [
+        "CYP"
+      ],
+      "gb1": [
+        "CY-02"
+      ],
+      "au9": [
+        "5"
+      ],
+      "au10": [
+        "CY"
+      ]
+    },
+    "Pyla": {
+      "osm_node": "n21510697",
+      "lon_lat": [
+        33.6918352,
+        35.0138593
+      ],
+      "gb0": [
+        "CYP"
+      ],
+      "gb1": [
+        "CY-03"
+      ],
+      "au9": [
+        "4"
+      ],
+      "au10": [
+        "CY"
+      ]
+    },
+    "Akrotiri": {
+      "osm_node": "n60170117",
+      "lon_lat": [
+        32.9561709,
+        34.6008434
+      ],
+      "gb0": [],
+      "gb1": [],
+      "au9": [
+        "5"
+      ],
+      "au10": [
+        "CY"
+      ]
+    },
+    "Erenköy": {
+      "osm_node": "n285166269",
+      "lon_lat": [
+        32.6097115,
+        35.1790022
+      ],
+      "gb0": [
+        "CYP"
+      ],
+      "gb1": [
+        "CY-01"
+      ],
+      "au9": [
+        "1"
+      ],
+      "au10": [
+        "CY"
+      ]
+    },
+    "Kyrenia": {
+      "osm_node": "n676672956",
+      "lon_lat": [
+        33.3205287,
+        35.3396291
+      ],
+      "gb0": [
+        "CYP"
+      ],
+      "gb1": [
+        "CY-06"
+      ],
+      "au9": [
+        "2"
+      ],
+      "au10": [
+        "CY"
+      ]
+    },
+    "Ormideia": {
+      "osm_node": "n702717433",
+      "lon_lat": [
+        33.7756282,
+        34.9935097
+      ],
+      "gb0": [
+        "CYP"
+      ],
+      "gb1": [
+        "CY-04"
+      ],
+      "au9": [
+        "4"
+      ],
+      "au10": [
+        "CY"
+      ]
+    },
+    "Xylotymbou": {
+      "osm_node": "n1621220322",
+      "lon_lat": [
+        33.74417,
+        35.0181296
+      ],
+      "gb0": [
+        "CYP"
+      ],
+      "gb1": [
+        "CY-03"
+      ],
+      "au9": [
+        "4"
+      ],
+      "au10": [
+        "CY"
+      ]
+    },
+    "Dhekelia": {
+      "osm_node": "n13371274329",
+      "lon_lat": [
+        33.7325045,
+        34.9914983
+      ],
+      "gb0": [],
+      "gb1": [],
+      "au9": [
+        "4"
+      ],
+      "au10": [
+        "CY"
+      ]
+    }
+  },
+  "context": [
+    {
+      "url": "https://commission.europa.eu/about/departments-and-executive-agencies/regional-and-urban-policy/green-line-regulation_en",
+      "verified": "opened 2026-12-29",
+      "role": "Green Line"
+    },
+    {
+      "url": "https://commission.europa.eu/document/download/7e0f3950-fcfa-49a1-913c-fe6ce245141f_en?filename=COM_2026_324_1_EN_ACT_part1_v4.pdf",
+      "verified": "opened 2026-12-29",
+      "role": "Buffer zone, Pyla and Eastern SBA"
+    },
+    {
+      "url": "https://cyberandspecialistoperationscommand.blog.gov.uk/2021/02/09/overseas-bases-in-focus-cyprus/",
+      "verified": "opened 2026-12-29",
+      "role": "Akrotiri and Dhekelia"
+    },
+    {
+      "url": "https://www.gov.uk/government/publications/overseas-business-risk-cyprus/overseas-business-risk-cyprus",
+      "verified": "opened 2026-12-29",
+      "role": "de facto division"
+    },
+    {
+      "url": "https://publications.gov.cy/en/assets/user/publications/2026/2026_152/HTML/14/",
+      "verified": "opened 2026-12-29",
+      "role": "languages"
+    }
+  ],
+  "osm_extract": {
+    "url": "https://download.geofabrik.de/europe/cyprus/cyprus-261228.osm.pbf",
+    "bytes": 38114487,
+    "sha256": "936128e0494368c66a0f7d0e0234cde97694157cee42fa94c19450cbe2ea8b55",
+    "verified": "opened 2026-12-29. PBF read anonymously. No API key or login.",
+    "dataset": "Download OpenStreetMap for Cyprus | Geofabrik Download Server",
+    "page": "https://download.geofabrik.de/europe/cyprus/index.html",
+    "licence": "ODbL-1.0",
+    "data_up_to": "2026-12-28T21:21:02Z",
+    "replication_sequence": 5015,
+    "extent": {
+      "url": "https://download.geofabrik.de/europe/cyprus/cyprus.geojson",
+      "bytes": 226,
+      "sha256": "b70cba489365945ecda51aa34e39a9a7d512bafbec8364eb90411bcda467f681",
+      "verified": "opened 2026-12-29",
+      "bbox": {
+        "west": 31.95244,
+        "south": 34.23374,
+        "east": 34.96147,
+        "north": 36.00323
+      },
+      "polygons_in_source": 1
+    },
+    "poly": {
+      "url": "https://download.geofabrik.de/europe/cyprus/cyprus.poly",
+      "bytes": 263,
+      "sha256": "8e9d7805c8b215172470dbbc5d13d4ec0efdf170018cda503337165d95c9d7b9",
+      "verified": "opened 2026-12-29"
+    },
+    "technical_note": "https://download.geofabrik.de/technical.html",
+    "note": "Buffered extract outline used as a coverage check only. No claim of separate rights to redistribute the clipping files.",
+    "packaging_box": {
+      "west": 31.9524,
+      "south": 34.2337,
+      "east": 34.9615,
+      "north": 36.0032
+    },
+    "packaging_box_with_margin": {
+      "west": 31.8024,
+      "south": 34.0837,
+      "east": 35.1115,
+      "north": 36.1532
+    }
+  },
+  "addressing": {
+    "order": "Street and number, optional unit, four digits before locality. Inbound mail uses CY- before the digits and CYPRUS on the final line. Keep P.O. Boxes separate.",
+    "postal_code": {
+      "format": "Four digits. 1000 to 9999 is the test range, not a list of issued codes.",
+      "example_pattern": "6036 Larnaka",
+      "source": {
+        "dataset": "Cyprus (3.2023)",
+        "publisher": "Universal Postal Union",
+        "url": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/cypEn.pdf",
+        "licence": "n/a",
+        "verified": "opened 2026-12-29"
+      },
+      "catalogue_workbook": {
+        "street_rows": 33541,
+        "distinct_codes": 1121,
+        "min": "1000",
+        "max": "9639",
+        "rows_with_street_limit": 866
+      }
+    },
+    "house_number": "Preserve suffix script, ranges and separate building, block, floor, flat or office. Examples include 6B, 29Α, 45Δ and 2-4.",
+    "format_examples": [
+      {
+        "url": "https://www.cypruspost.post/en/complaint-form",
+        "verified": "opened 2026-12-29"
+      },
+      {
+        "url": "https://data.gov.cy/index.php/en/resource/2435",
+        "verified": "opened 2026-12-29"
+      },
+      {
+        "url": "https://www.cypruspost.post/en/contact",
+        "verified": "opened 2026-12-29"
+      }
+    ],
+    "dls": {
+      "verified": "opened 2026-12-29",
+      "temporal_coverage": "2015-11-12",
+      "catalogue": "4% of Cyprus, denominator not further specified",
+      "parcel_points": 80934,
+      "extent_epsg4258": {
+        "west": 32.33781864700006,
+        "south": 34.63696474100004,
+        "east": 34.06718019900006,
+        "north": 35.20031702800003
+      },
+      "rest_page_cap": 1000,
+      "offsets_tested": {
+        "0": 5,
+        "1000": 1000,
+        "80000": 934
+      },
+      "related": "8.IFCID to 0.RID and 6.RID, 6.IFCID to 3.RID and 5.RID, 5.IFCID to 4.RID. Tables 1, 2 and 7 empty. Tables 3, 4, 5, 6 and 8 each have 80,934 records.",
+      "designator_non_null": 0,
+      "name_non_null": 80934,
+      "distinct_names": 4143,
+      "distinct_ascii": 4139,
+      "mixed_rows": 8,
+      "name_note": "Four distinct names contain Greek Ϊ amid Latin letters. No Greek-only version observed. No usable postcode join found.",
+      "designator_query": "https://eservices.dls.moi.gov.cy/inspire/rest/services/INSPIRE/AD_Addresses/MapServer/3/query?where=designator+IS+NULL&returnCountOnly=true&f=json",
+      "name_queries": [
+        "https://eservices.dls.moi.gov.cy/inspire/rest/services/INSPIRE/AD_Addresses/MapServer/4/query?where=1%3D1&outFields=name&returnDistinctValues=true&returnGeometry=false&orderByFields=name&resultRecordCount=1000&resultOffset=0&f=json",
+        "https://eservices.dls.moi.gov.cy/inspire/rest/services/INSPIRE/AD_Addresses/MapServer/4/query?where=1%3D1&outFields=name&returnDistinctValues=true&returnGeometry=false&orderByFields=name&resultRecordCount=1000&resultOffset=1000&f=json",
+        "https://eservices.dls.moi.gov.cy/inspire/rest/services/INSPIRE/AD_Addresses/MapServer/4/query?where=1%3D1&outFields=name&returnDistinctValues=true&returnGeometry=false&orderByFields=name&resultRecordCount=1000&resultOffset=2000&f=json",
+        "https://eservices.dls.moi.gov.cy/inspire/rest/services/INSPIRE/AD_Addresses/MapServer/4/query?where=1%3D1&outFields=name&returnDistinctValues=true&returnGeometry=false&orderByFields=name&resultRecordCount=1000&resultOffset=3000&f=json",
+        "https://eservices.dls.moi.gov.cy/inspire/rest/services/INSPIRE/AD_Addresses/MapServer/4/query?where=1%3D1&outFields=name&returnDistinctValues=true&returnGeometry=false&orderByFields=name&resultRecordCount=1000&resultOffset=4000&f=json"
+      ],
+      "name_script_count_url": "https://eservices.dls.moi.gov.cy/inspire/rest/services/INSPIRE/AD_Addresses/MapServer/4/query?where=name+LIKE+%27%25%CE%AA%25%27&returnCountOnly=true&f=json",
+      "parcel_count_url": "https://eservices.dls.moi.gov.cy/inspire/rest/services/INSPIRE/AD_Addresses/MapServer/0/query?where=specification+%3D+%27parcel%27&returnCountOnly=true&f=json",
+      "locator_note": "The 4% statement and the data extent describe different things. No household percentage, entrance position or completeness within the rectangle inferred."
+    },
+    "current_code": {
+      "source": "engine/address_search.py and tools/build_addresses.py at 2ec41fb",
+      "tested": "No Cyprus address index. Tested normalize, normalize_de, query routing and parsing independently from place_fts. No installed app test.",
+      "normalization": "Both schemes dropped the tested Greek names. US and de-1 only. US builder filters country even with bbox and keeps only two region characters.",
+      "four_digits": {
+        "tested": 9000,
+        "standalone_address_queries": 0,
+        "followed_by_Larnaka_number_first": 9000,
+        "german_postcode_queries": 0,
+        "standalone_place_prefix_hits": 0
+      },
+      "examples": {
+        "1000 Λευκωσία": {
+          "us": "1000",
+          "de": "1000",
+          "number_first": true,
+          "parts_de": null,
+          "parts_us": [
+            "1000",
+            [],
+            "",
+            "",
+            []
+          ]
+        },
+        "6036 Larnaka": {
+          "us": "6036 larnaka",
+          "de": "6036 larnaka",
+          "number_first": true,
+          "parts_de": null,
+          "parts_us": [
+            "6036",
+            [
+              "larnaka"
+            ],
+            "",
+            "",
+            [
+              "larnaka"
+            ]
+          ]
+        },
+        "9999 Girne": {
+          "us": "9999 girne",
+          "de": "9999 girne",
+          "number_first": true,
+          "parts_de": null,
+          "parts_us": [
+            "9999",
+            [
+              "girne"
+            ],
+            "",
+            "",
+            [
+              "girne"
+            ]
+          ]
+        },
+        "Sokratous 12, 6036 Larnaka": {
+          "us": "sokratous 12 6036 larnaka",
+          "de": "sokratous 12 6036 larnaka",
+          "number_first": false,
+          "parts_de": [
+            "6036",
+            [
+              "sokratous",
+              "12"
+            ],
+            "",
+            [
+              "larnaka"
+            ]
+          ]
+        },
+        "Sofocleous 26, CY-2008 Strovolos": {
+          "us": "sofocleous 26 cy 2008 strovolos",
+          "de": "sofocleous 26 cy 2008 strovolos",
+          "number_first": false,
+          "parts_de": [
+            "2008",
+            [
+              "sofocleous",
+              "26",
+              "cy"
+            ],
+            "",
+            [
+              "strovolos"
+            ]
+          ]
+        },
+        "Σωκράτους 12, 6036 Λάρνακα": {
+          "us": "12 6036",
+          "de": "12 6036",
+          "number_first": false,
+          "parts_de": null
+        },
+        "Sokratous 12A": {
+          "us": "sokratous 12a",
+          "de": "sokratous 12a",
+          "number_first": false,
+          "parts_de": [
+            "12A",
+            [
+              "sokratous"
+            ],
+            "",
+            []
+          ]
+        },
+        "Σωκράτους 12Α": {
+          "us": "12",
+          "de": "12",
+          "number_first": false,
+          "parts_de": null
+        }
+      }
+    }
+  },
+  "trial_build": {
+    "region": "CY",
+    "verified": "measured 2026-12-29",
+    "base": "2ec41fbaaff490e63fbc0a6e9e9342c90163e3f1",
+    "command": "python -B tools/build_places_region.py \"$pbfDir\\cyprus-261228.osm.pbf\" --region Cyprus --out \"$pbfDir\\pilot\"",
+    "environment": "Windows, Python 3.13.13, osmium 4.4.0, SQLite 3.50.4",
+    "scope": "No bbox, no polygon mask. Places and help points only. No app, pack or address index.",
+    "printed_poi_candidates": 4776,
+    "combined_bytes": 786432,
+    "integrity_check": "ok for both files",
+    "files": {
+      "places.sqlite": {
+        "bytes": 274432,
+        "sha256": "3e5c149ff44a5ff6d48d65b08b6cef4436971323c903bcd3270679a06f9a0041",
+        "rows": 1091,
+        "unnamed": 0,
+        "classes": {
+          "village": 484,
+          "hamlet": 166,
+          "neighbourhood": 117,
+          "locality": 116,
+          "quarter": 65,
+          "town": 49,
+          "suburb": 46,
+          "islet": 29,
+          "isolated_dwelling": 8,
+          "city": 8,
+          "farm": 2,
+          "island": 1
+        },
+        "rows_outside_each_source_polygon_set": {
+          "gb0": 46,
+          "gb1": 44,
+          "au9": 18,
+          "au10": 18,
+          "geofabrik": 0
+        },
+        "rows_in_six_padded_boxes": 2760,
+        "rows_in_one_padded_box": 1091,
+        "table": "place",
+        "fts_table": "place_fts"
+      },
+      "national.sqlite": {
+        "bytes": 512000,
+        "sha256": "7f0f6d8c0bf5dab6d28b81504f621e7d79c8f244ebdcc654e4ce406a73a1248b",
+        "rows": 4775,
+        "unnamed": 1702,
+        "classes": {
+          "supermarket": 1537,
+          "pharmacy": 656,
+          "toilets": 578,
+          "fuel": 429,
+          "drinking_water": 409,
+          "doctors": 197,
+          "clinic": 179,
+          "hardware": 165,
+          "dentist": 128,
+          "hospital": 101,
+          "police": 99,
+          "doityourself": 79,
+          "community_centre": 54,
+          "camp_site": 47,
+          "fire_station": 41,
+          "social_facility": 28,
+          "shelter": 24,
+          "water_point": 11,
+          "water_tank": 7,
+          "ambulance_station": 3,
+          "ranger_station": 3
+        },
+        "rows_outside_each_source_polygon_set": {
+          "gb0": 61,
+          "gb1": 61,
+          "au9": 9,
+          "au10": 9,
+          "geofabrik": 0
+        },
+        "rows_in_six_padded_boxes": 11414,
+        "rows_in_one_padded_box": 4775,
+        "table": "poi",
+        "deduplication": "One candidate was skipped by INSERT OR IGNORE under the unique index on cls, name, lon, lat."
+      }
+    },
+    "raw_tag_counts": {
+      "highway": 220562,
+      "addr:housenumber": 31374,
+      "amenity=shelter": 478,
+      "building": 266869,
+      "natural=water": 1137,
+      "emergency=defibrillator": 21,
+      "shelter_type=public_transport": 63,
+      "waterway=dam": 103,
+      "water=reservoir": 391,
+      "waterway=stream": 14850
+    },
+    "search_method": "Quoted unicode61 FTS5 token prefix on name and detail with server.py SQL ordering before reranking. Counts are rows. Node hits compare the six named city node coordinates to returned place ids.",
+    "queries": {
+      "Λευκωσία": {
+        "node": "n1893015330",
+        "normalize": "",
+        "normalize_de": "",
+        "fts_rows": 3,
+        "includes_city_node": true,
+        "matched_names": [
+          "Λευκωσία",
+          "Λευκωσία - Lefkoşa",
+          "Αγία Ειρήνη Λευκωσίας"
+        ]
+      },
+      "Lefkoşa": {
+        "node": "n1893015330",
+        "normalize": "lefko a",
+        "normalize_de": "lefko a",
+        "fts_rows": 2,
+        "includes_city_node": true,
+        "matched_names": [
+          "Λευκωσία - Lefkoşa",
+          "Kuzey Lefkoşa"
+        ]
+      },
+      "Nicosia": {
+        "node": "n1893015330",
+        "normalize": "nicosia",
+        "normalize_de": "nicosia",
+        "fts_rows": 1,
+        "includes_city_node": false,
+        "matched_names": [
+          "Kuzey Lefkoşa"
+        ]
+      },
+      "Λεμεσός": {
+        "node": "n9331795",
+        "normalize": "",
+        "normalize_de": "",
+        "fts_rows": 1,
+        "includes_city_node": true,
+        "matched_names": [
+          "Λεμεσός"
+        ]
+      },
+      "Limasol": {
+        "node": "n9331795",
+        "normalize": "limasol",
+        "normalize_de": "limasol",
+        "fts_rows": 0,
+        "includes_city_node": false,
+        "matched_names": []
+      },
+      "Limassol": {
+        "node": "n9331795",
+        "normalize": "limassol",
+        "normalize_de": "limassol",
+        "fts_rows": 1,
+        "includes_city_node": false,
+        "matched_names": [
+          "Limassol Marina"
+        ]
+      },
+      "Λάρνακα": {
+        "node": "n1939509422",
+        "normalize": "",
+        "normalize_de": "",
+        "fts_rows": 3,
+        "includes_city_node": true,
+        "matched_names": [
+          "Λάρνακα",
+          "Δήμος Λάρνακας",
+          "Καλό Χωριό Λάρνακας"
+        ]
+      },
+      "Larnaka": {
+        "node": "n1939509422",
+        "normalize": "larnaka",
+        "normalize_de": "larnaka",
+        "fts_rows": 2,
+        "includes_city_node": false,
+        "matched_names": [
+          "Kozan",
+          "Καλό Χωριό Λάρνακας"
+        ]
+      },
+      "Larnaca": {
+        "node": "n1939509422",
+        "normalize": "larnaca",
+        "normalize_de": "larnaca",
+        "fts_rows": 1,
+        "includes_city_node": false,
+        "matched_names": [
+          "Δήμος Λάρνακας"
+        ]
+      },
+      "Αμμόχωστος": {
+        "node": "n306213529",
+        "normalize": "",
+        "normalize_de": "",
+        "fts_rows": 0,
+        "includes_city_node": false,
+        "matched_names": []
+      },
+      "Gazimağusa": {
+        "node": "n306213529",
+        "normalize": "gazima usa",
+        "normalize_de": "gazima usa",
+        "fts_rows": 1,
+        "includes_city_node": true,
+        "matched_names": [
+          "Gazimağusa"
+        ]
+      },
+      "Famagusta": {
+        "node": "n306213529",
+        "normalize": "famagusta",
+        "normalize_de": "famagusta",
+        "fts_rows": 1,
+        "includes_city_node": false,
+        "matched_names": [
+          "Suriçi"
+        ]
+      },
+      "Πάφος": {
+        "node": "n5614350943",
+        "normalize": "",
+        "normalize_de": "",
+        "fts_rows": 2,
+        "includes_city_node": true,
+        "matched_names": [
+          "Πάφος",
+          "Κάτω Πάφος"
+        ]
+      },
+      "Baf": {
+        "node": "n5614350943",
+        "normalize": "baf",
+        "normalize_de": "baf",
+        "fts_rows": 1,
+        "includes_city_node": false,
+        "matched_names": [
+          "Bafra"
+        ]
+      },
+      "Paphos": {
+        "node": "n5614350943",
+        "normalize": "paphos",
+        "normalize_de": "paphos",
+        "fts_rows": 2,
+        "includes_city_node": false,
+        "matched_names": [
+          "Paphos Industrial area",
+          "Κάτω Πάφος"
+        ]
+      },
+      "Κερύνεια": {
+        "node": "n676672956",
+        "normalize": "",
+        "normalize_de": "",
+        "fts_rows": 0,
+        "includes_city_node": false,
+        "matched_names": []
+      },
+      "Girne": {
+        "node": "n676672956",
+        "normalize": "girne",
+        "normalize_de": "girne",
+        "fts_rows": 5,
+        "includes_city_node": true,
+        "matched_names": [
+          "Girne",
+          "Aşağı Girne",
+          "Yukarı Girne Değirmentaşı",
+          "Yukarı Girne Çiftlikler",
+          "Yukarı Girne Eski Türk"
+        ]
+      },
+      "Kyrenia": {
+        "node": "n676672956",
+        "normalize": "kyrenia",
+        "normalize_de": "kyrenia",
+        "fts_rows": 4,
+        "includes_city_node": false,
+        "matched_names": [
+          "Aşağı Girne",
+          "Yukarı Girne Değirmentaşı",
+          "Yukarı Girne Çiftlikler",
+          "Yukarı Girne Eski Türk"
+        ]
+      }
+    },
+    "extra_prefix_counts": {
+      "Λευκωσια": 0,
+      "Λεμεσος": 0,
+      "Λαρνακα": 0,
+      "Παφος": 0,
+      "Αμμοχωστος": 0,
+      "Κερυνεια": 0,
+      "Lefkosa": 2,
+      "Gazimagusa": 1
+    }
+  },
+  "not_checked": [
+    "Current emergency access or service, completeness of AED data, and a complete flood-defence inventory.",
+    "Full national terrain and building mosaics or a bulk DLS address archive.",
+    "Postal routing for all areas, a CY-specific address index, and deployment."
+  ]
+}

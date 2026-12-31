@@ -1,0 +1,1149 @@
+{
+  "about": "One detailed map of Luxembourg, with the twelve canton boxes for comparison. Proposal for discussion in docs/REGIONS-LU.md. No code reads this file and nothing here ships. All boxes use bbox_source. Each region inherits country_layers.",
+  "status": "proposal",
+  "checked": "2026-12-29",
+  "how_checked": "Anonymous GETs on 29 December 2026 UTC. Opened means the stated response was read, including only the indicated bytes for HTTP 206. Search only means a result without a readable source. Not checked marks missing evidence. Measured values come from the named snapshots and local tests at 2ec41fb.",
+  "codes": {
+    "proposal": "LU for the country, eu-lu for the existing map key. Retain the full ISO 3166-2:LU codes for canton labels.",
+    "why": "Compared all 52 STATE_CODES in engine/address_search.py and all 52 NAMES in packaging/state_maps.py. LU, eu-lu and all twelve full codes are absent from both. Bare CA, ME and WI mean California, Maine and Wisconsin. Stripping LU-LU would also lose the country/canton distinction.",
+    "verified": "opened secondary lists for codes and names. ISO itself not checked beyond a 403 challenge and a JavaScript shell.",
+    "sources": [
+      {
+        "title": "Administrative Division of Luxembourg — GeoNames UI",
+        "url": "https://www.geonames.org/lu/administrative-division-luxembourg.html",
+        "verified": "opened"
+      },
+      {
+        "title": "Luxembourg (Lëtzebuerg) in Other Languages: Exonyms, Cantons",
+        "url": "https://www.geonames.de/coulu.html",
+        "verified": "opened"
+      },
+      {
+        "title": "ISO 3166-2:LU - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/ISO_3166-2:LU",
+        "verified": "opened through web reader, direct GET 403"
+      },
+      {
+        "title": "Just a moment...",
+        "url": "https://www.iso.org/obp/ui/#iso:code:3166:LU",
+        "verified": "not checked (HTTP 403, web reader requires JavaScript)"
+      }
+    ],
+    "index_names": "LU fits the two-capital address index rule in engine/setup/manifest.py and the carry-over rule in engine/setup/install.py. LU-CA and eu-lu do not. This says nothing about search support.",
+    "existing_map": {
+      "file": "packaging/europe-countries.json",
+      "key": "eu-lu",
+      "extract": "luxembourg",
+      "box": [
+        5.733,
+        49.4455,
+        6.5322,
+        50.185
+      ],
+      "country_box": [
+        5.583,
+        49.2955,
+        6.6822,
+        50.335
+      ],
+      "published": false,
+      "notes": "Packaging adds 0.15 degrees without outward rounding. packaging/country-publication.json has an empty countries object."
+    }
+  },
+  "bbox_source": {
+    "dataset": "Limites administratives du Grand-Duché de Luxembourg - Portail Open Data",
+    "publisher": "Administration du cadastre et de la topographie",
+    "url": "https://data.public.lu/fr/datasets/limites-administratives-du-grand-duche-de-luxembourg/",
+    "api": "https://data.public.lu/api/1/datasets/limites-administratives-du-grand-duche-de-luxembourg/",
+    "licence": "CC0-1.0",
+    "verified": "opened page, catalogue API and full files, HTTP 200 without a key",
+    "download": "https://download.data.public.lu/resources/limites-administratives-du-grand-duche-de-luxembourg/20261205-040014/limadmin.geojson",
+    "bytes": 1208395,
+    "sha256": "78befcec8c22189a25de3ff1ad46c83a1c9300248e30879cd6c205702a27d687",
+    "method": "Read limadmin.geojson from 5 December 2026. Take min and max WGS84 longitude and latitude over all vertices in each MultiPolygon in pays and cantons. The twelve together give the same four extrema as pays. Subtract 0.15 degrees west and south, add 0.15 east and north, then round outward to hundredths. These are generalized geometries.",
+    "detail_check": {
+      "download": "https://download.data.public.lu/resources/limites-administratives-du-grand-duche-de-luxembourg/20261205-041955/limadmin-shp.zip",
+      "bytes": 9910000,
+      "sha256": "08e2a65be377aac12a21fb656c30e196eb1e9d9a6b52ad8c4a7891f70b7ef5d4",
+      "notes": "The LUREF archive contains separate LIMADM_CONDOMINIUM records and detailed and generalized country polygons.",
+      "bbox": {
+        "west": 5.735698757257097,
+        "south": 49.447858667065105,
+        "east": 6.530897855690466,
+        "north": 50.1827988624458
+      },
+      "method": "Inverse of Luxembourg TM + LUREF to WGS 84 (4) (with axis order normalized for visualization) with pyproj 3.8.0, always_xy. Same padded national box. Each detailed canton fits its own padded box. The two condominium polygons extend to 6.531248333249578° E, beyond the raw pays box but within the proposed margin."
+    },
+    "cross_check": {
+      "dataset": "Natural Earth » Blog Archive » Admin 0 – Countries - Free vector and raster map data at 1:10m, 1:50m, and 1:110m scales",
+      "publisher": "Natural Earth",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "download": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_admin_0_countries.zip",
+      "licence": "public-domain",
+      "verified": "opened page and direct S3 ZIP (200). The page’s download link failed (500).",
+      "sha256": "ce1ac7036499a0edd641fbc093cd209a98f96a49d2eca8480aaacad35138a7f6",
+      "bbox": {
+        "west": 5.714927205000038,
+        "south": 49.44132436200003,
+        "east": 6.502579387000139,
+        "north": 50.17497467100007
+      },
+      "notes": "v5.1.1 at 1:10m. LUX has one polygon, 197 coordinates. Largest difference about 0.02832 degrees on the east edge. Check only."
+    }
+  },
+  "country": {
+    "code": "LU",
+    "map_id": "eu-lu",
+    "name": "Luxembourg",
+    "name_fr": "Luxembourg",
+    "name_lb": "Lëtzebuerg",
+    "name_de": "Luxemburg",
+    "admin_level": "country",
+    "members": [
+      "LU-CA",
+      "LU-CL",
+      "LU-DI",
+      "LU-EC",
+      "LU-ES",
+      "LU-GR",
+      "LU-LU",
+      "LU-ME",
+      "LU-RD",
+      "LU-RM",
+      "LU-VD",
+      "LU-WI"
+    ],
+    "municipalities": 100,
+    "polygons_in_source": 1,
+    "holes": 0,
+    "coordinate_pairs": 2515,
+    "bbox": {
+      "west": 5.7357079521,
+      "south": 49.4478586751,
+      "east": 6.530897832,
+      "north": 50.1827988706
+    },
+    "bbox_with_margin": {
+      "west": 5.58,
+      "south": 49.29,
+      "east": 6.69,
+      "north": 50.34
+    },
+    "layers": "country_layers"
+  },
+  "regions": [
+    {
+      "code": "LU-CA",
+      "name": "Capellen",
+      "name_fr": "Capellen",
+      "name_lb": "Kapellen",
+      "name_de": "Capellen",
+      "country": "Luxembourg",
+      "country_iso": "LU",
+      "admin_level": "canton",
+      "lau1": "01",
+      "municipalities": 9,
+      "polygons_in_source": 1,
+      "holes": 0,
+      "coordinate_pairs": 826,
+      "bbox": {
+        "west": 5.8477613482,
+        "south": 49.5462030836,
+        "east": 6.1041848419,
+        "north": 49.72372864
+      },
+      "bbox_with_margin": {
+        "west": 5.69,
+        "south": 49.39,
+        "east": 6.26,
+        "north": 49.88
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "LU-ES"
+      ],
+      "addresses": {
+        "own": 18063,
+        "in_raw_box": 31057,
+        "in_margin_box": 137523,
+        "other_cantons_in_margin_box": 119460
+      }
+    },
+    {
+      "code": "LU-CL",
+      "name": "Clervaux",
+      "name_fr": "Clervaux",
+      "name_lb": "Klierf",
+      "name_de": "Clerf",
+      "country": "Luxembourg",
+      "country_iso": "LU",
+      "admin_level": "canton",
+      "lau1": "05",
+      "municipalities": 5,
+      "polygons_in_source": 1,
+      "holes": 0,
+      "coordinate_pairs": 1206,
+      "bbox": {
+        "west": 5.8189870003,
+        "south": 49.9323280683,
+        "east": 6.1726141123,
+        "north": 50.1827988706
+      },
+      "bbox_with_margin": {
+        "west": 5.66,
+        "south": 49.78,
+        "east": 6.33,
+        "north": 50.34
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "LU-DI",
+        "LU-VD",
+        "LU-WI"
+      ],
+      "addresses": {
+        "own": 7664,
+        "in_raw_box": 12500,
+        "in_margin_box": 36960,
+        "other_cantons_in_margin_box": 29296
+      }
+    },
+    {
+      "code": "LU-DI",
+      "name": "Diekirch",
+      "name_fr": "Diekirch",
+      "name_lb": "Diekrech",
+      "name_de": "Diekirch",
+      "country": "Luxembourg",
+      "country_iso": "LU",
+      "admin_level": "canton",
+      "lau1": "06",
+      "municipalities": 10,
+      "polygons_in_source": 1,
+      "holes": 0,
+      "coordinate_pairs": 864,
+      "bbox": {
+        "west": 5.9701871002,
+        "south": 49.7853785475,
+        "east": 6.3143105073,
+        "north": 49.9552514537
+      },
+      "bbox_with_margin": {
+        "west": 5.82,
+        "south": 49.63,
+        "east": 6.47,
+        "north": 50.11
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "LU-ME",
+        "LU-VD"
+      ],
+      "addresses": {
+        "own": 10678,
+        "in_raw_box": 17923,
+        "in_margin_box": 76459,
+        "other_cantons_in_margin_box": 65781
+      }
+    },
+    {
+      "code": "LU-EC",
+      "name": "Echternach",
+      "name_fr": "Echternach",
+      "name_lb": "Iechternach",
+      "name_de": "Echternach",
+      "country": "Luxembourg",
+      "country_iso": "LU",
+      "admin_level": "canton",
+      "lau1": "10",
+      "municipalities": 7,
+      "polygons_in_source": 1,
+      "holes": 0,
+      "coordinate_pairs": 539,
+      "bbox": {
+        "west": 6.2366575067,
+        "south": 49.730415848,
+        "east": 6.530897832,
+        "north": 49.8598819965
+      },
+      "bbox_with_margin": {
+        "west": 6.08,
+        "south": 49.58,
+        "east": 6.69,
+        "north": 50.01
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "LU-GR",
+        "LU-VD"
+      ],
+      "addresses": {
+        "own": 6920,
+        "in_raw_box": 7982,
+        "in_margin_box": 73593,
+        "other_cantons_in_margin_box": 66673
+      }
+    },
+    {
+      "code": "LU-ES",
+      "name": "Esch-sur-Alzette",
+      "name_fr": "Esch-sur-Alzette",
+      "name_lb": "Esch-Uelzecht",
+      "name_de": "Esch an der Alzette",
+      "country": "Luxembourg",
+      "country_iso": "LU",
+      "admin_level": "canton",
+      "lau1": "02",
+      "municipalities": 14,
+      "polygons_in_source": 1,
+      "holes": 0,
+      "coordinate_pairs": 917,
+      "bbox": {
+        "west": 5.8081259655,
+        "south": 49.4478586751,
+        "east": 6.2406510528,
+        "north": 49.5898225026
+      },
+      "bbox_with_margin": {
+        "west": 5.65,
+        "south": 49.29,
+        "east": 6.4,
+        "north": 49.74
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "LU-CA",
+        "LU-LU",
+        "LU-RM"
+      ],
+      "addresses": {
+        "own": 47436,
+        "in_raw_box": 57853,
+        "in_margin_box": 126406,
+        "other_cantons_in_margin_box": 78970
+      }
+    },
+    {
+      "code": "LU-GR",
+      "name": "Grevenmacher",
+      "name_fr": "Grevenmacher",
+      "name_lb": "Gréivemaacher",
+      "name_de": "Grevenmacher",
+      "country": "Luxembourg",
+      "country_iso": "LU",
+      "admin_level": "canton",
+      "lau1": "11",
+      "municipalities": 8,
+      "polygons_in_source": 1,
+      "holes": 0,
+      "coordinate_pairs": 649,
+      "bbox": {
+        "west": 6.1669980783,
+        "south": 49.5900392481,
+        "east": 6.5171487933,
+        "north": 49.7556533909
+      },
+      "bbox_with_margin": {
+        "west": 6.01,
+        "south": 49.44,
+        "east": 6.67,
+        "north": 49.91
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "LU-EC",
+        "LU-RM"
+      ],
+      "addresses": {
+        "own": 11315,
+        "in_raw_box": 20357,
+        "in_margin_box": 114010,
+        "other_cantons_in_margin_box": 102695
+      }
+    },
+    {
+      "code": "LU-LU",
+      "name": "Luxembourg",
+      "name_fr": "Luxembourg",
+      "name_lb": "Lëtzebuerg",
+      "name_de": "Luxemburg",
+      "country": "Luxembourg",
+      "country_iso": "LU",
+      "admin_level": "canton",
+      "lau1": "03",
+      "municipalities": 11,
+      "polygons_in_source": 1,
+      "holes": 0,
+      "coordinate_pairs": 761,
+      "bbox": {
+        "west": 5.9984344785,
+        "south": 49.5169888214,
+        "east": 6.3096337733,
+        "north": 49.6923056425
+      },
+      "bbox_with_margin": {
+        "west": 5.84,
+        "south": 49.36,
+        "east": 6.46,
+        "north": 49.85
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "LU-CA",
+        "LU-ME",
+        "LU-RM"
+      ],
+      "addresses": {
+        "own": 41300,
+        "in_raw_box": 57556,
+        "in_margin_box": 150490,
+        "other_cantons_in_margin_box": 109190
+      }
+    },
+    {
+      "code": "LU-ME",
+      "name": "Mersch",
+      "name_fr": "Mersch",
+      "name_lb": "Miersch",
+      "name_de": "Mersch",
+      "country": "Luxembourg",
+      "country_iso": "LU",
+      "admin_level": "canton",
+      "lau1": "04",
+      "municipalities": 10,
+      "polygons_in_source": 1,
+      "holes": 0,
+      "coordinate_pairs": 711,
+      "bbox": {
+        "west": 5.9859216044,
+        "south": 49.6813430068,
+        "east": 6.2795370197,
+        "north": 49.8344381038
+      },
+      "bbox_with_margin": {
+        "west": 5.83,
+        "south": 49.53,
+        "east": 6.43,
+        "north": 49.99
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "LU-CA",
+        "LU-DI",
+        "LU-VD"
+      ],
+      "addresses": {
+        "own": 11145,
+        "in_raw_box": 17892,
+        "in_margin_box": 126597,
+        "other_cantons_in_margin_box": 115452
+      }
+    },
+    {
+      "code": "LU-RD",
+      "name": "Redange",
+      "name_fr": "Redange",
+      "name_lb": "Réiden-Atert",
+      "name_de": "Redingen",
+      "country": "Luxembourg",
+      "country_iso": "LU",
+      "admin_level": "canton",
+      "lau1": "07",
+      "municipalities": 9,
+      "polygons_in_source": 1,
+      "holes": 0,
+      "coordinate_pairs": 930,
+      "bbox": {
+        "west": 5.7393131306,
+        "south": 49.7019582458,
+        "east": 6.0411567898,
+        "north": 49.8886912716
+      },
+      "bbox_with_margin": {
+        "west": 5.58,
+        "south": 49.55,
+        "east": 6.2,
+        "north": 50.04
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "LU-WI"
+      ],
+      "addresses": {
+        "own": 8309,
+        "in_raw_box": 12069,
+        "in_margin_box": 94761,
+        "other_cantons_in_margin_box": 86452
+      }
+    },
+    {
+      "code": "LU-RM",
+      "name": "Remich",
+      "name_fr": "Remich",
+      "name_lb": "Réimech",
+      "name_de": "Remich",
+      "country": "Luxembourg",
+      "country_iso": "LU",
+      "admin_level": "canton",
+      "lau1": "12",
+      "municipalities": 7,
+      "polygons_in_source": 1,
+      "holes": 0,
+      "coordinate_pairs": 491,
+      "bbox": {
+        "west": 6.2192148599,
+        "south": 49.4595053338,
+        "east": 6.3822904017,
+        "north": 49.6284112486
+      },
+      "bbox_with_margin": {
+        "west": 6.06,
+        "south": 49.3,
+        "east": 6.54,
+        "north": 49.78
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "LU-GR"
+      ],
+      "addresses": {
+        "own": 7699,
+        "in_raw_box": 11722,
+        "in_margin_box": 80925,
+        "other_cantons_in_margin_box": 73226
+      }
+    },
+    {
+      "code": "LU-VD",
+      "name": "Vianden",
+      "name_fr": "Vianden",
+      "name_lb": "Veianen",
+      "name_de": "Vianden",
+      "country": "Luxembourg",
+      "country_iso": "LU",
+      "admin_level": "canton",
+      "lau1": "09",
+      "municipalities": 3,
+      "polygons_in_source": 1,
+      "holes": 0,
+      "coordinate_pairs": 475,
+      "bbox": {
+        "west": 6.087198162,
+        "south": 49.8707251878,
+        "east": 6.235389025,
+        "north": 49.9875640619
+      },
+      "bbox_with_margin": {
+        "west": 5.93,
+        "south": 49.72,
+        "east": 6.39,
+        "north": 50.14
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "LU-DI"
+      ],
+      "addresses": {
+        "own": 2007,
+        "in_raw_box": 3389,
+        "in_margin_box": 38307,
+        "other_cantons_in_margin_box": 36300
+      }
+    },
+    {
+      "code": "LU-WI",
+      "name": "Wiltz",
+      "name_fr": "Wiltz",
+      "name_lb": "Wolz",
+      "name_de": "Wiltz",
+      "country": "Luxembourg",
+      "country_iso": "LU",
+      "admin_level": "canton",
+      "lau1": "08",
+      "municipalities": 7,
+      "polygons_in_source": 1,
+      "holes": 0,
+      "coordinate_pairs": 1061,
+      "bbox": {
+        "west": 5.7357079521,
+        "south": 49.8524316857,
+        "east": 6.0608407934,
+        "north": 50.0322095156
+      },
+      "bbox_with_margin": {
+        "west": 5.58,
+        "south": 49.7,
+        "east": 6.22,
+        "north": 50.19
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "LU-CL",
+        "LU-RD"
+      ],
+      "addresses": {
+        "own": 7335,
+        "in_raw_box": 9293,
+        "in_margin_box": 44864,
+        "other_cantons_in_margin_box": 37529
+      }
+    }
+  ],
+  "boundary_notes": {
+    "administration": {
+      "title": "Luxembourg's territory - Luxembourg",
+      "url": "https://luxembourg.public.lu/en/society-and-culture/territoire-et-climat/territoire.html",
+      "verified": "opened"
+    },
+    "river_border": {
+      "title": "Le réseau hydrographique - Waasser - Portail de l'environnement - emwelt.lu - Luxembourg",
+      "url": "https://environnement.public.lu/fr/waasser/rivieres/reseau_hydrographique.html",
+      "verified": "opened"
+    },
+    "notes": "One country polygon without holes. Of 100 commune features only Steinfort has two parts. Three historical districts are excluded. Luxembourg and Germany share the border reaches of the Our, Sûre and Moselle. A box can also include Belgium and France.",
+    "address_test": "Join BD-Adresses.lau2 to communes.LAU2 for CANTON. Test each point against all boxes with inclusive edges. All rows match a commune and fall in their own raw box. Multiplicity counts rows, including coincident points.",
+    "overlapping_pairs_out_of_66": {
+      "raw": 23,
+      "padded": 64
+    },
+    "address_rows": 179871,
+    "raw_box_occurrences": 259593,
+    "padded_box_occurrences": 1100895,
+    "rows_by_padded_box_count": {
+      "2": 1894,
+      "3": 23229,
+      "4": 19051,
+      "5": 31984,
+      "6": 24682,
+      "7": 22313,
+      "8": 33198,
+      "9": 14648,
+      "10": 7995,
+      "11": 877
+    }
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (NID part today)",
+    "crops": "crops.sqlite",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (OSM today)",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "CC0-1.0": {
+      "name": "Creative Commons Zero 1.0 Universal",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "legal_code": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.en",
+      "attribution": "None required.",
+      "share_alike": false,
+      "verified": "opened deed, legal code and individual catalogue records. No publisher-specific credit required in the records reviewed.",
+      "conditions": "Waiver of the affirmer’s copyright and related rights including database rights, with a fallback licence where necessary. Commercial reuse allowed. Third-party rights remain. No warranty."
+    },
+    "ODbL-1.0": {
+      "name": "Open Data Commons Open Database License (ODbL) v1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors",
+      "share_alike": true,
+      "verified": "opened licence, OpenStreetMap copyright page, OSMF attribution guidelines and CGDIS licence link. The attribution shown is an accepted OSM notice.",
+      "osm_credit": "https://www.openstreetmap.org/copyright",
+      "guidelines": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+      "conditions": "Identify ODbL 1.0 and preserve notices. Include the licence or URI with the database and documentation. For public use offer the derivative database under ODbL and provide it in machine-readable form or supply the changes and method with additions. See sections 4.2–4.7.",
+      "cgdis_attribution": "Contains information from Installation des points de secours \"Rettungspunkte\", which is made available here under the Open Database License (ODbL).",
+      "cgdis_note": "Proposed notice following section 4.3. Link the dataset and licence. No fixed publisher wording found."
+    },
+    "public-domain": {
+      "name": "Natural Earth public domain",
+      "url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "attribution": "None required. Optional “Made with Natural Earth.”",
+      "share_alike": false,
+      "verified": "opened terms and country file for extent comparison only."
+    },
+    "not-specified": {
+      "name": "No open redistribution licence verified",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "not usable as found. Public pages provide context only."
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "Lidar 2024 - Relevé 3D du territoire luxembourgeois (BD-L-Lidar2024) - Portail Open Data",
+        "publisher": "Administration du cadastre et de la topographie",
+        "url": "https://data.public.lu/fr/datasets/lidar-2024-releve-3d-du-territoire-luxembourgeois/",
+        "licence": "CC0-1.0",
+        "verified": "opened page (200) and MNT header (206, first 65,536 bytes) without an account or key",
+        "role": "primary",
+        "download": "https://download.data.public.lu/resources/bd-l-lidar2024-releve-3d-du-territoire-luxembourgeois/20241223-093912/MNT_Lidar2024.tif",
+        "notes": "Ground model, 0.5 m, EPSG:2169, 114617 × 163687 BigTIFF. Reproject and resample. Full pixels not checked.",
+        "bytes": 40131787860
+      }
+    ],
+    "water": [
+      {
+        "dataset": "Cours d'eau - Portail Open Data",
+        "publisher": "Administration de la gestion de l'eau",
+        "url": "https://data.public.lu/fr/datasets/cours-deau/",
+        "licence": "CC0-1.0",
+        "verified": "opened page (200) and complete file (200) without an account or key",
+        "role": "lines",
+        "download": "https://download.data.public.lu/resources/cours-deau/20261211-160629/cours-deau.gpkg",
+        "notes": "6,032 features in EPSG:2169. Preserve the 312 primary, 1,164 secondary and 4,556 temporary records separately.",
+        "sha256": "b8ed0f1b03fa20746c2769204de2230d2bff6af4ba9ba836cdf094f68489887d"
+      },
+      {
+        "dataset": "BD-L-TC \"Surface d'eau\" (bd-l-tc-surface-eau) - Portail Open Data",
+        "publisher": "Administration du cadastre et de la topographie",
+        "url": "https://data.public.lu/fr/datasets/bd-l-tc-surface-deau/",
+        "licence": "CC0-1.0",
+        "verified": "opened page (200) and complete file (200) without an account or key",
+        "role": "areas",
+        "download": "https://download.data.public.lu/resources/bd-l-tc-surface-deau/20220617-093901/surface-eau.geojson",
+        "notes": "5,280 polygons in the 2022 file. Select NATURE 0 (935 flowing) and 1 (2,951 standing). Exclude codes 2–6 including treatment basins and pools.",
+        "sha256": "3a2d2a2bd77b1aa623b6e087ea32b418d2019f0c179ce13777483668f19246de"
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "INSPIRE - Annex I Theme Hydrography - Physical Waters - Man-made Object - Dam or Weir - BD-L-TC - Portail Open Data",
+        "publisher": "Géoportail",
+        "url": "https://data.public.lu/fr/datasets/inspire-annex-i-theme-hydrography-physical-waters-man-made-object-dam-or-weir-bd-l-tc-2/",
+        "licence": "CC0-1.0",
+        "verified": "opened page (200) and complete file (200) without an account or key",
+        "role": "primary",
+        "download": "https://download.data.public.lu/resources/inspire-annex-i-theme-hydrography-physical-waters-man-made-object-dam-or-weir-bd-l-tc-2/20261123-090142/hy.physicalwaters.manmadeobject.damorweir-bdltc.gml",
+        "notes": "66 DamOrWeir lines, EPSG:3035. Condition unknown for all. No split by structure type, hazard rating or capacity.",
+        "sha256": "98a7f97e2c8bc941e83b0ea1862abd63f2659491c4a7caaa8df099f11068f33a"
+      },
+      {
+        "dataset": "INSPIRE - Annex III Theme Natural Risk Zones - Flood hazard maps (extreme) - Portail Open Data",
+        "publisher": "Géoportail",
+        "url": "https://data.public.lu/fr/datasets/inspire-annex-iii-theme-natural-risk-zones-flood-hazard-maps-extreme-3/",
+        "licence": "CC0-1.0",
+        "verified": "opened page (200) and complete file (200) without an account or key",
+        "role": "separate flood scenario",
+        "download": "https://download.data.public.lu/resources/inspire-annex-iii-theme-natural-risk-zones-flood-hazard-maps-extreme-3/20261110-122037/nz.hazardarea-floodhazardextreme.gml",
+        "notes": "HWGK2021_HQext. One MultiSurface with 2,819 patches in EPSG:3035. Static hazard extent only. Likelihood and intensity absent.",
+        "sha256": "4b4bf0fb9f34a5bd5514167f8217bb6f6500590e18fbe2086fe9365dcb395f60"
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "LIS-L Land Use 2007, 2015, 2018, 2021, 2024 (LIS-L LU) - Portail Open Data",
+        "publisher": "Ministère du Logement et de l’Aménagement du territoire - Département de l’aménagement du territoire",
+        "url": "https://data.public.lu/fr/datasets/lis-l-land-use-2007-2015-2018-2021-2024/",
+        "licence": "CC0-1.0",
+        "verified": "opened page (200) and GeoPackage schema (206, first MiB), manual and nomenclature (200) without an account or key",
+        "role": "primary",
+        "download": "https://download.data.public.lu/resources/lis-l-land-use-2007-2015-2018-2021-2024/20260928-070504/landuse-luxembourg-07-15-18-21-24.gpkg",
+        "notes": "LandUse_status_2024.LU1_2024. The manual and main sheet use 231 for vineyards, 232 for fruit trees and 233 for other uses. The INSPIRE sheet disagrees on 233. Some orchards fall in 220. No specific berry class. Counts not checked.",
+        "manual": "https://download.data.public.lu/resources/lis-l-land-use-2007-2015-2018-2021-2024/20260928-070324/luxembourg-lis-l-land-use-database-2007-2015-2018-2021-and-2024-user-manual.pdf",
+        "nomenclature": "https://download.data.public.lu/resources/lis-l-land-use-2007-2015-2018-2021-2024/20260928-071201/nomenclature-lisl-full.xlsx"
+      },
+      {
+        "dataset": "LIS-L Land Cover  2018, 2021, 2024 (LIS-L LC) - Portail Open Data",
+        "publisher": "Ministère du Logement et de l’Aménagement du territoire - Département de l’aménagement du territoire",
+        "url": "https://data.public.lu/fr/datasets/lis-l-land-cover-2018-2021-2024/",
+        "licence": "CC0-1.0",
+        "verified": "opened page (200) and ZIP prefix (206, first 65,536 bytes) without an account or key",
+        "role": "background only",
+        "download": "https://download.data.public.lu/resources/lis-l-land-cover-2018-2021-2024/20260219-131106/landcover-raster.zip",
+        "notes": "2024 TIFF auxiliary XML seen. Physical cover only. Raster cells not checked."
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "Base de données nationale des bâtiments 3D 2023 (BD-L-BATI3D) - Portail Open Data",
+        "publisher": "Administration du cadastre et de la topographie",
+        "url": "https://data.public.lu/fr/datasets/base-de-donnees-nationale-des-batiments-3d-2023/",
+        "licence": "CC0-1.0",
+        "verified": "opened page (200) and full footprint ZIP (200) and Beaufort ZIP prefix (206, first MiB) without an account or key",
+        "role": "primary",
+        "download": "https://download.data.public.lu/resources/base-de-donnees-nationale-des-batiments-3d-2023/20260317-160936/act2023v2-buildings3d-footprints.gpkg.zip",
+        "notes": "238,189 roof-derived footprint rows in EPSG:2169, including 1,101 with non-LU commune labels. Height is absent from the 2D layer. All 438 complete Beaufort buildings in the sample had bldg:measuredHeight in metres and gml:id matching buildingid. Nationwide height availability not checked.",
+        "sha256": "a271b1cbcc22ded018f9bab0c150e9f33efa6cb7ebca8cf4dc4bdb1f5d84859a",
+        "height_sample": "https://download.data.public.lu/resources/base-de-donnees-nationale-des-batiments-3d-2023/20260325-124858/act2023v2-bati3d-beaufort.zip"
+      }
+    ],
+    "places": [
+      {
+        "dataset": "Download OpenStreetMap for Luxembourg | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/luxembourg/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened public page and full PBF (200) without an account or key",
+        "role": "primary",
+        "download": "https://download.geofabrik.de/europe/luxembourg/luxembourg-261228.osm.pbf",
+        "in_trial": true,
+        "notes": "Named places. The builder keeps at most one alternate name and ignores name:lb and name:de."
+      },
+      {
+        "dataset": "Limites administratives du Grand-Duché de Luxembourg - Portail Open Data",
+        "publisher": "Administration du cadastre et de la topographie",
+        "url": "https://data.public.lu/fr/datasets/limites-administratives-du-grand-duche-de-luxembourg/",
+        "licence": "CC0-1.0",
+        "verified": "opened page (200) and complete file (200) without an account or key",
+        "role": "boundaries",
+        "download": "https://download.data.public.lu/resources/limites-administratives-du-grand-duche-de-luxembourg/20261205-040014/limadmin.geojson",
+        "notes": "Country, cantons and communes. See bbox_source.",
+        "sha256": "78befcec8c22189a25de3ff1ad46c83a1c9300248e30879cd6c205702a27d687"
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "Download OpenStreetMap for Luxembourg | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/luxembourg/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened public page and full PBF (200) without an account or key",
+        "role": "primary",
+        "download": "https://download.geofabrik.de/europe/luxembourg/luxembourg-261228.osm.pbf",
+        "in_trial": false,
+        "notes": "Use the same country PBF. No road database built."
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "Adresses géoréférencées (BD-Adresses) - Portail Open Data",
+        "publisher": "Administration du cadastre et de la topographie",
+        "url": "https://data.public.lu/fr/datasets/adresses-georeferencees-bd-adresses/",
+        "licence": "CC0-1.0",
+        "verified": "opened page (200) and complete file (200) without an account or key",
+        "role": "primary",
+        "download": "https://download.data.public.lu/resources/adresses-georeferencees-bd-adresses/20261221-033127/addresses.csv",
+        "notes": "Geocoded subset of CACLR. CSV profiled in full. GeoJSON feature count and Shapefile header also checked. No entrance or unit precision.",
+        "api": "https://data.public.lu/api/1/datasets/adresses-georeferencees-bd-adresses/",
+        "bytes": 28225700,
+        "sha256": "a75e1aa21a53b1851de639d82ed0f9b24c0f5c22acde8f18af8aa37f3edcf1b3",
+        "geojson": "https://download.data.public.lu/resources/adresses-georeferencees-bd-adresses/20261221-033141/addresses.geojson",
+        "shapefile": "https://download.data.public.lu/resources/adresses-georeferencees-bd-adresses/20261221-033156/addresses-shp.zip"
+      },
+      {
+        "dataset": "Registre national des localités et des rues (caclr) - Portail Open Data",
+        "publisher": "Administration du cadastre et de la topographie",
+        "url": "https://data.public.lu/fr/datasets/registre-national-des-localites-et-des-rues/",
+        "licence": "CC0-1.0",
+        "verified": "opened page (200) and complete fixed-width ZIP and XLSX workbook manifest (200) without an account or key",
+        "role": "cross-check",
+        "download": "https://download.data.public.lu/resources/registre-national-des-localites-et-des-rues/20261221-033003/caclr.zip",
+        "notes": "Use the bulk files for register IDs and scoped aliases. Separate CTIE REST access requires registration and approval. No coordinate replacement.",
+        "api": "https://data.public.lu/api/1/datasets/registre-national-des-localites-et-des-rues/",
+        "bytes": 1957782,
+        "sha256": "70d32cbb247539269e38c6fe79ec9bffa95675242339b778ab3b45f1beeca795",
+        "workbook": "https://download.data.public.lu/resources/registre-national-des-localites-et-des-rues/20261221-033253/caclr.xlsx",
+        "specification": "https://act.public.lu/dam-assets/fr/publications/documents-techniques/specs_fichiers_adresses.pdf"
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "Download OpenStreetMap for Luxembourg | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/luxembourg/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened public page and full PBF (200) without an account or key",
+        "role": "primary",
+        "download": "https://download.geofabrik.de/europe/luxembourg/luxembourg-261228.osm.pbf",
+        "in_trial": true,
+        "notes": "Help points only. No dedicated defibrillator or rescue marker class."
+      },
+      {
+        "dataset": "Emplacements des Centres d'Incendie et de Secours (CIS) - Portail Open Data",
+        "publisher": "Corps grand-ducal d’incendie et de secours",
+        "url": "https://data.public.lu/fr/datasets/emplacements-des-centres-dincendie-et-de-secours/",
+        "licence": "CC0-1.0",
+        "verified": "opened page (200) and complete file (200) without an account or key",
+        "role": "candidate",
+        "download": "https://download.data.public.lu/resources/emplacements-des-centres-dincendie-et-de-secours/20250814-124429/cis.csv",
+        "notes": "95 points, WGS84 and LUREF with decimal commas. Check duplicates against OSM. No indication of public shelter status.",
+        "sha256": "c2d593ef1e25a4444cb291b88454761f36cde5cd2b321cef255faa372e87626a"
+      },
+      {
+        "dataset": "Installation des points de secours \"Rettungspunkte\" - Portail Open Data",
+        "publisher": "Corps grand-ducal d’incendie et de secours",
+        "url": "https://data.public.lu/fr/datasets/installation-des-points-de-secours-rettungspunkte/",
+        "licence": "ODbL-1.0",
+        "verified": "opened page (200) and complete file (200) without an account or key",
+        "role": "candidate",
+        "download": "https://download.data.public.lu/resources/installation-des-points-de-secours-rettungspunkte/20261208-081007/rettungspunkte.csv",
+        "notes": "2,029 named rescue markers at 2,027 coordinate pairs. Keep all codes. Datum not explicit in CSV header. These identify locations for responders.",
+        "sha256": "46f2235677e96898292adcbb18d307f70e6804051c482c9877be99e17e6de2d2",
+        "licence_summary": "https://opendatacommons.org/licenses/odbl/summary/"
+      },
+      {
+        "dataset": "Staying Alive",
+        "publisher": "Staying Alive LU / CGDIS",
+        "url": "https://stayingalive.lu/en/homepage/",
+        "terms_url": "https://stayingalive.lu/sa_lu/gdpr_en.html",
+        "licence": "not-specified",
+        "verified": "opened public pages (200). No open redistribution terms verified.",
+        "role": "not usable as found",
+        "notes": "AED locator. No open bulk register verified."
+      },
+      {
+        "dataset": "Défibrillateurs publics | Commune de Wiltz",
+        "publisher": "Commune de Wiltz",
+        "url": "https://www.wiltz.lu/fr/vie-locale/sante-et-soins/defibrillateurs-publics",
+        "licence": "not-specified",
+        "verified": "opened public pages (200). No open redistribution terms verified.",
+        "role": "not usable as found",
+        "notes": "Municipal AED list. Rights reserved."
+      },
+      {
+        "dataset": "Centres d’accueil - Infocrise - Luxembourg",
+        "publisher": "Infocrise",
+        "url": "https://infocrise.public.lu/fr/accident-nucleaire/gestes-protection/evacuation-et-centres-accueil/centres-accueil.html",
+        "terms_url": "https://infocrise.public.lu/fr/support/aspects-legaux.html",
+        "licence": "not-specified",
+        "verified": "opened public pages (200). No open redistribution terms verified.",
+        "role": "not usable as found",
+        "notes": "Reception centres for a nuclear evacuation. Activation not checked."
+      },
+      {
+        "dataset": "Foyers d'urgence - Ministère de la Famille, des Solidarités, du Vivre ensemble et de l'Accueil - Le gouvernement luxembourgeois",
+        "publisher": "Ministère de la Famille, des Solidarités, du Vivre ensemble et de l'Accueil",
+        "url": "https://mfsva.gouvernement.lu/fr/le-ministere/attributions/solidarite/sans-abrisme-logement/foyers-d-urgence.html",
+        "terms_url": "https://mfsva.gouvernement.lu/fr/support/aspects-legaux.html",
+        "licence": "not-specified",
+        "verified": "opened public pages (200). No open redistribution terms verified.",
+        "role": "not usable as found",
+        "notes": "Overnight accommodation. No open licence for redistribution verified."
+      }
+    ]
+  },
+  "emergency_numbers": [
+    {
+      "number": "112",
+      "use": "Medical emergencies, fire and rescue",
+      "publisher": "Corps grand-ducal d’incendie et de secours",
+      "title": "En cas d'urgence - appelez le 112 - Informations utiles - Corps grand-ducal d'incendie et de secours (CGDIS) - Luxembourg",
+      "url": "https://112.public.lu/fr/urgences/112.html",
+      "verified": "opened anonymously (HTTP 200)"
+    },
+    {
+      "number": "113",
+      "use": "Police emergencies",
+      "publisher": "Police Grand-Ducale",
+      "title": "Appel d'urgence 113 - Votre Police - Portail de la Police Grand-Ducale - Luxembourg",
+      "url": "https://police.public.lu/fr/votre-police/appel-urgence-113.html",
+      "verified": "opened anonymously (HTTP 200)"
+    }
+  ],
+  "addressing": {
+    "order": "Addressee, then number with suffix, comma and street. Next line L- followed by the four-digit postcode, a space and locality. Add LUXEMBOURG for international mail. Keep postal boxes and bulk user codes separate.",
+    "postal_code": {
+      "format": "Store four digits as text. Accept a bare code or L- prefix in search.",
+      "example_pattern": "L-1534 LUXEMBOURG",
+      "source": {
+        "dataset": "Comment bien rédiger une adresse sur une enveloppe? - POST",
+        "url": "https://www.post.lu/fr/particuliers/colis-courrier/bien-rediger-une-adresse",
+        "publisher": "POST Luxembourg",
+        "verified": "opened"
+      },
+      "cross_check": {
+        "dataset": "Luxembourg (06/2013)",
+        "publisher": "Universal Postal Union",
+        "url": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/luxEn.pdf",
+        "verified": "opened PDF, page 1"
+      }
+    },
+    "bd_adresses": {
+      "date": "2026-12-21",
+      "encoding": "UTF-8 with BOM, semicolon delimiter",
+      "rows": 179871,
+      "distinct_id_geoportail": 179871,
+      "distinct_id_caclr_bat": 179288,
+      "distinct_address_tuples": 179289,
+      "tuple": [
+        "rue",
+        "numero",
+        "localite",
+        "code_postal"
+      ],
+      "coordinates": {
+        "wgs84": [
+          "lon_wgs84",
+          "lat_wgs84"
+        ],
+        "luref": [
+          "coord_est_luref",
+          "coord_nord_luref"
+        ],
+        "rows_missing_coordinates": 0,
+        "distinct_pairs_in_each": 179838,
+        "shared_groups": 3,
+        "rows_per_shared_group": 12,
+        "notes": "Manual or parcel/largest-building centroids. ACT warns of possible cadastral offsets relative to LUREF. Do not infer entrances or collapse repeated coordinates."
+      },
+      "distinct_postcodes": 4201,
+      "rows_missing_postcode": 0,
+      "rows_in_repeated_number_postcode_groups": 55800,
+      "house_number": {
+        "digits_only": 162436,
+        "digits_plus_one_letter": 17156,
+        "digit_ranges": 241,
+        "multiple_letters": 18,
+        "other_hyphenated": 5,
+        "blank": 15,
+        "notes": "Keep numero verbatim. No separate sub-unit field. Do not expand ranges or generate missing numbers."
+      },
+      "communes": 100,
+      "locality_strings": 542,
+      "locality_differs_from_commune": 81372,
+      "street_strings": 5762,
+      "street_ids": 8748,
+      "rows_non_ascii_street": 29088
+    },
+    "caclr_check": {
+      "date": "2026-12-21",
+      "method": "Compare IMMEUBLE.NUMERO_INTERNE and id_caclr_bat as integers. Select DATE_FIN_VALID = ? (column 28). Every CSV ID matched and FK_RUE_NUMERO agreed with id_caclr_rue.",
+      "ids": 248802,
+      "without_end_date": 203485,
+      "absent_from_csv": 24197,
+      "absent_number_000": 9379,
+      "absent_numbered_nonprovisional_defined": 14815,
+      "absent_numbered_provisional": 3,
+      "postcode_conflict": "ID 235162 has two CSV points, 6417 and 5417. CACLR gives 6417. Flag for review.",
+      "locality_alias_rows": 144,
+      "street_alias_rows": 1539,
+      "notes": "These include historical links and incomplete language tags. Scope street aliases by locality and street ID."
+    },
+    "name_examples": [
+      {
+        "name": "Luxembourg",
+        "name_lb": "Lëtzebuerg",
+        "name_de": "Luxemburg",
+        "osm_node": 52943358,
+        "localite_rows": 21233
+      },
+      {
+        "name": "Esch-sur-Alzette",
+        "name_lb": "Esch-Uelzecht",
+        "name_de": "Esch an der Alzette",
+        "osm_node": 1628731564,
+        "localite_rows": 7309
+      },
+      {
+        "name": "Differdange",
+        "name_lb": "Déifferdeng",
+        "name_de": "Differdingen",
+        "osm_node": 265466889,
+        "localite_rows": 2993
+      }
+    ],
+    "alias_test": "The six alternatives are in the PBF, absent as exact localite names in BD-Adresses and absent from the CACLR locality aliases. OSM way 9646329 has Rue Munster, Mënstergaass and Münstergasse.",
+    "current_code": {
+      "revision": "2ec41fb",
+      "method": "Called engine/address_search.py on three LU.sqlite fixtures of five ACT rows each. Separate meta.norm values us, de-1 and unrecognised lu-1 (US keys as dispatch control).",
+      "comma": "65A, Rue de la Forêt, L-1534 Luxembourg fails is_address_query. _parts_de treats 1534 as the house. No hit.",
+      "postcode": "Without the first comma, _parts keeps l 1534 in the words. Neither parser handles the four-digit code.",
+      "normalization": "Both normalize and normalize_de give rue de la for t, l tzebuerg and d ifferdeng.",
+      "matches": "Without comma or postcode, the three exact locality queries worked in us and de-1. All six alternatives failed, as did every query with lu-1. The US path credits Overture Maps even with ACT metadata.",
+      "builder": "tools/build_addresses.py filters the US, keeps two state letters and five postcode characters and title-cases the city."
+    },
+    "proposal": "A future lu-1 rule needs explicit dispatch, correct source display (voluntary ACT credit), original display forms, folded secondary keys, scoped multilingual aliases, optional comma, exact number and four-digit postcode parsing. Retain locality, commune and all matching record IDs."
+  },
+  "osm_extract": {
+    "file": "luxembourg-261228.osm.pbf",
+    "url": "https://download.geofabrik.de/europe/luxembourg/luxembourg-261228.osm.pbf",
+    "bytes": 48217917,
+    "sha256": "7d91aa83a882f2e13224f0cda2ab3f13e3edca93b97663e198ebb89ddbf90928",
+    "data_up_to": "2026-12-28T21:21:02Z",
+    "licence": "ODbL-1.0",
+    "verified": "opened and measured",
+    "header_box": [
+      5.733033,
+      49.44553,
+      6.532249,
+      50.18496
+    ],
+    "raw_counts": {
+      "highway_ways": 141783,
+      "highway_ways_with_name_and_lb_fr_de": 62,
+      "amenity_shelter": 1398,
+      "of_which_public_transport": 914,
+      "emergency_defibrillator_nodes": 258,
+      "of_which_access_yes": 60,
+      "of_which_no_access_tag": 187
+    }
+  },
+  "trial_build": {
+    "revision": "2ec41fb",
+    "tool": "tools/build_places_region.py",
+    "environment": "Windows, Python 3.13.13, osmium 4.4.0, SQLite 3.50.4",
+    "arguments": "--region LU --bbox=5.58,49.29,6.69,50.34",
+    "verified": "measured 2026-12-29. Both PRAGMA integrity_check results were ok. Counts are stored rows. outside_act counts points not intersecting the generalized pays polygon.",
+    "files": {
+      "places.sqlite": {
+        "rows": 2592,
+        "bytes": 475136,
+        "by_class": {
+          "city": 1,
+          "farm": 191,
+          "hamlet": 216,
+          "islet": 2,
+          "isolated_dwelling": 64,
+          "locality": 1474,
+          "neighbourhood": 11,
+          "quarter": 2,
+          "suburb": 69,
+          "town": 15,
+          "village": 547
+        },
+        "outside_act": 68
+      },
+      "national.sqlite": {
+        "rows": 2348,
+        "bytes": 262144,
+        "by_class": {
+          "ambulance_station": 3,
+          "camp_site": 102,
+          "clinic": 17,
+          "community_centre": 155,
+          "dentist": 73,
+          "doctors": 198,
+          "doityourself": 22,
+          "drinking_water": 153,
+          "fire_station": 146,
+          "fuel": 250,
+          "hardware": 19,
+          "hospital": 15,
+          "pharmacy": 110,
+          "police": 58,
+          "shelter": 40,
+          "social_facility": 188,
+          "supermarket": 395,
+          "toilets": 366,
+          "water_point": 34,
+          "water_tank": 4
+        },
+        "outside_act": 54
+      }
+    },
+    "bytes": 737280,
+    "scope": "Local places and help points only. Pin osm_extract and bbox_source by SHA-256. No installed map, road layer, address index, emergency feed or publication.",
+    "comparison": {
+      "arguments": "--region Luxembourg --bbox=5.58,49.29,6.69,50.34",
+      "places_bytes": 495616,
+      "national_bytes": 262144,
+      "total_bytes": 757760,
+      "luxembourg_prefix_matches": 2592
+    },
+    "search": "With --region LU, Luxembourg matches 4 rows in place_fts, with the city first by rank and bm25. Lu still matches every detail. None of the six alternative city spellings in addressing.name_examples returned a hit. The two runs contain the same locations.",
+    "canton_memberships": {
+      "method": "Inclusive rectangle tests on stored output coordinates. Each occurrence counts once per matching box.",
+      "places": {
+        "raw": 3987,
+        "padded": 16086
+      },
+      "pois": {
+        "raw": 3186,
+        "padded": 14794
+      }
+    }
+  }
+}

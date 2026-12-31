@@ -1,0 +1,2756 @@
+{
+  "about": "Proposed detailed maps for Nigeria, one shared place finder and help layer with 36 states and the Federal Capital Territory as possible detail regions. For discussion in docs/REGIONS-NG.md. No code reads this file and nothing here ships.",
+  "status": "proposal",
+  "checked": "2026-12-29",
+  "how_checked": "Anonymous public requests and local measurements on 29 December 2026 UTC at 2ec41fb. Opened means the stated evidence was read. Search only marks unconfirmed leads. Not checked identifies remaining gaps. Measured counts apply to the pinned inputs only.",
+  "codes": {
+    "proposal": "NG for Nigeria. ISO 3166-2:NG subdivision codes, including NG-FC for the FCT. Never strip NG-.",
+    "why": "Checked NG, 37 full codes and all suffixes against both 52-entry lists at 2ec41fb. No full code or NG collision. NG-CO does not occur. Cross River is NG-CR.",
+    "suffix_collisions": {
+      "AK": "Alaska",
+      "DE": "Delaware",
+      "LA": "Louisiana",
+      "RI": "Rhode Island"
+    },
+    "verified": "opened. Compared geoBoundaries shapeISO, CLDR 49 and UNECE UN/LOCODE Country Subdivisions. Restored hyphens in rdf:value for country NG and compared keys only. ISO register not checked directly (403).",
+    "cross_check": "https://vocabulary.uncefact.org/unlocode-subdivisions.jsonld",
+    "code_reference": "https://unlocode.unece.org/docs/web-vocabulary/",
+    "un_terms": "https://vocabulary.uncefact.org/terms",
+    "iso": "https://www.iso.org/obp/ui/#iso:code:3166:NG",
+    "index_names": "Setup permits hyphenated map IDs. Address index IDs and carry-over filenames still require two letters.",
+    "grid3_statecode_exceptions": {
+      "BR": "NG-BO",
+      "KB": "NG-KE"
+    },
+    "grid3_check": "Measured in the full operational boundary GeoJSON and settlement CSV. All 37 state labels and statecode pairs agree between these two files. The other 35 codes match ISO suffixes."
+  },
+  "names": {
+    "dataset": "CLDR 49",
+    "publisher": "Unicode, Inc.",
+    "url": "https://unicode.org/Public/cldr/49/core.zip",
+    "licence": "Unicode-3.0",
+    "sha256": "78403d8d6fb1fed6e208bf9001bf5be00bb5abfd9f8110dae062bf49309d6a89",
+    "verified": "opened. name is the boundary label. name_en, name_ha, name_yo, name_ig are source strings from common/main and common/subdivisions. All 111 non-English subdivision values are provisional, some in English. Seek local review."
+  },
+  "population": {
+    "dataset": "Population, total (SP.POP.TOTL)",
+    "publisher": "World Bank",
+    "url": "https://api.worldbank.org/v2/country/NGA/indicator/SP.POP.TOTL?format=json&per_page=5",
+    "year": 2025,
+    "estimate": 237527782,
+    "licence": "CC-BY-4.0",
+    "terms": "https://datacatalog.worldbank.org/public-licenses?fragment=cc",
+    "verified": "opened. WDI estimate, with additional dispute-resolution terms.",
+    "catalogue": "https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators"
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (NID part today)",
+    "crops": "crops.sqlite (land cover only)",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "ODbL-1.0": {
+      "name": "Open Database License 1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors",
+      "share_alike": true,
+      "verified": "opened, 29 December 2026 UTC. OSMF accepts this credit. Display visibly and identify and link the ODbL in the data. Preserve notices. Offer the derivative database or complete changes in machine-readable form under §4.6. A collection can keep independent licences.",
+      "copyright_url": "https://www.openstreetmap.org/copyright",
+      "guidelines": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+      "overture_example": "© OpenStreetMap contributors, Overture Maps Foundation",
+      "rea_notices": "See the rea object for the precise layer credits and date suffix.",
+      "rea_terms": "https://nea.rea.gov.ng/licence"
+    },
+    "CC-BY-4.0": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Retain supplied credits, copyright, licence and disclaimer notices, link to source and licence, and identify changes. Dataset citations below.",
+      "share_alike": false,
+      "verified": "opened, 29 December 2026 UTC. Deed and legal code §§3–4. Citations are per item. Keep separate from ODbL.",
+      "legal_code": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "credits": {
+        "geoBoundaries (proposed wording)": "geoBoundaries (https://www.geoboundaries.org/), gbOpen NGA ADM1, GRID3, 2022. Extents calculated and margins added. CC BY 4.0.",
+        "Settlement Names": "eHealth Africa, Proxy Logics, and Oak Ridge National Laboratory (ORNL). 2020. Settlement Points in Nigeria. Geo-Referenced Infrastructure and Demographic Data for Development (GRID3). https://grid3.gov.ng/.",
+        "Operational State Boundaries": "eHealth Africa and Proxy Logics. 2020. Nigeria Operational State Boundaries. Geo-Referenced Infrastructure and Demographic Data for Development (GRID3). https://grid3.gov.ng/.",
+        "Health Facilities v4.0": "Center for Integrated Earth System Information (CIESIN), Columbia University 2026. GRID3 NGA - Health Facilities v4.0. New York: Columbia University. https://doi.org/10.7916/pjpv-9q55. Accessed 29 December 2026. Copyright 2026. The Trustees of Columbia University in the City of New York.",
+        "WorldCover map": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+        "Global Dam Watch": "This product incorporates data from the GDW database © Global Dam Watch (2024).",
+        "World Development Indicators": "World Development Indicators, The World Bank"
+      }
+    },
+    "CC-BY-SA-4.0": {
+      "name": "Creative Commons Attribution-ShareAlike 4.0 International",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Center for Integrated Earth System Information (CIESIN), Columbia University. 2026. GRID3 NGA - Settlement Extents v4.1. New York: Columbia University. https://doi.org/10.7916/73v5-mq06. Accessed 29 December 2026. Copyright 2026. The Trustees of Columbia University in the City of New York.",
+      "share_alike": true,
+      "verified": "opened, 29 December 2026 UTC. Settlement Extents v4.1. Retain the BY notices. Share adaptations under the same or a compatible licence, including applicable database adaptations. Roads citation on that item.",
+      "legal_code": "https://creativecommons.org/licenses/by-sa/4.0/legalcode",
+      "roads_attribution": "Center for Integrated Earth System Information (CIESIN), Columbia University. 2025. GRID3 NGA - Roads v1.0.New York: Columbia University. https://doi.org/10.7916/b42r-6w17. Accessed 29 December 2026. Copyright 2024. The Trustees of Columbia University in the City of New York."
+    },
+    "CC-BY-3.0-IGO": {
+      "name": "Creative Commons Attribution 3.0 IGO",
+      "url": "https://creativecommons.org/licenses/by/3.0/igo/",
+      "attribution": "Nigeria - Subnational Administrative Boundaries, COD-AB v01, OCHA Nigeria via HDX. Office for the Surveyor General of the Federation of Nigeria (OSGOF), Ehealth, United Nations Cartographic Section (UNCS). Extents and counts calculated. CC BY 3.0 IGO.",
+      "share_alike": false,
+      "verified": "opened, 29 December 2026 UTC. HDX package links the legal code. Proposed credit, no fixed line found. Preserve supplied notices, title, source URI, licence and indication of adaptations.",
+      "legal_code": "https://creativecommons.org/licenses/by/3.0/igo/legalcode"
+    },
+    "Copernicus-WorldDEM-30": {
+      "name": "Licence for Copernicus DEM instance COP-DEM-GLO-30-F Global 30m Full, Free & Open",
+      "url": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+      "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+      "share_alike": false,
+      "verified": "opened, 29 December 2026 UTC. Article 6. Use the adapted credit for resampled data. Pass the duties and disclaimer to downstream recipients.",
+      "unmodified": "© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+      "liability_notice": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30"
+    },
+    "CDLA-Permissive-2.0": {
+      "name": "Community Data License Agreement – Permissive, Version 2.0",
+      "url": "https://cdla.dev/permissive-2-0/",
+      "attribution": "No fixed credit. Suggested “Microsoft Global ML Building Footprints, 2026-11-12”.",
+      "share_alike": false,
+      "verified": "opened, 29 December 2026 UTC. §2.1 requires the agreement text with shared data, including modifications. Applies to the direct release."
+    },
+    "Unicode-3.0": {
+      "name": "Unicode License v3",
+      "url": "https://www.unicode.org/license.txt",
+      "attribution": "Copyright © 2001–2026 Unicode, Inc.",
+      "share_alike": false,
+      "verified": "opened, 29 December 2026 UTC. CLDR 49 archive LICENSE for data files. Keep the copyright and permission notice in the data or documentation.",
+      "notice": "COPYRIGHT AND PERMISSION NOTICE\n\nCopyright © 2001–2026 Unicode, Inc.\n\nAll other content in this repo is released under UNICODE LICENSE V3\n\nNOTICE TO USER: Carefully read the following legal agreement. BY\nDOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR\nSOFTWARE, YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE\nTERMS AND CONDITIONS OF THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT\nDOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE THE DATA FILES OR SOFTWARE.\n\nPermission is hereby granted, free of charge, to any person obtaining a\ncopy of data files and any associated documentation (the \"Data Files\") or\nsoftware and any associated documentation (the \"Software\") to deal in the\nData Files or Software without restriction, including without limitation\nthe rights to use, copy, modify, merge, publish, distribute, and/or sell\ncopies of the Data Files or Software, and to permit persons to whom the\nData Files or Software are furnished to do so, provided that either (a)\nthis copyright and permission notice appear with all copies of the Data\nFiles or Software, or (b) this copyright and permission notice appear in\nassociated Documentation.\n\nTHE DATA FILES AND SOFTWARE ARE PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY\nKIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF\nTHIRD PARTY RIGHTS.\n\nIN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE\nBE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES,\nOR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,\nWHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,\nARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA\nFILES OR SOFTWARE.\n\nExcept as contained in this notice, the name of a copyright holder shall\nnot be used in advertising or otherwise to promote the sale, use or other\ndealings in these Data Files or Software without prior written\nauthorization of the copyright holder.\n\nSPDX-License-Identifier: Unicode-3.0"
+    },
+    "NIPOST": {
+      "name": "Terms and Conditions — NIPOST Postcode",
+      "url": "https://postcode.gov.ng/terms",
+      "attribution": null,
+      "share_alike": null,
+      "verified": "opened, 29 December 2026 UTC. §§6–7, 10 and Acceptable Use §§3.3–3.4. No bulk redistribution or derivative index without permission. Not usable as found.",
+      "acceptable_use": "https://postcode.gov.ng/acceptable-use"
+    },
+    "not-specified": {
+      "name": "No open licence verified for this use",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "opened the listed references. No grant verified for an offline index or the requested data. Not usable as found."
+    },
+    "GRID3-Ambulances": {
+      "name": "GRID3 item-specific attribution terms",
+      "url": "https://www.arcgis.com/sharing/rest/content/items/96ec917c946a4a00958ff9a03d59b5de?f=json",
+      "attribution": "eHealth Africa and Proxy Logics. 2020. Ambulances in Nigeria. Geo-Referenced Infrastructure and Demographic Data for Development (GRID3). https://grid3.gov.ng/.",
+      "share_alike": null,
+      "verified": "opened, 29 December 2026 UTC. Commercial and non-commercial use and adaptations with credit. No named standard licence verified. Hold pending review."
+    },
+    "GRID3-Water-Points": {
+      "name": "GRID3 item-specific attribution terms",
+      "url": "https://www.arcgis.com/sharing/rest/content/items/1506e7ea8d98413a80fd6788b70ad2a4?f=json",
+      "attribution": "eHealth Africa and Proxy Logics. 2020. Water Points in Nigeria. Geo-Referenced Infrastructure and Demographic Data for Development (GRID3). https://grid3.gov.ng/.",
+      "share_alike": null,
+      "verified": "opened, 29 December 2026 UTC. Commercial and non-commercial use and adaptations with credit. No named standard licence verified. Hold pending review."
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "Copernicus Digital Elevation Model (DEM) - Registry of Open Data on AWS",
+        "publisher": "EU and ESA / Airbus, distributed by Sinergise",
+        "url": "https://registry.opendata.aws/copernicus-dem/",
+        "licence": "Copernicus-WorldDEM-30",
+        "verified": "opened. AWS anonymous index and range GET, 65,536 bytes. CDSE download route requires registration.",
+        "role": "primary",
+        "notes": "GLO-30 Public 2021 DSM. Heights in metres, EGM2008. 100/100 intersecting 1° cells listed. Lagos TIFF 3,600 × 3,600. Full tiles not checked.",
+        "index": "https://copernicus-dem-30m.s3.amazonaws.com/tileList.txt",
+        "index_sha256": "10604e3052c98a09e9216f1a8f0a555a04148419757575f783d4937fd44316dc",
+        "sample": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N06_00_E003_00_DEM/Copernicus_DSM_COG_10_N06_00_E003_00_DEM.tif",
+        "provider_page": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM"
+      }
+    ],
+    "water": [
+      {
+        "dataset": "Download OpenStreetMap for Nigeria | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/africa/nigeria.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened. Anonymous full PBF and ODbL. See osm_extract and trial_build.",
+        "role": "primary",
+        "notes": "Water areas and channels. No water-quality or flood-risk inference."
+      },
+      {
+        "dataset": "Request Hydrological Data — NIHSA",
+        "publisher": "Nigeria Hydrological Services Agency",
+        "url": "https://www.nihsa.gov.ng/request-data",
+        "licence": "not-specified",
+        "verified": "opened. Public request page.",
+        "role": "not usable as found",
+        "notes": "Contact and purpose requested, fees possible. No request submitted or open file verified."
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "Download OpenStreetMap for Nigeria | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/africa/nigeria.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened. Anonymous full PBF and ODbL. See osm_extract and trial_build.",
+        "role": "primary",
+        "notes": "Map dam and dyke tags separately. A reservoir polygon alone does not identify a dam."
+      },
+      {
+        "dataset": "Global Dam Watch database version 1.0",
+        "publisher": "Global Dam Watch",
+        "url": "https://www.globaldamwatch.org/database",
+        "licence": "CC-BY-4.0",
+        "verified": "opened. Anonymous Shapefile ZIP and technical documentation §§4.1, 4.4, 4.5.",
+        "role": "alternative",
+        "notes": "2024. COUNTRY=Nigeria selects 102 barriers and 94 reservoirs. Use approximate geometries. 93 barrier coordinate field pairs are zero. No completeness claim.",
+        "download": "https://ndownloader.figshare.com/files/47913754",
+        "sha256": "2fe0b367ed3fcfb299160cd9652b16a8a19338951026ee2ac91edfebf1f3b7ae",
+        "terms": "https://ndownloader.figshare.com/files/47913739",
+        "attribution": "This product incorporates data from the GDW database © Global Dam Watch (2024).",
+        "citation": "Lehner, B., Beames, P., Mulligan, M., Zarfl, C., De Felice, L., van Soesbergen, A., Thieme, M., Garcia de Leaniz, C., Anand, M., Belletti, B., Brauman, K.A., Januchowski-Hartley, S.R., Lyon, K., Mandle, L., Mazany-Wright, N., Messager, M.L., Pavelsky, T., Pekel, J.-F., Wang, J., Wen, Q., Wishart, M., Xing, T., Yang, X., Higgins, J. (2024): The Global Dam Watch database of river barrier and reservoir information for large-scale applications. Scientific Data 11, 1069. doi:10.1038/s41597-024-03752-9."
+      },
+      {
+        "dataset": "Compendium and Digital Map of Dams and Irrigation Schemes in Nigeria (launch brief)",
+        "publisher": "Federal Ministry of Water Resources",
+        "url": "https://waterresources.gov.ng/download/100/publication-and-reports/11178/brief-launching-of-dam-compedium.pdf",
+        "licence": "not-specified",
+        "verified": "opened. Public PDF, 20 August 2021, p. 2.",
+        "role": "not usable as found",
+        "notes": "408 dams reported. No openly licensed geospatial register verified."
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "ESA WorldCover 10 m 2021 v200 | Zenodo",
+        "publisher": "ESA WorldCover consortium",
+        "url": "https://doi.org/10.5281/zenodo.7254221",
+        "licence": "CC-BY-4.0",
+        "verified": "opened. Anonymous AWS grid and Lagos Map TIFF header, 65,536 bytes.",
+        "role": "land cover only",
+        "notes": "17/17 intersecting 3° cells listed. 36,000 × 36,000 sample tile. Class 40 is annual cropland. Full rasters not checked. Viewer and Terrascope require login.",
+        "access": "https://esa-worldcover.org/en/data-access",
+        "manual": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/docs/WorldCover_PUM_V2.0.pdf",
+        "index": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/esa_worldcover_grid.geojson",
+        "index_sha256": "eeb5074bf182c411b3872b2494f6514401ecd9ba8ba0c353fe282f1e2b822f5b",
+        "sample": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N06E003_Map.tif",
+        "attribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium"
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "Global ML Building Footprints",
+        "publisher": "Microsoft",
+        "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+        "licence": "CDLA-Permissive-2.0",
+        "verified": "opened. Anonymous CSV, 188 distinct Nigeria quadkeys dated 2026-11-12. First 65,536 compressed bytes of 122220320 decoded to a polygon with null height and confidence.",
+        "role": "primary",
+        "notes": "README links CDLA. Raw LICENSE transposes letters to CLDA. Keep the agreement. National building count not checked.",
+        "index": "https://bfppub.blob.core.windows.net/%24web/2026-11-12/dataset-links.csv",
+        "index_sha256": "b3e3e9966cdfd3e3cef4aeed43a36c6d144e96d537501506a669ded68b127612",
+        "sample": "https://bfppub.z5.web.core.windows.net/2026-11-12/global-buildings.geojsonl/RegionName=Nigeria/quadkey=122220320/part-00009-4b4e6876-7466-49a9-940f-834dab87ccde.c000.csv.gz",
+        "licence_file": "https://raw.githubusercontent.com/microsoft/GlobalMLBuildingFootprints/main/LICENSE"
+      },
+      {
+        "dataset": "Overture buildings 2026-12-16.0",
+        "publisher": "Overture Maps Foundation",
+        "url": "https://stac.overturemaps.org/2026-12-16.0/buildings/building/collection.json",
+        "licence": "ODbL-1.0",
+        "verified": "opened. Anonymous STAC and GeoParquet footer for 00161.",
+        "role": "alternative",
+        "notes": "41 of 128 group envelopes within NG-LA account for 1,546,306 records out of 4,908,516 in that cross-border file. Metadata only. Check all upstream notices before reuse. Microsoft listed under ODbL here.",
+        "item": "https://stac.overturemaps.org/2026-12-16.0/buildings/building/00161/00161.json",
+        "attribution": "© OpenStreetMap contributors, Overture Maps Foundation",
+        "terms": "https://docs.overturemaps.org/attribution/",
+        "sample": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-12-16.0/theme=buildings/type=building/part-00161-593f8a1d-6d06-5bdf-a0f6-56aa5b71b3f7-c000.zstd.parquet",
+        "sample_footer_sha256": "6e08205659a533c7155cb8d6b7f995bd7cba003f5d2cf58886aa60e244679f89",
+        "sample_footer_bytes": 638739
+      }
+    ],
+    "places": [
+      {
+        "dataset": "Download OpenStreetMap for Nigeria | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/africa/nigeria.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened. Anonymous full PBF and ODbL. See osm_extract and trial_build.",
+        "role": "primary",
+        "notes": "Named nodes and areas accepted by tools/build_places_region.py. First pilot."
+      },
+      {
+        "dataset": "GRID3 NGA - Settlement Names",
+        "publisher": "eHealth Africa, Proxy Logics and ORNL via GRID3",
+        "url": "https://www.arcgis.com/sharing/rest/content/items/73d8522d1c4d4c75be6c10fa790c685c/info/metadata/metadata.xml?format=default&output=html",
+        "licence": "CC-BY-4.0",
+        "verified": "opened. Anonymous metadata, item, layer, count and full CSV.",
+        "role": "separate candidate",
+        "notes": "Released March 2021. Service data edit 2024-04-30. Cap 2,000 features per page. 292,438 distinct trimmed set_id. Keep ward, LGA and state. Drop editor fields. No sign-in. Keep distinct from OSM. The credit website timed out.",
+        "attribution": "eHealth Africa, Proxy Logics, and Oak Ridge National Laboratory (ORNL). 2020. Settlement Points in Nigeria. Geo-Referenced Infrastructure and Demographic Data for Development (GRID3). https://grid3.gov.ng/.",
+        "download": "https://data.grid3.org/api/download/v1/items/73d8522d1c4d4c75be6c10fa790c685c/csv?layers=0",
+        "item": "https://www.arcgis.com/sharing/rest/content/items/73d8522d1c4d4c75be6c10fa790c685c?f=json",
+        "service": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Settlements_in_Nigeria/FeatureServer/0",
+        "count_url": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Settlements_in_Nigeria/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
+        "bytes": 58422034,
+        "sha256": "e535065183f33a964f7b2e6f5af84a4f2beffcee3add2140cbbd51ce3e3a0320",
+        "layer_title": "Layer: grid3_nga_settlementpt (ID:0)",
+        "service_data_edit": "2024-04-30",
+        "service_schema_edit": "2025-09-04",
+        "source_date_note": "2020 citation, March 2021 release, metadata last updated 2023-04-28. Later service edits do not establish national resurvey dates."
+      },
+      {
+        "dataset": "geoBoundaries gbOpen NGA ADM1",
+        "publisher": "William & Mary geoLab from GRID3",
+        "url": "https://www.geoboundaries.org/api/current/gbOpen/NGA/ADM1/",
+        "licence": "CC-BY-4.0",
+        "verified": "opened. Anonymous snapshot, API and attribution page.",
+        "role": "boxes",
+        "notes": "See bbox_source. Use the record-specific licence.",
+        "attribution": "geoBoundaries (https://www.geoboundaries.org/), gbOpen NGA ADM1, GRID3, 2022. Extents calculated and margins added. CC BY 4.0."
+      },
+      {
+        "dataset": "GRID3 NGA - Operational State Boundaries",
+        "publisher": "eHealth Africa and Proxy Logics via GRID3",
+        "url": "https://www.arcgis.com/sharing/rest/content/items/c41532b720504f4799fe20438b7e3b7f?f=json",
+        "licence": "CC-BY-4.0",
+        "verified": "opened. Anonymous export, 202 pending then 200.",
+        "role": "boundary cross-check, shared source",
+        "notes": "September 2020 release, service data edit 2022-12-15. 37 Polygon features. GRID3 credit URL timed out. Licence on the public item was read. Same vertex counts and envelopes to within 1e-12 degrees for every unit after matching names.",
+        "attribution": "eHealth Africa and Proxy Logics. 2020. Nigeria Operational State Boundaries. Geo-Referenced Infrastructure and Demographic Data for Development (GRID3). https://grid3.gov.ng/.",
+        "download": "https://data.grid3.org/api/download/v1/items/c41532b720504f4799fe20438b7e3b7f/geojson?layers=0",
+        "item": "https://www.arcgis.com/sharing/rest/content/items/c41532b720504f4799fe20438b7e3b7f?f=json",
+        "service": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/NGA_State_Boundaries_V2/FeatureServer/0",
+        "count_url": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/NGA_State_Boundaries_V2/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
+        "bytes": 1935444,
+        "sha256": "527248e2c16f85328aedc5b87168a04b8f2b28dd432b0b054d47303edeadcd15",
+        "max_abs_state_edge_difference_degrees_vs_geoboundaries": 4.618527782440651e-14
+      },
+      {
+        "dataset": "GRID3_Nigeria___State_Boundaries",
+        "publisher": "Separate ArcGIS copy",
+        "url": "https://www.arcgis.com/sharing/rest/content/items/79e43c8690554924af994161e13bc654?f=json",
+        "licence": "not-specified",
+        "verified": "opened. Legacy slug is a JS shell. Its image metadata points to this item.",
+        "role": "not usable as found",
+        "notes": "No licenceInfo or accessInformation. No inference from the licensed operational item.",
+        "legacy_url": "https://data.grid3.org/datasets/grid3-nigeria-state-boundaries/explore?location=8.992006%2C8.685290%2C6.82"
+      },
+      {
+        "dataset": "Nigeria - Subnational Administrative Boundaries | Humanitarian Dataset | HDX",
+        "publisher": "OCHA Nigeria via HDX, OSGOF, Ehealth and UNCS",
+        "url": "https://data.humdata.org/dataset/cod-ab-nga",
+        "licence": "CC-BY-3.0-IGO",
+        "verified": "opened. Anonymous catalogue, package, four resource records and downloads.",
+        "role": "independent extent and hierarchy check",
+        "notes": "Version 01. GeoJSON parsed, other archives inspected for notices only. ADM3 includes 709 level-2 records and 714 level-3 rows.",
+        "api": "https://data.humdata.org/api/3/action/package_show?id=cod-ab-nga",
+        "resources": [
+          {
+            "file": "nga_admin_boundaries.gdb.zip",
+            "url": "https://data.humdata.org/dataset/81ac1d38-f603-4a98-804d-325c658599a3/resource/8d902615-cf02-493c-8152-0ca6f283a44c/download/nga_admin_boundaries.gdb.zip",
+            "resource_record": "https://data.humdata.org/api/3/action/resource_show?id=8d902615-cf02-493c-8152-0ca6f283a44c",
+            "bytes": 3687321,
+            "sha256": "70b76a1815503692f99310fddd12c7deb8c7cad8048c4874b58a1d6739d7f6fd",
+            "verified": "opened. HTTP 200 after redirect. No individual licence field or separate licence file seen. Package CC BY 3.0 IGO."
+          },
+          {
+            "file": "nga_admin_boundaries.shp.zip",
+            "url": "https://data.humdata.org/dataset/81ac1d38-f603-4a98-804d-325c658599a3/resource/321c591f-e4d8-4429-8bb0-fe619c3c9282/download/nga_admin_boundaries.shp.zip",
+            "resource_record": "https://data.humdata.org/api/3/action/resource_show?id=321c591f-e4d8-4429-8bb0-fe619c3c9282",
+            "bytes": 6294441,
+            "sha256": "918875c3ebc302093cc01c5e060693373cdd8d3e49d4f3fa9e0221b1eeecb5d3",
+            "verified": "opened. HTTP 200 after redirect. No individual licence field or separate licence file seen. Package CC BY 3.0 IGO."
+          },
+          {
+            "file": "nga_admin_boundaries.geojson.zip",
+            "url": "https://data.humdata.org/dataset/81ac1d38-f603-4a98-804d-325c658599a3/resource/244e0a9a-1cfc-4ceb-8866-674aad204b73/download/nga_admin_boundaries.geojson.zip",
+            "resource_record": "https://data.humdata.org/api/3/action/resource_show?id=244e0a9a-1cfc-4ceb-8866-674aad204b73",
+            "bytes": 6065993,
+            "sha256": "5689aeeb0d85883e933321d117aaebb9889f5385506eadb2970b58a42c13731e",
+            "verified": "opened. HTTP 200 after redirect. No individual licence field or separate licence file seen. Package CC BY 3.0 IGO."
+          },
+          {
+            "file": "nga_admin_boundaries.xlsx",
+            "url": "https://data.humdata.org/dataset/81ac1d38-f603-4a98-804d-325c658599a3/resource/3da76c47-38dd-4888-93bf-d84e57a3129e/download/nga_admin_boundaries.xlsx",
+            "resource_record": "https://data.humdata.org/api/3/action/resource_show?id=3da76c47-38dd-4888-93bf-d84e57a3129e",
+            "bytes": 348560,
+            "sha256": "351abf10f64b0c868efd85ba7f9d913895ab06246ae36f63d7e77105eec5cc44",
+            "verified": "opened. HTTP 200 after redirect. No individual licence field or separate licence file seen. Package CC BY 3.0 IGO."
+          }
+        ],
+        "attribution": "Nigeria - Subnational Administrative Boundaries, COD-AB v01, OCHA Nigeria via HDX. Office for the Surveyor General of the Federation of Nigeria (OSGOF), Ehealth, United Nations Cartographic Section (UNCS). Extents and counts calculated. CC BY 3.0 IGO."
+      },
+      {
+        "dataset": "GRID3 NGA - Settlement Extents v4.1",
+        "publisher": "CIESIN, Columbia University via GRID3",
+        "url": "https://doi.org/10.7916/73v5-mq06",
+        "licence": "CC-BY-SA-4.0",
+        "verified": "opened. Anonymous record, count and sample.",
+        "role": "separate context",
+        "notes": "Created 2026-07-27, posted 2026-08-10. Service count of 2,546,560 block polygons. Full GeoPackage not checked.",
+        "attribution": "Center for Integrated Earth System Information (CIESIN), Columbia University. 2026. GRID3 NGA - Settlement Extents v4.1. New York: Columbia University. https://doi.org/10.7916/73v5-mq06. Accessed 29 December 2026.",
+        "copyright": "Copyright 2026. The Trustees of Columbia University in the City of New York.",
+        "item": "https://www.arcgis.com/sharing/rest/content/items/f705d65c012c46748e6e5f44a33728b1?f=json",
+        "service": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_NGA_settlement_extents_v4_1/FeatureServer/0",
+        "count_url": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_NGA_settlement_extents_v4_1/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json"
+      },
+      {
+        "dataset": "Nigeria Electrification Atlas, Surveyed settlements and General settlements",
+        "publisher": "Rural Electrification Agency (REA)",
+        "url": "https://nea.rea.gov.ng/data",
+        "licence": "ODbL-1.0",
+        "verified": "opened. Anonymous GeoJSON WFS.",
+        "role": "context only",
+        "notes": "Surveyed and General settlements only. See rea for separate layer rights, credits and measured counts. No import proposed."
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "Download OpenStreetMap for Nigeria | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/africa/nigeria.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened. Anonymous full PBF and ODbL. See osm_extract and trial_build.",
+        "role": "primary",
+        "notes": "Detailed streets for a later map. No road network was built."
+      },
+      {
+        "dataset": "GRID3 NGA - Roads v1.0",
+        "publisher": "CIESIN, Columbia University via GRID3",
+        "url": "https://www.arcgis.com/sharing/rest/content/items/11f0f007bf68404dab4ecb96a535e52b?f=json",
+        "licence": "CC-BY-SA-4.0",
+        "verified": "opened. Anonymous record, count and sample.",
+        "role": "defer",
+        "notes": "6,274,965 records. Overture / OSM provenance in sample. Resolve upstream rights before use. Full download not checked.",
+        "attribution": "Center for Integrated Earth System Information (CIESIN), Columbia University. 2025. GRID3 NGA - Roads v1.0.New York: Columbia University. https://doi.org/10.7916/b42r-6w17. Accessed 29 December 2026.",
+        "copyright": "Copyright 2024. The Trustees of Columbia University in the City of New York.",
+        "item": "https://www.arcgis.com/sharing/rest/content/items/11f0f007bf68404dab4ecb96a535e52b?f=json",
+        "service": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_NGA_roads/FeatureServer/0",
+        "count_url": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_NGA_roads/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json"
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "NIPOST Postcode | Nigeria's National Digital Postcode System",
+        "publisher": "Nigerian Postal Service",
+        "url": "https://postcode.gov.ng/",
+        "licence": "NIPOST",
+        "verified": "opened. Public lookup information and terms. Actual API queries not checked.",
+        "role": "not usable as found",
+        "notes": "Individual lookup advertised without sign-in. Integration requires developer account and API key. Bulk by arrangement. Queries and live coverage not checked."
+      },
+      {
+        "dataset": "Attribution and Licensing | Overture Documentation",
+        "publisher": "Overture Maps Foundation",
+        "url": "https://docs.overturemaps.org/attribution/",
+        "licence": "not-specified",
+        "verified": "opened. Public source list and 2026-12-16.0 STAC.",
+        "role": "no Nigeria source verified",
+        "notes": "No Nigeria heading among 41 address entries. Collection licence is other. Zero of 64 sub-extents intersects the padded NG envelope. Row-level data not checked.",
+        "collection": "https://stac.overturemaps.org/2026-12-16.0/addresses/address/collection.json"
+      },
+      {
+        "dataset": "Download OpenStreetMap for Nigeria | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/africa/nigeria.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened. Anonymous full PBF and ODbL. See osm_extract and trial_build.",
+        "role": "coverage probe only",
+        "notes": "Sparse addr:* evidence. No address index built or complete source verified."
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "Download OpenStreetMap for Nigeria | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/africa/nigeria.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened. Anonymous full PBF and ODbL. See osm_extract and trial_build.",
+        "role": "primary",
+        "notes": "Includes unnamed points. No defibrillator class in this builder."
+      },
+      {
+        "dataset": "GRID3 NGA - Health Facilities v4.0",
+        "publisher": "CIESIN, Columbia University via GRID3",
+        "url": "https://doi.org/10.7916/pjpv-9q55",
+        "licence": "CC-BY-4.0",
+        "verified": "opened. Anonymous item, count, sample and full CSV.",
+        "role": "separate candidate",
+        "notes": "Metadata publication date 2026-10-22. 70,235 rows, 58,529 with xy, of which 24,134 marked Functional. No validation of current services.",
+        "attribution": "Center for Integrated Earth System Information (CIESIN), Columbia University 2026. GRID3 NGA - Health Facilities v4.0. New York: Columbia University. https://doi.org/10.7916/pjpv-9q55. Accessed 29 December 2026.",
+        "copyright": "Copyright 2026. The Trustees of Columbia University in the City of New York.",
+        "download": "https://data.grid3.org/api/download/v1/items/9df52e12d0b5422f8f73c44d0dc91f8b/csv?layers=0",
+        "item": "https://www.arcgis.com/sharing/rest/content/items/9df52e12d0b5422f8f73c44d0dc91f8b?f=json",
+        "service": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_NGA_Health_Facilities_v4_0/FeatureServer/0",
+        "count_url": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_NGA_Health_Facilities_v4_0/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
+        "bytes": 23510421,
+        "sha256": "ea720fbebd062f7574298fdb3c6a40d1b5b720af087390b09e568c82fe746bed"
+      },
+      {
+        "dataset": "GRID3 NGA - Ambulances",
+        "publisher": "eHealth Africa and Proxy Logics via GRID3",
+        "url": "https://www.arcgis.com/sharing/rest/content/items/96ec917c946a4a00958ff9a03d59b5de?f=json",
+        "licence": "GRID3-Ambulances",
+        "verified": "opened. Anonymous item, count and sample.",
+        "role": "defer",
+        "notes": "September 2020, 34 points. Incomplete. Full export not checked.",
+        "item": "https://www.arcgis.com/sharing/rest/content/items/96ec917c946a4a00958ff9a03d59b5de?f=json",
+        "service": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_NGA_Ambulances/FeatureServer/70",
+        "count_url": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_NGA_Ambulances/FeatureServer/70/query?where=1%3D1&returnCountOnly=true&f=json"
+      },
+      {
+        "dataset": "GRID3 NGA - Water Points",
+        "publisher": "eHealth Africa and Proxy Logics via GRID3",
+        "url": "https://www.arcgis.com/sharing/rest/content/items/1506e7ea8d98413a80fd6788b70ad2a4?f=json",
+        "licence": "GRID3-Water-Points",
+        "verified": "opened. Anonymous item, count and sample.",
+        "role": "defer",
+        "notes": "September 2020, 28,967 points. Incomplete. Full export not checked.",
+        "item": "https://www.arcgis.com/sharing/rest/content/items/1506e7ea8d98413a80fd6788b70ad2a4?f=json",
+        "service": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Water_points_in_Nigeria/FeatureServer/0",
+        "count_url": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Water_points_in_Nigeria/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json"
+      },
+      {
+        "dataset": "Reps Mandate Life-Saving Defibrillators in Public Buildings - NALTF",
+        "publisher": "NALTF",
+        "url": "https://naltf.gov.ng/reps-mandate-life-saving-defibrillators-in-public-buildings-following-string-of-sudden-deaths/",
+        "licence": "not-specified",
+        "verified": "opened. Anonymous article.",
+        "role": "not usable as found",
+        "notes": "Installation proposal, no licensed AED locations verified."
+      }
+    ]
+  },
+  "rea": {
+    "url": "https://nea.rea.gov.ng/data",
+    "licence": "https://nea.rea.gov.ng/licence",
+    "terms": "https://nea.rea.gov.ng/terms",
+    "download_credit_suffix": "Nigeria Electrification Atlas, Rural Electrification Agency (REA). Downloaded [date].",
+    "atlas_citation": "Nigeria Electrification Atlas, Rural Electrification Agency (REA). Accessed [date].",
+    "layers": [
+      {
+        "layer": "Surveyed settlements",
+        "licence": "ODbL 1.0",
+        "url": "https://data.nigeriase4all.gov.ng/geoserver/se4allWS/ows?service=WFS&request=GetFeature&typeName=se4allWS%3Acluster_offgrid_survey&version=1.0.0&srsName=EPSG%3A4326&outputFormat=application%2Fjson",
+        "matches": 769,
+        "returned": 769,
+        "attribution": "© Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ) GmbH and the Federal Ministry of Power (FMP)",
+        "sha256_at_fetch": "263ce33b190cabe6668f836b25f0a5e590a8b6f755512eac3e7ff7ed313228ab"
+      },
+      {
+        "layer": "General settlements",
+        "licence": "ODbL 1.0",
+        "url": "https://data.nigeriase4all.gov.ng/geoserver/se4allWS/ows?service=WFS&request=GetFeature&typeName=se4allWS%3Acluster_offgrid_simple&version=1.0.0&srsName=EPSG%3A4326&outputFormat=application%2Fjson",
+        "matches": 17532,
+        "returned": 17532,
+        "attribution": [
+          "Facebook Connectivity Lab and Center for International Earth Science Information Network - CIESIN - Columbia University. 2016. High Resolution Settlement Layer (HRSL). Source imagery for HRSL © 2016 DigitalGlobe. Accessed [date of download]. Modified by © Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ) GmbH and the Federal Ministry of Power (FMP), update with residential landuse data from: OpenStreetMap contributors (https://www.openstreetmap.org/copyright).",
+          "OpenStreetMap contributors (https://www.openstreetmap.org/copyright), © Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ) GmbH and the Federal Ministry of Power (FMP)"
+        ],
+        "sha256_at_fetch": "3885fc6862519a8ffe3453245119d3eb35854b07d65c25da442336cd7a051a60"
+      },
+      {
+        "layer": "Mini-grids",
+        "licence": "ODbL 1.0",
+        "url": "https://data.nigeriase4all.gov.ng/geoserver/se4allWS/ows?service=WFS&request=GetFeature&typeName=se4allWS%3Aminigrids&version=1.0.0&srsName=EPSG%3A4326&outputFormat=application%2Fjson",
+        "matches": 66,
+        "returned": 66,
+        "attribution": "© Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ) GmbH and the Federal Ministry of Power (FMP)",
+        "sha256_at_fetch": "9df97fd76670ddb977b3642dce4cad473b8f8fabdc0b4deb0156f86e46d35f6c"
+      },
+      {
+        "layer": "MV distribution lines",
+        "licence": "mixed",
+        "url": "https://data.nigeriase4all.gov.ng/geoserver/se4allWS/ows?service=WFS&request=GetFeature&typeName=se4allWS%3Adistribution_line_mv&version=1.0.0&srsName=EPSG%3A4326&outputFormat=application%2Fjson&maxFeatures=1",
+        "matches": 63240,
+        "returned": 1,
+        "attribution": {
+          "Katsina, Kano and Jigawa (CC BY 4.0)": "© Columbia University Earth Institute. Accessed from energydata.info",
+          "Sokoto, Kebbi, Zamfara and Kaduna (CC BY 4.0)": "Kaduna Electricity Distribution Plc (Kaduna Electric), © Columbia University Earth Institute. Modified by fixing errors in North East Sokoto by © Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ) GmbH and the Federal Ministry of Power (FMP).",
+          "Other (ODbL 1.0)": "© Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ) GmbH and the Federal Ministry of Power (FMP)"
+        },
+        "sha256_at_fetch": "f97a4423f410bcdf2e09855a1cd64585d8892659fb0b970e4782f1e1fa1d2d52"
+      },
+      {
+        "layer": "HV transmission lines",
+        "licence": "ODbL 1.0",
+        "url": "https://data.nigeriase4all.gov.ng/geoserver/geonode/ows?service=WFS&request=GetFeature&typeName=geonode%3Aexisting_lines_high_voltage&version=1.0.0&srsName=EPSG%3A4326&outputFormat=application%2Fjson&maxFeatures=1",
+        "matches": 386,
+        "returned": 1,
+        "attribution": "© Deutsche Gesellschaft für Internationale Zusammenarbeit (GIZ) GmbH, the Federal Ministry of Power (FMP) and the Transmission Company of Nigeria (TCN)",
+        "sha256_at_fetch": "c99616b7d7cc910a042b7a9fb2bccd0b759afa8a5c4f3a75206c67f1f1a7398b"
+      }
+    ],
+    "verified": "opened. /data, /licence and /terms. Anonymous WFS. Settlement layers and mini-grids downloaded. HV and MV counts plus one feature each. Preserve copyright.txt credits separately. Timestamps can change hashes. No import.",
+    "download_credit": "Nigeria Electrification Atlas, Rural Electrification Agency (REA). Downloaded 29 December 2026."
+  },
+  "addressing": {
+    "levels": "State or FCT, LGA or area council, place, district or estate, street, building and unit. Preserve landmarks and informal names.",
+    "order": "Number, street and type, subunit, locality with postcode, town and optional local authority, full state or FCT. Country last for international mail.",
+    "postal_code": {
+      "format": "Six digits stored as text. Three for despatch and three for delivery. Postcode +2 described in 2017, uptake not checked.",
+      "example_pattern": "Mokola 200212",
+      "source": {
+        "dataset": "Nigeria, October 2022",
+        "publisher": "Universal Postal Union",
+        "url": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/ngaEn.pdf",
+        "verified": "opened. Format only."
+      },
+      "standard": "https://nipost.gov.ng/wp-content/uploads/2024/09/NIGERIAN-NATIONAL-ADDRESSING-STANDARD-AND-GUIDELINES.pdf"
+    },
+    "digital": {
+      "example": "FC 02 A09 DB 09",
+      "groups": [
+        "state or FCT",
+        "LGA",
+        "district",
+        "area",
+        "building"
+      ],
+      "source": "https://nipost.gov.ng/what-is-the-new-alphanumeric-postcode/",
+      "state_key_chart": "https://nipost.gov.ng/wp-content/uploads/2026/10/4067a288-cb62-493a-9ee5-37516a2e07eb.png",
+      "different_from_iso": {
+        "BR": "NG-BO",
+        "GM": "NG-GO",
+        "KG": "NG-KO",
+        "SK": "NG-SO",
+        "YB": "NG-YO"
+      },
+      "verified": "opened, October 2026 NIPOST material. No calls to the restricted API."
+    },
+    "notes": "Tests at 2ec41fb. US and de-1 only. A fictitious ng-1 index was skipped. US _parts keeps 200212 among street words, splits NG-LA to ng plus Louisiana. _parts_de treats the final 09 as a house number. Preserve NFC and rank local aliases separately.",
+    "verified": "opened NIPOST standard §8.2 and UPU sheet. Measured search calls at 2ec41fb. Digital lookup coverage not checked.",
+    "probes": {
+      "34 Alayande Cl, Mokola 200212, Ibadan, OYO STATE": "House 34. Postcode and state stay among US words.",
+      "A/33 Afin Street Adewole, Aisegba Ekiti 370104, EKITI STATE": "German house 370104.",
+      "Plot 15, Example Street, Wuse 2, Abuja": "German house 2.",
+      "FC 02 A09 DB 09": "German house 09.",
+      "FC02A09DB09": "No address parse.",
+      "12A Example Road NG-LA": "First US reading uses LA, with ng left in street.",
+      "normalize()": {
+        "Ƙofar": "ofar",
+        "Èkó": "k",
+        "Ọnịcha": "n cha"
+      }
+    }
+  },
+  "emergency_numbers": {
+    "number": "112",
+    "source": "https://www.ncc.gov.ng/sites/default/files/2024-11/Documents/numbering/PRESENTATION%20OF%20EMERGENCY%20SERVICES%20NUMBER%20TO%20ITU%20ACCORDING%20TO%20NIGERIA%E2%80%99S%20NATIONAL%20NUMBERING%20PLAN%20%28NNP%29.pdf",
+    "verified": "opened. NCC national allocation for police, ambulance, fire and others. Reachability not checked."
+  },
+  "bbox_source": {
+    "dataset": "geoBoundaries-NGA-ADM1.geojson",
+    "publisher": "William & Mary geoLab from GRID3",
+    "boundaryID": "NGA-ADM1-27671186",
+    "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/NGA/ADM1/geoBoundaries-NGA-ADM1.geojson",
+    "metadata": "https://www.geoboundaries.org/api/current/gbOpen/NGA/ADM1/",
+    "licence": "CC-BY-4.0",
+    "attribution": "geoBoundaries (https://www.geoboundaries.org/), gbOpen NGA ADM1, GRID3, 2022. Extents calculated and margins added. CC BY 4.0.",
+    "attribution_guidance": "https://www.geoboundaries.org/#usage",
+    "sha256": "8ee6ff535c6b56ff4455dd45c851bde96b91870255a1176c55457dfb4b4fc8d7",
+    "bytes": 2301348,
+    "features": 37,
+    "polygons": 37,
+    "vertices_including_closures": 53761,
+    "verified": "opened. Full gbOpen 2022 snapshot, built 2026-11-02. CRS84. The older source link leads to a copy without a verified licence. The direct GRID3 operational release has its own verified CC BY 4.0 record.",
+    "method": "Min and max over all vertices, longitude then latitude. Subtract 0.15 degrees west/south and add 0.15 east/north. Round outward to 0.01 using decimal arithmetic. Country includes all 37 features.",
+    "cross_check": {
+      "COD-AB ADM0 and combined ADM1": [
+        2.66843,
+        4.271484438000016,
+        14.678083435000019,
+        13.901025479
+      ],
+      "GRID3 operational states": [
+        2.69261253803825,
+        4.27020398622506,
+        14.6779677542086,
+        13.8857139871109
+      ],
+      "Geofabrik extract polygon": [
+        2.664528,
+        2.674022,
+        14.68057,
+        13.89874
+      ],
+      "note": "West, south, east, north in degrees. Geofabrik is an extract outline. The direct GRID3 export has shared provenance. The COD-AB national geometry was an independent check."
+    },
+    "citation": "Runfola, D. et al. (2020). geoBoundaries: A global database of political administrative boundaries. PLoS ONE 15(4): e0231866. https://doi.org/10.1371/journal.pone.0231866",
+    "source_year": 2022,
+    "build_date": "2026-11-02"
+  },
+  "country": {
+    "code": "NG",
+    "name": "Nigeria",
+    "name_en": "Nigeria",
+    "name_yo": "Nàìjíríà",
+    "name_ig": "Naịjịrịa",
+    "name_ha": "Nijeriya",
+    "admin_level": "country",
+    "members": [
+      "NG-AB",
+      "NG-AD",
+      "NG-AK",
+      "NG-AN",
+      "NG-BA",
+      "NG-BE",
+      "NG-BO",
+      "NG-BY",
+      "NG-CR",
+      "NG-DE",
+      "NG-EB",
+      "NG-ED",
+      "NG-EK",
+      "NG-EN",
+      "NG-FC",
+      "NG-GO",
+      "NG-IM",
+      "NG-JI",
+      "NG-KD",
+      "NG-KE",
+      "NG-KN",
+      "NG-KO",
+      "NG-KT",
+      "NG-KW",
+      "NG-LA",
+      "NG-NA",
+      "NG-NI",
+      "NG-OG",
+      "NG-ON",
+      "NG-OS",
+      "NG-OY",
+      "NG-PL",
+      "NG-RI",
+      "NG-SO",
+      "NG-TA",
+      "NG-YO",
+      "NG-ZA"
+    ],
+    "bbox": {
+      "west": 2.692612538038247,
+      "south": 4.270203986225056,
+      "east": 14.677967754208566,
+      "north": 13.885713987110876
+    },
+    "bbox_with_margin": {
+      "west": 2.54,
+      "south": 4.12,
+      "east": 14.83,
+      "north": 14.04
+    },
+    "layers": "country_layers",
+    "polygons_in_source": 37,
+    "bbox_source": "bbox_source"
+  },
+  "boundary_notes": [
+    "One polygon per unit in this source. No holes. Ogun’s padded box contains Lagos. Do not infer jurisdiction from rectangles.",
+    "The UN records the transfer of authority in the Lake Chad area and Bakassi. Geometries express source versions only. https://digitallibrary.un.org/record/4098671/files/S_2025_864-EN.pdf"
+  ],
+  "osm_extract": {
+    "dataset": "Download OpenStreetMap for Nigeria | Geofabrik Download Server",
+    "publisher": "Geofabrik",
+    "url": "https://download.geofabrik.de/africa/nigeria.html",
+    "download": "https://download.geofabrik.de/africa/nigeria/nigeria-261228.osm.pbf",
+    "licence": "ODbL-1.0",
+    "sha256": "c4e079da0705d0e17c0781b47f6a2c486d8ea1ce82fbaac59b387a189fa729b6",
+    "bytes": 722469380,
+    "data_up_to": "2026-12-28T21:21:02Z",
+    "verified": "opened. Anonymous 200 via latest redirect. Header and published timestamp agree.",
+    "extract_outline": "https://download.geofabrik.de/africa/nigeria/nigeria.geojson"
+  },
+  "box_comparison": {
+    "method": "Inclusive point-in-rectangle tests over each complete input. Polygon uses intersects at each stored coordinate, including edges. The counts under each region use the same test. No assignment by nearest state. GRID3 state labels match all polygon assignments with Fct mapped to NG-FC.",
+    "raw_overlapping_pairs": 107,
+    "padded_overlapping_pairs": 146,
+    "grid3_names": {
+      "bbox": {
+        "memberships": 597561,
+        "unique_rows": 292438,
+        "outside": 0,
+        "multiple": 207525,
+        "max_copies": 5,
+        "histogram": {
+          "0": 0,
+          "1": 84913,
+          "2": 122399,
+          "3": 73002,
+          "4": 11776,
+          "5": 348
+        },
+        "in_country_box": 292438
+      },
+      "bbox_with_margin": {
+        "memberships": 760303,
+        "unique_rows": 292438,
+        "outside": 0,
+        "multiple": 252455,
+        "max_copies": 6,
+        "histogram": {
+          "0": 0,
+          "1": 39983,
+          "2": 96716,
+          "3": 103343,
+          "4": 45643,
+          "5": 6231,
+          "6": 522
+        },
+        "in_country_box": 292438
+      },
+      "polygon": {
+        "memberships": 292438,
+        "unique_rows": 292438,
+        "outside": 0,
+        "multiple": 0,
+        "max_copies": 1,
+        "histogram": {
+          "0": 0,
+          "1": 292438
+        }
+      }
+    },
+    "place": {
+      "bbox": {
+        "memberships": 43591,
+        "unique_rows": 23022,
+        "outside": 25,
+        "multiple": 14066,
+        "max_copies": 5,
+        "histogram": {
+          "0": 25,
+          "1": 8956,
+          "2": 8608,
+          "3": 4443,
+          "4": 985,
+          "5": 30
+        },
+        "in_country_box": 23040
+      },
+      "bbox_with_margin": {
+        "memberships": 54263,
+        "unique_rows": 23042,
+        "outside": 5,
+        "multiple": 17144,
+        "max_copies": 6,
+        "histogram": {
+          "0": 5,
+          "1": 5898,
+          "2": 7034,
+          "3": 6553,
+          "4": 3161,
+          "5": 382,
+          "6": 14
+        },
+        "in_country_box": 23047
+      },
+      "polygon": {
+        "memberships": 22637,
+        "unique_rows": 22637,
+        "outside": 410,
+        "multiple": 0,
+        "max_copies": 1,
+        "histogram": {
+          "0": 410,
+          "1": 22637
+        }
+      }
+    },
+    "poi": {
+      "bbox": {
+        "memberships": 26401,
+        "unique_rows": 13003,
+        "outside": 0,
+        "multiple": 9501,
+        "max_copies": 5,
+        "histogram": {
+          "0": 0,
+          "1": 3502,
+          "2": 6007,
+          "3": 3137,
+          "4": 311,
+          "5": 46
+        },
+        "in_country_box": 13003
+      },
+      "bbox_with_margin": {
+        "memberships": 33543,
+        "unique_rows": 13003,
+        "outside": 0,
+        "multiple": 11457,
+        "max_copies": 6,
+        "histogram": {
+          "0": 0,
+          "1": 1546,
+          "2": 4839,
+          "3": 4492,
+          "4": 1790,
+          "5": 333,
+          "6": 3
+        },
+        "in_country_box": 13003
+      },
+      "polygon": {
+        "memberships": 12977,
+        "unique_rows": 12977,
+        "outside": 26,
+        "multiple": 0,
+        "max_copies": 1,
+        "histogram": {
+          "0": 26,
+          "1": 12977
+        }
+      }
+    }
+  },
+  "trial_build": {
+    "verified": "measured on 29 December 2026 UTC, base 2ec41fb, Python 3.13.13, pyosmium 4.4.0, SQLite 3.50.4",
+    "command": "python -B tools/build_places_region.py nigeria-261228.osm.pbf --region Nigeria --out NG",
+    "places_sqlite": {
+      "bytes": 3837952,
+      "sha256": "065c062efc825ba23403ece14bf8ef6a0374654c6c6e6cafcf2ddacd5ac309c9",
+      "rows": 23047,
+      "unnamed": 0,
+      "counts": {
+        "city": 78,
+        "farm": 2,
+        "hamlet": 4055,
+        "island": 75,
+        "islet": 13,
+        "isolated_dwelling": 697,
+        "locality": 90,
+        "neighbourhood": 242,
+        "quarter": 26,
+        "suburb": 426,
+        "town": 897,
+        "village": 16446
+      }
+    },
+    "national_sqlite": {
+      "bytes": 1372160,
+      "sha256": "abeddcc4e3d1ea5c7930d9f7e2581b75a530ed84756df5d37f09958c1470a78b",
+      "rows": 13003,
+      "unnamed": 5603,
+      "counts": {
+        "camp_site": 39,
+        "clinic": 649,
+        "community_centre": 293,
+        "dentist": 12,
+        "doctors": 764,
+        "doityourself": 2,
+        "drinking_water": 168,
+        "fire_station": 31,
+        "fuel": 1392,
+        "hardware": 29,
+        "hospital": 4291,
+        "pharmacy": 1476,
+        "police": 300,
+        "shelter": 76,
+        "social_facility": 10,
+        "supermarket": 2185,
+        "toilets": 110,
+        "water_point": 1166,
+        "water_tank": 10
+      }
+    },
+    "comparison_method": "NFC after stripping ends, then casefold. Distances by haversine with radius 6371 km. Count each row with any equal-name counterpart at most 1 km away. No spatial join retained.",
+    "comparison": {
+      "distinct_osm_names": 20232,
+      "distinct_grid3_names": 236278,
+      "shared_names": 8699,
+      "osm_rows_matching_name": 11185,
+      "grid3_rows_matching_name": 29427,
+      "osm_rows_matching_within_1km": 5818,
+      "grid3_rows_matching_within_1km": 5844,
+      "pairs_within_1km": 5887
+    },
+    "grid3_separate_index": {
+      "rows": 292438,
+      "bytes": 54112256,
+      "sha256": "a3e5f0e3adb24bc1d740a4625496a245246c16f3dee76ffe2fd4d674f82c9a2d",
+      "notes": "Independent sizing only. CSV order, trimmed set_name, settlement, ward/LGA/state, y and x, provisional rank 4, GRID3. Unique key and FTS5 with unicode61. No merge or editor fields.",
+      "method": "SQLite 3.50.4, external-content place_fts(name,detail), unicode61, place_key(name,kind,lat,lon), build_meta marker scratch-grid3. Integrity checks passed.",
+      "phrase_test": {
+        "query": "Sabon Gari",
+        "exact_trimmed_name": 439,
+        "fts_phrase_name": 1464,
+        "fts_phrase_name_or_detail": 3839,
+        "state_or_territory_labels": 18,
+        "state_lga_pairs": 219
+      }
+    },
+    "pilot": "NG, national OSM places and help points only, no bbox. Keep inputs and outputs local. No full basemap, addresses, GRID3 or REA in this pilot.",
+    "notes": "SQLite hashes identify this run. Compare row counts, classes and integrity first since tool versions and page layout can change the bytes. No shipped pack.",
+    "padded_box_tests": {
+      "method": "Filtered stored country rows in ID order, kept Nigeria detail and build metadata, replayed the same schema and indexes in memory and serialized. NG control reproduced both file sizes. These are sizing comparisons only, not additional extract builds.",
+      "results": {
+        "NG-FC": {
+          "places": {
+            "rows": 199,
+            "bytes": 77824
+          },
+          "national": {
+            "rows": 494,
+            "bytes": 73728
+          }
+        },
+        "NG-LA": {
+          "places": {
+            "rows": 617,
+            "bytes": 147456
+          },
+          "national": {
+            "rows": 1356,
+            "bytes": 176128
+          }
+        },
+        "NG": {
+          "places": {
+            "rows": 23047,
+            "bytes": 3837952
+          },
+          "national": {
+            "rows": 13003,
+            "bytes": 1372160
+          }
+        }
+      }
+    },
+    "before_sqlite_unique_keys": {
+      "places": 23057,
+      "pois": 13005
+    },
+    "fts5_matches": {
+      "Abuja": 10,
+      "Lagos": 6,
+      "\"Sabon Gari\"": 93,
+      "Èkó": 6
+    },
+    "fts5_note": "MATCH over name and detail in the national trial. None of the six Èkó results was Lagos city. The city row indexes 拉哥斯 as its one alternate.",
+    "command_note": "Example command for the pinned file. The actual run used a freshly created output directory on the build disk and the same bytes saved as nigeria.osm.pbf."
+  },
+  "raw_osm_tags": {
+    "method": "All nodes, ways and relations in osm_extract, no clipping or object deduplication. Keys alone mean any value. Plus signs denote simultaneous tags.",
+    "ways": {
+      "highway": 1811218,
+      "building": 19751594
+    },
+    "objects": {
+      "place": 44222,
+      "place+name": 23138,
+      "place+name:ha": 9,
+      "place+name:yo": 30,
+      "place+name:ig": 7,
+      "place+ha/yo/ig": 32,
+      "building": 19792239,
+      "highway": 1814398,
+      "waterway": 38998,
+      "waterway+intermittent=yes": 6649,
+      "waterway=dam": 144,
+      "waterway=weir": 50,
+      "man_made=dyke": 2,
+      "natural=water": 9898,
+      "water=reservoir": 431,
+      "emergency=water_tank": 10,
+      "emergency=ambulance_station": 0,
+      "emergency=defibrillator": 0,
+      "amenity=hospital": 4291,
+      "hospital+emergency=yes": 76,
+      "amenity=clinic": 649,
+      "amenity=police": 301,
+      "amenity=pharmacy": 1477,
+      "amenity=fire_station": 31,
+      "amenity=drinking_water": 168,
+      "amenity=shelter": 97,
+      "addr:street": 13249,
+      "addr:housenumber": 8460,
+      "addr:postcode": 2022
+    },
+    "address_checks": {
+      "house_number_and_street": 7635,
+      "postcode_six_ascii_digits": 1624,
+      "house_number_and_street_and_six_digits": 607,
+      "house_number_includes_ascii_letter": 711
+    }
+  },
+  "administration": {
+    "states": 36,
+    "federal_capital_territories": 1,
+    "lgas": 768,
+    "area_councils": 6,
+    "url": "https://sccr.gov.ng/?p=121",
+    "verified": "opened. Chapter 1, Part 1 – Senate Committee on Constitution Review, §§2–3. Government structure only."
+  },
+  "regions": [
+    {
+      "code": "NG-AB",
+      "name": "Abia",
+      "name_en": "Abia",
+      "name_yo": "Ìpínlẹ̀ Ábíá",
+      "name_ig": "Ȯra Abia",
+      "name_ha": "Abiya",
+      "country": "Nigeria",
+      "country_iso": "NG",
+      "admin_level": "state",
+      "shape_id": "27671186B83117616801018",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 7.14163638341239,
+        "south": 4.821804522960406,
+        "east": 7.987501144262467,
+        "north": 6.042149544166193
+      },
+      "bbox_with_margin": {
+        "west": 6.99,
+        "south": 4.67,
+        "east": 8.14,
+        "north": 6.2
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source",
+      "counts": {
+        "grid3_names": {
+          "bbox": 7835,
+          "bbox_with_margin": 13849,
+          "polygon": 2675
+        },
+        "osm_places": {
+          "bbox": 421,
+          "bbox_with_margin": 774,
+          "polygon": 94
+        },
+        "osm_pois": {
+          "bbox": 82,
+          "bbox_with_margin": 542,
+          "polygon": 18
+        }
+      }
+    },
+    {
+      "code": "NG-AD",
+      "name": "Adamawa",
+      "name_en": "Adamawa",
+      "name_yo": "Ìpínlẹ̀ Adámáwá",
+      "name_ig": "Ȯra Adamawa",
+      "name_ha": "Adamawa",
+      "country": "Nigeria",
+      "country_iso": "NG",
+      "admin_level": "state",
+      "shape_id": "27671186B49737451005073",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 11.341521262696176,
+        "south": 7.391217192719296,
+        "east": 13.750673561235885,
+        "north": 10.949460982138646
+      },
+      "bbox_with_margin": {
+        "west": 11.19,
+        "south": 7.24,
+        "east": 13.91,
+        "north": 11.1
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source",
+      "counts": {
+        "grid3_names": {
+          "bbox": 19567,
+          "bbox_with_margin": 21418,
+          "polygon": 12722
+        },
+        "osm_places": {
+          "bbox": 2717,
+          "bbox_with_margin": 2888,
+          "polygon": 516
+        },
+        "osm_pois": {
+          "bbox": 903,
+          "bbox_with_margin": 980,
+          "polygon": 649
+        }
+      }
+    },
+    {
+      "code": "NG-AK",
+      "name": "Akwa Ibom",
+      "name_en": "Akwa Ibom",
+      "name_yo": "Ìpínlẹ̀ Akwa Íbọm",
+      "name_ig": "Ȯra Akwa Ibom",
+      "name_ha": "Akwa Ibom",
+      "country": "Nigeria",
+      "country_iso": "NG",
+      "admin_level": "state",
+      "shape_id": "27671186B25346211366833",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 7.460275173060836,
+        "south": 4.468633346851504,
+        "east": 8.34399785861433,
+        "north": 5.519352913006571
+      },
+      "bbox_with_margin": {
+        "west": 7.31,
+        "south": 4.31,
+        "east": 8.5,
+        "north": 5.67
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source",
+      "counts": {
+        "grid3_names": {
+          "bbox": 3443,
+          "bbox_with_margin": 6028,
+          "polygon": 1939
+        },
+        "osm_places": {
+          "bbox": 469,
+          "bbox_with_margin": 625,
+          "polygon": 360
+        },
+        "osm_pois": {
+          "bbox": 104,
+          "bbox_with_margin": 406,
+          "polygon": 76
+        }
+      }
+    },
+    {
+      "code": "NG-AN",
+      "name": "Anambra",
+      "name_en": "Anambra",
+      "name_yo": "Ìpínlẹ̀ Anámbra",
+      "name_ig": "Ȯra Anambra",
+      "name_ha": "Anambra",
+      "country": "Nigeria",
+      "country_iso": "NG",
+      "admin_level": "state",
+      "shape_id": "27671186B76680224160916",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 6.600627332385557,
+        "south": 5.681609277346297,
+        "east": 7.339062690590765,
+        "north": 6.753429071894175
+      },
+      "bbox_with_margin": {
+        "west": 6.45,
+        "south": 5.53,
+        "east": 7.49,
+        "north": 6.91
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source",
+      "counts": {
+        "grid3_names": {
+          "bbox": 4934,
+          "bbox_with_margin": 7746,
+          "polygon": 2717
+        },
+        "osm_places": {
+          "bbox": 267,
+          "bbox_with_margin": 496,
+          "polygon": 141
+        },
+        "osm_pois": {
+          "bbox": 164,
+          "bbox_with_margin": 250,
+          "polygon": 47
+        }
+      }
+    },
+    {
+      "code": "NG-BA",
+      "name": "Bauchi",
+      "name_en": "Bauchi",
+      "name_yo": "Ìpínlẹ̀ Bauchi",
+      "name_ig": "Ȯra Bauchi",
+      "name_ha": "Bauchi",
+      "country": "Nigeria",
+      "country_iso": "NG",
+      "admin_level": "state",
+      "shape_id": "27671186B7584771598694",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 8.745073648430207,
+        "south": 9.447321510579286,
+        "east": 11.008531705174107,
+        "north": 12.532465744698413
+      },
+      "bbox_with_margin": {
+        "west": 8.59,
+        "south": 9.29,
+        "east": 11.16,
+        "north": 12.69
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source",
+      "counts": {
+        "grid3_names": {
+          "bbox": 42254,
+          "bbox_with_margin": 51585,
+          "polygon": 25102
+        },
+        "osm_places": {
+          "bbox": 1283,
+          "bbox_with_margin": 1899,
+          "polygon": 361
+        },
+        "osm_pois": {
+          "bbox": 1445,
+          "bbox_with_margin": 1832,
+          "polygon": 699
+        }
+      }
+    },
+    {
+      "code": "NG-BE",
+      "name": "Benue",
+      "name_en": "Benue",
+      "name_yo": "Ìpínlẹ̀ Bẹ́núé",
+      "name_ig": "Ȯra Benue",
+      "name_ha": "Benue",
+      "country": "Nigeria",
+      "country_iso": "NG",
+      "admin_level": "state",
+      "shape_id": "27671186B36221103315467",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 7.530513762700025,
+        "south": 6.401266129328462,
+        "east": 9.888607979274866,
+        "north": 8.158167838874704
+      },
+      "bbox_with_margin": {
+        "west": 7.38,
+        "south": 6.25,
+        "east": 10.04,
+        "north": 8.31
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source",
+      "counts": {
+        "grid3_names": {
+          "bbox": 13099,
+          "bbox_with_margin": 16070,
+          "polygon": 7475
+        },
+        "osm_places": {
+          "bbox": 378,
+          "bbox_with_margin": 627,
+          "polygon": 142
+        },
+        "osm_pois": {
+          "bbox": 455,
+          "bbox_with_margin": 759,
+          "polygon": 241
+        }
+      }
+    },
+    {
+      "code": "NG-BO",
+      "name": "Borno",
+      "name_en": "Borno",
+      "name_yo": "Ìpínlẹ̀ Bọ̀rnó",
+      "name_ig": "Ȯra Borno",
+      "name_ha": "jihar Borno",
+      "country": "Nigeria",
+      "country_iso": "NG",
+      "admin_level": "state",
+      "shape_id": "27671186B753479316714",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 11.529335622141275,
+        "south": 10.024698729662703,
+        "east": 14.677967754208566,
+        "north": 13.721438286847501
+      },
+      "bbox_with_margin": {
+        "west": 11.37,
+        "south": 9.87,
+        "east": 14.83,
+        "north": 13.88
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source",
+      "counts": {
+        "grid3_names": {
+          "bbox": 29127,
+          "bbox_with_margin": 31181,
+          "polygon": 22069
+        },
+        "osm_places": {
+          "bbox": 6975,
+          "bbox_with_margin": 7075,
+          "polygon": 6376
+        },
+        "osm_pois": {
+          "bbox": 1033,
+          "bbox_with_margin": 1104,
+          "polygon": 680
+        }
+      }
+    },
+    {
+      "code": "NG-BY",
+      "name": "Bayelsa",
+      "name_en": "Bayelsa",
+      "name_yo": "Ìpínlẹ̀ Bàyélsà",
+      "name_ig": "Ȯra Bayelsa",
+      "name_ha": "Bayelsa",
+      "country": "Nigeria",
+      "country_iso": "NG",
+      "admin_level": "state",
+      "shape_id": "27671186B47021609715037",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 5.375165237086094,
+        "south": 4.270203986225056,
+        "east": 6.607241153556458,
+        "north": 5.380566120130368
+      },
+      "bbox_with_margin": {
+        "west": 5.22,
+        "south": 4.12,
+        "east": 6.76,
+        "north": 5.54
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source",
+      "counts": {
+        "grid3_names": {
+          "bbox": 2277,
+          "bbox_with_margin": 2835,
+          "polygon": 1916
+        },
+        "osm_places": {
+          "bbox": 618,
+          "bbox_with_margin": 915,
+          "polygon": 399
+        },
+        "osm_pois": {
+          "bbox": 740,
+          "bbox_with_margin": 895,
+          "polygon": 511
+        }
+      }
+    },
+    {
+      "code": "NG-CR",
+      "name": "Cross River",
+      "name_en": "Cross River",
+      "name_yo": "Ìpínlẹ̀ Cross River",
+      "name_ig": "Ȯra Cross River",
+      "name_ha": "Cross River",
+      "country": "Nigeria",
+      "country_iso": "NG",
+      "admin_level": "state",
+      "shape_id": "27671186B81745654473385",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 7.840874194888215,
+        "south": 4.688739679192906,
+        "east": 9.474411963941009,
+        "north": 6.896412848773991
+      },
+      "bbox_with_margin": {
+        "west": 7.69,
+        "south": 4.53,
+        "east": 9.63,
+        "north": 7.05
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source",
+      "counts": {
+        "grid3_names": {
+          "bbox": 15274,
+          "bbox_with_margin": 19036,
+          "polygon": 7462
+        },
+        "osm_places": {
+          "bbox": 641,
+          "bbox_with_margin": 808,
+          "polygon": 376
+        },
+        "osm_pois": {
+          "bbox": 478,
+          "bbox_with_margin": 509,
+          "polygon": 388
+        }
+      }
+    },
+    {
+      "code": "NG-DE",
+      "name": "Delta",
+      "name_en": "Delta",
+      "name_yo": "Ìpínlẹ̀ Dẹ́ltà",
+      "name_ig": "Ȯra Delta",
+      "name_ha": "Delta",
+      "country": "Nigeria",
+      "country_iso": "NG",
+      "admin_level": "state",
+      "shape_id": "27671186B69086015704361",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 4.97678403015891,
+        "south": 5.011776447724912,
+        "east": 6.769402026981993,
+        "north": 6.50123405570713
+      },
+      "bbox_with_margin": {
+        "west": 4.82,
+        "south": 4.86,
+        "east": 6.92,
+        "north": 6.66
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source",
+      "counts": {
+        "grid3_names": {
+          "bbox": 3837,
+          "bbox_with_margin": 6369,
+          "polygon": 1986
+        },
+        "osm_places": {
+          "bbox": 1187,
+          "bbox_with_margin": 1436,
+          "polygon": 783
+        },
+        "osm_pois": {
+          "bbox": 1060,
+          "bbox_with_margin": 1399,
+          "polygon": 313
+        }
+      }
+    },
+    {
+      "code": "NG-EB",
+      "name": "Ebonyi",
+      "name_en": "Ebonyi",
+      "name_yo": "Ebonyi State",
+      "name_ig": "Ȯra Ebonyi",
+      "name_ha": "Ebonyi",
+      "country": "Nigeria",
+      "country_iso": "NG",
+      "admin_level": "state",
+      "shape_id": "27671186B90886723034258",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 7.503497155369473,
+        "south": 5.684799670868188,
+        "east": 8.456825255681053,
+        "north": 6.800125599317028
+      },
+      "bbox_with_margin": {
+        "west": 7.35,
+        "south": 5.53,
+        "east": 8.61,
+        "north": 6.96
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source",
+      "counts": {
+        "grid3_names": {
+          "bbox": 10850,
+          "bbox_with_margin": 13451,
+          "polygon": 7721
+        },
+        "osm_places": {
+          "bbox": 344,
+          "bbox_with_margin": 515,
+          "polygon": 188
+        },
+        "osm_pois": {
+          "bbox": 194,
+          "bbox_with_margin": 358,
+          "polygon": 17
+        }
+      }
+    },
+    {
+      "code": "NG-ED",
+      "name": "Edo",
+      "name_en": "Edo",
+      "name_yo": "Ìpínlẹ̀ Ẹdó",
+      "name_ig": "Ȯra Edo",
+      "name_ha": "Edo",
+      "country": "Nigeria",
+      "country_iso": "NG",
+      "admin_level": "state",
+      "shape_id": "27671186B63712480376187",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 5.012897014685507,
+        "south": 5.746387004556652,
+        "east": 6.715768814579178,
+        "north": 7.59141683641792
+      },
+      "bbox_with_margin": {
+        "west": 4.86,
+        "south": 5.59,
+        "east": 6.87,
+        "north": 7.75
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source",
+      "counts": {
+        "grid3_names": {
+          "bbox": 5580,
+          "bbox_with_margin": 9050,
+          "polygon": 2063
+        },
+        "osm_places": {
+          "bbox": 747,
+          "bbox_with_margin": 1110,
+          "polygon": 386
+        },
+        "osm_pois": {
+          "bbox": 892,
+          "bbox_with_margin": 1030,
+          "polygon": 613
+        }
+      }
+    },
+    {
+      "code": "NG-EK",
+      "name": "Ekiti",
+      "name_en": "Ekiti",
+      "name_yo": "Ìpínlẹ̀ Èkìtì",
+      "name_ig": "Ȯra Ekiti",
+      "name_ha": "Ekiti",
+      "country": "Nigeria",
+      "country_iso": "NG",
+      "admin_level": "state",
+      "shape_id": "27671186B91150779192485",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 4.86386156126207,
+        "south": 7.28318691344532,
+        "east": 5.791615485866032,
+        "north": 8.1112461104197
+      },
+      "bbox_with_margin": {
+        "west": 4.71,
+        "south": 7.13,
+        "east": 5.95,
+        "north": 8.27
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source",
+      "counts": {
+        "grid3_names": {
+          "bbox": 3136,
+          "bbox_with_margin": 5041,
+          "polygon": 2188
+        },
+        "osm_places": {
+          "bbox": 151,
+          "bbox_with_margin": 271,
+          "polygon": 91
+        },
+        "osm_pois": {
+          "bbox": 120,
+          "bbox_with_margin": 195,
+          "polygon": 21
+        }
+      }
+    },
+    {
+      "code": "NG-EN",
+      "name": "Enugu",
+      "name_en": "Enugu",
+      "name_yo": "Ìpínlẹ̀ Ẹnúgu",
+      "name_ig": "Ȯra Enugu",
+      "name_ha": "Enugu",
+      "country": "Nigeria",
+      "country_iso": "NG",
+      "admin_level": "state",
+      "shape_id": "27671186B90910891533368",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 6.860965587392002,
+        "south": 5.924640179400797,
+        "east": 7.903395652587335,
+        "north": 7.101550166207232
+      },
+      "bbox_with_margin": {
+        "west": 6.71,
+        "south": 5.77,
+        "east": 8.06,
+        "north": 7.26
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source",
+      "counts": {
+        "grid3_names": {
+          "bbox": 6069,
+          "bbox_with_margin": 12225,
+          "polygon": 1500
+        },
+        "osm_places": {
+          "bbox": 343,
+          "bbox_with_margin": 519,
+          "polygon": 214
+        },
+        "osm_pois": {
+          "bbox": 183,
+          "bbox_with_margin": 364,
+          "polygon": 146
+        }
+      }
+    },
+    {
+      "code": "NG-FC",
+      "name": "Abuja Federal Capital Territory",
+      "name_en": "Federal Capital Territory",
+      "name_yo": "Agbègbè Olú-ìlú Ìjọba Àpapọ̀ Nàíjíríà",
+      "name_ig": "Federal Capital Territory (Nigeria)",
+      "name_ha": "Babban Birnin Tarayya, Najeriya",
+      "country": "Nigeria",
+      "country_iso": "NG",
+      "admin_level": "federal capital territory",
+      "shape_id": "27671186B76269877687363",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 6.779962082284328,
+        "south": 8.41933623467952,
+        "east": 7.724080473734944,
+        "north": 9.408684983425303
+      },
+      "bbox_with_margin": {
+        "west": 6.62,
+        "south": 8.26,
+        "east": 7.88,
+        "north": 9.56
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source",
+      "counts": {
+        "grid3_names": {
+          "bbox": 1832,
+          "bbox_with_margin": 3568,
+          "polygon": 1161
+        },
+        "osm_places": {
+          "bbox": 140,
+          "bbox_with_margin": 199,
+          "polygon": 101
+        },
+        "osm_pois": {
+          "bbox": 449,
+          "bbox_with_margin": 494,
+          "polygon": 358
+        }
+      }
+    },
+    {
+      "code": "NG-GO",
+      "name": "Gombe",
+      "name_en": "Gombe",
+      "name_yo": "Ìpínlẹ̀ Gòmbè",
+      "name_ig": "Ȯra Gombe",
+      "name_ha": "Gombe",
+      "country": "Nigeria",
+      "country_iso": "NG",
+      "admin_level": "state",
+      "shape_id": "27671186B90305463766462",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 10.494281108386474,
+        "south": 9.525595789114448,
+        "east": 11.854544455762095,
+        "north": 11.286717677079196
+      },
+      "bbox_with_margin": {
+        "west": 10.34,
+        "south": 9.37,
+        "east": 12.01,
+        "north": 11.44
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source",
+      "counts": {
+        "grid3_names": {
+          "bbox": 6969,
+          "bbox_with_margin": 11513,
+          "polygon": 3389
+        },
+        "osm_places": {
+          "bbox": 791,
+          "bbox_with_margin": 1391,
+          "polygon": 188
+        },
+        "osm_pois": {
+          "bbox": 311,
+          "bbox_with_margin": 452,
+          "polygon": 152
+        }
+      }
+    },
+    {
+      "code": "NG-IM",
+      "name": "Imo",
+      "name_en": "Imo",
+      "name_yo": "Ìpínlẹ̀ Ímò",
+      "name_ig": "Ȯra Imo",
+      "name_ha": "Imo",
+      "country": "Nigeria",
+      "country_iso": "NG",
+      "admin_level": "state",
+      "shape_id": "27671186B8148656125930",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 6.639080048005837,
+        "south": 5.19455194531605,
+        "east": 7.432285786160151,
+        "north": 5.938930988574327
+      },
+      "bbox_with_margin": {
+        "west": 6.48,
+        "south": 5.04,
+        "east": 7.59,
+        "north": 6.09
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source",
+      "counts": {
+        "grid3_names": {
+          "bbox": 4655,
+          "bbox_with_margin": 7622,
+          "polygon": 3751
+        },
+        "osm_places": {
+          "bbox": 240,
+          "bbox_with_margin": 485,
+          "polygon": 165
+        },
+        "osm_pois": {
+          "bbox": 246,
+          "bbox_with_margin": 463,
+          "polygon": 241
+        }
+      }
+    },
+    {
+      "code": "NG-JI",
+      "name": "Jigawa",
+      "name_en": "Jigawa",
+      "name_yo": "Ìpínlẹ̀ Jígàwà",
+      "name_ig": "Ȯra Jigawa",
+      "name_ha": "Jigawa",
+      "country": "Nigeria",
+      "country_iso": "NG",
+      "admin_level": "state",
+      "shape_id": "27671186B1226853346294",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 8.127836427609111,
+        "south": 10.942210197242844,
+        "east": 10.605630339268771,
+        "north": 13.014821153973116
+      },
+      "bbox_with_margin": {
+        "west": 7.97,
+        "south": 10.79,
+        "east": 10.76,
+        "north": 13.17
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source",
+      "counts": {
+        "grid3_names": {
+          "bbox": 46957,
+          "bbox_with_margin": 55121,
+          "polygon": 12446
+        },
+        "osm_places": {
+          "bbox": 2484,
+          "bbox_with_margin": 2754,
+          "polygon": 284
+        },
+        "osm_pois": {
+          "bbox": 1514,
+          "bbox_with_margin": 1716,
+          "polygon": 295
+        }
+      }
+    },
+    {
+      "code": "NG-KD",
+      "name": "Kaduna",
+      "name_en": "Kaduna",
+      "name_yo": "Ìpínlẹ̀ Kàdúná",
+      "name_ig": "Ȯra Kaduna",
+      "name_ha": "Kaduna",
+      "country": "Nigeria",
+      "country_iso": "NG",
+      "admin_level": "state",
+      "shape_id": "27671186B54051914323789",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 6.092243006109868,
+        "south": 9.000640868681216,
+        "east": 8.818318428852479,
+        "north": 11.523989174161102
+      },
+      "bbox_with_margin": {
+        "west": 5.94,
+        "south": 8.85,
+        "east": 8.97,
+        "north": 11.68
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source",
+      "counts": {
+        "grid3_names": {
+          "bbox": 38074,
+          "bbox_with_margin": 46935,
+          "polygon": 26833
+        },
+        "osm_places": {
+          "bbox": 1453,
+          "bbox_with_margin": 1856,
+          "polygon": 545
+        },
+        "osm_pois": {
+          "bbox": 935,
+          "bbox_with_margin": 1479,
+          "polygon": 376
+        }
+      }
+    },
+    {
+      "code": "NG-KE",
+      "name": "Kebbi",
+      "name_en": "Kebbi",
+      "name_yo": "Ìpínlẹ̀ Kébbí",
+      "name_ig": "Ȯra Kebbi",
+      "name_ha": "Kebbi",
+      "country": "Nigeria",
+      "country_iso": "NG",
+      "admin_level": "state",
+      "shape_id": "27671186B53868438251790",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 3.474999904122342,
+        "south": 10.100171951874131,
+        "east": 6.204431513103884,
+        "north": 13.264426462611198
+      },
+      "bbox_with_margin": {
+        "west": 3.32,
+        "south": 9.95,
+        "east": 6.36,
+        "north": 13.42
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source",
+      "counts": {
+        "grid3_names": {
+          "bbox": 26646,
+          "bbox_with_margin": 29136,
+          "polygon": 14086
+        },
+        "osm_places": {
+          "bbox": 2917,
+          "bbox_with_margin": 3165,
+          "polygon": 1730
+        },
+        "osm_pois": {
+          "bbox": 417,
+          "bbox_with_margin": 447,
+          "polygon": 202
+        }
+      }
+    },
+    {
+      "code": "NG-KN",
+      "name": "Kano",
+      "name_en": "Kano",
+      "name_yo": "Ìpínlẹ̀ Kánò",
+      "name_ig": "Nkeji Ochíchííwu Kano",
+      "name_ha": "jihar Kano",
+      "country": "Nigeria",
+      "country_iso": "NG",
+      "admin_level": "state",
+      "shape_id": "27671186B50148357657004",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 7.675170903614344,
+        "south": 10.543358511785925,
+        "east": 9.360311527055387,
+        "north": 12.604603956107724
+      },
+      "bbox_with_margin": {
+        "west": 7.52,
+        "south": 10.39,
+        "east": 9.52,
+        "north": 12.76
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source",
+      "counts": {
+        "grid3_names": {
+          "bbox": 39186,
+          "bbox_with_margin": 48781,
+          "polygon": 24983
+        },
+        "osm_places": {
+          "bbox": 2522,
+          "bbox_with_margin": 2733,
+          "polygon": 2211
+        },
+        "osm_pois": {
+          "bbox": 1261,
+          "bbox_with_margin": 1428,
+          "polygon": 1135
+        }
+      }
+    },
+    {
+      "code": "NG-KO",
+      "name": "Kogi",
+      "name_en": "Kogi",
+      "name_yo": "Ìpínlẹ̀ Kogí",
+      "name_ig": "Ȯra Kogi",
+      "name_ha": "Kogi",
+      "country": "Nigeria",
+      "country_iso": "NG",
+      "admin_level": "state",
+      "shape_id": "27671186B96047513549152",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 5.321502686100132,
+        "south": 6.557928405671419,
+        "east": 7.802608319718217,
+        "north": 8.738791465753593
+      },
+      "bbox_with_margin": {
+        "west": 5.17,
+        "south": 6.4,
+        "east": 7.96,
+        "north": 8.89
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source",
+      "counts": {
+        "grid3_names": {
+          "bbox": 9061,
+          "bbox_with_margin": 12508,
+          "polygon": 3460
+        },
+        "osm_places": {
+          "bbox": 754,
+          "bbox_with_margin": 1081,
+          "polygon": 358
+        },
+        "osm_pois": {
+          "bbox": 428,
+          "bbox_with_margin": 799,
+          "polygon": 250
+        }
+      }
+    },
+    {
+      "code": "NG-KT",
+      "name": "Katsina",
+      "name_en": "Katsina",
+      "name_yo": "Ìpínlẹ̀ Kàtsínà",
+      "name_ig": "Ȯra Katsina",
+      "name_ha": "Jihar Katsina",
+      "country": "Nigeria",
+      "country_iso": "NG",
+      "admin_level": "state",
+      "shape_id": "27671186B99661334382691",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 6.852000002198395,
+        "south": 11.128836295958365,
+        "east": 9.047338499572163,
+        "north": 13.352274842709846
+      },
+      "bbox_with_margin": {
+        "west": 6.7,
+        "south": 10.97,
+        "east": 9.2,
+        "north": 13.51
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source",
+      "counts": {
+        "grid3_names": {
+          "bbox": 47608,
+          "bbox_with_margin": 55195,
+          "polygon": 17170
+        },
+        "osm_places": {
+          "bbox": 2828,
+          "bbox_with_margin": 3173,
+          "polygon": 320
+        },
+        "osm_pois": {
+          "bbox": 1270,
+          "bbox_with_margin": 1383,
+          "polygon": 49
+        }
+      }
+    },
+    {
+      "code": "NG-KW",
+      "name": "Kwara",
+      "name_en": "Kwara",
+      "name_yo": "Ìpínlẹ̀ Kúárà",
+      "name_ig": "Ȯra Kwara",
+      "name_ha": "Kwara",
+      "country": "Nigeria",
+      "country_iso": "NG",
+      "admin_level": "state",
+      "shape_id": "27671186B2031248555853",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 2.742957589820946,
+        "south": 8.007673264209814,
+        "east": 6.208536148424571,
+        "north": 10.15666566039198
+      },
+      "bbox_with_margin": {
+        "west": 2.59,
+        "south": 7.85,
+        "east": 6.36,
+        "north": 10.31
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source",
+      "counts": {
+        "grid3_names": {
+          "bbox": 14701,
+          "bbox_with_margin": 18400,
+          "polygon": 5226
+        },
+        "osm_places": {
+          "bbox": 630,
+          "bbox_with_margin": 839,
+          "polygon": 351
+        },
+        "osm_pois": {
+          "bbox": 725,
+          "bbox_with_margin": 965,
+          "polygon": 323
+        }
+      }
+    },
+    {
+      "code": "NG-LA",
+      "name": "Lagos",
+      "name_en": "Lagos",
+      "name_yo": "Èkó",
+      "name_ig": "Ȯra Lagos",
+      "name_ha": "Lagos",
+      "country": "Nigeria",
+      "country_iso": "NG",
+      "admin_level": "state",
+      "shape_id": "27671186B19119389308001",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 2.698830793306513,
+        "south": 6.367825533321763,
+        "east": 4.3686295177381,
+        "north": 6.700437230793625
+      },
+      "bbox_with_margin": {
+        "west": 2.54,
+        "south": 6.21,
+        "east": 4.52,
+        "north": 6.86
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source",
+      "counts": {
+        "grid3_names": {
+          "bbox": 2959,
+          "bbox_with_margin": 4415,
+          "polygon": 1795
+        },
+        "osm_places": {
+          "bbox": 486,
+          "bbox_with_margin": 617,
+          "polygon": 369
+        },
+        "osm_pois": {
+          "bbox": 1292,
+          "bbox_with_margin": 1356,
+          "polygon": 1220
+        }
+      }
+    },
+    {
+      "code": "NG-NA",
+      "name": "Nasarawa",
+      "name_en": "Nasarawa",
+      "name_yo": "Ìpínlẹ̀ Násáráwá",
+      "name_ig": "Ȯra Nasarawa",
+      "name_ha": "Nasarawa",
+      "country": "Nigeria",
+      "country_iso": "NG",
+      "admin_level": "state",
+      "shape_id": "27671186B74554005070963",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 6.934631347658637,
+        "south": 7.766182899021601,
+        "east": 9.617529869308044,
+        "north": 9.329254915981664
+      },
+      "bbox_with_margin": {
+        "west": 6.78,
+        "south": 7.61,
+        "east": 9.77,
+        "north": 9.48
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source",
+      "counts": {
+        "grid3_names": {
+          "bbox": 7401,
+          "bbox_with_margin": 11179,
+          "polygon": 2863
+        },
+        "osm_places": {
+          "bbox": 398,
+          "bbox_with_margin": 567,
+          "polygon": 141
+        },
+        "osm_pois": {
+          "bbox": 813,
+          "bbox_with_margin": 925,
+          "polygon": 337
+        }
+      }
+    },
+    {
+      "code": "NG-NI",
+      "name": "Niger",
+      "name_en": "Niger",
+      "name_yo": "Ìpínlẹ̀ Niger",
+      "name_ig": "Ȯra Niger",
+      "name_ha": "Neja",
+      "country": "Nigeria",
+      "country_iso": "NG",
+      "admin_level": "state",
+      "shape_id": "27671186B79778155682183",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 3.581943987624982,
+        "south": 8.183006287310377,
+        "east": 7.378645291946725,
+        "north": 11.390632979728309
+      },
+      "bbox_with_margin": {
+        "west": 3.43,
+        "south": 8.03,
+        "east": 7.53,
+        "north": 11.55
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source",
+      "counts": {
+        "grid3_names": {
+          "bbox": 24942,
+          "bbox_with_margin": 37167,
+          "polygon": 8939
+        },
+        "osm_places": {
+          "bbox": 1572,
+          "bbox_with_margin": 2011,
+          "polygon": 576
+        },
+        "osm_pois": {
+          "bbox": 728,
+          "bbox_with_margin": 1439,
+          "polygon": 288
+        }
+      }
+    },
+    {
+      "code": "NG-OG",
+      "name": "Ogun",
+      "name_en": "Ogun",
+      "name_yo": "Ìpínlẹ̀ Ògùn",
+      "name_ig": "Ȯra Ogun",
+      "name_ha": "Ogun",
+      "country": "Nigeria",
+      "country_iso": "NG",
+      "admin_level": "state",
+      "shape_id": "27671186B83907961412659",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 2.700318095703608,
+        "south": 6.297284947742185,
+        "east": 4.609585762073323,
+        "north": 7.952301290871901
+      },
+      "bbox_with_margin": {
+        "west": 2.55,
+        "south": 6.14,
+        "east": 4.76,
+        "north": 8.11
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "NG-LA"
+      ],
+      "bbox_source": "bbox_source",
+      "counts": {
+        "grid3_names": {
+          "bbox": 17261,
+          "bbox_with_margin": 20242,
+          "polygon": 7244
+        },
+        "osm_places": {
+          "bbox": 1287,
+          "bbox_with_margin": 1412,
+          "polygon": 540
+        },
+        "osm_pois": {
+          "bbox": 2023,
+          "bbox_with_margin": 2059,
+          "polygon": 187
+        }
+      }
+    },
+    {
+      "code": "NG-ON",
+      "name": "Ondo",
+      "name_en": "Ondo",
+      "name_yo": "Ìpínlẹ̀ Òndó",
+      "name_ig": "Ȯra Ondo",
+      "name_ha": "Ondo",
+      "country": "Nigeria",
+      "country_iso": "NG",
+      "admin_level": "state",
+      "shape_id": "27671186B41407594687181",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 4.376120088871062,
+        "south": 5.887738748444519,
+        "east": 6.004125594720449,
+        "north": 7.750246048116651
+      },
+      "bbox_with_margin": {
+        "west": 4.22,
+        "south": 5.73,
+        "east": 6.16,
+        "north": 7.91
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source",
+      "counts": {
+        "grid3_names": {
+          "bbox": 7791,
+          "bbox_with_margin": 10913,
+          "polygon": 2987
+        },
+        "osm_places": {
+          "bbox": 593,
+          "bbox_with_margin": 869,
+          "polygon": 227
+        },
+        "osm_pois": {
+          "bbox": 986,
+          "bbox_with_margin": 1192,
+          "polygon": 287
+        }
+      }
+    },
+    {
+      "code": "NG-OS",
+      "name": "Osun",
+      "name_en": "Osun",
+      "name_yo": "Osun State",
+      "name_ig": "Ȯra Osun",
+      "name_ha": "Osun",
+      "country": "Nigeria",
+      "country_iso": "NG",
+      "admin_level": "state",
+      "shape_id": "27671186B37873222803025",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 4.052928923830791,
+        "south": 6.980734825252057,
+        "east": 5.05763292202181,
+        "north": 8.095502852974334
+      },
+      "bbox_with_margin": {
+        "west": 3.9,
+        "south": 6.83,
+        "east": 5.21,
+        "north": 8.25
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source",
+      "counts": {
+        "grid3_names": {
+          "bbox": 7042,
+          "bbox_with_margin": 11214,
+          "polygon": 5310
+        },
+        "osm_places": {
+          "bbox": 245,
+          "bbox_with_margin": 488,
+          "polygon": 162
+        },
+        "osm_pois": {
+          "bbox": 278,
+          "bbox_with_margin": 730,
+          "polygon": 234
+        }
+      }
+    },
+    {
+      "code": "NG-OY",
+      "name": "Oyo",
+      "name_en": "Oyo",
+      "name_yo": "Oyo State",
+      "name_ig": "Ȯra Ọyọ",
+      "name_ha": "Oyo",
+      "country": "Nigeria",
+      "country_iso": "NG",
+      "admin_level": "state",
+      "shape_id": "27671186B56513237316251",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 2.692612538038247,
+        "south": 7.080101011652403,
+        "east": 4.568998335604761,
+        "north": 9.188310621637925
+      },
+      "bbox_with_margin": {
+        "west": 2.54,
+        "south": 6.93,
+        "east": 4.72,
+        "north": 9.34
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source",
+      "counts": {
+        "grid3_names": {
+          "bbox": 19640,
+          "bbox_with_margin": 22992,
+          "polygon": 11557
+        },
+        "osm_places": {
+          "bbox": 697,
+          "bbox_with_margin": 880,
+          "polygon": 380
+        },
+        "osm_pois": {
+          "bbox": 1095,
+          "bbox_with_margin": 1171,
+          "polygon": 679
+        }
+      }
+    },
+    {
+      "code": "NG-PL",
+      "name": "Plateau",
+      "name_en": "Plateau",
+      "name_yo": "Ìpínlẹ̀ Plateau",
+      "name_ig": "Ȯra Plateau",
+      "name_ha": "Plateau",
+      "country": "Nigeria",
+      "country_iso": "NG",
+      "admin_level": "state",
+      "shape_id": "27671186B51792679167430",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 8.553649902221252,
+        "south": 8.366913888365332,
+        "east": 10.640036583221786,
+        "north": 10.380446247596296
+      },
+      "bbox_with_margin": {
+        "west": 8.4,
+        "south": 8.21,
+        "east": 10.8,
+        "north": 10.54
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source",
+      "counts": {
+        "grid3_names": {
+          "bbox": 14317,
+          "bbox_with_margin": 19161,
+          "polygon": 5383
+        },
+        "osm_places": {
+          "bbox": 386,
+          "bbox_with_margin": 535,
+          "polygon": 189
+        },
+        "osm_pois": {
+          "bbox": 824,
+          "bbox_with_margin": 871,
+          "polygon": 442
+        }
+      }
+    },
+    {
+      "code": "NG-RI",
+      "name": "Rivers",
+      "name_en": "Rivers",
+      "name_yo": "Ìpínlẹ̀ Rivers",
+      "name_ig": "Ȯra Rivers",
+      "name_ha": "Rivers",
+      "country": "Nigeria",
+      "country_iso": "NG",
+      "admin_level": "state",
+      "shape_id": "27671186B95832466049157",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 6.398394108401419,
+        "south": 4.311949642362151,
+        "east": 7.590608261362206,
+        "north": 5.689925194092496
+      },
+      "bbox_with_margin": {
+        "west": 6.24,
+        "south": 4.16,
+        "east": 7.75,
+        "north": 5.84
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source",
+      "counts": {
+        "grid3_names": {
+          "bbox": 5619,
+          "bbox_with_margin": 8593,
+          "polygon": 1149
+        },
+        "osm_places": {
+          "bbox": 828,
+          "bbox_with_margin": 1240,
+          "polygon": 506
+        },
+        "osm_pois": {
+          "bbox": 1095,
+          "bbox_with_margin": 1200,
+          "polygon": 649
+        }
+      }
+    },
+    {
+      "code": "NG-SO",
+      "name": "Sokoto",
+      "name_en": "Sokoto",
+      "name_yo": "Ìpínlẹ̀ Sókótó",
+      "name_ig": "Ȯra Sokoto",
+      "name_ha": "jihar Sokoto",
+      "country": "Nigeria",
+      "country_iso": "NG",
+      "admin_level": "state",
+      "shape_id": "27671186B99510750195830",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 4.124885075585837,
+        "south": 11.53031450630948,
+        "east": 6.792771964354699,
+        "north": 13.885713987110876
+      },
+      "bbox_with_margin": {
+        "west": 3.97,
+        "south": 11.38,
+        "east": 6.95,
+        "north": 14.04
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source",
+      "counts": {
+        "grid3_names": {
+          "bbox": 23940,
+          "bbox_with_margin": 27879,
+          "polygon": 9722
+        },
+        "osm_places": {
+          "bbox": 2731,
+          "bbox_with_margin": 3253,
+          "polygon": 1491
+        },
+        "osm_pois": {
+          "bbox": 402,
+          "bbox_with_margin": 465,
+          "polygon": 193
+        }
+      }
+    },
+    {
+      "code": "NG-TA",
+      "name": "Taraba",
+      "name_en": "Taraba",
+      "name_yo": "Ìpínlẹ̀ Tàràbà",
+      "name_ig": "Ȯra Taraba",
+      "name_ha": "Taraba",
+      "country": "Nigeria",
+      "country_iso": "NG",
+      "admin_level": "state",
+      "shape_id": "27671186B83252759475924",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 9.115716934189209,
+        "south": 6.433054924345356,
+        "east": 11.882499695404647,
+        "north": 9.615353467688408
+      },
+      "bbox_with_margin": {
+        "west": 8.96,
+        "south": 6.28,
+        "east": 12.04,
+        "north": 9.77
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source",
+      "counts": {
+        "grid3_names": {
+          "bbox": 10950,
+          "bbox_with_margin": 15871,
+          "polygon": 3380
+        },
+        "osm_places": {
+          "bbox": 369,
+          "bbox_with_margin": 490,
+          "polygon": 249
+        },
+        "osm_pois": {
+          "bbox": 245,
+          "bbox_with_margin": 519,
+          "polygon": 40
+        }
+      }
+    },
+    {
+      "code": "NG-YO",
+      "name": "Yobe",
+      "name_en": "Yobe",
+      "name_yo": "Ìpínlẹ̀ Yòbè",
+      "name_ig": "Ȯra Yobe",
+      "name_ha": "Yobe",
+      "country": "Nigeria",
+      "country_iso": "NG",
+      "admin_level": "state",
+      "shape_id": "27671186B69054806776702",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 9.661990387146716,
+        "south": 10.567634583569202,
+        "east": 12.50392150757159,
+        "north": 13.389122409671529
+      },
+      "bbox_with_margin": {
+        "west": 9.51,
+        "south": 10.41,
+        "east": 12.66,
+        "north": 13.54
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source",
+      "counts": {
+        "grid3_names": {
+          "bbox": 31078,
+          "bbox_with_margin": 37848,
+          "polygon": 9814
+        },
+        "osm_places": {
+          "bbox": 1102,
+          "bbox_with_margin": 2156,
+          "polygon": 281
+        },
+        "osm_pois": {
+          "bbox": 930,
+          "bbox_with_margin": 1040,
+          "polygon": 502
+        }
+      }
+    },
+    {
+      "code": "NG-ZA",
+      "name": "Zamfara",
+      "name_en": "Zamfara",
+      "name_yo": "Ìpínlẹ̀ Zamfara",
+      "name_ig": "Ȯra Zamfara",
+      "name_ha": "Zamfara",
+      "country": "Nigeria",
+      "country_iso": "NG",
+      "admin_level": "state",
+      "shape_id": "27671186B21163522287660",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 4.860745447244653,
+        "south": 10.963452494237288,
+        "east": 7.246568182575629,
+        "north": 13.182450693244959
+      },
+      "bbox_with_margin": {
+        "west": 4.71,
+        "south": 10.81,
+        "east": 7.4,
+        "north": 13.34
+      },
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bbox_source": "bbox_source",
+      "counts": {
+        "grid3_names": {
+          "bbox": 21650,
+          "bbox_with_margin": 28166,
+          "polygon": 10255
+        },
+        "osm_places": {
+          "bbox": 1597,
+          "bbox_with_margin": 2111,
+          "polygon": 846
+        },
+        "osm_pois": {
+          "bbox": 281,
+          "bbox_with_margin": 327,
+          "polygon": 119
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,3136 @@
+{
+  "about": "Proposal for discussion alongside docs/REGIONS-MT.md. One country pilot. As in REGIONS-AE, country is the proposal and regions are the subdivision alternatives. No code reads this file and nothing ships.",
+  "status": "proposal",
+  "checked": "2026-12-29",
+  "how_checked": "UTC. Opened means the named content was read, with web copies identified separately from direct GETs. Search only means snippet evidence. Not checked means no readable verification. Measurements are from the files fetched or repository code executed.",
+  "codes": {
+    "proposal": "One country map using existing eu-mt. MT is country metadata only. ISO 3166-2:MT assigns MT-01 through MT-68 to local councils, not the six regional councils. The grouped entries use Registrar region_code strings, not ISO.",
+    "why": "MT is Montana in both engine/address_search.py STATE_CODES (paired with STATE_NAMES) and packaging/state_maps.py NAMES. Lastbook-Map-MT.zip and addresses/MT.sqlite are unsafe for Malta. Setup address ids and carry-over require two uppercase letters.",
+    "verified": "Local code at 2ec41fb. Matched the WFS nationalCode by council name and island, never by suffix. Short names use ISO newsletter forms with current Maltese spelling where applicable. Maltese names and membership follow the Registrar. ISO OBP not checked.",
+    "references": [
+      {
+        "title": "ISO 3166-2 Newsletter I-9, pp. 21–22",
+        "url": "https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/newsletter_i-9.pdf",
+        "verified": "opened (historical PDF via web reader, direct 403). Current ISO OBP not checked."
+      },
+      {
+        "title": "ISO Online Browsing Platform",
+        "url": "https://www.iso.org/obp/ui/#iso:code:3166:MT",
+        "verified": "not checked. Direct 403 and JavaScript shell in web reader."
+      },
+      {
+        "title": "TOPONYMIC FACTFILE (Malta, UK PCGN)",
+        "url": "https://assets.publishing.service.gov.uk/media/6ab67ebafceb6fb3a6501229/Malta_Toponymic_Factfile.pdf",
+        "verified": "opened"
+      },
+      {
+        "title": "Local Councils - Office of the Address Registrar",
+        "url": "https://address.gov.mt/local-council/",
+        "verified": "opened"
+      },
+      {
+        "title": "About Local Council - Regjun Ghawdex",
+        "url": "https://regjunghawdex.gov.mt/en/about-local-council-2/",
+        "verified": "opened (full web-reader copy, direct GET 403). Current origin text not checked."
+      },
+      {
+        "title": "District Classification - NSO Malta",
+        "url": "https://nso.gov.mt/mt/district-classification/",
+        "verified": "opened (full web-reader copy, direct GET 403). Current origin text not checked."
+      },
+      {
+        "title": "About - fpmalta",
+        "url": "https://fpmalta.gov.mt/about/",
+        "verified": "opened (full web-reader copy, direct GET 403). Current origin text not checked."
+      }
+    ]
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (nid part today)",
+    "crops": "crops.sqlite",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (OSM today)",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "ODbL-1.0": {
+      "name": "Open Data Commons Open Database License (ODbL) v1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors",
+      "share_alike": true,
+      "verified": "opened. OSM copyright, OSMF attribution guidelines and ODbL §§4.2–4.6.",
+      "copyright": "https://www.openstreetmap.org/copyright/en",
+      "guidance": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+      "conditions": "Display credit and indicate ODbL. Keep notices and the licence or its URL with the data. Offer the publicly used derivative database under ODbL in machine-readable form, or supply the complete changes or method under §4.6."
+    },
+    "CC-BY-4.0": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "legal_code": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "attribution": "No fixed sentence found. Use the individual credits below with source and licence links and the actual changes.",
+      "share_alike": false,
+      "verified": "opened. Deed and legal code §§3–4. Dataset assignments come from the separate catalogue resources (web copies, direct 403).",
+      "conditions": "Retain supplied creator and attribution details, copyright, licence and disclaimer notices and source URI where practicable. Indicate changes including previous ones. No implied endorsement or added restrictions.",
+      "proposed_credits": [
+        "Planning Authority Malta, Local Councils Units and Boundaries (LGD Inspire), CC BY 4.0. Council extents calculated and grouped by region.",
+        "Office of the Address Registrar, Streets Dataset, Localities Dataset and Regions Dataset, CC BY 4.0. Names and counts extracted.",
+        "Malta Planning Authority, Digital Terrain Model 2018, CC BY 4.0. Terrain subset extracted.",
+        "Planning Authority Malta, Copernicus Land - corine land cover 2018, CC BY 4.0. Land-cover polygons selected.",
+        "Medicines Authority, Licensed Pharmacies in Malta and Gozo, CC BY 4.0. Community pharmacies selected."
+      ]
+    },
+    "CC-BY-NC-ND-4.0": {
+      "name": "Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International",
+      "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "legal_code": "https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode.en",
+      "attribution": "Attribution required. No fixed credit found. Excluded.",
+      "share_alike": false,
+      "verified": "opened. Deed and legal code, service Fees and dataset constraints. Catalogue CC BY 4.0 conflicts with the services.",
+      "conditions": "Noncommercial only, no sharing adapted material. Surface water, flood hazard and Civil Protection services not usable as found."
+    },
+    "CLMS": {
+      "name": "Copernicus Land Monitoring Service data policy",
+      "url": "https://land.copernicus.eu/en/data-policy",
+      "guidance": "https://land.copernicus.eu/en/faq/data-use-terms-and-conditions/how-do-i-cite-clms-data",
+      "attribution": "Generated using European Union's Copernicus Land Monitoring Service information",
+      "redistribution": "European Union's Copernicus Land Monitoring Service information",
+      "share_alike": false,
+      "verified": "opened. Data policy, citation guidance, CORINE capabilities and metadata. No DOI seen in the Malta metadata.",
+      "conditions": "Add relevant DOI links if applicable, identify modifications, credit the source and avoid implying EU endorsement. Also retain the Malta catalogue credit."
+    },
+    "unresolved": {
+      "name": "No verified open permission for the proposed use",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "opened. Source records reviewed without establishing permission for offline reuse. Not usable as found.",
+      "sources": [
+        "https://haleconnect.com/services/bsp/org.1261.af1f626c-3200-4fb6-8ae0-a3426b6b4a6e/md/dataset/dataset1",
+        "https://d-maps.com/conditions.php?lang=en",
+        "https://www.aedmalta.eu/2025/08/official-aed-malta-mobile-app.html"
+      ]
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "Digital Terrain Model 2018",
+        "publisher": "Malta Planning Authority",
+        "url": "https://portal.data.gov.mt/dataset/digital-terrain-model-2018",
+        "resource": "https://portal.data.gov.mt/dataset/digital-terrain-model-2018/resource/ae75c703-caff-4d98-bb7e-e71e598ac706",
+        "resource_title": "Digital Terrain Model 2018 - Download - Malta Data Portal",
+        "licence": "CC-BY-4.0",
+        "role": "candidate after validation",
+        "verified": "opened. Anonymous WCS and GeoTIFF sample. Catalogue opened (full web-reader copy, direct GET 403). Current origin text not checked.",
+        "capabilities": "https://malta.coverage.wetransform.eu/dtm_1m_2018/ows?SERVICE=WCS&VERSION=2.1.0&REQUEST=GetCapabilities",
+        "metadata": "https://malta.coverage.wetransform.eu/metadata/ee525322-be6d-4577-b174-1aa415b2f661.xml",
+        "describe": "https://malta.coverage.wetransform.eu/dtm_1m_2018/ows?SERVICE=WCS&VERSION=2.1.0&REQUEST=DescribeCoverage&COVERAGEID=dtm_1m_2018",
+        "sample": {
+          "url": "https://malta.coverage.wetransform.eu/dtm_1m_2018/ows?SERVICE=WCS&VERSION=2.1.0&REQUEST=GetCoverage&COVERAGEID=dtm_1m_2018&SUBSET=E(454000,454031)&SUBSET=N(3970000,3970031)&FORMAT=image%2Ftiff",
+          "bytes": 43339,
+          "sha256": "67e1b69715304a3c04da4dd9ac7537ce02071d965cac2c9e9020f61807c22f51",
+          "verified": "opened"
+        },
+        "notes": "Advertised 1 m terrain. dtm_1m_2018, EPSG:32633, has steps of about 0.150002 m. The 207 by 207 one-band byte sample has values 4 to 6 and nodata 0. Check vertical encoding and grid against control points before use.",
+        "catalogue_title": "Digital Terrain Model 2018 - Digital Terrain Model 2018 - Dataset - Malta Data Portal"
+      }
+    ],
+    "water": [
+      {
+        "dataset": "OpenStreetMap water areas and channels",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/malta.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened. Anonymous country PBF, see osm_extract.",
+        "role": "primary",
+        "notes": "1,154 natural=water and 131 waterway=stream objects. No drinking-water inference."
+      },
+      {
+        "dataset": "Surface water bodies for the Maltese Catchment Area -WFD-",
+        "publisher": "Environment and Resources Authority via Planning Authority",
+        "url": "https://portal.data.gov.mt/dataset/surface-water-bodies-for-the-maltese-catchment-area-wfd",
+        "resource": "https://portal.data.gov.mt/dataset/surface-water-bodies-for-the-maltese-catchment-area-wfd/resource/30bad295-7d2f-443d-86b2-72334ee00fc1",
+        "resource_title": "Surface water bodies for the Maltese Catchment Area -WFD- - Unnamed resource - servizz pubbliku",
+        "licence": "CC-BY-NC-ND-4.0",
+        "catalogue_licence": "CC-BY-4.0",
+        "verified": "opened. Anonymous WFS 2.0 capabilities, metadata, hits and features. Catalogue opened (full web-reader copy, direct GET 403). Current origin text not checked.",
+        "role": "not usable as found",
+        "capabilities": "https://haleconnect.com/ows/services/org.1261.d2360bd0-2c61-418b-b13b-8ec3958cee60_wfs?SERVICE=WFS&Request=GetCapabilities",
+        "metadata": "https://haleconnect.com/services/bsp/org.1261.d2360bd0-2c61-418b-b13b-8ec3958cee60/md/dataset/dataset1",
+        "feature_type": "am:ManagementRestrictionOrRegulationZone",
+        "hits": "https://haleconnect.com/ows/services/org.1261.d2360bd0-2c61-418b-b13b-8ec3958cee60_wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=am:ManagementRestrictionOrRegulationZone&RESULTTYPE=hits",
+        "sample": "https://haleconnect.com/ows/services/org.1261.d2360bd0-2c61-418b-b13b-8ec3958cee60_wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=am:ManagementRestrictionOrRegulationZone&COUNT=5&SRSNAME=EPSG:4326&OUTPUTFORMAT=application%2Fgeo%2Bjson",
+        "notes": "19 hits, five sampled. WFD zones. Service and metadata contradict the portal.",
+        "catalogue_title": "Surface water bodies for the Maltese Catchment Area -WFD- - Surface water bodies for the Maltese Catchment Area -WFD- - Dataset - servizz pubbliku"
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "OpenStreetMap dams and reservoirs",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/malta.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened. Anonymous country PBF, see osm_extract.",
+        "role": "partial",
+        "notes": "36 waterway=dam and 994 water=reservoir objects. No verified national dam inventory."
+      },
+      {
+        "dataset": "Flood Hazard Areas",
+        "publisher": "Energy and Water Agency via Planning Authority Malta",
+        "url": "https://portal.data.gov.mt/dataset/flood-hazard-areas",
+        "resource": "https://portal.data.gov.mt/dataset/flood-hazard-areas/resource/51e317ac-a680-45a4-afcb-157bf21defb9",
+        "resource_title": "Flood Hazard Areas - Download - Malta Data Portal",
+        "licence": "CC-BY-NC-ND-4.0",
+        "catalogue_licence": "CC-BY-4.0",
+        "verified": "opened. Anonymous WFS 2.0 capabilities, metadata, hits and features. Catalogue opened (full web-reader copy, direct GET 403). Current origin text not checked.",
+        "role": "not usable as found",
+        "capabilities": "https://haleconnect.com/ows/services/org.1261.88b609e2-a072-46e7-9ab0-8372067ca184_wfs?SERVICE=WFS&Request=GetCapabilities",
+        "metadata": "https://haleconnect.com/services/bsp/org.1261.88b609e2-a072-46e7-9ab0-8372067ca184/md/dataset/dataset1",
+        "feature_type": "nz-core:HazardArea",
+        "hits": "https://haleconnect.com/ows/services/org.1261.88b609e2-a072-46e7-9ab0-8372067ca184_wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=nz-core:HazardArea&RESULTTYPE=hits",
+        "sample": "https://haleconnect.com/ows/services/org.1261.88b609e2-a072-46e7-9ab0-8372067ca184_wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=nz-core:HazardArea&COUNT=5&SRSNAME=EPSG:4326&OUTPUTFORMAT=application%2Fgeo%2Bjson",
+        "notes": "192 hits, five sampled. Modelled hazards, no structural inventory. Service and metadata contradict the portal.",
+        "catalogue_title": "Flood Hazard Areas - Flood Hazard Areas - Dataset - Malta Data Portal"
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "Copernicus Land - corine land cover 2018",
+        "publisher": "Planning Authority Malta / Copernicus Land Monitoring Service",
+        "url": "https://portal.data.gov.mt/en_GB/dataset/copernicus-land-corine-land-cover-2018",
+        "resource": "https://portal.data.gov.mt/en_GB/dataset/copernicus-land-corine-land-cover-2018/resource/946a18c6-af6d-4ebc-a2c6-4475be21b061",
+        "resource_title": "Copernicus Land - corine land cover 2018 - Unnamed resource - servizz pubbliku",
+        "licence": "CC-BY-4.0",
+        "catalogue_licence": "CC-BY-4.0",
+        "verified": "opened. Anonymous WFS 2.0 capabilities, metadata, hits and features. Catalogue opened (full web-reader copy, direct GET 403). Current origin text not checked.",
+        "role": "land cover only",
+        "capabilities": "https://haleconnect.com/ows/services/org.1261.169038a1-ffb2-47af-ba91-1ac3aa66d878_wfs?SERVICE=WFS&Request=GetCapabilities",
+        "metadata": "https://haleconnect.com/services/bsp/org.1261.169038a1-ffb2-47af-ba91-1ac3aa66d878/md/dataset/dataset1",
+        "feature_type": "lcv:LandCoverUnit",
+        "hits": "https://haleconnect.com/ows/services/org.1261.169038a1-ffb2-47af-ba91-1ac3aa66d878_wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=lcv:LandCoverUnit&RESULTTYPE=hits",
+        "sample": "https://haleconnect.com/ows/services/org.1261.169038a1-ffb2-47af-ba91-1ac3aa66d878_wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=lcv:LandCoverUnit&COUNT=5&SRSNAME=EPSG:4326&OUTPUTFORMAT=application%2Fgeo%2Bjson",
+        "notes": "160 features downloaded, 20 distinct class suffixes. The status mapping unit is 25 ha. Check class mapping and keep Copernicus conditions.",
+        "additional_licence": "CLMS",
+        "download": {
+          "url": "https://haleconnect.com/ows/services/org.1261.169038a1-ffb2-47af-ba91-1ac3aa66d878_wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=lcv:LandCoverUnit&COUNT=200&SRSNAME=EPSG:4326&OUTPUTFORMAT=application%2Fgeo%2Bjson",
+          "bytes": 1703889,
+          "sha256": "adca638d9f5ebc33376f2c7cca180fe4645d3b65d1c802afb681993d6388a307",
+          "verified": "opened"
+        },
+        "catalogue_title": "Copernicus Land - corine land cover 2018 - Copernicus Land - corine land cover 2018 - Dataset - Malta Data Portal"
+      },
+      {
+        "dataset": "OpenStreetMap agricultural land use",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/malta.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened. Anonymous country PBF, see osm_extract.",
+        "role": "supplement",
+        "notes": "89 landuse=orchard and 10 landuse=vineyard objects. Completeness not checked."
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "OpenStreetMap building outlines",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/malta.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened. Anonymous country PBF, see osm_extract.",
+        "role": "fallback",
+        "notes": "38,043 ways with a building key, before filtering or resolving multipolygons."
+      },
+      {
+        "dataset": "Large Scale Topography Buildings",
+        "publisher": "Planning Authority Malta",
+        "url": "https://portal.data.gov.mt/dataset/large-scale-topography-buildings",
+        "resource": "https://portal.data.gov.mt/dataset/large-scale-topography-buildings/resource/b36c185f-fa58-4134-9bfc-ccda7bd8e629",
+        "resource_title": "Large Scale Topography Buildings - Download - Malta Data Portal",
+        "licence": "unresolved",
+        "catalogue_licence": "CC-BY-4.0",
+        "verified": "opened. Anonymous WFS 2.0 capabilities, metadata, hits and features. Catalogue opened (full web-reader copy, direct GET 403). Current origin text not checked.",
+        "role": "not usable as found",
+        "capabilities": "https://haleconnect.com/ows/services/org.1261.af1f626c-3200-4fb6-8ae0-a3426b6b4a6e_wfs?SERVICE=WFS&Request=GetCapabilities",
+        "metadata": "https://haleconnect.com/services/bsp/org.1261.af1f626c-3200-4fb6-8ae0-a3426b6b4a6e/md/dataset/dataset1",
+        "feature_type": "bu-core2d:Building",
+        "hits": "https://haleconnect.com/ows/services/org.1261.af1f626c-3200-4fb6-8ae0-a3426b6b4a6e_wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=bu-core2d:Building&RESULTTYPE=hits",
+        "sample": "https://haleconnect.com/ows/services/org.1261.af1f626c-3200-4fb6-8ae0-a3426b6b4a6e_wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=bu-core2d:Building&COUNT=100&SRSNAME=EPSG:4326&OUTPUTFORMAT=application%2Fgeo%2Bjson",
+        "notes": "142,681 matches. Two non-random pages of 100 polygons, all roofEdge. No address or street key in these samples. Catalogue CC BY 4.0 conflicts with the WFS and dataset metadata.",
+        "second_page": "https://haleconnect.com/ows/services/org.1261.af1f626c-3200-4fb6-8ae0-a3426b6b4a6e_wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=bu-core2d:Building&STARTINDEX=70000&COUNT=100&SRSNAME=EPSG:4326&OUTPUTFORMAT=application%2Fgeo%2Bjson",
+        "gml": "https://haleconnect.com/ows/services/org.1261.af1f626c-3200-4fb6-8ae0-a3426b6b4a6e_wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=bu-core2d:Building&COUNT=2",
+        "service_terms": "Conditions apply - contact mappingshop@pa.org.mt to inquire regarding costs and licence of use",
+        "sample_properties": [
+          "beginLifespanVersion",
+          "conditionOfConstruction",
+          "heightAboveGround",
+          "inspireId",
+          "geometry2D"
+        ],
+        "zero_heights": [
+          21,
+          0
+        ],
+        "catalogue_title": "Large Scale Topography Buildings - Large Scale Topography Buildings - Dataset - Malta Data Portal"
+      }
+    ],
+    "places": [
+      {
+        "dataset": "OpenStreetMap named places",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/malta.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened. Anonymous country PBF, see osm_extract.",
+        "role": "pilot",
+        "notes": "709 rows. English and Maltese alias gaps in the trial."
+      },
+      {
+        "dataset": "Localities Dataset",
+        "publisher": "Office of the Address Registrar",
+        "url": "https://portal.data.gov.mt/dataset/localities-dataset",
+        "resource": "https://portal.data.gov.mt/dataset/localities-dataset/resource/4e675914-65f2-4aaf-a6fc-6dff31a71144",
+        "resource_title": "Localities Dataset - Localities - Malta Data Portal",
+        "licence": "CC-BY-4.0",
+        "verified": "opened. Anonymous JSON. Catalogue opened (full web-reader copy, direct GET 403). Current origin text not checked.",
+        "role": "reference",
+        "notes": "85 rows for 68 councils. Il-Qala and In-Nadur share locality_Code 0046.",
+        "download": {
+          "url": "https://data.gov.mt/address-localities/localities",
+          "bytes": 9908,
+          "sha256": "2485971b6d3213a7a3e0260af090dca6b66d43d3b930d8684741c76b152ee923",
+          "verified": "opened"
+        },
+        "catalogue_title": "Localities Dataset - Localities Dataset - Dataset - Malta Data Portal"
+      },
+      {
+        "dataset": "Regions Dataset",
+        "publisher": "Office of the Address Registrar",
+        "url": "https://portal.data.gov.mt/dataset/regions-dataset",
+        "resource": "https://portal.data.gov.mt/dataset/regions-dataset/resource/64d53d62-7a26-492b-9261-d960bb5364b7",
+        "resource_title": "Regions Dataset - Regions - Malta Data Portal",
+        "licence": "CC-BY-4.0",
+        "verified": "opened. Anonymous JSON. Catalogue opened (full web-reader copy, direct GET 403). Current origin text not checked.",
+        "role": "reference",
+        "notes": "Six rows with region_name_mt and region_name_en. Keep padded region_code separate from id.",
+        "download": {
+          "url": "https://data.gov.mt/address-localities/regions",
+          "bytes": 635,
+          "sha256": "3311c732b557b78b5c4a68f54ec88782ee59a577ec417b676fb900650b99ca03",
+          "verified": "opened"
+        },
+        "catalogue_title": "Regions Dataset - Regions Dataset - Dataset - Malta Data Portal"
+      },
+      {
+        "dataset": "Local Councils Units and Boundaries",
+        "publisher": "Planning Authority Malta, LGD Inspire register",
+        "url": "https://portal.data.gov.mt/dataset/local-councils-units-and-boundaries",
+        "licence": "CC-BY-4.0",
+        "role": "box calculation",
+        "verified": "opened. See bbox_source."
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "OpenStreetMap highways",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/malta.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened. Anonymous country PBF, see osm_extract.",
+        "role": "future base map",
+        "notes": "41,697 ways carrying highway, including paths. No road layer built."
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "Streets Dataset",
+        "publisher": "Office of the Address Registrar",
+        "url": "https://portal.data.gov.mt/dataset/streets-dataset",
+        "resource": "https://portal.data.gov.mt/dataset/streets-dataset/resource/0fa48b58-287e-46c2-808b-0c59e2c53f4b",
+        "resource_title": "Streets Dataset - Street - Malta Data Portal",
+        "licence": "CC-BY-4.0",
+        "verified": "opened. Anonymous JSON. Catalogue opened (full web-reader copy, direct GET 403). Current origin text not checked.",
+        "role": "reference",
+        "notes": "Street directory only. No house numbers, postcodes, coordinates or dedicated English field.",
+        "download": {
+          "url": "https://data.gov.mt/address-localities/streets",
+          "bytes": 1384892,
+          "sha256": "4efd533b481f3f609fade7a54250f0471d2b3b9f8ee9e89bac1e8db01098de2f",
+          "verified": "opened"
+        },
+        "catalogue_title": "Streets Dataset - Streets Dataset - Dataset - Malta Data Portal"
+      },
+      {
+        "dataset": "OpenStreetMap addr:*",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/malta.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened. Anonymous country PBF, see osm_extract.",
+        "role": "partial evidence",
+        "notes": "4,796 objects with both number and street. Not a complete address index."
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "OpenStreetMap amenities, shops and emergency tags",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/malta.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened. Anonymous country PBF, see osm_extract.",
+        "role": "pilot",
+        "notes": "1,308 poi rows. No defibrillator class. See trial_build."
+      },
+      {
+        "dataset": "Licensed Pharmacies in Malta and Gozo",
+        "publisher": "Medicines Authority",
+        "url": "https://portal.data.gov.mt/en_GB/dataset/licensed-pharmacies-in-malta-and-gozo",
+        "resource": "https://portal.data.gov.mt/en_GB/dataset/licensed-pharmacies-in-malta-and-gozo/resource/d78c04b8-95cd-42fd-b540-10f18ce0cfdd",
+        "resource_title": "Licensed Pharmacies in Malta and Gozo - Pharmacy - Malta Data Portal",
+        "licence": "CC-BY-4.0",
+        "verified": "opened. Anonymous API. Catalogue opened (full web-reader copy, direct GET 403). Current origin text not checked.",
+        "role": "cross-check before reuse",
+        "download": "https://data.gov.mt/Pharmacy/V1/Pharmacy",
+        "notes": "261 licence rows, 260 numeric Lattitude/Longitude pairs. All 240 Community Pharmacies rows have coordinates. Reconfirm grant and currency before reuse.",
+        "catalogue_title": "Licensed Pharmacies in Malta and Gozo - Licensed Pharmacies in Malta and Gozo - Dataset - Malta Data Portal",
+        "licence_check": "Resource opened via full web copy. Confirm origin before reuse.",
+        "publisher_record": "https://portal.data.gov.mt/data-service/about/licensed-pharmacies-in-malta-and-gozo"
+      },
+      {
+        "dataset": "Civil Protection Department Sites",
+        "publisher": "Civil Protection Department via Planning Authority Malta",
+        "url": "https://portal.data.gov.mt/dataset/civil-protection-department-sites",
+        "resource": "https://portal.data.gov.mt/dataset/civil-protection-department-sites/resource/54fba04a-d847-4d3a-b132-043420d71daf",
+        "resource_title": "Civil Protection Department Sites - Unnamed resource - servizz pubbliku",
+        "licence": "CC-BY-NC-ND-4.0",
+        "catalogue_licence": "CC-BY-4.0",
+        "role": "not usable as found",
+        "verified": "opened. Anonymous WFS. Catalogue opened (full web-reader copy, direct GET 403). Current origin text not checked.",
+        "capabilities": "https://haleconnect.com/ows/services/org.1261.d6ef3ad5-30c5-43a0-9648-a55c0931ab33_wfs?SERVICE=WFS&Request=GetCapabilities",
+        "metadata": "https://haleconnect.com/services/bsp/org.1261.d6ef3ad5-30c5-43a0-9648-a55c0931ab33/md/dataset/dataset1",
+        "sample": "https://haleconnect.com/ows/services/org.1261.d6ef3ad5-30c5-43a0-9648-a55c0931ab33_wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=us-govserv:GovernmentalService",
+        "notes": "Nine GML members despite numberReturned=0. Conflicting terms.",
+        "catalogue_title": "Civil Protection Department Sites - Civil Protection Department Sites - Dataset - Malta Data Portal"
+      },
+      {
+        "dataset": "Official AED Malta Mobile App",
+        "publisher": "AED Malta / JA Consultants",
+        "url": "https://www.aedmalta.eu/2025/08/official-aed-malta-mobile-app.html",
+        "licence": "unresolved",
+        "role": "not usable as found",
+        "verified": "opened. Public information page. Licensed bulk export not checked beyond this page and the Malta Resuscitation Council reference.",
+        "reference": "https://www.resus.org.mt/post/aeds-save-lives",
+        "notes": "No verified bulk export or open licence on the two pages."
+      },
+      {
+        "dataset": "myHealth — Health Site Finder",
+        "url": "https://myhealth.gov.mt/HealthSiteFinder",
+        "publisher": "myHealth Malta",
+        "licence": "unresolved",
+        "role": "not usable as found",
+        "verified": "opened (web copy, direct 403). Interactive data, export and licence not checked."
+      }
+    ]
+  },
+  "addressing": {
+    "order": "Addressee, premises (number, name and unit as applicable), street, uppercase locality, postcode on its own line, MALTA for international mail.",
+    "postal_code": {
+      "format": "AAA 9999. Locality letters, three street digits, final delivery group digit. Personal codes can differ.",
+      "test_inputs": [
+        "VLT 1117",
+        "BKR 3000"
+      ],
+      "verified": "opened. Pattern probes only, assignment not checked.",
+      "source": {
+        "title": "Malta (01/2013), Universal Postal Union",
+        "url": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/mltEn.pdf",
+        "verified": "opened"
+      }
+    },
+    "premises": "Prefer an assigned number. Keep a suffix such as 84A, a name and a flat identifier separately. Allow name-only queries. Names can recur on the same street.",
+    "references": [
+      {
+        "title": "FAQs - Office of the Address Registrar",
+        "url": "https://address.gov.mt/faqs/",
+        "verified": "opened"
+      },
+      {
+        "title": "NUMBERING OF DOORS AT Ħ’ATTARD, Gazette 21,754, notice 1773",
+        "url": "https://address.gov.mt/wp-content/uploads/2026/11/20261120DR.pdf",
+        "verified": "opened"
+      },
+      {
+        "title": "POSTING & DELIVERY REQUIREMENTS TERMS AND CONDITIONS, MaltaPost §2",
+        "url": "https://www.maltapost.com/file.aspx?f=73933",
+        "verified": "opened (indexed PDF text only). Direct HTTP 202 empty, current origin file not checked."
+      }
+    ],
+    "directory": {
+      "rows": 8502,
+      "unique_street_codes": 8501,
+      "unique_street_names": 6518,
+      "fields": [
+        "street_name",
+        "street_code",
+        "locality",
+        "region",
+        "local_council"
+      ],
+      "false_location_triples": 66,
+      "rows_with_maltese_letters": 2961,
+      "verified": "opened and measured. All codes are zero-prefixed eight-digit strings. 00640053 repeats with different whitespace. All false triples have prefix 0051. No language pair or point."
+    },
+    "aliases": [
+      "Il-Belt Valletta / Valletta",
+      "Ir-Rabat (Għawdex) / Victoria / Rabat Gozo (VCT)",
+      "Ir-Rabat (Malta) / Rabat Malta (RBT)",
+      "Triq ir-Repubblika / Republic Street",
+      "Kemmuna / Comino",
+      "Għawdex / Gozo"
+    ],
+    "current_code": {
+      "verified": "Measured by calling engine/address_search.py at 2ec41fb. No Maltese index built.",
+      "normalize": {
+        "Ħal Qormi": "al qormi",
+        "Ħaż-Żabbar": "a abbar",
+        "Għajnsielem": "g ajnsielem",
+        "Mellieħa": "mellie a",
+        "Triq San Ġużepp": "triq san u epp",
+        "Villa Ċikka Triq il-Kbira": "villa ikka triq il kbira",
+        "Rabat": "rabat",
+        "Valletta": "valletta",
+        "Il-Belt Valletta": "il belt valletta",
+        "Birkirkara": "birkirkara",
+        "Victoria / Rabat (Gozo)": "victoria rabat gozo"
+      },
+      "postal": "VLT 1117 and BKR 3000 become German-order houses 1117 and 3000. In number-first US parsing the postcode stays in the words.",
+      "routing": "12 Triq il-Kbira MT tries a street ending in mt, then the Montana index. A scratch us row matched. Only us and de-1 norms are searched.",
+      "builder": "tools/build_addresses.py filters US even with a box, requires number and street, keeps five postcode characters and two state characters."
+    },
+    "proposed_rule": "Keep originals for display. Index Unicode NFC and case-folded forms, plus aliases with ċ/ġ/ħ/ż mapped to c/g/h/z. Parse the postcode before the number and keep island qualifiers. No US state inference."
+  },
+  "emergency": {
+    "title": "112 - the EU's emergency phone number | Shaping Europe’s digital future",
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/112",
+    "verified": "opened",
+    "number": "112",
+    "use": "Police, ambulance and fire"
+  },
+  "osm_extract": {
+    "dataset": "Download OpenStreetMap for Malta | Geofabrik Download Server",
+    "publisher": "OpenStreetMap contributors via Geofabrik",
+    "licence": "ODbL-1.0",
+    "page": "https://download.geofabrik.de/europe/malta.html",
+    "url": "https://download.geofabrik.de/europe/malta-latest.osm.pbf",
+    "bytes": 9075389,
+    "sha256": "a8a953a591fbe171ff26f398405085013c42c7a6b91c2f139bb2a8713d3802ac",
+    "verified": "opened",
+    "resolved_url": "https://download.geofabrik.de/europe/malta/malta-261228.osm.pbf",
+    "data_up_to": "2026-12-28T21:21:02Z",
+    "access": "Anonymous. Header replication timestamp. File is mutable at the latest URL.",
+    "clip": "https://download.geofabrik.de/europe/malta.poly",
+    "clip_notes": "Geofabrik .poly, opened. This is the extract clip, not an administrative boundary."
+  },
+  "bbox_source": {
+    "dataset": "Local Councils Units and Boundaries",
+    "publisher": "Planning Authority Malta (LGD Inspire register)",
+    "catalogue": "https://portal.data.gov.mt/dataset/local-councils-units-and-boundaries",
+    "resource": "https://portal.data.gov.mt/dataset/local-councils-units-and-boundaries/resource/64500b38-6b3f-4ae6-9e39-0bbf08f6684e",
+    "resource_title": "Local Councils Units and Boundaries - Download - Malta Data Portal",
+    "capabilities": "https://haleconnect.com/ows/services/org.1261.27899a9f-4361-4e9c-a73e-148512500919_wfs?SERVICE=WFS&Request=GetCapabilities",
+    "metadata": "https://haleconnect.com/services/bsp/org.1261.27899a9f-4361-4e9c-a73e-148512500919/md/dataset/dataset1",
+    "hits": "https://haleconnect.com/ows/services/org.1261.27899a9f-4361-4e9c-a73e-148512500919_wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=au:AdministrativeUnit&RESULTTYPE=hits",
+    "url": "https://haleconnect.com/ows/services/org.1261.27899a9f-4361-4e9c-a73e-148512500919_wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=au:AdministrativeUnit&COUNT=100&SRSNAME=EPSG:4326&OUTPUTFORMAT=application%2Fgeo%2Bjson",
+    "bytes": 4622147,
+    "sha256": "3519cc543ef2794bb8904bf5dc60d636027184d2e2518ff74aa8675a03cf6810",
+    "verified": "opened — repeat anonymous GET on 2026-12-30 reproduced byte-identical 4,622,147 bytes and SHA-256 (no per-request WFS timestamp drift)",
+    "licence": "CC-BY-4.0",
+    "licence_check": "WFS Fees noConditionsApply and ISO metadata no conditions to access and use, no limitations to public access. Retain the CC BY 4.0 credit. Catalogue opened (full web-reader copy, direct GET 403). Current origin text not checked.",
+    "feature_type": "au:AdministrativeUnit",
+    "features": 68,
+    "polygons": 72,
+    "interior_rings": 2,
+    "crs": "EPSG:4326, GeoJSON longitude then latitude",
+    "method": "Anonymous WFS 2.0.0 GetFeature, COUNT=100. Two byte-identical responses. Extrema of all ring vertices per council, group and country. Subtract 0.15 from west and south, add 0.15 to east and north, round outward to 0.01 degree. Count polygon parts before any dissolve.",
+    "cross_check": {
+      "dataset": "geoBoundaries gbOpen MLT ADM1 (MLT-ADM1-83640313)",
+      "metadata": "https://www.geoboundaries.org/api/current/gbOpen/MLT/ADM1/",
+      "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/MLT/ADM1/geoBoundaries-MLT-ADM1.geojson",
+      "bytes": 313645,
+      "sha256": "5138702f782e956d60c804326351d2eaa9a36e820f40772dd77386a50d2e0443",
+      "verified": "opened. Anonymous metadata, GeoJSON, original map page and general terms. Email not checked.",
+      "features": 68,
+      "polygons_in_source": 73,
+      "bbox": {
+        "west": 14.183534129289512,
+        "south": 35.806052097728696,
+        "east": 14.576406940813285,
+        "north": 36.08302325038193
+      },
+      "bbox_with_margin": {
+        "west": 14.03,
+        "south": 35.65,
+        "east": 14.73,
+        "north": 36.24
+      },
+      "source": "https://d-maps.com/carte.php?num_car=60336&lang=en",
+      "terms": "https://d-maps.com/conditions.php?lang=en",
+      "licence": "unresolved",
+      "notes": "2022 councils. Public Domain per metadata referencing email clarification (not checked). General d-maps terms require a source URL and limit map reuse. Check only, no redistribution. Duplicate MT-30 and apparent MT-61/MT-63 transposition.",
+      "publisher": "geoBoundaries / d-maps.com",
+      "role": "extent comparison only"
+    },
+    "access": "No authentication or API key. Both responses had the same SHA-256.",
+    "catalogue_title": "Local Councils Units and Boundaries - Local Councils Units and Boundaries - Dataset - Malta Data Portal"
+  },
+  "country": {
+    "code": "MT",
+    "name": "Malta",
+    "name_mt": "Malta",
+    "name_en": "Malta",
+    "admin_level": "country",
+    "country_iso": "MT",
+    "packaging_key": "eu-mt",
+    "members": [
+      "MT-01",
+      "MT-02",
+      "MT-03",
+      "MT-04",
+      "MT-05",
+      "MT-06",
+      "MT-07",
+      "MT-08",
+      "MT-09",
+      "MT-10",
+      "MT-11",
+      "MT-12",
+      "MT-13",
+      "MT-14",
+      "MT-15",
+      "MT-16",
+      "MT-17",
+      "MT-18",
+      "MT-19",
+      "MT-20",
+      "MT-21",
+      "MT-22",
+      "MT-23",
+      "MT-24",
+      "MT-25",
+      "MT-26",
+      "MT-27",
+      "MT-28",
+      "MT-29",
+      "MT-30",
+      "MT-31",
+      "MT-32",
+      "MT-33",
+      "MT-34",
+      "MT-35",
+      "MT-36",
+      "MT-37",
+      "MT-38",
+      "MT-39",
+      "MT-40",
+      "MT-41",
+      "MT-42",
+      "MT-43",
+      "MT-44",
+      "MT-45",
+      "MT-46",
+      "MT-47",
+      "MT-48",
+      "MT-49",
+      "MT-50",
+      "MT-51",
+      "MT-52",
+      "MT-53",
+      "MT-54",
+      "MT-55",
+      "MT-56",
+      "MT-57",
+      "MT-58",
+      "MT-59",
+      "MT-60",
+      "MT-61",
+      "MT-62",
+      "MT-63",
+      "MT-64",
+      "MT-65",
+      "MT-66",
+      "MT-67",
+      "MT-68"
+    ],
+    "polygons_in_source": 72,
+    "bbox_scope": "Raw 68-council WFS envelope (omits the southern islets Filfla and Filflett, which are retained by bbox_with_margin and the pilot box).",
+    "bbox": {
+      "west": 14.183597466522052,
+      "south": 35.80639002609598,
+      "east": 14.576307171457582,
+      "north": 36.082433837805944
+    },
+    "bbox_with_margin": {
+      "west": 14.03,
+      "south": 35.65,
+      "east": 14.73,
+      "north": 36.24
+    },
+    "bbox_source": "bbox_source",
+    "layers": "country_layers",
+    "aliases": {
+      "Malta": "Malta",
+      "Għawdex": "Gozo",
+      "Kemmuna": "Comino"
+    }
+  },
+  "grouped": [
+    {
+      "code": null,
+      "region_code": "01",
+      "name": "Northern Region",
+      "name_mt": "Reġjun tat-Tramuntana",
+      "admin_level": "regional council",
+      "members": [
+        "MT-01",
+        "MT-02",
+        "MT-30",
+        "MT-31",
+        "MT-32",
+        "MT-35",
+        "MT-38",
+        "MT-49",
+        "MT-51"
+      ],
+      "polygons_in_source": 9,
+      "bbox": {
+        "west": 14.318769162123353,
+        "south": 35.88119521455812,
+        "east": 14.49020551635031,
+        "north": 35.99848052857771
+      },
+      "bbox_with_margin": {
+        "west": 14.16,
+        "south": 35.73,
+        "east": 14.65,
+        "north": 36.15
+      },
+      "bbox_source": "bbox_source",
+      "pilot_rows_in_margin": {
+        "places": 709,
+        "pois": 1308
+      }
+    },
+    {
+      "code": null,
+      "region_code": "02",
+      "name": "Eastern Region",
+      "name_mt": "Reġjun tal-Lvant",
+      "admin_level": "regional council",
+      "members": [
+        "MT-04",
+        "MT-12",
+        "MT-15",
+        "MT-19",
+        "MT-24",
+        "MT-34",
+        "MT-40",
+        "MT-41",
+        "MT-48",
+        "MT-56",
+        "MT-57",
+        "MT-58"
+      ],
+      "polygons_in_source": 12,
+      "bbox": {
+        "west": 14.43386622436013,
+        "south": 35.88698846212559,
+        "east": 14.515051519366404,
+        "north": 35.93816721439978
+      },
+      "bbox_with_margin": {
+        "west": 14.28,
+        "south": 35.73,
+        "east": 14.67,
+        "north": 36.09
+      },
+      "bbox_source": "bbox_source",
+      "pilot_rows_in_margin": {
+        "places": 649,
+        "pois": 1179
+      }
+    },
+    {
+      "code": null,
+      "region_code": "03",
+      "name": "Western Region",
+      "name_mt": "Reġjun tal-Punent",
+      "admin_level": "regional council",
+      "members": [
+        "MT-07",
+        "MT-23",
+        "MT-29",
+        "MT-33",
+        "MT-44",
+        "MT-46",
+        "MT-47",
+        "MT-55",
+        "MT-66",
+        "MT-68"
+      ],
+      "polygons_in_source": 10,
+      "bbox": {
+        "west": 14.327950386037662,
+        "south": 35.81183359944,
+        "east": 14.516539130671665,
+        "north": 35.907779668848995
+      },
+      "bbox_with_margin": {
+        "west": 14.17,
+        "south": 35.66,
+        "east": 14.67,
+        "north": 36.06
+      },
+      "bbox_source": "bbox_source",
+      "pilot_rows_in_margin": {
+        "places": 692,
+        "pois": 1291
+      }
+    },
+    {
+      "code": null,
+      "region_code": "04",
+      "name": "Port Region",
+      "name_mt": "Reġjun Port",
+      "admin_level": "regional council",
+      "members": [
+        "MT-03",
+        "MT-06",
+        "MT-08",
+        "MT-09",
+        "MT-20",
+        "MT-21",
+        "MT-39",
+        "MT-59",
+        "MT-60",
+        "MT-63",
+        "MT-64"
+      ],
+      "polygons_in_source": 11,
+      "bbox": {
+        "west": 14.495320183628632,
+        "south": 35.8616079062492,
+        "east": 14.564529052310105,
+        "north": 35.903685574483625
+      },
+      "bbox_with_margin": {
+        "west": 14.34,
+        "south": 35.71,
+        "east": 14.72,
+        "north": 36.06
+      },
+      "bbox_source": "bbox_source",
+      "pilot_rows_in_margin": {
+        "places": 605,
+        "pois": 1132
+      }
+    },
+    {
+      "code": null,
+      "region_code": "05",
+      "name": "Southern Region",
+      "name_mt": "Reġjun tan-Nofsinhar",
+      "admin_level": "regional council",
+      "members": [
+        "MT-05",
+        "MT-11",
+        "MT-17",
+        "MT-18",
+        "MT-25",
+        "MT-26",
+        "MT-27",
+        "MT-28",
+        "MT-43",
+        "MT-53",
+        "MT-54",
+        "MT-67"
+      ],
+      "polygons_in_source": 12,
+      "bbox": {
+        "west": 14.450622819613196,
+        "south": 35.80639002609598,
+        "east": 14.576307171457582,
+        "north": 35.8952252074904
+      },
+      "bbox_with_margin": {
+        "west": 14.3,
+        "south": 35.65,
+        "east": 14.73,
+        "north": 36.05
+      },
+      "bbox_source": "bbox_source",
+      "pilot_rows_in_margin": {
+        "places": 641,
+        "pois": 1152
+      }
+    },
+    {
+      "code": null,
+      "region_code": "06",
+      "name": "Gozo Region",
+      "name_mt": "Reġjun Għawdex",
+      "admin_level": "regional council",
+      "members": [
+        "MT-10",
+        "MT-13",
+        "MT-14",
+        "MT-16",
+        "MT-22",
+        "MT-36",
+        "MT-37",
+        "MT-42",
+        "MT-45",
+        "MT-50",
+        "MT-52",
+        "MT-61",
+        "MT-62",
+        "MT-65"
+      ],
+      "polygons_in_source": 18,
+      "bbox": {
+        "west": 14.183597466522052,
+        "south": 36.003943753880364,
+        "east": 14.350337443723975,
+        "north": 36.082433837805944
+      },
+      "bbox_with_margin": {
+        "west": 14.03,
+        "south": 35.85,
+        "east": 14.51,
+        "north": 36.24
+      },
+      "bbox_source": "bbox_source",
+      "pilot_rows_in_margin": {
+        "places": 393,
+        "pois": 990
+      }
+    }
+  ],
+  "boundary_notes": [
+    "The existing eu-mt extract box [14.0, 35.5198, 14.8561, 36.333] receives a further 0.15 degrees in packaging. The pilot leaves it unchanged.",
+    "Għajnsielem includes Comino. Two pilot islets, Filfla and Filflett, lie south of the raw council box. The padded box retains both. Neither box defines territorial waters.",
+    "Shapely identified one self-intersection in Marsa (MT-26). Raw vertices retained. Review geometry before any polygon clip.",
+    "A representative point from each geoBoundaries feature missed its expected official council in six cases. These flags are not a full topology audit."
+  ],
+  "trial_build": {
+    "verified": "Measured 2026-12-29 UTC, Python 3.13.13, osmium 4.4.0, SQLite 3.50.4, Windows. No app or full pack tested.",
+    "base_commit": "2ec41fbaaff490e63fbc0a6e9e9342c90163e3f1",
+    "builder": "tools/build_places_region.py",
+    "region": "Malta",
+    "bbox": [
+      14.03,
+      35.65,
+      14.73,
+      36.24
+    ],
+    "inputs": [
+      "osm_extract",
+      "bbox_source"
+    ],
+    "places_sqlite": {
+      "bytes": 172032,
+      "sha256": "2c8f7dd774c9ae9e3d7e388645eadbd04ba59243a8f4cfbff49d7a798103c0cf",
+      "rows": 709,
+      "by_class": {
+        "archipelago": 1,
+        "city": 2,
+        "hamlet": 15,
+        "island": 4,
+        "islet": 13,
+        "locality": 555,
+        "neighbourhood": 23,
+        "quarter": 8,
+        "suburb": 13,
+        "town": 29,
+        "village": 46
+      },
+      "integrity_check": "ok"
+    },
+    "national_sqlite": {
+      "bytes": 159744,
+      "sha256": "95cf603f6cb151dd079cdd3d66d0791b6cff7698498903d987bf1f5a337cd5ea",
+      "rows": 1308,
+      "by_class": {
+        "camp_site": 11,
+        "clinic": 32,
+        "community_centre": 21,
+        "dentist": 20,
+        "doctors": 10,
+        "doityourself": 33,
+        "drinking_water": 14,
+        "fire_station": 12,
+        "fuel": 78,
+        "hardware": 66,
+        "hospital": 14,
+        "pharmacy": 158,
+        "police": 66,
+        "social_facility": 26,
+        "supermarket": 565,
+        "toilets": 180,
+        "water_point": 2
+      },
+      "integrity_check": "ok"
+    },
+    "unnamed_pois": 332,
+    "total_bytes": 331776,
+    "comparison": "Second build without --bbox was byte-identical. Counts below count repeated membership in padded boxes, not polygon assignments.",
+    "six_boxes": {
+      "places": 3689,
+      "pois": 7052
+    },
+    "council_boxes": {
+      "places": 36293,
+      "pois": 67803
+    },
+    "raw_osm": {
+      "emergency=defibrillator": 72,
+      "AED n": 72,
+      "AED access yes": 15,
+      "AED access private": 8,
+      "AED access customers": 7,
+      "AED access no": 1,
+      "AED hours": 4,
+      "emergency=assembly_point": 6,
+      "amenity=shelter": 62,
+      "amenity=ferry_terminal": 38,
+      "addr:housename": 1776,
+      "name & number": 897,
+      "name only vs number": 879,
+      "addr:housenumber": 5015,
+      "addr:postcode": 4631,
+      "addr:street": 8092,
+      "addr:unit": 5,
+      "number & street": 4796,
+      "building ways": 38043,
+      "highway ways": 41697,
+      "waterway=dam": 36,
+      "water=reservoir": 994,
+      "waterway=stream": 131,
+      "natural=water": 1154,
+      "landuse=orchard": 89,
+      "landuse=vineyard": 10
+    },
+    "scope": "Only place and place_fts, poi and builder metadata. No feat or feat_idx, publication, Setup, addresses, additional classes or external layers.",
+    "place_fts": "Direct unicode61 prefix matches. Rabat finds two Ir-Rabat rows. Victoria and Ghajnsielem miss. Comino finds two islets but misses Kemmuna. Għajnsielem and Kemmuna work.",
+    "raw_osm_note": "Raw key or key=value counts across the PBF, before deduplication. AED n means nodes with emergency=defibrillator. AED hours counts those with opening_hours. Name and number combinations refer to addr:housename and addr:housenumber."
+  },
+  "regions": [
+    {
+      "code": "MT-01",
+      "name": "Attard",
+      "name_mt": "Ħ'Attard",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Northern Region",
+      "nationalCode": "MT01412",
+      "source_name": "ATTARD",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.408791545414793,
+        "south": 35.88119521455812,
+        "east": 14.45800920783812,
+        "north": 35.9020853073567
+      },
+      "bbox_with_margin": {
+        "west": 14.25,
+        "south": 35.73,
+        "east": 14.61,
+        "north": 36.06
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 655,
+        "pois": 1213
+      },
+      "name_en": "Attard"
+    },
+    {
+      "code": "MT-02",
+      "name": "Balzan",
+      "name_mt": "Ħal Balzan",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Northern Region",
+      "nationalCode": "MT01413",
+      "source_name": "BALZAN",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.446035470691987,
+        "south": 35.892923590873835,
+        "east": 14.457210228788124,
+        "north": 35.90207866043711
+      },
+      "bbox_with_margin": {
+        "west": 14.29,
+        "south": 35.74,
+        "east": 14.61,
+        "north": 36.06
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 646,
+        "pois": 1172
+      },
+      "name_en": "Balzan"
+    },
+    {
+      "code": "MT-03",
+      "name": "Birgu",
+      "name_mt": "Il-Birgu",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Port Region",
+      "nationalCode": "MT01103",
+      "source_name": "BIRGU",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.516446855016012,
+        "south": 35.88025729942028,
+        "east": 14.531032515033225,
+        "north": 35.89323549478142
+      },
+      "bbox_with_margin": {
+        "west": 14.36,
+        "south": 35.73,
+        "east": 14.69,
+        "north": 36.05
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 567,
+        "pois": 1113
+      },
+      "name_en": "Birgu"
+    },
+    {
+      "code": "MT-04",
+      "name": "Birkirkara",
+      "name_mt": "Birkirkara",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Eastern Region",
+      "nationalCode": "MT01214",
+      "source_name": "BIRKIRKARA",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.452121563631973,
+        "south": 35.88698846212559,
+        "east": 14.478189164815932,
+        "north": 35.90473134057967
+      },
+      "bbox_with_margin": {
+        "west": 14.3,
+        "south": 35.73,
+        "east": 14.63,
+        "north": 36.06
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 642,
+        "pois": 1152
+      },
+      "name_en": "Birkirkara"
+    },
+    {
+      "code": "MT-05",
+      "name": "Birżebbuġa",
+      "name_mt": "Birżebbuġa",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Southern Region",
+      "nationalCode": "MT01315",
+      "source_name": "BIRZEBBUGIA",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.500155188192203,
+        "south": 35.80639002609598,
+        "east": 14.54952198104976,
+        "north": 35.843985774807216
+      },
+      "bbox_with_margin": {
+        "west": 14.35,
+        "south": 35.65,
+        "east": 14.7,
+        "north": 36.0
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 583,
+        "pois": 1122
+      },
+      "name_en": "Birżebbuġa"
+    },
+    {
+      "code": "MT-06",
+      "name": "Bormla",
+      "name_mt": "Bormla",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Port Region",
+      "nationalCode": "MT01105",
+      "source_name": "BORMLA",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.512181870343367,
+        "south": 35.875838757957155,
+        "east": 14.52944807942592,
+        "north": 35.88959638331621
+      },
+      "bbox_with_margin": {
+        "west": 14.36,
+        "south": 35.72,
+        "east": 14.68,
+        "north": 36.04
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 567,
+        "pois": 1113
+      },
+      "name_en": "Bormla"
+    },
+    {
+      "code": "MT-07",
+      "name": "Dingli",
+      "name_mt": "Ħad-Dingli",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Western Region",
+      "nationalCode": "MT01416",
+      "source_name": "DINGLI",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.359960654110278,
+        "south": 35.84620091754664,
+        "east": 14.397889572280063,
+        "north": 35.87281362903406
+      },
+      "bbox_with_margin": {
+        "west": 14.2,
+        "south": 35.69,
+        "east": 14.55,
+        "north": 36.03
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 572,
+        "pois": 1147
+      },
+      "name_en": "Dingli"
+    },
+    {
+      "code": "MT-08",
+      "name": "Fgura",
+      "name_mt": "Il-Fgura",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Port Region",
+      "nationalCode": "MT01117",
+      "source_name": "FGURA",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.511495310465529,
+        "south": 35.86651363864699,
+        "east": 14.526998363387364,
+        "north": 35.87803720184212
+      },
+      "bbox_with_margin": {
+        "west": 14.36,
+        "south": 35.71,
+        "east": 14.68,
+        "north": 36.03
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 567,
+        "pois": 1113
+      },
+      "name_en": "Fgura"
+    },
+    {
+      "code": "MT-09",
+      "name": "Floriana",
+      "name_mt": "Floriana",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Port Region",
+      "nationalCode": "MT01118",
+      "source_name": "FLORIANA",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.496855865832906,
+        "south": 35.886098148866196,
+        "east": 14.51101065576027,
+        "north": 35.89932975415112
+      },
+      "bbox_with_margin": {
+        "west": 14.34,
+        "south": 35.73,
+        "east": 14.67,
+        "north": 36.05
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 605,
+        "pois": 1132
+      },
+      "name_en": "Floriana"
+    },
+    {
+      "code": "MT-10",
+      "name": "Fontana",
+      "name_mt": "Il-Fontana",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Gozo Region",
+      "nationalCode": "MT02619",
+      "source_name": "FONTANA",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.232075575319925,
+        "south": 36.03251329344987,
+        "east": 14.239726328929475,
+        "north": 36.04240137897066
+      },
+      "bbox_with_margin": {
+        "west": 14.08,
+        "south": 35.88,
+        "east": 14.39,
+        "north": 36.2
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 191,
+        "pois": 233
+      },
+      "name_en": "Fontana"
+    },
+    {
+      "code": "MT-11",
+      "name": "Gudja",
+      "name_mt": "Il-Gudja",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Southern Region",
+      "nationalCode": "MT01320",
+      "source_name": "GUDJA",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.494407494922674,
+        "south": 35.838870370584154,
+        "east": 14.511779948427618,
+        "north": 35.859274365282594
+      },
+      "bbox_with_margin": {
+        "west": 14.34,
+        "south": 35.68,
+        "east": 14.67,
+        "north": 36.01
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 603,
+        "pois": 1132
+      },
+      "name_en": "Gudja"
+    },
+    {
+      "code": "MT-12",
+      "name": "Gżira",
+      "name_mt": "Il-Gżira",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Eastern Region",
+      "nationalCode": "MT01221",
+      "source_name": "GZIRA",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.487072921685034,
+        "south": 35.90055643938717,
+        "east": 14.508163726756719,
+        "north": 35.90993966053981
+      },
+      "bbox_with_margin": {
+        "west": 14.33,
+        "south": 35.75,
+        "east": 14.66,
+        "north": 36.06
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 616,
+        "pois": 1135
+      },
+      "name_en": "Gżira"
+    },
+    {
+      "code": "MT-13",
+      "name": "Għajnsielem",
+      "name_mt": "Għajnsielem",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Gozo Region",
+      "nationalCode": "MT02622",
+      "source_name": "GHAJNSIELEM",
+      "polygons_in_source": 5,
+      "bbox": {
+        "west": 14.268554327585699,
+        "south": 36.003943753880364,
+        "east": 14.350337443723975,
+        "north": 36.03661186089546
+      },
+      "bbox_with_margin": {
+        "west": 14.11,
+        "south": 35.85,
+        "east": 14.51,
+        "north": 36.19
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 393,
+        "pois": 990
+      },
+      "name_en": "Għajnsielem"
+    },
+    {
+      "code": "MT-14",
+      "name": "Għarb",
+      "name_mt": "L-Għarb",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Gozo Region",
+      "nationalCode": "MT02623",
+      "source_name": "GHARB",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.183597466522052,
+        "south": 36.0544567441262,
+        "east": 14.218010699386316,
+        "north": 36.07996021005304
+      },
+      "bbox_with_margin": {
+        "west": 14.03,
+        "south": 35.9,
+        "east": 14.37,
+        "north": 36.23
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 159,
+        "pois": 218
+      },
+      "name_en": "Għarb"
+    },
+    {
+      "code": "MT-15",
+      "name": "Għargħur",
+      "name_mt": "Ħal Għargħur",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Eastern Region",
+      "nationalCode": "MT01524",
+      "source_name": "GHARGHUR",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.44757619251687,
+        "south": 35.91252202888593,
+        "east": 14.46556022667597,
+        "north": 35.93341215805225
+      },
+      "bbox_with_margin": {
+        "west": 14.29,
+        "south": 35.76,
+        "east": 14.62,
+        "north": 36.09
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 646,
+        "pois": 1172
+      },
+      "name_en": "Għargħur"
+    },
+    {
+      "code": "MT-16",
+      "name": "Għasri",
+      "name_mt": "L-Għasri",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Gozo Region",
+      "nationalCode": "MT02625",
+      "source_name": "GHASRI",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.209157901498207,
+        "south": 36.05041908123551,
+        "east": 14.237418993734448,
+        "north": 36.08228515980951
+      },
+      "bbox_with_margin": {
+        "west": 14.05,
+        "south": 35.9,
+        "east": 14.39,
+        "north": 36.24
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 175,
+        "pois": 229
+      },
+      "name_en": "Għasri"
+    },
+    {
+      "code": "MT-17",
+      "name": "Għaxaq",
+      "name_mt": "Ħal Għaxaq",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Southern Region",
+      "nationalCode": "MT01326",
+      "source_name": "GHAXAQ",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.504278365263257,
+        "south": 35.83156490996464,
+        "east": 14.527917984688814,
+        "north": 35.861949020793965
+      },
+      "bbox_with_margin": {
+        "west": 14.35,
+        "south": 35.68,
+        "east": 14.68,
+        "north": 36.02
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 583,
+        "pois": 1122
+      },
+      "name_en": "Għaxaq"
+    },
+    {
+      "code": "MT-18",
+      "name": "Ħamrun",
+      "name_mt": "Il-Ħamrun",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Southern Region",
+      "nationalCode": "MT01227",
+      "source_name": "HAMRUN",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.479502576411313,
+        "south": 35.88128310321551,
+        "east": 14.500223672497562,
+        "north": 35.89254566325387
+      },
+      "bbox_with_margin": {
+        "west": 14.32,
+        "south": 35.73,
+        "east": 14.66,
+        "north": 36.05
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 634,
+        "pois": 1141
+      },
+      "name_en": "Ħamrun"
+    },
+    {
+      "code": "MT-19",
+      "name": "Iklin",
+      "name_mt": "L-Iklin",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Eastern Region",
+      "nationalCode": "MT01428",
+      "source_name": "IKLIN",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.447171066454231,
+        "south": 35.90236669942302,
+        "east": 14.463300553871079,
+        "north": 35.91688808587583
+      },
+      "bbox_with_margin": {
+        "west": 14.29,
+        "south": 35.75,
+        "east": 14.62,
+        "north": 36.07
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 646,
+        "pois": 1172
+      },
+      "name_en": "Iklin"
+    },
+    {
+      "code": "MT-20",
+      "name": "Isla",
+      "name_mt": "L-Isla",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Port Region",
+      "nationalCode": "MT01104",
+      "source_name": "ISLA",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.51340080865357,
+        "south": 35.88391374405158,
+        "east": 14.520020749759556,
+        "north": 35.89118256667464
+      },
+      "bbox_with_margin": {
+        "west": 14.36,
+        "south": 35.73,
+        "east": 14.68,
+        "north": 36.05
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 567,
+        "pois": 1113
+      },
+      "name_en": "Isla"
+    },
+    {
+      "code": "MT-21",
+      "name": "Kalkara",
+      "name_mt": "Il-Kalkara",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Port Region",
+      "nationalCode": "MT01129",
+      "source_name": "KALKARA",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.52249095237224,
+        "south": 35.88443082083864,
+        "east": 14.545166340392901,
+        "north": 35.899508631216705
+      },
+      "bbox_with_margin": {
+        "west": 14.37,
+        "south": 35.73,
+        "east": 14.7,
+        "north": 36.05
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 535,
+        "pois": 1086
+      },
+      "name_en": "Kalkara"
+    },
+    {
+      "code": "MT-22",
+      "name": "Kerċem",
+      "name_mt": "Ta' Kerċem",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Gozo Region",
+      "nationalCode": "MT02630",
+      "source_name": "KERCEM",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.193307667460783,
+        "south": 36.03131343366351,
+        "east": 14.233642617315507,
+        "north": 36.05558715557254
+      },
+      "bbox_with_margin": {
+        "west": 14.04,
+        "south": 35.88,
+        "east": 14.39,
+        "north": 36.21
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 191,
+        "pois": 233
+      },
+      "name_en": "Kerċem"
+    },
+    {
+      "code": "MT-23",
+      "name": "Kirkop",
+      "name_mt": "Ħal Kirkop",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Western Region",
+      "nationalCode": "MT01331",
+      "source_name": "KIRKOP",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.476896372484825,
+        "south": 35.836217914951156,
+        "east": 14.491841615614705,
+        "north": 35.85126740384238
+      },
+      "bbox_with_margin": {
+        "west": 14.32,
+        "south": 35.68,
+        "east": 14.65,
+        "north": 36.01
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 621,
+        "pois": 1136
+      },
+      "name_en": "Kirkop"
+    },
+    {
+      "code": "MT-24",
+      "name": "Lija",
+      "name_mt": "Ħal Lija",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Eastern Region",
+      "nationalCode": "MT01432",
+      "source_name": "LIJA",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.43386622436013,
+        "south": 35.89683698327273,
+        "east": 14.452258019547214,
+        "north": 35.90557345991287
+      },
+      "bbox_with_margin": {
+        "west": 14.28,
+        "south": 35.74,
+        "east": 14.61,
+        "north": 36.06
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 649,
+        "pois": 1178
+      },
+      "name_en": "Lija"
+    },
+    {
+      "code": "MT-25",
+      "name": "Luqa",
+      "name_mt": "Ħal Luqa",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Southern Region",
+      "nationalCode": "MT01133",
+      "source_name": "LUQA",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.457438239344217,
+        "south": 35.82809594983029,
+        "east": 14.513691658519743,
+        "north": 35.875668281459426
+      },
+      "bbox_with_margin": {
+        "west": 14.3,
+        "south": 35.67,
+        "east": 14.67,
+        "north": 36.03
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 635,
+        "pois": 1142
+      },
+      "name_en": "Luqa"
+    },
+    {
+      "code": "MT-26",
+      "name": "Marsa",
+      "name_mt": "Il-Marsa",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Southern Region",
+      "nationalCode": "MT01134",
+      "source_name": "MARSA",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.480527244734777,
+        "south": 35.865402461573815,
+        "east": 14.505494190452856,
+        "north": 35.88822574296976
+      },
+      "bbox_with_margin": {
+        "west": 14.33,
+        "south": 35.71,
+        "east": 14.66,
+        "north": 36.04
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 616,
+        "pois": 1135
+      },
+      "name_en": "Marsa"
+    },
+    {
+      "code": "MT-27",
+      "name": "Marsaskala",
+      "name_mt": "Marsaskala",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Southern Region",
+      "nationalCode": "MT01335",
+      "source_name": "MARSASCALA",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.544606031568671,
+        "south": 35.84450334122154,
+        "east": 14.576307171457582,
+        "north": 35.87772325711489
+      },
+      "bbox_with_margin": {
+        "west": 14.39,
+        "south": 35.69,
+        "east": 14.73,
+        "north": 36.03
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 510,
+        "pois": 1068
+      },
+      "name_en": "Marsaskala"
+    },
+    {
+      "code": "MT-28",
+      "name": "Marsaxlokk",
+      "name_mt": "Marsaxlokk",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Southern Region",
+      "nationalCode": "MT01336",
+      "source_name": "MARSAXLOKK",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.526566723800645,
+        "south": 35.81912781900903,
+        "east": 14.572577529505024,
+        "north": 35.84962424921233
+      },
+      "bbox_with_margin": {
+        "west": 14.37,
+        "south": 35.66,
+        "east": 14.73,
+        "north": 36.0
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 535,
+        "pois": 1086
+      },
+      "name_en": "Marsaxlokk"
+    },
+    {
+      "code": "MT-29",
+      "name": "Mdina",
+      "name_mt": "L-Imdina",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Western Region",
+      "nationalCode": "MT01402",
+      "source_name": "MDINA",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.39722767474105,
+        "south": 35.88260785309987,
+        "east": 14.415524406629471,
+        "north": 35.89180043723012
+      },
+      "bbox_with_margin": {
+        "west": 14.24,
+        "south": 35.73,
+        "east": 14.57,
+        "north": 36.05
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 656,
+        "pois": 1244
+      },
+      "name_en": "Mdina"
+    },
+    {
+      "code": "MT-30",
+      "name": "Mellieħa",
+      "name_mt": "Il-Mellieħa",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Northern Region",
+      "nationalCode": "MT01537",
+      "source_name": "MELLIEHA",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.318769162123353,
+        "south": 35.93074448167466,
+        "east": 14.397768492719747,
+        "north": 35.99848052857771
+      },
+      "bbox_with_margin": {
+        "west": 14.16,
+        "south": 35.78,
+        "east": 14.55,
+        "north": 36.15
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 634,
+        "pois": 1286
+      },
+      "name_en": "Mellieħa"
+    },
+    {
+      "code": "MT-31",
+      "name": "Mġarr",
+      "name_mt": "L-Imġarr",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Northern Region",
+      "nationalCode": "MT01538",
+      "source_name": "MGARR",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.332290925583404,
+        "south": 35.896781888072155,
+        "east": 14.404553940772168,
+        "north": 35.94079855669111
+      },
+      "bbox_with_margin": {
+        "west": 14.18,
+        "south": 35.74,
+        "east": 14.56,
+        "north": 36.1
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 672,
+        "pois": 1294
+      },
+      "name_en": "Mġarr"
+    },
+    {
+      "code": "MT-32",
+      "name": "Mosta",
+      "name_mt": "Il-Mosta",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Northern Region",
+      "nationalCode": "MT01539",
+      "source_name": "MOSTA",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.39305857582861,
+        "south": 35.897436383243836,
+        "east": 14.438980335859773,
+        "north": 35.929355036374474
+      },
+      "bbox_with_margin": {
+        "west": 14.24,
+        "south": 35.74,
+        "east": 14.59,
+        "north": 36.08
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 670,
+        "pois": 1265
+      },
+      "name_en": "Mosta"
+    },
+    {
+      "code": "MT-33",
+      "name": "Mqabba",
+      "name_mt": "L-Imqabba",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Western Region",
+      "nationalCode": "MT01340",
+      "source_name": "MQABBA",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.450358761542228,
+        "south": 35.8388030094229,
+        "east": 14.481764294293832,
+        "north": 35.85281544030233
+      },
+      "bbox_with_margin": {
+        "west": 14.3,
+        "south": 35.68,
+        "east": 14.64,
+        "north": 36.01
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 621,
+        "pois": 1136
+      },
+      "name_en": "Mqabba"
+    },
+    {
+      "code": "MT-34",
+      "name": "Msida",
+      "name_mt": "L-Imsida",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Eastern Region",
+      "nationalCode": "MT01241",
+      "source_name": "MSIDA",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.473402351229172,
+        "south": 35.89116652776434,
+        "east": 14.493876680403321,
+        "north": 35.90466145903942
+      },
+      "bbox_with_margin": {
+        "west": 14.32,
+        "south": 35.74,
+        "east": 14.65,
+        "north": 36.06
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 634,
+        "pois": 1141
+      },
+      "name_en": "Msida"
+    },
+    {
+      "code": "MT-35",
+      "name": "Mtarfa",
+      "name_mt": "L-Imtarfa",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Northern Region",
+      "nationalCode": "MT01468",
+      "source_name": "MTARFA",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.390199624842289,
+        "south": 35.88392302890997,
+        "east": 14.405033228582596,
+        "north": 35.89623408443574
+      },
+      "bbox_with_margin": {
+        "west": 14.24,
+        "south": 35.73,
+        "east": 14.56,
+        "north": 36.05
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 625,
+        "pois": 1232
+      },
+      "name_en": "Mtarfa"
+    },
+    {
+      "code": "MT-36",
+      "name": "Munxar",
+      "name_mt": "Il-Munxar",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Gozo Region",
+      "nationalCode": "MT02642",
+      "source_name": "MUNXAR",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.211846275392727,
+        "south": 36.02051400436806,
+        "east": 14.238928347503519,
+        "north": 36.03769652731896
+      },
+      "bbox_with_margin": {
+        "west": 14.06,
+        "south": 35.87,
+        "east": 14.39,
+        "north": 36.19
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 195,
+        "pois": 233
+      },
+      "name_en": "Munxar"
+    },
+    {
+      "code": "MT-37",
+      "name": "Nadur",
+      "name_mt": "In-Nadur",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Gozo Region",
+      "nationalCode": "MT02643",
+      "source_name": "NADUR",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.277098396294802,
+        "south": 36.03398602774878,
+        "east": 14.31717758654447,
+        "north": 36.06593038469924
+      },
+      "bbox_with_margin": {
+        "west": 14.12,
+        "south": 35.88,
+        "east": 14.47,
+        "north": 36.22
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 270,
+        "pois": 561
+      },
+      "name_en": "Nadur"
+    },
+    {
+      "code": "MT-38",
+      "name": "Naxxar",
+      "name_mt": "In-Naxxar",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Northern Region",
+      "nationalCode": "MT01544",
+      "source_name": "NAXXAR",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.418694488835968,
+        "south": 35.90472445994948,
+        "east": 14.463805632816367,
+        "north": 35.95496713287332
+      },
+      "bbox_with_margin": {
+        "west": 14.26,
+        "south": 35.75,
+        "east": 14.62,
+        "north": 36.11
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 653,
+        "pois": 1215
+      },
+      "name_en": "Naxxar"
+    },
+    {
+      "code": "MT-39",
+      "name": "Paola",
+      "name_mt": "Paola",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Port Region",
+      "nationalCode": "MT01145",
+      "source_name": "PAOLA",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.495320183628632,
+        "south": 35.86190981930176,
+        "east": 14.51551581917259,
+        "north": 35.88663843304504
+      },
+      "bbox_with_margin": {
+        "west": 14.34,
+        "south": 35.71,
+        "east": 14.67,
+        "north": 36.04
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 605,
+        "pois": 1132
+      },
+      "name_en": "Paola"
+    },
+    {
+      "code": "MT-40",
+      "name": "Pembroke",
+      "name_mt": "Pembroke",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Eastern Region",
+      "nationalCode": "MT01246",
+      "source_name": "PEMBROKE",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.462070767775,
+        "south": 35.92328134360284,
+        "east": 14.489682324269703,
+        "north": 35.93816721439978
+      },
+      "bbox_with_margin": {
+        "west": 14.31,
+        "south": 35.77,
+        "east": 14.64,
+        "north": 36.09
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 638,
+        "pois": 1150
+      },
+      "name_en": "Pembroke"
+    },
+    {
+      "code": "MT-41",
+      "name": "Pietà",
+      "name_mt": "Tal-Pietà",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Eastern Region",
+      "nationalCode": "MT01247",
+      "source_name": "PIETA",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.489729389477805,
+        "south": 35.88868375129131,
+        "east": 14.498341400933914,
+        "north": 35.896682652991394
+      },
+      "bbox_with_margin": {
+        "west": 14.33,
+        "south": 35.73,
+        "east": 14.65,
+        "north": 36.05
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 616,
+        "pois": 1135
+      },
+      "name_en": "Pietà"
+    },
+    {
+      "code": "MT-42",
+      "name": "Qala",
+      "name_mt": "Il-Qala",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Gozo Region",
+      "nationalCode": "MT02648",
+      "source_name": "QALA",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.29504748854955,
+        "south": 36.02569968075094,
+        "east": 14.336228069688868,
+        "north": 36.05030303040886
+      },
+      "bbox_with_margin": {
+        "west": 14.14,
+        "south": 35.87,
+        "east": 14.49,
+        "north": 36.21
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 300,
+        "pois": 743
+      },
+      "name_en": "Qala"
+    },
+    {
+      "code": "MT-43",
+      "name": "Qormi",
+      "name_mt": "Ħal Qormi",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Southern Region",
+      "nationalCode": "MT01206",
+      "source_name": "QORMI",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.450622819613196,
+        "south": 35.86266587189428,
+        "east": 14.485021064814577,
+        "north": 35.89097953125818
+      },
+      "bbox_with_margin": {
+        "west": 14.3,
+        "south": 35.71,
+        "east": 14.64,
+        "north": 36.05
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 641,
+        "pois": 1152
+      },
+      "name_en": "Qormi"
+    },
+    {
+      "code": "MT-44",
+      "name": "Qrendi",
+      "name_mt": "Il-Qrendi",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Western Region",
+      "nationalCode": "MT01349",
+      "source_name": "QRENDI",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.43006706900121,
+        "south": 35.81899141572897,
+        "east": 14.469751183737268,
+        "north": 35.84277417448027
+      },
+      "bbox_with_margin": {
+        "west": 14.28,
+        "south": 35.66,
+        "east": 14.62,
+        "north": 36.0
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 613,
+        "pois": 1136
+      },
+      "name_en": "Qrendi"
+    },
+    {
+      "code": "MT-45",
+      "name": "Rabat Gozo",
+      "name_mt": "Ir-Rabat (Għawdex)",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Gozo Region",
+      "nationalCode": "MT02611",
+      "source_name": "RABAT (Victoria)",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.226131549693461,
+        "south": 36.032947806780975,
+        "east": 14.252861913044889,
+        "north": 36.05344085189527
+      },
+      "bbox_with_margin": {
+        "west": 14.07,
+        "south": 35.88,
+        "east": 14.41,
+        "north": 36.21
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 209,
+        "pois": 293
+      },
+      "name_en": "Rabat Gozo"
+    },
+    {
+      "code": "MT-46",
+      "name": "Rabat Malta",
+      "name_mt": "Ir-Rabat (Malta)",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Western Region",
+      "nationalCode": "MT01450",
+      "source_name": "RABAT (Malta)",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.327950386037662,
+        "south": 35.8616544330035,
+        "east": 14.416729522221035,
+        "north": 35.907779668848995
+      },
+      "bbox_with_margin": {
+        "west": 14.17,
+        "south": 35.71,
+        "east": 14.57,
+        "north": 36.06
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 686,
+        "pois": 1289
+      },
+      "name_en": "Rabat Malta"
+    },
+    {
+      "code": "MT-47",
+      "name": "Safi",
+      "name_mt": "Ħal Safi",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Western Region",
+      "nationalCode": "MT01351",
+      "source_name": "SAFI",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.47909350453472,
+        "south": 35.826172575351244,
+        "east": 14.505666919629599,
+        "north": 35.843812225269176
+      },
+      "bbox_with_margin": {
+        "west": 14.32,
+        "south": 35.67,
+        "east": 14.66,
+        "north": 36.0
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 613,
+        "pois": 1136
+      },
+      "name_en": "Safi"
+    },
+    {
+      "code": "MT-48",
+      "name": "Saint Julian’s",
+      "name_mt": "San Ġiljan",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Eastern Region",
+      "nationalCode": "MT01252",
+      "source_name": "SAN GILJAN",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.482374437670485,
+        "south": 35.9091573232342,
+        "east": 14.496512275517073,
+        "north": 35.93078183123827
+      },
+      "bbox_with_margin": {
+        "west": 14.33,
+        "south": 35.75,
+        "east": 14.65,
+        "north": 36.09
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 616,
+        "pois": 1135
+      },
+      "name_en": "Saint Julian’s"
+    },
+    {
+      "code": "MT-49",
+      "name": "Saint John",
+      "name_mt": "San Ġwann",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Northern Region",
+      "nationalCode": "MT01253",
+      "source_name": "SAN GWANN",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.461886664498442,
+        "south": 35.9024749205506,
+        "east": 14.49020551635031,
+        "north": 35.91713771300891
+      },
+      "bbox_with_margin": {
+        "west": 14.31,
+        "south": 35.75,
+        "east": 14.65,
+        "north": 36.07
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 638,
+        "pois": 1150
+      },
+      "name_en": "Saint John"
+    },
+    {
+      "code": "MT-50",
+      "name": "Saint Lawrence",
+      "name_mt": "San Lawrenz",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Gozo Region",
+      "nationalCode": "MT02654",
+      "source_name": "SAN LAWRENZ",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.186010892042468,
+        "south": 36.03336400803355,
+        "east": 14.209431042947053,
+        "north": 36.062967783773466
+      },
+      "bbox_with_margin": {
+        "west": 14.03,
+        "south": 35.88,
+        "east": 14.36,
+        "north": 36.22
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 139,
+        "pois": 195
+      },
+      "name_en": "Saint Lawrence"
+    },
+    {
+      "code": "MT-51",
+      "name": "Saint Paul’s Bay",
+      "name_mt": "San Pawl il-Baħar",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Northern Region",
+      "nationalCode": "MT01555",
+      "source_name": "SAN PAWL IL-BAHAR",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.368313884495844,
+        "south": 35.91048496668507,
+        "east": 14.430051700560444,
+        "north": 35.96100696375281
+      },
+      "bbox_with_margin": {
+        "west": 14.21,
+        "south": 35.76,
+        "east": 14.59,
+        "north": 36.12
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 702,
+        "pois": 1302
+      },
+      "name_en": "Saint Paul’s Bay"
+    },
+    {
+      "code": "MT-52",
+      "name": "Sannat",
+      "name_mt": "Ta' Sannat",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Gozo Region",
+      "nationalCode": "MT02656",
+      "source_name": "SANNAT",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.230482313549357,
+        "south": 36.011565831319466,
+        "east": 14.272570688321936,
+        "north": 36.03054841593141
+      },
+      "bbox_with_margin": {
+        "west": 14.08,
+        "south": 35.86,
+        "east": 14.43,
+        "north": 36.19
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 269,
+        "pois": 420
+      },
+      "name_en": "Sannat"
+    },
+    {
+      "code": "MT-53",
+      "name": "Saint Lucia’s",
+      "name_mt": "Santa Luċija",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Southern Region",
+      "nationalCode": "MT01157",
+      "source_name": "SANTA LUCIJA",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.498555119311808,
+        "south": 35.857321459241234,
+        "east": 14.514377680037231,
+        "north": 35.865398121919064
+      },
+      "bbox_with_margin": {
+        "west": 14.34,
+        "south": 35.7,
+        "east": 14.67,
+        "north": 36.02
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 605,
+        "pois": 1132
+      },
+      "name_en": "Saint Lucia’s"
+    },
+    {
+      "code": "MT-54",
+      "name": "Santa Venera",
+      "name_mt": "Santa Venera",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Southern Region",
+      "nationalCode": "MT01258",
+      "source_name": "SANTA VENERA",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.470160072680931,
+        "south": 35.88403731092087,
+        "east": 14.484622428909187,
+        "north": 35.8952252074904
+      },
+      "bbox_with_margin": {
+        "west": 14.32,
+        "south": 35.73,
+        "east": 14.64,
+        "north": 36.05
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 634,
+        "pois": 1141
+      },
+      "name_en": "Santa Venera"
+    },
+    {
+      "code": "MT-55",
+      "name": "Siġġiewi",
+      "name_mt": "Is-Siġġiewi",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Western Region",
+      "nationalCode": "MT01409",
+      "source_name": "SIGGIEWI",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.389285780642366,
+        "south": 35.82612903121503,
+        "east": 14.472323068516472,
+        "north": 35.86861463458275
+      },
+      "bbox_with_margin": {
+        "west": 14.23,
+        "south": 35.67,
+        "east": 14.63,
+        "north": 36.02
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 635,
+        "pois": 1140
+      },
+      "name_en": "Siġġiewi"
+    },
+    {
+      "code": "MT-56",
+      "name": "Sliema",
+      "name_mt": "Tas-Sliema",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Eastern Region",
+      "nationalCode": "MT01259",
+      "source_name": "SLIEMA",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.492778967935099,
+        "south": 35.9053793710739,
+        "east": 14.515051519366404,
+        "north": 35.919014534576036
+      },
+      "bbox_with_margin": {
+        "west": 14.34,
+        "south": 35.75,
+        "east": 14.67,
+        "north": 36.07
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 605,
+        "pois": 1132
+      },
+      "name_en": "Sliema"
+    },
+    {
+      "code": "MT-57",
+      "name": "Swieqi",
+      "name_mt": "Is-Swieqi",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Eastern Region",
+      "nationalCode": "MT01260",
+      "source_name": "SWIEQI",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.454754310268807,
+        "south": 35.91276380835691,
+        "east": 14.486778903281188,
+        "north": 35.93368447198447
+      },
+      "bbox_with_margin": {
+        "west": 14.3,
+        "south": 35.76,
+        "east": 14.64,
+        "north": 36.09
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 642,
+        "pois": 1152
+      },
+      "name_en": "Swieqi"
+    },
+    {
+      "code": "MT-58",
+      "name": "Ta' Xbiex",
+      "name_mt": "Ta' Xbiex",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Eastern Region",
+      "nationalCode": "MT01261",
+      "source_name": "TA' XBIEX",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.490439278846116,
+        "south": 35.897230695927234,
+        "east": 14.500580085482541,
+        "north": 35.90189287059624
+      },
+      "bbox_with_margin": {
+        "west": 14.34,
+        "south": 35.74,
+        "east": 14.66,
+        "north": 36.06
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 605,
+        "pois": 1132
+      },
+      "name_en": "Ta' Xbiex"
+    },
+    {
+      "code": "MT-59",
+      "name": "Tarxien",
+      "name_mt": "Ħal Tarxien",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Port Region",
+      "nationalCode": "MT01162",
+      "source_name": "TARXIEN",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.505705932069999,
+        "south": 35.8616079062492,
+        "east": 14.520685463840376,
+        "north": 35.871653284644196
+      },
+      "bbox_with_margin": {
+        "west": 14.35,
+        "south": 35.71,
+        "east": 14.68,
+        "north": 36.03
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 583,
+        "pois": 1122
+      },
+      "name_en": "Tarxien"
+    },
+    {
+      "code": "MT-60",
+      "name": "Valletta",
+      "name_mt": "Il-Belt Valletta",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Port Region",
+      "nationalCode": "MT01101",
+      "source_name": "VALLETTA",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.505334857950759,
+        "south": 35.89323532653638,
+        "east": 14.520481636776147,
+        "north": 35.903685574483625
+      },
+      "bbox_with_margin": {
+        "west": 14.35,
+        "south": 35.74,
+        "east": 14.68,
+        "north": 36.06
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 583,
+        "pois": 1122
+      },
+      "name_en": "Valletta"
+    },
+    {
+      "code": "MT-61",
+      "name": "Xagħra",
+      "name_mt": "Ix-Xagħra",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Gozo Region",
+      "nationalCode": "MT02663",
+      "source_name": "XAGHRA",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.249096700016935,
+        "south": 36.03839373584748,
+        "east": 14.286118211862092,
+        "north": 36.073390899692335
+      },
+      "bbox_with_margin": {
+        "west": 14.09,
+        "south": 35.88,
+        "east": 14.44,
+        "north": 36.23
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 253,
+        "pois": 433
+      },
+      "name_en": "Xagħra"
+    },
+    {
+      "code": "MT-62",
+      "name": "Xewkija",
+      "name_mt": "Ix-Xewkija",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Gozo Region",
+      "nationalCode": "MT02664",
+      "source_name": "XEWKIJA",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.237948745061729,
+        "south": 36.021673602464205,
+        "east": 14.277429138833575,
+        "north": 36.04262468275541
+      },
+      "bbox_with_margin": {
+        "west": 14.08,
+        "south": 35.87,
+        "east": 14.43,
+        "north": 36.2
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 250,
+        "pois": 415
+      },
+      "name_en": "Xewkija"
+    },
+    {
+      "code": "MT-63",
+      "name": "Xgħajra",
+      "name_mt": "Ix-Xgħajra",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Port Region",
+      "nationalCode": "MT01165",
+      "source_name": "XGHAJRA",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.540569986139445,
+        "south": 35.87926850170343,
+        "east": 14.557057511629555,
+        "north": 35.89080175716514
+      },
+      "bbox_with_margin": {
+        "west": 14.39,
+        "south": 35.72,
+        "east": 14.71,
+        "north": 36.05
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 510,
+        "pois": 1068
+      },
+      "name_en": "Xgħajra"
+    },
+    {
+      "code": "MT-64",
+      "name": "Żabbar",
+      "name_mt": "Ħaż-Żabbar",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Port Region",
+      "nationalCode": "MT01108",
+      "source_name": "ZABBAR",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.526337777855794,
+        "south": 35.863930091074046,
+        "east": 14.564529052310105,
+        "north": 35.88718937762039
+      },
+      "bbox_with_margin": {
+        "west": 14.37,
+        "south": 35.71,
+        "east": 14.72,
+        "north": 36.04
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 535,
+        "pois": 1086
+      },
+      "name_en": "Żabbar"
+    },
+    {
+      "code": "MT-65",
+      "name": "Żebbuġ Gozo",
+      "name_mt": "Iż-Żebbuġ (Għawdex)",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Gozo Region",
+      "nationalCode": "MT02666",
+      "source_name": "ZEBBUG (Ghawdex)",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.226675405316305,
+        "south": 36.0495201294585,
+        "east": 14.265186561902183,
+        "north": 36.082433837805944
+      },
+      "bbox_with_margin": {
+        "west": 14.07,
+        "south": 35.89,
+        "east": 14.42,
+        "north": 36.24
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 204,
+        "pois": 319
+      },
+      "name_en": "Żebbuġ Gozo"
+    },
+    {
+      "code": "MT-66",
+      "name": "Żebbuġ Malta",
+      "name_mt": "Ħaż-Żebbuġ (Malta)",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Western Region",
+      "nationalCode": "MT01407",
+      "source_name": "ZEBBUG (Malta)",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.411716316312322,
+        "south": 35.86053702503363,
+        "east": 14.466470963944687,
+        "north": 35.886347111372004
+      },
+      "bbox_with_margin": {
+        "west": 14.26,
+        "south": 35.71,
+        "east": 14.62,
+        "north": 36.04
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 645,
+        "pois": 1187
+      },
+      "name_en": "Żebbuġ Malta"
+    },
+    {
+      "code": "MT-67",
+      "name": "Żejtun",
+      "name_mt": "Iż-Żejtun",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Southern Region",
+      "nationalCode": "MT01310",
+      "source_name": "ZEJTUN",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.515353173369316,
+        "south": 35.845091855325386,
+        "east": 14.551871182839458,
+        "north": 35.86956027845752
+      },
+      "bbox_with_margin": {
+        "west": 14.36,
+        "south": 35.69,
+        "east": 14.71,
+        "north": 36.02
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 567,
+        "pois": 1113
+      },
+      "name_en": "Żejtun"
+    },
+    {
+      "code": "MT-68",
+      "name": "Żurrieq",
+      "name_mt": "Iż-Żurrieq",
+      "country": "Malta",
+      "country_iso": "MT",
+      "admin_level": "local council",
+      "region": "Western Region",
+      "nationalCode": "MT01367",
+      "source_name": "ZURRIEQ",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 14.456767274839551,
+        "south": 35.81183359944,
+        "east": 14.516539130671665,
+        "north": 35.84119520706979
+      },
+      "bbox_with_margin": {
+        "west": 14.3,
+        "south": 35.66,
+        "east": 14.67,
+        "north": 36.0
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "pilot_rows_in_margin": {
+        "places": 613,
+        "pois": 1136
+      },
+      "name_en": "Żurrieq"
+    }
+  ]
+}

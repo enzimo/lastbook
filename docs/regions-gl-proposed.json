@@ -1,0 +1,1304 @@
+{
+  "about": "Greenland as one GL map. The country object is the proposed build. As in REGIONS-AE.md, regions describes the municipal alternatives. Areas outside municipalities are listed separately. Discussion only (docs/REGIONS-GL.md). No code reads this file and nothing ships.",
+  "status": "proposal",
+  "checked": "2026-12-29",
+  "how_checked": "UTC. AI-assisted live reading, anonymous downloads and local probes at 2ec41fb. Opened = inspected, search only = snippet without readable source, not checked = unverified. Measured = computed from the named files. Counts are snapshot observations.",
+  "codes": {
+    "proposal": "GL for Kalaallit Nunaat. ISO 3166-2:GL alternatives GL-AV, GL-KU, GL-QE, GL-QT and GL-SM. GL-QA is retired. No municipal code assigned here to the park or Pituffik.",
+    "why": "No collision in either STATE_CODES or NAMES (52 each) for GL, DK, the full codes, their suffixes, QA or UO. Keep the GL- prefix. DK scope in REGIONS-DK.md excludes Greenland.",
+    "verified": "GeoNames, pycountry and the change history opened. ISO OBP returned 403, live ISO record not checked.",
+    "sources": [
+      {
+        "title": "Administrative Division of Greenland — GeoNames UI",
+        "url": "https://www.geonames.org/GL/administrative-division-greenland.html",
+        "verified": "opened"
+      },
+      {
+        "title": "iso3166-2.json",
+        "url": "https://raw.githubusercontent.com/pycountry/pycountry/main/src/pycountry/databases/iso3166-2.json",
+        "verified": "opened"
+      },
+      {
+        "title": "ISO 3166-2:GL - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/ISO_3166-2:GL",
+        "verified": "opened"
+      }
+    ],
+    "iso": "https://www.iso.org/obp/ui/#iso:code:3166:GL"
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (nid part today)",
+    "crops": "crops.sqlite",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (OSM today)",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "ODbL-1.0": {
+      "name": "Open Data Commons Open Database License (ODbL) v1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors",
+      "share_alike": true,
+      "verified": "opened, sections 4.2–4.6 and OSMF guidance. Accepted credit, no single mandatory wording.",
+      "conditions": "Make ODbL status clear. Keep notices and the licence or URI with data and documentation. Offer the derivative database under ODbL in machine-readable form, free online, or supply all alterations as in §4.6.",
+      "credit_page": {
+        "title": "Copyright and License | OpenStreetMap",
+        "url": "https://www.openstreetmap.org/copyright",
+        "verified": "opened"
+      },
+      "guidance": {
+        "title": "Licence/Attribution Guidelines - OpenStreetMap Foundation",
+        "url": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+        "verified": "opened"
+      },
+      "layercake_credit": "© OpenStreetMap contributors. Extracted from Layercake by OpenStreetMap US."
+    },
+    "Natural-Earth": {
+      "name": "Natural Earth public domain",
+      "url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "share_alike": false,
+      "attribution": "Made with Natural Earth.",
+      "verified": "opened, optional credit. geoBoundaries requests credit in the help menu or credits with https://www.geoboundaries.org/ for offline use.",
+      "provider": "https://www.geoboundaries.org/"
+    },
+    "Asiaq": {
+      "name": "TERMS OF USE FOR ASIAQ GEODATA",
+      "url": "https://www.asiaq.gl/wp-content/uploads/2026/04/EN_Terms_of_use_for_Asiaq_geodata.pdf",
+      "attribution": "Contains data from Asiaq, Greenland Survey",
+      "alternative": "Indeholder data fra Asiaq, Greenland Survey",
+      "example": "Contains data from Asiaq, Greenland Survey, Technical Base Map, 2026",
+      "share_alike": false,
+      "conditions": "Use the English or Danish credit or the supplied logo, plus dataset name(s) and when obtained from Asiaq or an indication of a data service. Name Asiaq, Greenland Survey on the service front page if it names other sources. Pass on the terms and make them available by copy or link. Comply with Greenlandic law. No endorsement. Terms may change.",
+      "verified": "opened, free worldwide commercial and non-commercial use, redistribution, modification and combination. Terms follow the data. No express share-alike for the whole combined work. Limited to free Asiaq data."
+    },
+    "CC-BY-4.0": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "share_alike": false,
+      "verified": "opened 2026-12-29. CC BY 4.0, §§2–4. Name creators and other designated parties, retain notices, link to licence and source, indicate modifications.",
+      "attribution": "Credit the source, retain notices, link to source and licence and identify changes. Use the applicable dataset credit below.",
+      "worldcover": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "worldcover_citation": "Zanaga, D., Van De Kerchove, R., Daems, D., De Keersmaecker, W., Brockmann, C., Kirches, G., Wevers, J., Cartus, O., Santoro, M., Fritz, S., Lesiv, M., Herold, M., Tsendbazar, N.E., Xu, P., Ramoino, F., Arino, O., 2022. ESA WorldCover 10 m 2021 v200. https://doi.org/10.5281/zenodo.7254221",
+      "arcticdem": "DEMs provided by the Polar Geospatial Center under NSF-OPP awards 1043681, 1559691, 1542736, 1810976, and 2129685.",
+      "arcticdem_support": "Geospatial support for this work provided by the Polar Geospatial Center under NSF-OPP awards 1043681, 1559691, 2129685, and 2434541.",
+      "arcticdem_hillshade": "DEM(s) courtesy of the Polar Geospatial Center.",
+      "arcticdem_citation": "Porter, C., Howat, I., Noh, M.J., Husby, E., Khuvis, S., Danish, E., Tomko, K., Gardiner, J., Negrete, A., Yadav, B., Klassen, J., Kelleher, C., Cloutier, M., Bakker, J., Enos, J., Arnold, G., Bauer, G., and Morin, P., 2023, “ArcticDEM – Mosaics, Version 4.1”, https://doi.org/10.7910/DVN/3VDC4W, Harvard Dataverse, V1, 29 December 2026.",
+      "arcticdem_policy": {
+        "title": "Acknowledgement Policy – Polar Geospatial Center",
+        "url": "https://www.pgc.umn.edu/guides/user-services/acknowledgement-policy/",
+        "verified": "opened"
+      },
+      "danish_terms": {
+        "title": "Vilkår for brug af data | Dataforsyningen",
+        "url": "https://dataforsyningen.dk/terms",
+        "verified": "opened"
+      },
+      "danish_wms": "No fixed wording found. Proposed credit: Åbent Land Grønland, Klimadatastyrelsen / DMI, Kort og Grunddata, CC BY 4.0. Include dataset and licence links and describe modifications."
+    },
+    "Copernicus-WorldDEM-30": {
+      "name": "Licence for the use of the Copernicus WorldDEM-30",
+      "url": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+      "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+      "unmodified": "© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+      "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30",
+      "conditions": "pp. 22–24 Articles 4, 6, 7: distribution and adaptation free, no implied endorsement. Bind downstream distributors to all Article 6 obligations. See liability protection in Article 7.",
+      "share_alike": false,
+      "verified": "opened, WorldDEM-30 licence, articles 4, 6 and 7. Include the disclaimer for both unmodified and adapted data."
+    },
+    "not-specified": {
+      "name": "Reuse rights unverified",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "not checked where inaccessible. No verified grant for redistribution from the records opened. Not usable as found."
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "Copernicus DEM GLO-30 Public (2021)",
+        "publisher": "ESA / DLR / Airbus",
+        "title": "Copernicus DEM - Global and European Digital Elevation Model | Copernicus Data Space Ecosystem",
+        "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+        "verified": "opened",
+        "licence": "Copernicus-WorldDEM-30",
+        "role": "candidate after pilot",
+        "notes": "AWS GLO-30 Public 2021 DSM anonymous, in contrast to registered CDSE downloads. AWS warns of withheld tiles. Use tileList.txt, includes W025 to W048 at N83. At 80–85°N, AWS files have 5 arcsecond longitude/1 arcsecond latitude spacing, 720 columns × 3600 rows. Full coverage not checked.",
+        "access": "Anonymous S3 sample opened and measured.",
+        "download": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N83_00_W033_00_DEM/Copernicus_DSM_COG_10_N83_00_W033_00_DEM.tif",
+        "bytes": 4750320,
+        "sha256": "49c5e1f5026793d01b58bf9e7642d6f3076166d21ead9a9f9fb314d0c23848eb",
+        "sample": "83.6°N, 32.5°W, row=1440 col=360 (zero-based), value 217.09494018554688 m EGM2008.",
+        "registry": {
+          "title": "Copernicus Digital Elevation Model (DEM) - Registry of Open Data on AWS",
+          "url": "https://registry.opendata.aws/copernicus-dem/",
+          "verified": "opened"
+        },
+        "readme": {
+          "title": "Copernicus Digital Elevation Model datasets",
+          "url": "https://copernicus-dem-30m.s3.amazonaws.com/readme.html",
+          "verified": "opened"
+        },
+        "index": "https://copernicus-dem-30m.s3.amazonaws.com/tileList.txt",
+        "index_sha256": "10604e3052c98a09e9216f1a8f0a555a04148419757575f783d4937fd44316dc",
+        "coverage": "All 796 one-degree cells intersecting the unpadded Natural Earth ADM1 polygons with area > 1e-12 square degrees were listed, including 23 in N83. Only one file sampled."
+      },
+      {
+        "dataset": "ArcticDEM v4.1 mosaic, 32 m",
+        "publisher": "Polar Geospatial Center",
+        "title": "ArcticDEM – Polar Geospatial Center",
+        "url": "https://www.pgc.umn.edu/data/arcticdem/",
+        "verified": "opened",
+        "licence": "CC-BY-4.0",
+        "role": "alternative",
+        "notes": "Public ArcticDEM mosaic v4.1 (exclude commercial imagery). PGC guide Scope explicitly includes all Greenland. DSM, EPSG:3413, WGS84 ellipsoidal metres. VRT 32 m includes 07_41 at 59.78°N 43.91°W, 12_37 at 64.18°N 51.72°W, 34_42 at 83.60°N 32.50°W. Only the last GeoTIFF downloaded. Public S3. GLO-30 used for vertical adjustment and water filling per WorldCover 2020 masks. PGC asks that third-party sources be credited too. No inference of void-free coverage.",
+        "access": "Anonymous S3 sample opened and measured.",
+        "download": "https://pgc-opendata-dems.s3.us-west-2.amazonaws.com/arcticdem/mosaics/v4.1/32m/34_42/34_42_32m_v4.1_dem.tif",
+        "bytes": 8941085,
+        "sha256": "a8c4da554fe0ad5d9fb8894b785500ae12e6117cbb3e23a09c106b9c52de158a",
+        "sample": "Nearest cell to 83.6°N, 32.5°W, EPSG:3413 x=150206.38 y=-677537.19, row=863 col=1571, value 247.5078125 m ellipsoidal (NoData=-9999). Different vertical datum and grid from GLO-30. Do not mix heights without transformation or read the difference as error.",
+        "guide": {
+          "title": "PGC DEM Products – ArcticDEM, REMA, and EarthDEM – Polar Geospatial Center",
+          "url": "https://www.pgc.umn.edu/guides/stereo-derived-elevation-models/pgc-dem-products-arcticdem-rema-and-earthdem/",
+          "verified": "opened"
+        },
+        "index": "https://pgc-opendata-dems.s3.us-west-2.amazonaws.com/arcticdem/mosaics/v4.1/32m_dem_tiles.vrt"
+      }
+    ],
+    "water": [
+      {
+        "dataset": "OSM water areas and waterways",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "title": "Download OpenStreetMap for Greenland | Geofabrik Download Server",
+        "url": "https://download.geofabrik.de/north-america/greenland/",
+        "verified": "opened",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "notes": "23,628 natural=water objects. No inference of potability.",
+        "download": "https://download.geofabrik.de/north-america/greenland/greenland-261228.osm.pbf",
+        "access": "Anonymous PBF opened and measured."
+      },
+      {
+        "dataset": "Technical Base Map, lakes and stream centrelines",
+        "publisher": "Asiaq, Greenland Survey",
+        "title": "Grundkortet – English – Asiaq",
+        "url": "https://www.asiaq.gl/the-technical-base-map/",
+        "verified": "opened",
+        "licence": "Asiaq",
+        "role": "settlement detail",
+        "notes": "One sample ZIP contained one SOE and four VANDLOEBSMIDTE records.",
+        "access": "Anonymous ZIP and ArcGIS REST opened.",
+        "service": {
+          "title": "TekniskGrundkort/TekniskGrundkort (MapServer)",
+          "url": "https://kort.nunagis.gl/refserver/rest/services/TekniskGrundkort/TekniskGrundkort/MapServer",
+          "verified": "opened"
+        },
+        "endpoints": [
+          "https://kortforsyning.asiaq.gl/files/0102APL_Aappilattoq/SHP/0102APL_TekniskGrundkort_SHP.zip"
+        ]
+      },
+      {
+        "dataset": "Water catchments",
+        "publisher": "NunaGIS service directory",
+        "title": "Webtjenester – NunaGIS",
+        "url": "https://nunagis.gl/da/webtjenester/",
+        "verified": "opened",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "notes": "Directory opened. Independent licence and bulk download not checked."
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "OSM dams, reservoirs and dykes",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "title": "Download OpenStreetMap for Greenland | Geofabrik Download Server",
+        "url": "https://download.geofabrik.de/north-america/greenland/",
+        "verified": "opened",
+        "licence": "ODbL-1.0",
+        "role": "candidate",
+        "notes": "25 waterway=dam, 11 water=reservoir, 4 man_made=dyke. Counts can overlap.",
+        "download": "https://download.geofabrik.de/north-america/greenland/greenland-261228.osm.pbf",
+        "access": "Anonymous PBF opened and measured."
+      },
+      {
+        "dataset": "Technical Base Map, DAEMNING",
+        "publisher": "Asiaq, Greenland Survey",
+        "title": "Grundkortet – English – Asiaq",
+        "url": "https://www.asiaq.gl/the-technical-base-map/",
+        "verified": "opened",
+        "licence": "Asiaq",
+        "role": "cross-check",
+        "notes": "66 rows. GK24 §3.7.8 includes impoundments, flood protection and transport causeways without a purpose field.",
+        "access": "Anonymous ZIP and ArcGIS REST opened.",
+        "service": {
+          "title": "TekniskGrundkort/TekniskGrundkort (MapServer)",
+          "url": "https://kort.nunagis.gl/refserver/rest/services/TekniskGrundkort/TekniskGrundkort/MapServer",
+          "verified": "opened"
+        },
+        "endpoints": [
+          "https://kort.nunagis.gl/refserver/rest/services/TekniskGrundkort/TekniskGrundkort/MapServer/15/query?where=1%3D1&returnCountOnly=true&f=json"
+        ]
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "ESA WorldCover 2021 v200",
+        "publisher": "ESA WorldCover consortium",
+        "title": "DATA | WORLDCOVER",
+        "url": "https://esa-worldcover.org/en/data-access",
+        "verified": "opened",
+        "licence": "CC-BY-4.0",
+        "role": "land cover only",
+        "notes": "2021 v200 10 m 11-class land cover, no crop species. S3 anonymous, viewer download needs login. Product User Manual v2.0 §3.4.2 p.16, limited to 82.75°N. Mark north as missing.",
+        "access": "Anonymous S3 sample opened and measured.",
+        "download": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N81W036_Map.tif",
+        "bytes": 19109314,
+        "sha256": "875809b916b1a9609dfa78731d0b5ccd4ecdc37ddb49016e25b25ce2f837f30d",
+        "sample": "N81W036 3° tile has 36,000×36,000 cells. North edge 84°N. Decoded first 16,384 rows. Initial 15,000 are entirely zero (NoData), first valid row 15,000 (zero-based), boundary 84 – 15000/12000 = 82.75°N.",
+        "manual": {
+          "title": "Product User Manual",
+          "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/docs/WorldCover_PUM_V2.0.pdf",
+          "verified": "opened"
+        }
+      },
+      {
+        "dataset": "Technical Base Map, OPDYRKET_AREAL",
+        "publisher": "Asiaq, Greenland Survey",
+        "title": "Grundkortet – English – Asiaq",
+        "url": "https://www.asiaq.gl/the-technical-base-map/",
+        "verified": "opened",
+        "licence": "Asiaq",
+        "role": "local supplement",
+        "notes": "92 rows. GK24 §3.7.12 identifies cultivated area, no crop type.",
+        "access": "Anonymous ZIP and ArcGIS REST opened.",
+        "service": {
+          "title": "TekniskGrundkort/TekniskGrundkort (MapServer)",
+          "url": "https://kort.nunagis.gl/refserver/rest/services/TekniskGrundkort/TekniskGrundkort/MapServer",
+          "verified": "opened"
+        },
+        "endpoints": [
+          "https://kort.nunagis.gl/refserver/rest/services/TekniskGrundkort/TekniskGrundkort/MapServer/26/query?where=1%3D1&returnCountOnly=true&f=json"
+        ]
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "Technical Base Map, BYGNING",
+        "publisher": "Asiaq, Greenland Survey",
+        "title": "Grundkortet – English – Asiaq",
+        "url": "https://www.asiaq.gl/the-technical-base-map/",
+        "verified": "opened",
+        "licence": "Asiaq",
+        "role": "candidate",
+        "notes": "27,465 roof outlines, 19,832 with B_nummer other than null or empty. No house number field in the sample building table.",
+        "access": "Anonymous ZIP and ArcGIS REST opened.",
+        "service": {
+          "title": "TekniskGrundkort/TekniskGrundkort (MapServer)",
+          "url": "https://kort.nunagis.gl/refserver/rest/services/TekniskGrundkort/TekniskGrundkort/MapServer",
+          "verified": "opened"
+        },
+        "endpoints": [
+          "https://kort.nunagis.gl/refserver/rest/services/TekniskGrundkort/TekniskGrundkort/MapServer/10/query?where=1%3D1&returnCountOnly=true&f=json",
+          "https://kort.nunagis.gl/refserver/rest/services/TekniskGrundkort/TekniskGrundkort/MapServer/10/query?where=B_nummer%20IS%20NOT%20NULL%20AND%20B_nummer%20%3C%3E%20%27%27&returnCountOnly=true&f=json",
+          "https://kort.nunagis.gl/refserver/rest/services/TekniskGrundkort/TekniskGrundkort/MapServer/10/query?where=1%3D1&outFields=*&resultRecordCount=1&returnGeometry=false&f=json",
+          "https://kortforsyning.asiaq.gl/files/0102APL_Aappilattoq/SHP/0102APL_TekniskGrundkort_SHP.zip"
+        ]
+      },
+      {
+        "dataset": "OSM building tags and heights",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "title": "Download OpenStreetMap for Greenland | Geofabrik Download Server",
+        "url": "https://download.geofabrik.de/north-america/greenland/",
+        "verified": "opened",
+        "licence": "ODbL-1.0",
+        "role": "supplement",
+        "notes": "22,683 objects with building, 39 also have height. Object counts, not a census.",
+        "download": "https://download.geofabrik.de/north-america/greenland/greenland-261228.osm.pbf",
+        "access": "Anonymous PBF opened and measured."
+      }
+    ],
+    "places": [
+      {
+        "dataset": "OSM named places",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "title": "Download OpenStreetMap for Greenland | Geofabrik Download Server",
+        "url": "https://download.geofabrik.de/north-america/greenland/",
+        "verified": "opened",
+        "licence": "ODbL-1.0",
+        "role": "pilot",
+        "notes": "5,213 unique rows in places.sqlite. Preserve the display name and index validated local and historical forms separately.",
+        "download": "https://download.geofabrik.de/north-america/greenland/greenland-261228.osm.pbf",
+        "access": "Anonymous PBF opened and measured."
+      },
+      {
+        "dataset": "geoBoundaries Natural Earth Standardized, GRL-ADM1-NaturalEarth (v5.1.1 at 1:10,000,000)",
+        "publisher": "Natural Earth via William & Mary geoLab",
+        "title": "GRL-ADM1-NaturalEarth",
+        "url": "https://www.geoboundaries.org/api/current/gbNaturalEarth/GRL/ADM1/",
+        "verified": "opened",
+        "licence": "Natural-Earth",
+        "role": "boundaries",
+        "notes": "Anonymous, measured. Only the envelope for GL and a reference for the park. See bbox_source."
+      },
+      {
+        "dataset": "geoBoundaries OpenStreetMap Standardized, GRL OSM4, 2026-11-28",
+        "publisher": "OpenStreetMap contributors via OpenStreetMap US Layercake and William & Mary geoLab",
+        "title": "gbOSM Greenland catalogue",
+        "url": "https://www.geoboundaries.org/api/current/gbOSM/GRL/ALL/",
+        "verified": "opened",
+        "licence": "ODbL-1.0",
+        "role": "boundaries",
+        "notes": "Anonymous, measured. See municipal_source and cross_check. No cut by municipality in the pilot."
+      },
+      {
+        "dataset": "Place-name register",
+        "publisher": "Oqaasileriffik / NunaGIS",
+        "title": "Stednavneregister - Digitalimik",
+        "url": "https://digitalimik.gl/da/digitale-loesninger/grunddata/stednavneregister",
+        "verified": "opened",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "notes": "Public MapServer returned no layers and the portal item had no licence. Current bulk reuse not checked.",
+        "service": {
+          "title": "PlacenamesRegister/PlacenamesRegisterPublic (MapServer)",
+          "url": "https://kort.nunagis.gl/refserver/rest/services/PlacenamesRegister/PlacenamesRegisterPublic/MapServer",
+          "verified": "opened"
+        },
+        "metadata": "https://kort.nunagis.gl/portal/sharing/rest/content/items/5eb0b9e1fce34359ae6d6292370f144d?f=json"
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "OSM roads and base map",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "title": "Download OpenStreetMap for Greenland | Geofabrik Download Server",
+        "url": "https://download.geofabrik.de/north-america/greenland/",
+        "verified": "opened",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "notes": "11,907 highway tags, including paths. 39 route=ferry. No connected road network assumed.",
+        "download": "https://download.geofabrik.de/north-america/greenland/greenland-261228.osm.pbf",
+        "access": "Anonymous PBF opened and measured."
+      },
+      {
+        "dataset": "Technical Base Map, streets and paths",
+        "publisher": "Asiaq, Greenland Survey",
+        "title": "Grundkortet – English – Asiaq",
+        "url": "https://www.asiaq.gl/the-technical-base-map/",
+        "verified": "opened",
+        "licence": "Asiaq",
+        "role": "local supplement",
+        "notes": "46 VEJMIDTE records in the sample locality only.",
+        "access": "Anonymous ZIP and ArcGIS REST opened.",
+        "service": {
+          "title": "TekniskGrundkort/TekniskGrundkort (MapServer)",
+          "url": "https://kort.nunagis.gl/refserver/rest/services/TekniskGrundkort/TekniskGrundkort/MapServer",
+          "verified": "opened"
+        },
+        "endpoints": [
+          "https://kortforsyning.asiaq.gl/files/0102APL_Aappilattoq/SHP/0102APL_TekniskGrundkort_SHP.zip"
+        ]
+      },
+      {
+        "dataset": "Åbent Land Grønland",
+        "publisher": "Klimadatastyrelsen / DMI, Kort og Grunddata",
+        "title": "Åbent Land Grønland | Dataforsyningen",
+        "url": "https://dataforsyningen.dk/data/bent-land-grnland",
+        "verified": "opened",
+        "licence": "CC-BY-4.0",
+        "role": "background only",
+        "notes": "Ice-free areas. Product owner and catalogue rights holder differ. No inference about other Greenland products.",
+        "metadata": "https://datavejviser.dk/katalog/klimadatastyrelsen/51e1da1d-f556-406a-bc9a-151a697a6fb4.jsonld",
+        "access": "Catalogue opened. WMS capabilities and Download API search returned 401, data not checked. Download API requires a key.",
+        "wms": "https://api.dataforsyningen.dk/wms/gl_aabent_land?service=WMS&request=GetCapabilities",
+        "download_search": "https://download.dataforsyningen.dk/processes?search=Gr%C3%B8nland",
+        "api": {
+          "title": "Download-API · Dataforsyningen-dokumentation",
+          "url": "https://docs.dataforsyningen.dk/download-api",
+          "verified": "opened"
+        }
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "Greenland countrywide CSV",
+        "publisher": "Asiaq via OpenAddresses",
+        "title": "countrywide.json",
+        "url": "https://raw.githubusercontent.com/openaddresses/openaddresses/master/sources/gl/countrywide.json",
+        "verified": "opened",
+        "licence": "not-specified",
+        "reported_licence": "Asiaq",
+        "role": "not usable as found",
+        "notes": "Raw source only. BNummer maps to unit in the recipe, Kommunenavn to city and Lokalitetsnavn to region. Preserve locality, municipality, entrance number and building ID separately. The recipe points at a 404 licence URL. Confirm original product, acquisition time and applicability of current terms before use.",
+        "access": "Anonymous ZIP opened.",
+        "download": "https://data.openaddresses.io/cache/uploads/jeffdefacto/2026-06-03-bkap7/gl_countrywide.csv.zip",
+        "bytes": 2129535,
+        "sha256": "0fe01990db9b8efab649f20d897336d2bce96d9682608987fe08403e633373e6",
+        "old_terms": "https://kortforsyning.asiaq.gl/Downloads/EN_Terms%20of%20use.pdf"
+      },
+      {
+        "dataset": "Overture addresses, Greenland source",
+        "publisher": "Overture Maps Foundation",
+        "title": "Attribution and Licensing | Overture Documentation",
+        "url": "https://docs.overturemaps.org/attribution/",
+        "verified": "opened",
+        "licence": "Asiaq",
+        "role": "cross-check",
+        "notes": "Greenland lists Asiaq via OpenAddresses, accessed 2026-12-08. Attribution links the current Asiaq PDF. Do not copy the date to other sources.",
+        "access": "Anonymous 2026-12-16.0 address object listing opened. GL Parquet rows and transformations not checked.",
+        "listing": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/?list-type=2&prefix=release/2026-12-16.0/theme=addresses/type=address/&max-keys=3"
+      },
+      {
+        "dataset": "Grønlands Adresseregister (GAR)",
+        "publisher": "Municipalities / Agency for Digitalisation",
+        "title": "Adresseregister - Digitalimik",
+        "url": "https://digitalimik.gl/da/digitale-loesninger/grunddata/adresseregister",
+        "verified": "opened",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "notes": "2025 guide describes anonymous access. Old REST directory empty, layer requests returned JSON 404. Current REST and WFS timed out, rows not checked. No independent GAR grant verified.",
+        "guide": {
+          "title": "GAR Professionel adgang",
+          "url": "https://kort.nunagis.gl/portal/sharing/rest/content/items/d7b02fb4f8d9418a9faad54ad5064a56/data",
+          "verified": "opened"
+        },
+        "directory": {
+          "title": "Web Services – NunaGIS",
+          "url": "https://nunagis.gl/en/web-services/",
+          "verified": "opened"
+        },
+        "old_query": "https://kort.nunagis.gl/refserver/rest/services/Grunddataregistre/Adresseregister_offentlig/MapServer/0/query?where=1%3D1&outFields=*&outSR=4326&resultRecordCount=1&f=json",
+        "current_rest": "https://grunddata.nanoq.gl/server/rest/services/GrunddataOffentlig/grunddata_offentlig/MapServer",
+        "current_wfs": "https://grunddata.nanoq.gl/server/services/GrunddataOffentlig/grunddata_offentlig/MapServer/WFSServer?request=GetCapabilities&service=WFS"
+      },
+      {
+        "dataset": "HUSNUMMER_fra_GAR",
+        "publisher": "GAR via NunaGIS",
+        "title": "Layer: HUSNUMMER_fra_GAR (ID: 45)",
+        "url": "https://kort.nunagis.gl/refserver/rest/services/TekniskGrundkort/TekniskGrundkort/MapServer/45",
+        "verified": "opened",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "notes": "Anonymous count 8,593 polygons. No independent GAR licence verified. One outline in 1100QAS pairs house 2 with building B-652.",
+        "endpoints": [
+          "https://kort.nunagis.gl/refserver/rest/services/TekniskGrundkort/TekniskGrundkort/MapServer/45/query?where=1%3D1&returnCountOnly=true&f=json",
+          "https://kort.nunagis.gl/refserver/rest/services/TekniskGrundkort/TekniskGrundkort/MapServer/45/query?where=1%3D1&outFields=*&resultRecordCount=1&outSR=4326&f=json",
+          "https://kort.nunagis.gl/refserver/rest/services/TekniskGrundkort/TekniskGrundkort/MapServer/10/query?geometry=-51.189451,68.822213&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=lokalitet,B_nummer&outSR=4326&f=json"
+        ]
+      },
+      {
+        "dataset": "OSM addr:*",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "title": "Download OpenStreetMap for Greenland | Geofabrik Download Server",
+        "url": "https://download.geofabrik.de/north-america/greenland/",
+        "verified": "opened",
+        "licence": "ODbL-1.0",
+        "role": "cross-check",
+        "notes": "8,909 addr:housenumber, including 3,389 matching B-[0-9]+[a-zA-Z]?. 4,452 with house number, street, city and postcode tags.",
+        "download": "https://download.geofabrik.de/north-america/greenland/greenland-261228.osm.pbf",
+        "access": "Anonymous PBF opened and measured."
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "OSM help points",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "title": "Download OpenStreetMap for Greenland | Geofabrik Download Server",
+        "url": "https://download.geofabrik.de/north-america/greenland/",
+        "verified": "opened",
+        "licence": "ODbL-1.0",
+        "role": "pilot",
+        "notes": "582 rows in 19 classes. Six emergency=defibrillator nodes in the PBF, no AED class in this builder.",
+        "download": "https://download.geofabrik.de/north-america/greenland/greenland-261228.osm.pbf",
+        "access": "Anonymous PBF opened and measured."
+      },
+      {
+        "dataset": "Clinic contacts",
+        "publisher": "Greenland Health Service, Peqqik",
+        "title": "Qasigiannguani Peqqissaavik - Peqqik",
+        "url": "https://peqqik.gl/kl-gl/attavigitigut/qeqertarsuup-tunua/qasigiannguani-peqqissaavik",
+        "verified": "opened",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "notes": "Example contact page opened. No verified right to republish a facility database."
+      },
+      {
+        "dataset": "Police stations",
+        "publisher": "Greenland Police",
+        "title": "Police stations | Greenland police",
+        "url": "https://politi.gl/en/police-stations",
+        "verified": "opened",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "notes": "Directory opened for address format only. No verified bulk licence."
+      },
+      {
+        "dataset": "Hjertestarter-Netværket",
+        "publisher": "TrygFonden",
+        "title": "Find hjertestarter på kortet",
+        "url": "https://hjertestarter.dk/find-hjertestarter/",
+        "verified": "opened",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "notes": "Danish lookup page opened. Greenland coverage, bulk export and reuse not verified."
+      }
+    ]
+  },
+  "geography": {
+    "area_km2": 2166086,
+    "population": 56853,
+    "population_date": "2026-10-01",
+    "references": [
+      {
+        "title": "Greenland in Figures 2026",
+        "url": "https://www.stat.gl/en/gif/Greenland%20in%20Figures%202026.pdf",
+        "verified": "opened"
+      },
+      {
+        "title": "Quarterly population",
+        "url": "https://www.stat.gl/en/statistics/inuit/BE/kvartal.html",
+        "verified": "opened"
+      },
+      {
+        "title": "L 34 2017",
+        "url": "https://nalunaarutit.gl/groenlandsk-lovgivning/2017/l-34-2017?sc_lang=da",
+        "verified": "opened"
+      },
+      {
+        "title": "L 34 2017",
+        "url": "https://nalunaarutit.gl/groenlandsk-lovgivning/2017/l-34-2017?sc_lang=kl-GL",
+        "verified": "opened"
+      },
+      {
+        "title": "How to get around in Greenland - Visit Greenland",
+        "url": "https://visitgreenland.com/plan-your-trip/travelling-around-greenland/",
+        "verified": "opened"
+      },
+      {
+        "title": "Boundary dispute - Canada.ca",
+        "url": "https://www.canada.ca/en/global-affairs/news/2022/06/boundary-dispute.html",
+        "verified": "opened"
+      }
+    ],
+    "notes": "§§2–5 of the subdivision act set out the municipalities and exceptions. The rectangles express neither sovereignty nor access. See the 2022 agreement concerning Tartupaluk / Hans Island."
+  },
+  "bbox_source": {
+    "dataset": "geoBoundaries Natural Earth Standardized, GRL-ADM1-NaturalEarth (v5.1.1 at 1:10,000,000)",
+    "publisher": "Natural Earth via William & Mary geoLab",
+    "url": "https://www.geoboundaries.org/api/current/gbNaturalEarth/GRL/ADM1/",
+    "download": "https://www.geoboundaries.org/data/products/gbNaturalEarth/snapshots/0c79ba8635c29b7546ab0dc1eb8c0928dcc6eb21ffeb49832c65295142f8fe71/GRL/ADM1/naturalearth-grl-adm1-boundary.geojson",
+    "licence": "Natural-Earth",
+    "verified": "opened and measured 2026-12-29, anonymous",
+    "bytes": 947860,
+    "sha256": "971438cc6b1c7915f985b3ecbed233dddb74f5d527e384d2a331143900ea3739",
+    "features": 6,
+    "polygons_in_source": 135,
+    "vertices": 23627,
+    "method": "Full GeoJSON, every coordinate of every exterior and interior ring. Subtract 0.15 degrees west/south and add 0.15 east/north, then use decimal floor/ceiling respectively to 0.01 degree.",
+    "source_page": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/",
+    "notes": "Use only the aggregate extent and a park cross-check. Qaasuitsup (GL-QA) is unsplit, and GL-UO repeats for Nationalparken and Pituffik. Source identifiers are not a current code list.",
+    "source_title": "Natural Earth » Blog Archive » Admin 1 – States, Provinces - Free vector and raster map data at 1:10m, 1:50m, and 1:110m scales"
+  },
+  "municipal_source": {
+    "dataset": "geoBoundaries OpenStreetMap Standardized, GRL OSM4, 2026-11-28",
+    "publisher": "OpenStreetMap contributors via OpenStreetMap US Layercake and William & Mary geoLab",
+    "url": "https://www.geoboundaries.org/api/current/gbOSM/GRL/ALL/",
+    "download": "https://www.geoboundaries.org/data/products/gbOSM/snapshots/6e6af25d69f5ea7fd0eed7cbd8034388bf8841466a4087a611a385496875b1f9/GRL/OSM4/osm-grl-osm4-boundary.geojson",
+    "licence": "ODbL-1.0",
+    "verified": "opened and measured 2026-12-29, anonymous",
+    "bytes": 79511,
+    "sha256": "f9d60e5c19beba8004b643021ed9024c3e9743875e8e523328f616b946787e55",
+    "features": 6,
+    "polygons_in_source": 6,
+    "vertices": 2986,
+    "source_page": "https://layercake.openstreetmap.us/layers/boundaries/",
+    "attribution": "© OpenStreetMap contributors. Extracted from Layercake by OpenStreetMap US.",
+    "notes": "Native admin_level=4. Five municipalities and Pituffik. Coordinates extend offshore. No park feature in this layer.",
+    "source_title": "Boundaries · Layercake"
+  },
+  "cross_check": {
+    "dataset": "geoBoundaries OpenStreetMap Standardized, GRL ADM0, 2026-11-28",
+    "publisher": "OpenStreetMap contributors via OpenStreetMap US Layercake and William & Mary geoLab",
+    "url": "https://www.geoboundaries.org/api/current/gbOSM/GRL/ALL/",
+    "download": "https://www.geoboundaries.org/data/products/gbOSM/snapshots/6e6af25d69f5ea7fd0eed7cbd8034388bf8841466a4087a611a385496875b1f9/GRL/ADM0/osm-grl-adm0-boundary.geojson",
+    "licence": "ODbL-1.0",
+    "verified": "opened and measured 2026-12-29, anonymous",
+    "bytes": 53906,
+    "sha256": "6400948cfd0a54268b1d742ec28054c4e88c00494523fef6372ec8167ee7b84e",
+    "features": 1,
+    "polygons_in_source": 1,
+    "vertices": 1955,
+    "bbox": {
+      "west": -74.1250416,
+      "south": 59.515387,
+      "east": -10.0288759,
+      "north": 83.875172
+    },
+    "bbox_with_margin": {
+      "west": -74.28,
+      "south": 59.36,
+      "east": -9.87,
+      "north": 84.03
+    }
+  },
+  "country": {
+    "code": "GL",
+    "name": "Greenland",
+    "name_kl": "Kalaallit Nunaat",
+    "name_da": "Grønland",
+    "admin_level": "territory",
+    "members": [
+      "GL-AV",
+      "GL-KU",
+      "GL-QE",
+      "GL-QT",
+      "GL-SM"
+    ],
+    "outside_municipalities": [
+      "Pituffik",
+      "Northeast Greenland National Park"
+    ],
+    "polygons_in_source": 135,
+    "bbox": {
+      "west": -73.05724036399994,
+      "south": 59.792629299000055,
+      "east": -11.37682044199994,
+      "north": 83.63410065300008
+    },
+    "bbox_with_margin": {
+      "west": -73.21,
+      "south": 59.64,
+      "east": -11.22,
+      "north": 83.79
+    },
+    "layers": "country_layers",
+    "bbox_source": "bbox_source",
+    "country_iso": "GL",
+    "boundary_sha256": "971438cc6b1c7915f985b3ecbed233dddb74f5d527e384d2a331143900ea3739",
+    "rows_in_margin_box": {
+      "place": 5213,
+      "poi": 582
+    }
+  },
+  "regions": [
+    {
+      "code": "GL-AV",
+      "name": "Avannaata",
+      "name_kl": "Avannaata Kommunia",
+      "country": "Greenland",
+      "country_iso": "GL",
+      "admin_level": "municipality",
+      "bbox_source": "municipal_source",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": -74.1250416,
+        "south": 68.798778,
+        "east": -43.9999972,
+        "north": 81.4549833
+      },
+      "bbox_with_margin": {
+        "west": -74.28,
+        "south": 68.64,
+        "east": -43.84,
+        "north": 81.61
+      },
+      "layers": "country_layers",
+      "overlapping_margin_boxes": [
+        "GL-QT",
+        "GL-SM",
+        "Pituffik",
+        "Northeast Greenland National Park"
+      ],
+      "margin_box_contains": [
+        "Pituffik"
+      ],
+      "boundary_sha256": "f9d60e5c19beba8004b643021ed9024c3e9743875e8e523328f616b946787e55",
+      "rows_in_margin_box": {
+        "place": 1109,
+        "poi": 183
+      }
+    },
+    {
+      "code": "GL-KU",
+      "name": "Kujalleq",
+      "name_kl": "Kommune Kujalleq",
+      "country": "Greenland",
+      "country_iso": "GL",
+      "admin_level": "municipality",
+      "bbox_source": "municipal_source",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": -49.0314758,
+        "south": 59.515387,
+        "east": -41.2533175,
+        "north": 62.7580642
+      },
+      "bbox_with_margin": {
+        "west": -49.19,
+        "south": 59.36,
+        "east": -41.1,
+        "north": 62.91
+      },
+      "layers": "country_layers",
+      "overlapping_margin_boxes": [
+        "GL-SM"
+      ],
+      "margin_box_contains": [],
+      "boundary_sha256": "f9d60e5c19beba8004b643021ed9024c3e9743875e8e523328f616b946787e55",
+      "rows_in_margin_box": {
+        "place": 944,
+        "poi": 75
+      }
+    },
+    {
+      "code": "GL-QE",
+      "name": "Qeqqata",
+      "name_kl": "Qeqqata Kommunia",
+      "country": "Greenland",
+      "country_iso": "GL",
+      "admin_level": "municipality",
+      "bbox_source": "municipal_source",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": -54.6398647,
+        "south": 64.3701208,
+        "east": -43.9999973,
+        "north": 67.7857919
+      },
+      "bbox_with_margin": {
+        "west": -54.79,
+        "south": 64.22,
+        "east": -43.84,
+        "north": 67.94
+      },
+      "layers": "country_layers",
+      "overlapping_margin_boxes": [
+        "GL-QT",
+        "GL-SM"
+      ],
+      "margin_box_contains": [],
+      "boundary_sha256": "f9d60e5c19beba8004b643021ed9024c3e9743875e8e523328f616b946787e55",
+      "rows_in_margin_box": {
+        "place": 1058,
+        "poi": 94
+      }
+    },
+    {
+      "code": "GL-QT",
+      "name": "Qeqertalik",
+      "name_kl": "Kommune Qeqertalik",
+      "country": "Greenland",
+      "country_iso": "GL",
+      "admin_level": "municipality",
+      "bbox_source": "municipal_source",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": -55.613342,
+        "south": 67.3633096,
+        "east": -43.9999973,
+        "north": 70.3741679
+      },
+      "bbox_with_margin": {
+        "west": -55.77,
+        "south": 67.21,
+        "east": -43.84,
+        "north": 70.53
+      },
+      "layers": "country_layers",
+      "overlapping_margin_boxes": [
+        "GL-AV",
+        "GL-QE",
+        "GL-SM"
+      ],
+      "margin_box_contains": [],
+      "boundary_sha256": "f9d60e5c19beba8004b643021ed9024c3e9743875e8e523328f616b946787e55",
+      "rows_in_margin_box": {
+        "place": 1154,
+        "poi": 127
+      }
+    },
+    {
+      "code": "GL-SM",
+      "name": "Sermersooq",
+      "name_kl": "Kommuneqarfik Sermersooq",
+      "country": "Greenland",
+      "country_iso": "GL",
+      "admin_level": "municipality",
+      "bbox_source": "municipal_source",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": -52.7900894,
+        "south": 60.8501878,
+        "east": -20.7809398,
+        "north": 71.9428371
+      },
+      "bbox_with_margin": {
+        "west": -52.95,
+        "south": 60.7,
+        "east": -20.63,
+        "north": 72.1
+      },
+      "layers": "country_layers",
+      "overlapping_margin_boxes": [
+        "GL-AV",
+        "GL-KU",
+        "GL-QE",
+        "GL-QT",
+        "Northeast Greenland National Park"
+      ],
+      "margin_box_contains": [],
+      "boundary_sha256": "f9d60e5c19beba8004b643021ed9024c3e9743875e8e523328f616b946787e55",
+      "rows_in_margin_box": {
+        "place": 2727,
+        "poi": 376
+      }
+    }
+  ],
+  "outside_municipalities": [
+    {
+      "code": null,
+      "name": "Pituffik",
+      "name_kl": "Pituffik",
+      "country": "Greenland",
+      "country_iso": "GL",
+      "admin_level": "outside municipalities",
+      "bbox_source": "municipal_source",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": -69.0569329,
+        "south": 76.300054,
+        "east": -67.6634662,
+        "north": 76.6002014
+      },
+      "bbox_with_margin": {
+        "west": -69.21,
+        "south": 76.15,
+        "east": -67.51,
+        "north": 76.76
+      },
+      "layers": "country_layers",
+      "overlapping_margin_boxes": [
+        "GL-AV"
+      ],
+      "margin_box_contains": [],
+      "boundary_sha256": "f9d60e5c19beba8004b643021ed9024c3e9743875e8e523328f616b946787e55",
+      "rows_in_margin_box": {
+        "place": 13,
+        "poi": 1
+      }
+    },
+    {
+      "code": null,
+      "name": "Northeast Greenland National Park",
+      "name_kl": "Tunup Avannaani Nuna Allanngutsaaliugaq",
+      "name_da": "Nationalparken i Nordøstgrønland",
+      "source_name": "Nationalparken",
+      "country": "Greenland",
+      "country_iso": "GL",
+      "admin_level": "outside municipalities",
+      "bbox_source": "bbox_source",
+      "polygons_in_source": 33,
+      "bbox": {
+        "west": -61.85064151919073,
+        "south": 70.99959422529321,
+        "east": -11.37682044199994,
+        "north": 83.63410065300008
+      },
+      "bbox_with_margin": {
+        "west": -62.01,
+        "south": 70.84,
+        "east": -11.22,
+        "north": 83.79
+      },
+      "layers": "country_layers",
+      "overlapping_margin_boxes": [
+        "GL-AV",
+        "GL-SM"
+      ],
+      "margin_box_contains": [],
+      "boundary_sha256": "971438cc6b1c7915f985b3ecbed233dddb74f5d527e384d2a331143900ea3739",
+      "rows_in_margin_box": {
+        "place": 806,
+        "poi": 96
+      }
+    }
+  ],
+  "excluded_boundaries": [
+    {
+      "dataset": "geoBoundaries gbOpen GRL-ADM1-42512837",
+      "url": "https://www.geoboundaries.org/api/current/gbOpen/GRL/ADM1/",
+      "download": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/GRL/ADM1/geoBoundaries-GRL-ADM1.geojson",
+      "sha256": "62e4129ea17907c3e7b6701dd92c711bbeb6315c5832972c0fe09a9670311c96",
+      "features": 6,
+      "polygons_in_source": 8,
+      "licence_urls": [
+        "https://creativecommons.org/licenses/by-sa/3.0/legalcode",
+        "https://creativecommons.org/licenses/by-sa/3.0/de/legalcode"
+      ],
+      "role": "not usable as found",
+      "verified": "opened and measured. CC BY-SA 3.0 Unported in boundaryLicense, Germany in licenseDetail and licenseSource. Pituffik is not a separate unit. Even with the margin the southern limit is 59.82°."
+    },
+    {
+      "dataset": "Layer: Nuværende kommunegrænser (ID: 1)",
+      "url": "https://kort.nunagis.gl/refserver/rest/services/Kortportal/Kortportal_AdministrativeGraenser/MapServer/1",
+      "query": "https://kort.nunagis.gl/refserver/rest/services/Kortportal/Kortportal_AdministrativeGraenser/MapServer/1/query?where=1%3D1&outFields=*&outSR=4326&f=geojson",
+      "licence": "not-specified",
+      "role": "not usable as found",
+      "verified": "opened, metadata only. HTTP 200 with embedded error 400 on anonymous polygon query. No verified reuse rights."
+    }
+  ],
+  "boundary_notes": [
+    "EPSG:4326. The aggregate land envelope includes all six Natural Earth features. It differs from the wider offshore OSM ADM0 cross_check. Municipal OSM4 boxes are independent of the pilot box. Do not union them to reconstruct GL.",
+    "Avannaata has an interior ring matching Pituffik. Six of ten municipal pairs overlap after padding. The five municipal boxes alone miss 275 places and 52 help points. All seven boxes together give 7,811 place hits and 952 help-point hits, counting repetitions.",
+    "The unpadded GL box misses 16 place rows. The padded GL box missed none in this extract. A rectangle also reaches Canada and Iceland."
+  ],
+  "asiaq_sample": {
+    "distribution": {
+      "title": "Kortforsyning – English – Asiaq",
+      "url": "https://www.asiaq.gl/data-distribution/",
+      "verified": "opened"
+    },
+    "index": {
+      "title": "Asiaq Kortforsyning",
+      "url": "https://kortforsyning.asiaq.gl/files/",
+      "verified": "opened"
+    },
+    "directories": 74,
+    "specification": {
+      "title": "GK24 - Specifikation for grundkortlægning af bosteder i Grønland",
+      "url": "https://www.asiaq.gl/wp-content/uploads/2026/10/V1.1_GK24-Specifikation-for-grundkortlaegning-af-bosteder-i-Gronland_2026.pdf",
+      "verified": "opened"
+    },
+    "locality": "0102APL Aappilattoq",
+    "download": "https://kortforsyning.asiaq.gl/files/0102APL_Aappilattoq/SHP/0102APL_TekniskGrundkort_SHP.zip",
+    "verified": "opened and measured, anonymous",
+    "bytes": 10887005,
+    "sha256": "4a7c0ef451701ee287870815b87e3ab5f1918a4a8a3b8ccc2f8d5d00d689f17b",
+    "dbf_tables": 37,
+    "building_rows": 97,
+    "with_building_number": 81,
+    "licence": "Asiaq"
+  },
+  "addressing": {
+    "order": "Square, street, path or locality, then house number or, where applicable, building number. Optional unit. Optional postal box line for mail. Postcode and delivery locality. Example: Imaneq 22, 3900 Nuuk.",
+    "postal_code": {
+      "format": "Four digits, space, delivery locality. Tusass table has 27 numeric entries beginning 39 plus 2412 Julemanden. A dash is not a code.",
+      "example_pattern": "3900 Nuuk",
+      "source": {
+        "dataset": "Postnumre – Breve & Frimærker – Tusass",
+        "publisher": "Tusass",
+        "licence": "n/a",
+        "title": "Postnumre – Breve & Frimærker – Tusass",
+        "url": "https://www.tusass.gl/da/breve/postnumre/",
+        "verified": "opened"
+      }
+    },
+    "house_number": "New house numbers 1–999 with optional attached uppercase A–Z. Preserve legacy strings and building numbers as given, scoped by locality. A unit such as 108 encodes floor and door. BNummer is separate.",
+    "sources": [
+      {
+        "title": "Greenland",
+        "url": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/GRLEn.pdf",
+        "verified": "opened"
+      },
+      {
+        "title": "Denmark",
+        "url": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/dnkEn.pdf",
+        "verified": "opened"
+      },
+      {
+        "title": "L 17 2018",
+        "url": "https://nalunaarutit.gl/groenlandsk-lovgivning/2018/l-17-2018?sc_lang=da",
+        "verified": "opened"
+      },
+      {
+        "title": "bkg 38 2021",
+        "url": "https://nalunaarutit.gl/groenlandsk-lovgivning/2021/bkg-38-2021?sc_lang=da",
+        "verified": "opened"
+      },
+      {
+        "title": "Adresseregister",
+        "url": "https://www.kaqa.gl/Anvendelse/Brugervejledning/Folkeregister/Adresseregister",
+        "verified": "opened"
+      },
+      {
+        "title": "Act on Greenland Self-Government",
+        "url": "https://english.stm.dk/media/4vgewyoh/gl-selvstyrelov-uk.pdf",
+        "verified": "opened"
+      },
+      {
+        "title": "Geographical names standardization in Greenland",
+        "url": "https://unstats.un.org/unsd/ungegn/sessions/2nd_session_2021/documents/GEGN.2_2021_44_CRP44_6a_Greenland_Report03b.pdf",
+        "verified": "opened"
+      },
+      {
+        "title": "Towns and settlements – Greenland Travel",
+        "url": "https://greenland-travel.airgreenland.com/inspiration/towns-and-settlements/",
+        "verified": "opened"
+      },
+      {
+        "title": "Tasiilaq – Trap Greenland",
+        "url": "https://trap.gl/en/kommunerne-og-byerne/kommuneqarfik-sermersooq/tasiilaq/",
+        "verified": "opened"
+      },
+      {
+        "title": "Qaanaaq – Trap Greenland",
+        "url": "https://trap.gl/en/kommunerne-og-byerne/avannaata-kommunia/qaanaaq/",
+        "verified": "opened"
+      },
+      {
+        "title": "Police stations | Greenland police",
+        "url": "https://politi.gl/en/police-stations",
+        "verified": "opened"
+      },
+      {
+        "title": "Pituffik Politistation | Grønlands Politi",
+        "url": "https://politi.gl/da/politistationer/pituffik-politistation",
+        "verified": "opened"
+      }
+    ],
+    "measured_csv": {
+      "rows": 20342,
+      "locality_codes": 80,
+      "locality_names": 78,
+      "nonempty_house_number": 19661,
+      "nonempty_building_number": 20120,
+      "both_numbers_and_street": 19043,
+      "house_street_postcode_locality_xy": 19048,
+      "distinct_building_numbers": 5322,
+      "building_numbers_in_multiple_localities": 2335,
+      "notes": "Both ObjektStatus values included. No claim of active addresses. Source recipe declares EPSG:32624. Coordinates not independently validated."
+    },
+    "current_code": {
+      "indexes": "find_addresses searches us and de-1. tools/build_addresses.py filters US even with a box. Address index setup still requires two capital letters.",
+      "query_3900_Nuuk": "Number-first house 3900, street nuuk, no ZIP. Four digits fail the German postcode exception.",
+      "query_Imaneq": "Imaneq 22, 3900 Nuuk is parsed by _parts_de as house 3900 on imaneq 22. Without postcode, house 22.",
+      "building": "B-1234 becomes house 1234 on street b.",
+      "normalization": "Both normalizers give godth b, s ndre str mfjord and n k for Godthåb, Søndre Strømfjord and Nûk."
+    }
+  },
+  "osm_extract": {
+    "dataset": "Download OpenStreetMap for Greenland | Geofabrik Download Server",
+    "publisher": "Geofabrik / OpenStreetMap contributors",
+    "url": "https://download.geofabrik.de/north-america/greenland/",
+    "latest": "https://download.geofabrik.de/north-america/greenland-latest.osm.pbf",
+    "download": "https://download.geofabrik.de/north-america/greenland/greenland-261228.osm.pbf",
+    "bytes": 27126550,
+    "sha256": "4fe106564ceb3585804c30b15883f1d8f005f6bfaa1d559f30dc37367170119e",
+    "data_up_to": "2026-12-28T21:21:02Z",
+    "licence": "ODbL-1.0",
+    "verified": "opened and measured, anonymous. Timestamp from the PBF replication header. Keep the dated bytes, the URL may rotate."
+  },
+  "osm_object_counts": {
+    "natural=water": 23628,
+    "water=reservoir": 11,
+    "waterway=dam": 25,
+    "man_made=dyke": 4,
+    "building": 22683,
+    "highway": 11907,
+    "route=ferry": 39,
+    "amenity=ferry_terminal": 49,
+    "aeroway=helipad": 91,
+    "aeroway=aerodrome": 23,
+    "amenity=shelter": 14,
+    "tourism=wilderness_hut": 75,
+    "emergency=defibrillator": 6,
+    "emergency=ambulance_station": 1,
+    "addr:housenumber": 8909,
+    "addr:postcode": 6645,
+    "addr:unit": 5,
+    "method": "Count matching nodes, ways and relations in the unfiltered extract once per tag, before area assembly. Keys overlap."
+  },
+  "trial_build": {
+    "region": "GL",
+    "base": "2ec41fbaaff490e63fbc0a6e9e9342c90163e3f1",
+    "builder": "tools/build_places_region.py",
+    "environment": "Windows, Python 3.13.13, SQLite 3.50.4, osmium 4.4.0",
+    "comparison": "Fresh, separate directories with --region GL, first unrestricted and then --bbox=-73.21,59.64,-11.22,83.79. Outputs byte-identical on this host. SQLite hashes are observations, not portable pins.",
+    "rerun": "Running again against copies of the padded databases preserved all place and poi rows, including IDs. Both copies passed integrity_check.",
+    "place_candidates": 5221,
+    "unique_place_rows": 5213,
+    "poi_rows": 582,
+    "unnamed_poi_rows": 190,
+    "total_sqlite_bytes": 970752,
+    "files": {
+      "places.sqlite": {
+        "table": "place",
+        "rows": 5213,
+        "bytes": 892928,
+        "sha256": "e123e1fa25ba49601fed1f5de64cc39558f4af8d18b4f160a4629babc7f2900a",
+        "counts": {
+          "archipelago": 87,
+          "city": 1,
+          "hamlet": 57,
+          "island": 1269,
+          "islet": 3312,
+          "isolated_dwelling": 48,
+          "locality": 285,
+          "neighbourhood": 23,
+          "quarter": 2,
+          "suburb": 6,
+          "town": 19,
+          "village": 104
+        },
+        "integrity_check": "ok"
+      },
+      "national.sqlite": {
+        "table": "poi",
+        "rows": 582,
+        "bytes": 77824,
+        "sha256": "dd920370a33ee85c5d742c7459f28d746273a1693133973fd7b3bd97376d8f23",
+        "counts": {
+          "camp_site": 31,
+          "clinic": 5,
+          "community_centre": 47,
+          "dentist": 8,
+          "doctors": 6,
+          "doityourself": 2,
+          "drinking_water": 84,
+          "fire_station": 31,
+          "fuel": 43,
+          "hardware": 5,
+          "hospital": 29,
+          "pharmacy": 2,
+          "police": 23,
+          "ranger_station": 2,
+          "shelter": 85,
+          "social_facility": 23,
+          "supermarket": 114,
+          "toilets": 16,
+          "water_point": 26
+        },
+        "integrity_check": "ok"
+      }
+    },
+    "alias_method": "Prefix MATCH with AND over all words in place_fts. No server fallback or ranking test. All listed town names retrieve the target. For comparison, a separate ten-town unicode61 FTS sample added name:kl, name:da, old_name, old_name:da and alt_name from these same objects.",
+    "alias_checks": [
+      {
+        "name": "Nuuk",
+        "osm": "n992046822",
+        "query": "Godthåb",
+        "tag": "old_name:da",
+        "value": "Godthåb",
+        "prefix_hits": 0,
+        "includes_target": false,
+        "sample_includes_target": true
+      },
+      {
+        "name": "Sisimiut",
+        "osm": "n1913331768",
+        "query": "Holsteinsborg",
+        "tag": "old_name",
+        "value": "Holsteinborg",
+        "prefix_hits": 0,
+        "includes_target": false,
+        "sample_includes_target": false
+      },
+      {
+        "name": "Ilulissat",
+        "osm": "n381460254",
+        "query": "Jakobshavn",
+        "tag": "old_name",
+        "value": "Jakobshavn",
+        "prefix_hits": 0,
+        "includes_target": false,
+        "sample_includes_target": true
+      },
+      {
+        "name": "Qaqortoq",
+        "osm": "n1894193598",
+        "query": "Julianehåb",
+        "tag": "old_name",
+        "value": "Julianehåb",
+        "prefix_hits": 0,
+        "includes_target": false,
+        "sample_includes_target": true
+      },
+      {
+        "name": "Aasiaat",
+        "osm": "n443848765",
+        "query": "Egedesminde",
+        "tag": "old_name:da",
+        "value": "Egedesminde",
+        "prefix_hits": 0,
+        "includes_target": false,
+        "sample_includes_target": true
+      },
+      {
+        "name": "Maniitsoq",
+        "osm": "n1917462069",
+        "query": "Sukkertoppen",
+        "tag": "old_name:da",
+        "value": "Sukkertoppen",
+        "prefix_hits": 0,
+        "includes_target": false,
+        "sample_includes_target": true
+      },
+      {
+        "name": "Tasiilaq",
+        "osm": "w880311526",
+        "query": "Ammassalik",
+        "tag": "old_name",
+        "value": "Angmassalik;Ammassalik",
+        "prefix_hits": 2,
+        "includes_target": false,
+        "sample_includes_target": true
+      },
+      {
+        "name": "Kangerlussuaq",
+        "osm": "n248059429",
+        "query": "Søndre Strømfjord",
+        "tag": "name:da",
+        "value": "Søndre Strømfjord",
+        "prefix_hits": 0,
+        "includes_target": false,
+        "sample_includes_target": true
+      },
+      {
+        "name": "Ittoqqortoormiit",
+        "osm": "n1876686933",
+        "query": "Scoresbysund",
+        "tag": "name:da",
+        "value": "Scoresbysund",
+        "prefix_hits": 0,
+        "includes_target": false,
+        "sample_includes_target": true
+      },
+      {
+        "name": "Qaanaaq",
+        "osm": "n306516095",
+        "query": "Thule",
+        "tag": "name:da",
+        "value": "Thule",
+        "prefix_hits": 4,
+        "includes_target": true,
+        "sample_includes_target": true
+      }
+    ],
+    "extra_aliases": "Illoqqortoormiut (name:kl) found only in sample. Sample finds Holsteinborg but misses Holsteinsborg and Sondre Stromfjord. Ammassalik hits an island and archipelago in the baseline. Thule is ambiguous.",
+    "scope": "Isolated intermediate files only. No feat/feat_idx, map pack, address index, runtime or distribution change."
+  },
+  "terrain_budget": {
+    "source": "packaging/build_packs.py tile_range on country.bbox_with_margin, inclusive x and y. Counts are possible slots, not output tiles or bytes.",
+    "projection": {
+      "title": "Slippy map tilenames - OpenStreetMap Wiki",
+      "url": "https://wiki.openstreetmap.org/wiki/Slippy_map_tilenames",
+      "verified": "opened"
+    },
+    "zoom_8_to_12": [
+      3036,
+      11880,
+      46814,
+      185850,
+      741300
+    ],
+    "total_8_to_12": 988880,
+    "total_4_to_12": 990000,
+    "limits": "Web Mercator square ends at ±85.051129°. web/map.js lat2y clamps at ±85°, drag centre at ±80°. 79 place and 1 poi rows north of 80°, 30 place rows north of WorldCover cutoff. No renderer test."
+  },
+  "pilot": "One GL places and help-point build. Pin osm_extract and bbox_source by SHA-256, verify margin and row counts, retain ambiguous names as distinct results, attach ODbL notices. Defer municipal cuts, other layers, runtime, packaging and distribution."
+}

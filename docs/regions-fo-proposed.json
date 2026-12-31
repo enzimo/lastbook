@@ -1,0 +1,775 @@
+{
+  "about": "Proposed region for the Faroe Islands (docs/REGIONS-FO.md). One whole-archipelago map, with district boxes for comparison. For discussion only. No code reads this file and nothing here ships.",
+  "status": "proposal",
+  "checked": "2026-12-29",
+  "how_checked": "An AI assistant read public pages, terms and downloads without an account or API key on 29 December 2026 UTC. Opened means fetched and read. Search only means the underlying record could not be read. Not checked identifies remaining work. Measured figures come from the files and code at 2ec41fb.",
+  "codes": {
+    "proposal": "ISO 3166-1 FO for Føroyar (FRO, 234). Secondary listings show no ISO 3166-2:FO codes. Use district names for comparison only.",
+    "why": "FO occurs in neither STATE_CODES in engine/address_search.py nor NAMES in packaging/state_maps.py (52 entries each). FO fits the address index ID test and FO.sqlite fits the carry-over filename test.",
+    "verified": "UNSD and secondary listings opened. ISO record search only (403 / JavaScript shell).",
+    "sources": [
+      {
+        "title": "UNSD — Methodology",
+        "url": "https://unstats.un.org/unsd/methodology/m49/overview/",
+        "verified": "opened"
+      },
+      {
+        "title": "ISO 3166-2:FO - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/ISO_3166-2%3AFO",
+        "verified": "opened"
+      },
+      {
+        "title": "Administrative Division of Faroe Islands — GeoNames UI",
+        "url": "https://www.geonames.org/FO/administrative-division-faroe-islands.html",
+        "verified": "opened"
+      },
+      {
+        "title": "Just a moment...",
+        "url": "https://www.iso.org/obp/ui/#iso:code:3166:FO",
+        "verified": "search only (HTTP 403)"
+      }
+    ],
+    "packaging": {
+      "id": "eu-fo",
+      "extract": "faroe-islands",
+      "box_before_margin": [
+        -8.6902,
+        60.8663,
+        -5.5151,
+        62.9052
+      ],
+      "clip_url": "https://download.geofabrik.de/europe/faroe-islands/faroe-islands.geojson",
+      "verified": "opened, measured. The Geofabrik clip envelope rounds to the existing catalogue box.",
+      "denmark": {
+        "id": "eu-dk",
+        "extract": "denmark",
+        "box_before_margin": [
+          7.7011,
+          54.4406,
+          15.6545,
+          58.0624
+        ]
+      },
+      "notes": "Map FO to eu-fo once. The eu-dk box is disjoint even with margins. docs/REGIONS-DK.md excludes FO. Bare FO would follow the US packaging path. packaging/country-publication.json has no opt-ins."
+    }
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (nid part today)",
+    "crops": "crops.sqlite (land use only proposed)",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (OSM today)",
+    "addresses": "derived/geo/addresses/FO.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "Foroyakort-2019": {
+      "name": "Føroyakort terms and conditions, June 2019",
+      "url": "https://www.foroyakort.fo/um-foeroyakort/terms-and-conditions-in-english",
+      "title": "Terms and conditions in English - Føroyakort",
+      "url_fo": "https://www.foroyakort.fo/um-foeroyakort/bruksraettur-og-treytir",
+      "title_fo": "Brúksrættur og treytir - Føroyakort",
+      "attribution": "Data from the Faroese Environment Agency, Umhvørvisstovan:",
+      "attribution_fo": "Dátur frá Umhvørvisstovuni:",
+      "example": "Data from the Faroese Environment Agency, Umhvørvisstovan:\nFyrisitingarlig kort, 29 December 2026",
+      "share_alike": false,
+      "conditions": "Follow the heading with each dataset name and actual download date and/or web service use. If the front page credits other sources, include “The Faroese Environment Agency, Umhvørvisstovan” there. Give third parties access to the terms and pass the conditions on. Permits copying, redistribution, adaptation, combination and commercial use. Follow Faroese law and citation practice. No implied endorsement. Nautical navigation prohibited.",
+      "verified": "opened (English and Faroese, 2026-12-29). No share-alike clause seen. Compatibility with a combined ODbL database not checked."
+    },
+    "ODbL-1.0": {
+      "name": "Open Data Commons Open Database License (ODbL) v1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "title": "Open Data Commons Open Database License (ODbL) v1.0 — Open Data Commons: legal tools for open data",
+      "attribution": "© OpenStreetMap contributors",
+      "attribution_url": "https://www.openstreetmap.org/copyright",
+      "attribution_page_title": "Copyright and License | OpenStreetMap",
+      "guidelines_url": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+      "guidelines_title": "Licence/Attribution Guidelines - OpenStreetMap Foundation",
+      "share_alike": true,
+      "conditions": "Credit visibly. Identify ODbL, retain notices and supply licence text or URL with data and documentation. Offer the publicly used derivative database under ODbL and provide it or the changes in machine-readable form under section 4.6.",
+      "verified": "opened (licence, OSM copyright and OSMF attribution guidelines, 2026-12-29)."
+    },
+    "not-specified": {
+      "name": "No verified redistribution licence",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "Hjartastartari.fo terms opened. No open licence verified. Not usable as found."
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "FO_DTM_2009_10m.tif",
+        "publisher": "Umhvørvisstovan",
+        "url": "https://www.foroyakort.fo/tak-datur-nidur/dtm-og-dsm-haeddarmodell",
+        "page_title": "DTM og DSM hæddarmodell - Føroyakort",
+        "download_url": "https://cdn.foroyakort.fo/geodata/raster/DTM/FO_DTM_2009_10m.tif",
+        "bytes": 69197879,
+        "sha256": "c30eac4363b97ad7745ea2f2ab04d3f0263ff3984c39fe68abd6fa84a6bd9fb2",
+        "licence": "Foroyakort-2019",
+        "verified": "opened, measured (anonymous GET, 2026-12-29)",
+        "role": "candidate",
+        "notes": "10 m terrain grid, 14735 by 16539, Float32, EPSG:5316, NoData -32767. COWI 2009 imagery with Arctic DEM fill. Upstream fill rights and separate DSM files not checked."
+      }
+    ],
+    "water": [
+      {
+        "dataset": "Lendiskort",
+        "publisher": "Umhvørvisstovan",
+        "url": "https://www.foroyakort.fo/tak-datur-nidur/tak-nidur-strikukort/",
+        "page_title": "Strikukort - Føroyakort",
+        "download_url": "https://cdn.foroyakort.fo/geodata/vector/lendiskort/FGDB/lendiskort_fgdb.zip",
+        "bytes": 15347766,
+        "sha256": "0ec4b54e8e4b6a1890d3e8515cc8a0f6b14f932b0f523a1d9f7c422c405cf13d",
+        "licence": "Foroyakort-2019",
+        "verified": "opened, measured (anonymous GET, 2026-12-29)",
+        "role": "primary",
+        "notes": "12,353 air lines and 724 bruksoki polygons with area_type=Vatn. No potability inference."
+      },
+      {
+        "dataset": "OSM inland water",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/faroe-islands/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened, measured (anonymous GET, see osm_extract)",
+        "role": "alternative",
+        "notes": "856 water=lake objects and 9,248 waterway=stream objects."
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "OSM dams, weirs and reservoirs",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/faroe-islands/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened, measured (anonymous GET, see osm_extract)",
+        "role": "candidate",
+        "notes": "48 waterway=dam, 16 waterway=weir and 24 water=reservoir objects. No verified national dam safety or flood-defence register in the files inspected. Completeness not checked."
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "Lendiskort",
+        "publisher": "Umhvørvisstovan",
+        "url": "https://www.foroyakort.fo/tak-datur-nidur/tak-nidur-strikukort/",
+        "page_title": "Strikukort - Føroyakort",
+        "download_url": "https://cdn.foroyakort.fo/geodata/vector/lendiskort/FGDB/lendiskort_fgdb.zip",
+        "bytes": 15347766,
+        "sha256": "0ec4b54e8e4b6a1890d3e8515cc8a0f6b14f932b0f523a1d9f7c422c405cf13d",
+        "licence": "Foroyakort-2019",
+        "verified": "opened, measured (anonymous GET, 2026-12-29)",
+        "role": "land use only",
+        "notes": "7,804 bruksoki rows, including 1,559 Dyrkad and 757 Odyrkad. No mapping to US crop kinds."
+      },
+      {
+        "dataset": "OSM land use",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/faroe-islands/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened, measured (anonymous GET, see osm_extract)",
+        "role": "alternative",
+        "notes": "3,169 landuse=farmland and 2,427 landuse=meadow objects. No crop-specific layer proposed."
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "Bygningar",
+        "publisher": "Umhvørvisstovan",
+        "url": "https://www.foroyakort.fo/tak-datur-nidur/tak-nidur-strikukort/",
+        "page_title": "Strikukort - Føroyakort",
+        "download_url": "https://cdn.foroyakort.fo/geodata/vector/bygningar/FGDB/bygningar_fgdb.zip",
+        "bytes": 7411628,
+        "sha256": "16c839c87ae12086858b5353c949f47e8de995fa343074c489de807c33182108",
+        "licence": "Foroyakort-2019",
+        "verified": "opened, measured (anonymous GET, 2026-12-29)",
+        "role": "primary",
+        "notes": "40,790 bygningar polygon records plus 44,610 bygningseindir points. Filter status and end_date before use. Roof elevation is not height. Avoid double counting Lendiskort's separate snapshot."
+      }
+    ],
+    "places": [
+      {
+        "dataset": "OSM named places",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/faroe-islands/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened, measured (anonymous GET, see osm_extract)",
+        "role": "pilot",
+        "notes": "Nodes and areas indexed by tools/build_places_region.py."
+      },
+      {
+        "dataset": "Bygdir",
+        "publisher": "Umhvørvisstovan",
+        "url": "https://www.foroyakort.fo/tak-datur-nidur/tak-nidur-strikukort/",
+        "page_title": "Strikukort - Føroyakort",
+        "download_url": "https://cdn.foroyakort.fo/geodata/vector/bygdir/FGDB/bygdir_fgdb.zip",
+        "bytes": 25214,
+        "sha256": "cdbb3a5aa69569e770248e869fadbbece1293b8ffab45fe20fc370b49f23a0a8",
+        "licence": "Foroyakort-2019",
+        "verified": "opened, measured (anonymous GET, 2026-12-29)",
+        "role": "cross-check",
+        "notes": "126 points with stad, postnr and island."
+      },
+      {
+        "dataset": "Staðarnøvn",
+        "publisher": "Umhvørvisstovan",
+        "url": "https://www.foroyakort.fo/tak-datur-nidur/tak-nidur-strikukort/",
+        "page_title": "Strikukort - Føroyakort",
+        "download_url": "https://cdn.foroyakort.fo/geodata/vector/stadarnovn/FGDB/stadarnovn_oki_fgdb.zip",
+        "bytes": 2812232,
+        "sha256": "5d374e0af960adca68f8e29350e787256c7e50698258e4e5f4849226202c50e3",
+        "licence": "Foroyakort-2019",
+        "verified": "opened, measured (anonymous GET, 2026-12-29)",
+        "role": "candidate",
+        "notes": "14,270 stadarnovn_oki polygon records with name, alternative_name and historic_name fields."
+      },
+      {
+        "dataset": "Fyrisitingarlig kort",
+        "publisher": "Umhvørvisstovan",
+        "url": "https://www.foroyakort.fo/tak-datur-nidur/tak-nidur-strikukort/",
+        "page_title": "Strikukort - Føroyakort",
+        "download_url": "https://cdn.foroyakort.fo/geodata/vector/fyrisitingarlig/FGDB/fyrisitingarlig_fgdb.zip",
+        "bytes": 4908583,
+        "sha256": "d34de9326b414ea048e7a47867333019aed97635a0958f72ba293a246c034f58",
+        "licence": "Foroyakort-2019",
+        "verified": "opened, measured (anonymous GET, 2026-12-29)",
+        "role": "boundaries",
+        "notes": "Use syslur for the envelope and oyggjar for island checks. See bbox_source."
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "OSM roads",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/faroe-islands/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened, measured (anonymous GET, see osm_extract)",
+        "role": "primary",
+        "notes": "Dedicated Faroe Islands extract. Road network quality not checked."
+      },
+      {
+        "dataset": "Lendiskort",
+        "publisher": "Umhvørvisstovan",
+        "url": "https://www.foroyakort.fo/tak-datur-nidur/tak-nidur-strikukort/",
+        "page_title": "Strikukort - Føroyakort",
+        "download_url": "https://cdn.foroyakort.fo/geodata/vector/lendiskort/FGDB/lendiskort_fgdb.zip",
+        "bytes": 15347766,
+        "sha256": "0ec4b54e8e4b6a1890d3e8515cc8a0f6b14f932b0f523a1d9f7c422c405cf13d",
+        "licence": "Foroyakort-2019",
+        "verified": "opened, measured (anonymous GET, 2026-12-29)",
+        "role": "alternative",
+        "notes": "11,733 vegir line features, including 49 with tunnel=1. Segment counts do not measure distinct tunnels."
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "Adressur",
+        "publisher": "Umhvørvisstovan",
+        "url": "https://www.foroyakort.fo/tak-datur-nidur/tak-nidur-strikukort/",
+        "page_title": "Strikukort - Føroyakort",
+        "download_url": "https://cdn.foroyakort.fo/geodata/vector/adressur/FGDB/adressur_fgdb.zip",
+        "bytes": 5183567,
+        "sha256": "31a13f1751f6a2236f7c192a4b58262fe23fb83c4e140289b49afd0258178882",
+        "licence": "Foroyakort-2019",
+        "verified": "opened, measured (anonymous GET, 2026-12-29)",
+        "role": "candidate",
+        "notes": "Snapshot dated 2026-12-28. Join the unit table to house-number points after filtering end_date. See addressing."
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "OSM help points",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/faroe-islands/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened, measured (anonymous GET, see osm_extract)",
+        "role": "pilot",
+        "notes": "Nodes and area centroids. AED and ferry terminal classes are absent from this builder."
+      },
+      {
+        "dataset": "Hjartastartari.fo - Forsíða. Fyribyrg møguligum vanlukkum og bjarga lívi",
+        "publisher": "Hjartastartaranetverkið",
+        "url": "https://hjartastartari.fo/",
+        "terms_url": "https://hjartastartari.fo/um-hjartastartaranetverkid/leidreglur-og-treytir/",
+        "terms_title": "Leiðreglur og treytir fyri viðgerð av tínum upplýsingum",
+        "licence": "not-specified",
+        "verified": "opened (public page and terms, 2026-12-29). Anonymous bulk export not checked.",
+        "role": "not usable as found",
+        "notes": "User-maintained listings. No open redistribution licence verified."
+      }
+    ]
+  },
+  "bbox_source": {
+    "dataset": "Fyrisitingarlig kort",
+    "publisher": "Umhvørvisstovan",
+    "url": "https://www.foroyakort.fo/tak-datur-nidur/tak-nidur-strikukort/",
+    "page_title": "Strikukort - Føroyakort",
+    "download_url": "https://cdn.foroyakort.fo/geodata/vector/fyrisitingarlig/FGDB/fyrisitingarlig_fgdb.zip",
+    "bytes": 4908583,
+    "sha256": "d34de9326b414ea048e7a47867333019aed97635a0958f72ba293a246c034f58",
+    "licence": "Foroyakort-2019",
+    "verified": "opened, measured (anonymous GET, 2026-12-29)",
+    "updated": "2026-10-09",
+    "layer": "fyrisitingarlig.gdb/syslur",
+    "features": 6,
+    "geometry": "MultiPolygon",
+    "polygons_in_source": 22,
+    "coordinates": 20164,
+    "source_crs": "EPSG:5316",
+    "target_crs": "EPSG:4326",
+    "method": "Read original polygon vertices with GDAL 3.12.4 OpenFileGDB. Transform with pyproj 3.8.0 / PROJ 9.8.1, always_xy=True, inverse Faroe TM and ETRS89 to WGS 84 (1). Take min longitude, min latitude, max longitude, max latitude. Apply 0.15 degrees on each side before flooring west and south and taking ceilings east and north to 0.01 degree.",
+    "validity": "GEOS 3.14.1 flags one ring self-intersection in Eysturoyar. Extrema only, no repair or point-in-district classification. No interior rings.",
+    "cross_check": {
+      "dataset": "OSM natural=coastline ways in osm_extract",
+      "verified": "opened, measured",
+      "ways": 684,
+      "node_references": 66900,
+      "bbox": {
+        "west": -7.6918682,
+        "south": 61.3379074,
+        "east": -6.253579,
+        "north": 62.3942991
+      },
+      "notes": "West, north and east within 0.004 degrees. Coast reaches 0.0531 degrees farther south. Both fit the padded district box."
+    }
+  },
+  "regions": [
+    {
+      "code": "FO",
+      "name": "Faroe Islands",
+      "name_fo": "Føroyar",
+      "name_da": "Færøerne",
+      "country": "Faroe Islands",
+      "country_iso": "FO",
+      "admin_level": "country",
+      "polygons_in_source": 22,
+      "bbox": {
+        "west": -7.68819167758034,
+        "south": 61.39103026533184,
+        "east": -6.256559571241917,
+        "north": 62.39388844165689
+      },
+      "bbox_with_margin": {
+        "west": -7.84,
+        "south": 61.24,
+        "east": -6.1,
+        "north": 62.55
+      },
+      "bbox_source": {
+        "url": "https://cdn.foroyakort.fo/geodata/vector/fyrisitingarlig/FGDB/fyrisitingarlig_fgdb.zip",
+        "layer": "fyrisitingarlig.gdb/syslur",
+        "sha256": "d34de9326b414ea048e7a47867333019aed97635a0958f72ba293a246c034f58"
+      },
+      "layers": "country_layers"
+    }
+  ],
+  "district_comparison": {
+    "source": "bbox_source",
+    "proposed_as_regions": false,
+    "method": "Count each of 26,593 house-number points without an end date in every padded district rectangle that contains its transformed geometry.",
+    "total_hits": 78456,
+    "points_in_one_box": 1939,
+    "districts": [
+      {
+        "sysla": "Eysturoyar",
+        "bbox": {
+          "west": -7.1168318043582595,
+          "south": 62.05650069927708,
+          "east": -6.589233318029226,
+          "north": 62.34160709232843
+        },
+        "bbox_with_margin": {
+          "west": -7.27,
+          "south": 61.9,
+          "east": -6.43,
+          "north": 62.5
+        },
+        "polygons_in_source": 4,
+        "house_points_with_margin": 21367
+      },
+      {
+        "sysla": "Norðoya",
+        "bbox": {
+          "west": -6.817248842687948,
+          "south": 62.16744454569215,
+          "east": -6.256559571241917,
+          "north": 62.39388844165689
+        },
+        "bbox_with_margin": {
+          "west": -6.97,
+          "south": 62.01,
+          "east": -6.1,
+          "north": 62.55
+        },
+        "polygons_in_source": 4,
+        "house_points_with_margin": 14216
+      },
+      {
+        "sysla": "Sandoyar",
+        "bbox": {
+          "west": -6.952933310377047,
+          "south": 61.681847879608064,
+          "east": -6.632797335030932,
+          "north": 61.914066360701185
+        },
+        "bbox_with_margin": {
+          "west": -7.11,
+          "south": 61.53,
+          "east": -6.48,
+          "north": 62.07
+        },
+        "polygons_in_source": 3,
+        "house_points_with_margin": 11623
+      },
+      {
+        "sysla": "Streymoyar",
+        "bbox": {
+          "west": -7.2605276592223325,
+          "south": 61.93176891585986,
+          "east": -6.612317124779681,
+          "north": 62.308970168375424
+        },
+        "bbox_with_margin": {
+          "west": -7.42,
+          "south": 61.78,
+          "east": -6.46,
+          "north": 62.46
+        },
+        "polygons_in_source": 6,
+        "house_points_with_margin": 22744
+      },
+      {
+        "sysla": "Suðuroyar",
+        "bbox": {
+          "west": -7.002915103176451,
+          "south": 61.39103026533184,
+          "east": -6.671268246558895,
+          "north": 61.65130593959158
+        },
+        "bbox_with_margin": {
+          "west": -7.16,
+          "south": 61.24,
+          "east": -6.52,
+          "north": 61.81
+        },
+        "polygons_in_source": 2,
+        "house_points_with_margin": 3722
+      },
+      {
+        "sysla": "Vága",
+        "bbox": {
+          "west": -7.68819167758034,
+          "south": 62.02033772917083,
+          "east": -7.060190684150485,
+          "north": 62.159881451810236
+        },
+        "bbox_with_margin": {
+          "west": -7.84,
+          "south": 61.87,
+          "east": -6.91,
+          "north": 62.31
+        },
+        "polygons_in_source": 3,
+        "house_points_with_margin": 4784
+      }
+    ]
+  },
+  "administration": {
+    "notes": "Self-governing part of the Kingdom of Denmark. Six sýslur. The municipal layer includes history. 29 of 101 kommunur rows have no end date, agreeing with the 1 October 2026 statistics table. The general political overview says 30.",
+    "references": [
+      {
+        "title": "Geology - Faroe Islands",
+        "url": "https://www.faroeislands.fo/nature-environment/geology",
+        "verified": "opened"
+      },
+      {
+        "title": "About the Faroe Islands - The Government",
+        "url": "https://www.government.fo/en/foreign-relations/about-the-faroe-islands/",
+        "verified": "opened"
+      },
+      {
+        "title": "Sýslur og nevndarlimir - Heilsu- og orkumálaráðið",
+        "url": "https://www.homr.fo/fo/um-radid/nevndir/orku-og-umhvoervisoekid/utskiftingarfolk/syslur-og-nevndarlimir",
+        "verified": "opened"
+      },
+      {
+        "title": "Population above 55,600 on 1 October — up 1.6% year-on-year | Statistics Faroe Islands",
+        "url": "https://hagstova.fo/en/news/population-above-55600-1-october-16-year-year",
+        "verified": "opened"
+      },
+      {
+        "title": "Political System - Faroe Islands",
+        "url": "https://www.faroeislands.fo/government-politics/political-system/",
+        "verified": "opened"
+      }
+    ],
+    "island_layer": "fyrisitingarlig.gdb/oyggjar",
+    "island_bbox": {
+      "west": -7.687971901264435,
+      "south": 61.39086171274432,
+      "east": -6.256219923749017,
+      "north": 62.39406249382287
+    },
+    "features": 34,
+    "oyggj": [
+      "Lítla Dímun",
+      "Suðuroy",
+      "Stóra Dímun",
+      "Skúgvoy",
+      "Sandoy",
+      "Hestur",
+      "Koltur",
+      "Nólsoy",
+      "Mykines",
+      "Vágar",
+      "Svínoy",
+      "Streymoy",
+      "Eysturoy",
+      "Fugloy",
+      "Borðoy",
+      "Kunoy",
+      "Kalsoy",
+      "Viðoy"
+    ],
+    "holmur": 16
+  },
+  "osm_extract": {
+    "dataset": "Download OpenStreetMap for Faroe Islands | Geofabrik Download Server",
+    "publisher": "OpenStreetMap contributors via Geofabrik",
+    "url": "https://download.geofabrik.de/europe/faroe-islands/index.html",
+    "download_url": "https://download.geofabrik.de/europe/faroe-islands/faroe-islands-261228.osm.pbf",
+    "licence": "ODbL-1.0",
+    "data_up_to": "2026-12-28T21:21:02Z",
+    "bytes": 7813956,
+    "sha256": "19ed9930e37947ed0aeb46d01c0c92adf2f0d61c2e5959eaf49d33734837a6db",
+    "verified": "opened, measured (anonymous GET, 2026-12-29). Read timestamp from PBF header. Pin this dated file, not the latest URL."
+  },
+  "addressing": {
+    "order": "Street, house number with attached letter if present, optional floor and door. Postcode and locality on the next line, country last for international mail.",
+    "postal_code": {
+      "format": "Three digits with FO- in the international example. Accept the bare three digits as in the domestic guide.",
+      "example_pattern": "FO-100 Tórshavn",
+      "examples": [
+        "Óðinshædd 2 / FO-100 Tórshavn / Faroe Islands",
+        "Mórugøta 26B, 2. hm / 100 Tórshavn",
+        "Heygsgøta 18, 0. 3 / 188 Hoyvík",
+        "970 Sumba"
+      ],
+      "source": {
+        "dataset": "Faroe Islands",
+        "publisher": "Universal Postal Union",
+        "url": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/FROEn.pdf",
+        "licence": "n/a",
+        "verified": "opened (12/2017 sheet, 2026-12-29)"
+      }
+    },
+    "references": [
+      {
+        "title": "Adressuskrá - Umhvorvisstovan",
+        "url": "https://www.us.fo/kort/adressuskra/",
+        "verified": "opened"
+      },
+      {
+        "title": "Adressur - talmerking av adressum og uppískoytum",
+        "url": "https://www.us.fo/wp-content/uploads/2023/08/uppiskoyti.pdf",
+        "verified": "opened"
+      },
+      {
+        "title": "Kunngerðablaðið B (Bekendtgørelse af lov om folketingsvalg på Færøerne)",
+        "url": "https://en.rigsombudsmanden.fo/media/pibjq51q/lbk-1432-2023-om-folketingsvalg-paa-faeroeerne-1.pdf",
+        "verified": "opened"
+      }
+    ],
+    "join": {
+      "source": "country_layers.addresses[0]",
+      "points": "adressur_husanr",
+      "point_rows": 27381,
+      "ended_point_rows": 788,
+      "point_ids_repeated_before_filter": 531,
+      "filter": "end_date IS NULL on both tables",
+      "point_rows_after_filter": 26593,
+      "distinct_point_ids_after_filter": 26593,
+      "points_with_house_letter": 1473,
+      "distinct_postcodes": 117,
+      "units": "adressur_eindir",
+      "unit_rows": 31119,
+      "distinct_eind_ids": 31119,
+      "unit_rows_after_filter": 31119,
+      "key": "address_id",
+      "joined_rows_before_filter": 31995,
+      "joined_rows_after_filter": 31111,
+      "unmatched_unit_rows": 8,
+      "unmatched_point_rows_after_filter": 0,
+      "points_with_multiple_units": 2791,
+      "max_units_per_point": 82,
+      "verified": "opened, measured. Each matched pair agreed on longitude, latitude, zip, city and address. The eight unmatched units lack coordinates, zip and city. Report them separately.",
+      "preserve": [
+        "address_id",
+        "street_name",
+        "house_no",
+        "house_digit",
+        "house_letter",
+        "zip",
+        "city",
+        "longitude",
+        "latitude",
+        "eind_id",
+        "floor",
+        "door",
+        "address_complete"
+      ]
+    },
+    "notes": "Keep zero and negative floors, door numbers, hm (right), mi (middle) and vm (left). Preserve W and Y suffixes observed despite their absence in the guide. Disambiguate Syðradalur on Streymoy (177) and Kalsoy (795). Keep á ð í ó ú ý æ ø. Prefer exact NFC names, then folded forms and attested Danish aliases such as Thorshavn and Klaksvig.",
+    "search": {
+      "verified": "measured at 2ec41fb by calling engine/address_search.py",
+      "us_and_de_normalizers": {
+        "á ð í ó ú ý æ ø": "",
+        "Tórshavn": "t rshavn",
+        "Klaksvík": "klaksv k",
+        "Runavík": "runav k",
+        "Tvøroyri": "tv royri",
+        "Fuglafjørður": "fuglafj r ur",
+        "Vestmanna": "vestmanna",
+        "Sørvágur": "s rv gur",
+        "Eiði": "ei i",
+        "Vágur": "v gur",
+        "Sandavágur": "sandav gur"
+      },
+      "parts_de_house_number": {
+        "Óðinshædd 2, FO-100 Tórshavn": "100T",
+        "FO-100 Tórshavn": "100T",
+        "Traðagøta 38, 165 Argir": "165",
+        "Mórugøta 26B": "26B",
+        "Mórugøta 26B, 2. hm": "2",
+        "Heygsgøta 18, 0. 3": "3"
+      },
+      "gaps": "100 Tórshavn and 970 Sumba trigger number-first lookup. The server postcode exception requires a known German five-digit pair. Only us and de-1 norms are searched. tools/build_addresses.py filters to US and takes five postcode characters. A future FO index needs postcode and unit parsing and distinct unit identities."
+    }
+  },
+  "help_points_osm_counts": {
+    "source": "osm_extract",
+    "scope": "raw tag subset only (whole-PBF object scan; not a breakdown of trial_build stored POI rows)",
+    "verified": "opened, measured. Counts are raw tagged objects in the whole PBF, not unique facilities or SQLite rows.",
+    "amenity=hospital": 3,
+    "amenity=clinic": 5,
+    "amenity=pharmacy": 4,
+    "amenity=police": 6,
+    "amenity=fire_station": 20,
+    "emergency=ambulance_station": 2,
+    "amenity=shelter": 16,
+    "amenity=drinking_water": 1,
+    "amenity=water_point": 3,
+    "amenity=ferry_terminal": 22,
+    "emergency=defibrillator": 66,
+    "public_transport_shelters": 8,
+    "notes": "All 66 defibrillators are nodes. The builder assigns neither an AED nor a ferry terminal class."
+  },
+  "emergency_numbers": {
+    "dataset": "Medical emergencies - INE",
+    "publisher": "Integratión NorðEystur",
+    "url": "https://www.ine.fo/live/healthcare/medical-emergencies",
+    "verified": "opened. Factual reference only, no phone data built.",
+    "numbers": [
+      {
+        "number": "112",
+        "use": "Life-threatening emergency"
+      },
+      {
+        "number": "1870",
+        "use": "Out-of-hours doctor"
+      }
+    ]
+  },
+  "trial_build": {
+    "region": "FO",
+    "builder": "tools/build_places_region.py",
+    "revision": "2ec41fbaaff490e63fbc0a6e9e9342c90163e3f1",
+    "built": "2026-12-29",
+    "environment": "Windows, Python 3.13.13, osmium 4.4.0, SQLite 3.50.4",
+    "input": "osm_extract",
+    "arguments": [
+      "--region",
+      "Faroe Islands",
+      "--bbox=-7.84,61.24,-6.10,62.55"
+    ],
+    "places_sqlite": {
+      "sha256": "06e921b22be2fb6133fd6984cc0b5692633c1f329a8afd68d507bb58a93b51eb",
+      "bytes": 454656,
+      "rows": 2235,
+      "by_kind": {
+        "archipelago": 1,
+        "hamlet": 12,
+        "island": 24,
+        "islet": 24,
+        "isolated_dwelling": 5,
+        "locality": 1783,
+        "neighbourhood": 266,
+        "quarter": 1,
+        "town": 4,
+        "village": 115
+      }
+    },
+    "national_sqlite": {
+      "sha256": "77c80d6c54dd3e3746650d8871dcb8cee4b50c8813bfca6aba0df8a6cf5a6f42",
+      "bytes": 53248,
+      "rows": 284,
+      "by_cls": {
+        "ambulance_station": 2,
+        "camp_site": 18,
+        "clinic": 5,
+        "community_centre": 19,
+        "dentist": 10,
+        "doctors": 6,
+        "doityourself": 7,
+        "drinking_water": 1,
+        "fire_station": 20,
+        "fuel": 24,
+        "hardware": 10,
+        "hospital": 3,
+        "pharmacy": 4,
+        "police": 6,
+        "shelter": 3,
+        "social_facility": 22,
+        "supermarket": 57,
+        "toilets": 64,
+        "water_point": 3
+      },
+      "unnamed": 88
+    },
+    "total_bytes": 507904,
+    "verified": "measured in separate empty output directories. Both files passed PRAGMA integrity_check. SQL EXCEPT on place and poi in both directions found no differences from the unboxed run.",
+    "places_outside_raw_box": [
+      "Balliskor",
+      "Flesjarnar",
+      "Móanes",
+      "Móanessund",
+      "Reyðikambur",
+      "Sumbiarfles"
+    ],
+    "island_test": "Each of the 18 Oyggj polygons contained at least one place point. Streymoy contained 320 but lacked a matching island row.",
+    "fts5_prefix_hits": [
+      "Tórshavn",
+      "Klaksvík",
+      "Runavík",
+      "Tvøroyri",
+      "Fuglafjørður",
+      "Vestmanna",
+      "Sørvágur",
+      "Eiði",
+      "Vágur",
+      "Sandavágur",
+      "Torshavn",
+      "Klaksvik"
+    ],
+    "fts5_prefix_misses": [
+      "Tvoroyri",
+      "Fuglafjordur",
+      "Sorvagur",
+      "Eidi",
+      "Thorshavn"
+    ],
+    "scope": "Pilot only. The POI file lacks road feature tables. Keep official layers separate and leave addresses, added classes, base map, setup and publication out. Full map size, installation and the app not checked."
+  }
+}

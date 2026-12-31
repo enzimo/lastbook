@@ -1,0 +1,2288 @@
+{
+  "about": "Proposed detailed maps of DR Congo, one per province including Kinshasa. Try a shared country place finder and help points first. See docs/REGIONS-CD.md for discussion. No code reads this file and nothing here ships.",
+  "status": "proposal",
+  "checked": "2026-12-29",
+  "how_checked": "UTC, anonymous requests by AI. Opened means the item, response or specified sample was read. Search only means a search result. Not checked means unverified. Measurements at 2ec41fb are local trials, not shipped packs.",
+  "codes": {
+    "proposal": "CD for the country, ISO 3166-2:CD for each province.",
+    "why": "Compared CD, all 26 full identifiers and every suffix separately against the 52 STATE_CODES in engine/address_search.py and 52 NAMES in packaging/state_maps.py. Only four bare suffixes collide in both.",
+    "collisions": {
+      "KS": "Kansas",
+      "MA": "Massachusetts",
+      "MN": "Minnesota",
+      "MO": "Missouri"
+    },
+    "verified": "opened UK PCGN TOPONYMIC FACTFILE, Slovakia's Konžská demokratická republika, shapeISO and OSM relations. ISO OBP not checked (HTTP 403).",
+    "sources": [
+      "https://assets.publishing.service.gov.uk/media/65a66847867cd8000d5ae933/Democratic_Republic_of_Congo_Toponymic_Factfile.pdf",
+      "https://www.gku.sk/files/sk/slovensky/ugkk/geodezia-kartografia/standardizacia-geografickeho-nazvoslovia/nazvy-statov/konzska-demokraticka-republika.pdf"
+    ],
+    "index_names": "Setup address IDs and carry-over filenames still require two capital letters. A five-character province map ID does not imply address support.",
+    "iso_obp": "https://www.iso.org/obp/ui/#iso:code:3166:CD"
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (nid part today)",
+    "crops": "crops.sqlite (land cover only)",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (OSM today)",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "ODbL-1.0": {
+      "name": "Open Data Commons Open Database License 1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors",
+      "credit_url": "https://www.openstreetmap.org/copyright",
+      "guidelines": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+      "conditions": "Display credit and indicate ODbL. Keep notices and licence or link with the database and documentation. Apply ODbL to a publicly used derivative database. Offer the database or full changes per §4.6. For geoBoundaries also credit geoBoundaries, https://www.geoboundaries.org/ in credits or help. Retain Overture and upstream credits if using that product.",
+      "share_alike": true,
+      "verified": "opened OSM, OSMF and ODbL. COD ADM1 specifically declares ODbL."
+    },
+    "CC-BY-4.0": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "attribution": "Copyright 2026. The Trustees of Columbia University in the City of New York.",
+      "conditions": "Use the dataset citation and copyright notice for each GRID3 dataset. Retain creator, supplied copyright, licence and disclaimer notices and link source where practicable. Indicate changes and retain prior modification notices. No endorsement. Separate IPIS conditions on settlements and health areas.",
+      "share_alike": false,
+      "verified": "opened legal code, item metadata, Academic Commons and release notes for the two point layers."
+    },
+    "ODC-By-1.0": {
+      "name": "Open Data Commons Attribution License (ODC-By) v1.0",
+      "url": "https://opendatacommons.org/licenses/by/1-0/",
+      "attribution": "Source: IPIS – International Peace Information Service vzw",
+      "source": "https://ipisresearch.be/home/maps-data/open-data/",
+      "third_party_notice": "Users of this integrated dataset must preserve attribution to IPIS Research for the portions derived from IPIS data.",
+      "produced_work_example": "Contains information from IPIS Research Open Data which is made available under the ODC Attribution License.",
+      "conditions": "Link database and licence or print both URLs offline. Keep notices and licence or URI with database and documentation. For public distribution convey the database and derivatives on these terms without extra restrictions (§§4.2–4.4). No ODbL-style obligation to offer a derivative or change file.",
+      "share_alike": false,
+      "verified": "opened IPIS Open data, GRID3 metadata and legal text. The database licence does not clear unrelated rights in individual contents."
+    },
+    "CC-BY-SA-4.0": {
+      "name": "Creative Commons Attribution-ShareAlike 4.0 International",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode",
+      "attribution": "Copyright 2026. The Trustees of Columbia University in the City of New York.",
+      "conditions": "Use Roads citation, retain notices, identify changes and link licence. GRID3 requires continued distribution on the same terms. Keep separate from OSM.",
+      "share_alike": true,
+      "verified": "opened Roads ArcGIS item, Academic Commons and legal code."
+    },
+    "CC-BY-IGO": {
+      "name": "Creative Commons Attribution 3.0 IGO",
+      "url": "https://creativecommons.org/licenses/by/3.0/igo/legalcode.en",
+      "attribution": "No single formula. Credit title, supplied authors and source, link work and licence, retain notices and identify adaptations. HDX specifically asks to cite CIESIN, Columbia University, MSPHP and GRID3.",
+      "share_alike": false,
+      "verified": "opened legal code and HDX package declaration. Not confirmed for an individual COD-AB resource given the conflicting caveat."
+    },
+    "unresolved": {
+      "name": "Resource licence unresolved",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "not checked to the point of clearance. Do not redistribute as found."
+    },
+    "Copernicus-WorldDEM-30": {
+      "name": "Licence for Copernicus DEM instance COP-DEM-GLO-30-F Global 30m Full, Free & Open",
+      "url": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+      "also": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+      "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+      "unmodified": "© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+      "liability": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30",
+      "conditions": "Article 6. First credit for modified data, second for originals. Include liability notice either way. No endorsement. Bind later distributors to the same obligations.",
+      "share_alike": false,
+      "verified": "opened"
+    },
+    "CC-BY-4.0-WorldCover": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "legal_code": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "attribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "conditions": "Requested map credit. Keep notices, identify changes and previous modifications, link the material and licence.",
+      "share_alike": false,
+      "verified": "opened"
+    },
+    "CDLA-Permissive-2.0": {
+      "name": "Community Data License Agreement – Permissive, Version 2.0",
+      "url": "https://cdla.dev/permissive-2-0/",
+      "attribution": "No fixed attribution.",
+      "conditions": "Make the agreement text available with shared data, modified or not (§2.1).",
+      "share_alike": false,
+      "verified": "opened"
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "Copernicus DEM GLO-30 Public (2021 release on AWS)",
+        "publisher": "ESA / Airbus Defence and Space GmbH",
+        "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+        "title": "Copernicus DEM - Global and European Digital Elevation Model | Copernicus Data Space Ecosystem",
+        "licence": "Copernicus-WorldDEM-30",
+        "verified": "opened",
+        "role": "candidate",
+        "notes": "Surface model including vegetation and buildings. CDSE requires registration. Anonymous AWS index lists 397 of 400 one-degree cells of padded CD and all 9 of padded CD-KN. One 206 read of bytes 0–4095 at S05 E015 verified a 3600 × 3600 TIFF header. No full coverage test.",
+        "aws": "https://registry.opendata.aws/copernicus-dem/",
+        "index": "https://copernicus-dem-30m.s3.amazonaws.com/tileList.txt",
+        "sample": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S05_00_E015_00_DEM/Copernicus_DSM_COG_10_S05_00_E015_00_DEM.tif"
+      }
+    ],
+    "water": [
+      {
+        "dataset": "Waterways and water areas",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/africa/congo-democratic-republic/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened, full anonymous extract in osm_extract",
+        "role": "primary",
+        "notes": "Include Congo River channels and lakes. No potability inference."
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "Dams, reservoirs, weirs and embankments",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/africa/congo-democratic-republic/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened, full anonymous extract in osm_extract",
+        "role": "primary",
+        "notes": "No engineering inventory or hazard assessment. Coverage not checked against a national register."
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "ESA WorldCover 10 m 2021 v200",
+        "publisher": "ESA WorldCover consortium",
+        "url": "https://esa-worldcover.org/en/data-access",
+        "title": "DATA | WORLDCOVER",
+        "licence": "CC-BY-4.0-WorldCover",
+        "verified": "opened",
+        "role": "land cover only",
+        "notes": "No crop species. Anonymous AWS grid lists 49 three-degree cells for padded CD and two for padded CD-KN. HTTP 206 bytes 0–4095 on S06E015 verified a 36000 × 36000 TIFF header. Individual cells not all fetched.",
+        "aws": "https://registry.opendata.aws/esa-worldcover-vito/",
+        "index": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/esa_worldcover_grid.geojson",
+        "sample": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S06E015_Map.tif"
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "Global ML Building Footprints",
+        "publisher": "Microsoft",
+        "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+        "title": "GitHub - microsoft/GlobalMLBuildingFootprints: Worldwide building footprints derived from satellite imagery · GitHub",
+        "licence": "CDLA-Permissive-2.0",
+        "verified": "opened",
+        "role": "candidate",
+        "notes": "Direct README licence. Anonymous 2026-11-12 index lists 396 CongoDRC and 112 DemocraticRepublicoftheCongo rows for 417 distinct quadkeys. Exclude RepublicoftheCongo. Both DRC files for 300012101 opened: 12,352 and 7,173 GeoJSON features. No identical coordinate arrays across the two. Check both labels and deduplicate by geometry before use.",
+        "readme": "https://raw.githubusercontent.com/microsoft/GlobalMLBuildingFootprints/main/README.md",
+        "index": "https://bfppub.blob.core.windows.net/%24web/2026-11-12/dataset-links.csv",
+        "index_sha256": "b3e3e9966cdfd3e3cef4aeed43a36c6d144e96d537501506a669ded68b127612",
+        "samples": [
+          "https://bfppub.z5.web.core.windows.net/2026-11-12/global-buildings.geojsonl/RegionName=CongoDRC/quadkey=300012101/part-00093-4b4e6876-7466-49a9-940f-834dab87ccde.c000.csv.gz",
+          "https://bfppub.z5.web.core.windows.net/2026-11-12/global-buildings.geojsonl/RegionName=DemocraticRepublicoftheCongo/quadkey=300012101/part-00074-4b4e6876-7466-49a9-940f-834dab87ccde.c000.csv.gz"
+        ]
+      },
+      {
+        "dataset": "Buildings Guide",
+        "publisher": "Overture Maps Foundation",
+        "url": "https://docs.overturemaps.org/guides/buildings/",
+        "title": "Overview | Overture Documentation",
+        "licence": "ODbL-1.0",
+        "verified": "opened",
+        "role": "alternative",
+        "notes": "Anonymous listing and HTTP 206 global Parquet header, release 2026-12-16.0. CD rows not checked. Overture lists Microsoft under ODbL, unlike direct README. Keep sources separate. Overture example credit “© OpenStreetMap contributors, Overture Maps Foundation.” plus ODbL notice and applicable source credits.",
+        "attribution_url": "https://docs.overturemaps.org/attribution/",
+        "sample": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-12-16.0/theme=buildings/type=building/part-00000-b73fbd78-1b2e-5f7e-9f6d-1c1a16e17882-c000.zstd.parquet"
+      }
+    ],
+    "places": [
+      {
+        "dataset": "Named places",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/africa/congo-democratic-republic/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened, full anonymous extract in osm_extract",
+        "role": "primary",
+        "notes": "Measured with tools/build_places_region.py. See trial_build."
+      },
+      {
+        "dataset": "GRID3 COD - Settlement Names v10.0",
+        "publisher": "Center for Integrated Earth System Information (CIESIN), Columbia University, Ministère de la Santé Publique, Hygiène et Prévention, Democratic Republic of the Congo, and GRID3",
+        "url": "https://doi.org/10.7916/2kr0-v024",
+        "licence": "CC-BY-4.0",
+        "attribution": "Center for Integrated Earth System Information (CIESIN), Columbia University, Ministère de la Santé Publique, Hygiène et Prévention, Democratic Republic of the Congo, and GRID3. 2026. GRID3 COD - Settlement Names v10.0. New York: Columbia University. https://doi.org/10.7916/2kr0-v024. Accessed 29 December 2026.",
+        "verified": "opened metadata, release notes, anonymous count, sample, full national and Kinshasa GeoPackages. Unique grid3id totals match service by province. SQLite quick_check ok. Hub page is a JavaScript shell.",
+        "role": "candidate, separate database",
+        "notes": "Includes avenues, blocks and camps. Keep aliases, type and health geography. Check Kwango gaps and uneven collection in the Kivus. Count is not a village census.",
+        "item": "https://www.arcgis.com/sharing/rest/content/items/40854ce3cb21438fb456e2874e835e3e?f=json",
+        "metadata": "https://www.arcgis.com/sharing/rest/content/items/40854ce3cb21438fb456e2874e835e3e/info/metadata/metadata.xml",
+        "service": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/ArcGIS/rest/services/GRID3_COD_settlement_names_v10_0/FeatureServer/0",
+        "count_url": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/ArcGIS/rest/services/GRID3_COD_settlement_names_v10_0/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
+        "release_notes": "https://academiccommons.columbia.edu/doi/10.7916/50d8-wz51/download",
+        "national": {
+          "rows": 136755,
+          "url": "https://academiccommons.columbia.edu/doi/10.7916/sa4e-mq04/download",
+          "bytes": 42467328,
+          "sha256": "9c631d89dceb6d218ed44537a43826931e36129421916366bf1f80c6ca000a30"
+        },
+        "kinshasa": {
+          "rows": 11329,
+          "url": "https://academiccommons.columbia.edu/doi/10.7916/d0jd-xz45/download",
+          "bytes": 3649536,
+          "sha256": "7694da22ca0f1a6632660b45311160a3d81512aa7be667b379e86811bc3205a0"
+        },
+        "licence_exception": "ODC-By-1.0",
+        "exception_for": "IPIS-derived portions. Retain the IPIS credit for the integrated dataset.",
+        "provenance": {
+          "fields": [
+            "grid3id",
+            "source_acronym",
+            "sourceid",
+            "date",
+            "province",
+            "prov_uid"
+          ],
+          "direct_ipis_rows": 3,
+          "sourceid": "IPIS_001",
+          "province": "Nord-Kivu",
+          "source": "IPIS, Mines Curated Data, 2009–2021, accessed 14 August 2026 per appendix. The field date 2026 can indicate last edit. Direct tags do not exclude indirect use."
+        },
+        "counts": {
+          "distinct_localite": 85659,
+          "non_null_localite_alt": 3223,
+          "Village": 110048,
+          "Campement": 7940,
+          "Avenue": 6460,
+          "Bloc": 2916
+        },
+        "previous": [
+          {
+            "version": "8",
+            "rows": 127942,
+            "count_url": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_COD_settlement_names_v8_0/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json"
+          },
+          {
+            "version": "9",
+            "rows": 128236,
+            "count_url": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_COD_settlement_names_v9_0/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json"
+          }
+        ],
+        "hub": "https://data.grid3.org/datasets/GRID3::grid3-cod-settlement-names-v10-0/about",
+        "release_notes_date": "2026-12-18",
+        "title": "GRID3 COD - Settlement Names v10.0 | Academic Commons"
+      },
+      {
+        "dataset": "geoBoundaries gbOpen COD ADM1, Provinces",
+        "publisher": "William & Mary geoLab and contributors, from OpenStreetMap via Wambacher",
+        "url": "https://www.geoboundaries.org/api/current/gbOpen/COD/ADM1/",
+        "licence": "ODbL-1.0",
+        "role": "boxes",
+        "verified": "opened. See bbox_source."
+      },
+      {
+        "dataset": "Democratic Republic of the Congo - Subnational Administrative Boundaries",
+        "publisher": "OCHA DRC via HDX",
+        "url": "https://data.humdata.org/dataset/cod-ab-cod",
+        "api": "https://data.humdata.org/api/3/action/package_show?id=cod-ab-cod",
+        "source": "GRID3 (CIESIN, Columbia University) and Ministère de la Santé Publique, Hygiène et Prévention (MSPHP), Democratic Republic of the Congo; modified with WHO",
+        "licence": "unresolved",
+        "package_licence": "CC-BY-IGO",
+        "caveat_licence": "CC-BY-4.0",
+        "verified": "opened dataset, four resource pages and API, anonymous downloads as noted",
+        "role": "cross-check only, not usable as found",
+        "notes": "Package licence and caveat differ. No separate licence field for any of the four resources. Health areas modified with WHO and dissolved to provinces. Check underlying rights including any IPIS-derived portions with the publisher.",
+        "resources": [
+          {
+            "name": "cod_admin_boundaries.gdb.zip",
+            "url": "https://data.humdata.org/dataset/f42132b9-8cc6-4201-b020-9259c56e8868/resource/93d6b999-01b1-411f-aaaf-5a3a5f7ed12c/download/cod_admin_boundaries.gdb.zip",
+            "resource_page": "https://data.humdata.org/dataset/f42132b9-8cc6-4201-b020-9259c56e8868/resource/93d6b999-01b1-411f-aaaf-5a3a5f7ed12c",
+            "licence": null,
+            "verified": "opened ZIP prefix only"
+          },
+          {
+            "name": "cod_admin_boundaries.shp.zip",
+            "url": "https://data.humdata.org/dataset/f42132b9-8cc6-4201-b020-9259c56e8868/resource/383f4e8a-2948-458a-b6b6-25688b1b142b/download/cod_admin_boundaries.shp.zip",
+            "resource_page": "https://data.humdata.org/dataset/f42132b9-8cc6-4201-b020-9259c56e8868/resource/383f4e8a-2948-458a-b6b6-25688b1b142b",
+            "licence": null,
+            "verified": "opened ZIP prefix only"
+          },
+          {
+            "name": "cod_admin_boundaries.geojson.zip",
+            "url": "https://data.humdata.org/dataset/f42132b9-8cc6-4201-b020-9259c56e8868/resource/0dca496f-edc0-4f84-a1f4-6365a06c6bd4/download/cod_admin_boundaries.geojson.zip",
+            "resource_page": "https://data.humdata.org/dataset/f42132b9-8cc6-4201-b020-9259c56e8868/resource/0dca496f-edc0-4f84-a1f4-6365a06c6bd4",
+            "licence": null,
+            "verified": "opened full ZIP and read admin0 and admin1",
+            "sha256": "66b391fe47c15bfe078feb0d0269fe1e7d43db98e6a82c771be163b401d91e55",
+            "adm1_sha256": "976a6cefaba30d77c3497bc3fce3116645fbb4078d3f089f48819c9f6f8d7f4d",
+            "adm1_features": 26,
+            "adm1_polygons": 34
+          },
+          {
+            "name": "cod_admin_boundaries.xlsx",
+            "url": "https://data.humdata.org/dataset/f42132b9-8cc6-4201-b020-9259c56e8868/resource/426de26f-aeb4-4c32-b578-5b2d9dcedb9b/download/cod_admin_boundaries.xlsx",
+            "resource_page": "https://data.humdata.org/dataset/f42132b9-8cc6-4201-b020-9259c56e8868/resource/426de26f-aeb4-4c32-b578-5b2d9dcedb9b",
+            "licence": null,
+            "verified": "opened workbook and inspected XML"
+          }
+        ]
+      },
+      {
+        "dataset": "GRID3 COD - Health Areas v10.0",
+        "publisher": "Center for Integrated Earth System Information (CIESIN), Columbia University, Ministère de la Santé Publique, Hygiène et Prévention, Democratic Republic of the Congo, and GRID3",
+        "url": "https://doi.org/10.7916/fj5e-7e62",
+        "metadata": "https://www.arcgis.com/sharing/rest/content/items/7877042441da4c1781cc9e0d6c8502cd/info/metadata/metadata.xml",
+        "hub": "https://data.grid3.org/datasets/7877042441da4c1781cc9e0d6c8502cd/about",
+        "item": "https://www.arcgis.com/sharing/rest/content/items/7877042441da4c1781cc9e0d6c8502cd?f=json",
+        "count_url": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_COD_health_areas_v10_0/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
+        "licence": "CC-BY-4.0",
+        "licence_exception": "ODC-By-1.0",
+        "exception_for": "IPIS-derived portions",
+        "attribution": "Center for Integrated Earth System Information (CIESIN), Columbia University, Ministère de la Santé Publique, Hygiène et Prévention, Democratic Republic of the Congo, and GRID3. 2026. GRID3 COD - Health Areas v10.0. New York: Columbia University. https://doi.org/10.7916/fj5e-7e62. Accessed 29 December 2026.",
+        "verified": "opened item, XML, DOI, anonymous count and sample. Hub shell only.",
+        "role": "cross-check",
+        "notes": "9,808 health areas on this service. Not an ADM1 layer. Do not equate to the modified 9,566-area HDX series or infer an identical source version."
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "Roads and paths",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/africa/congo-democratic-republic/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened, full anonymous extract in osm_extract",
+        "role": "primary",
+        "notes": "PBF opened. No routing test or base-map build."
+      },
+      {
+        "dataset": "GRID3 COD - Roads v1.0",
+        "publisher": "CIESIN, Columbia University",
+        "url": "https://doi.org/10.7916/00gb-e164",
+        "licence": "CC-BY-SA-4.0",
+        "attribution": "Center for Integrated Earth System Information (CIESIN), Columbia University. 2026. GRID3 COD - Roads v1.0. New York: Columbia University. https://doi.org/10.7916/00gb-e164. Accessed 29 December 2026.",
+        "item": "https://www.arcgis.com/sharing/rest/content/items/b489c28df02247e3b227dc1adee1dad4?f=json",
+        "service": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_COD_roads_v1_0/FeatureServer?f=json",
+        "count_url": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_COD_roads_v1_0/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
+        "verified": "opened item, DOI, anonymous count and sample",
+        "role": "cross-check only",
+        "notes": "1,862,226 features. Limited cleaning, disconnected segments and possible omissions around isolated settlements. Do not blend into OSM by default."
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "Addresses Guide",
+        "publisher": "Overture Maps Foundation",
+        "url": "https://docs.overturemaps.org/guides/addresses/",
+        "title": "Overview | Overture Documentation",
+        "licence": "n/a",
+        "verified": "opened",
+        "role": "none",
+        "notes": "No CD among the 41 codes in December 2026 per-country counts or attribution. Source-specific licences. Anonymous listing and 206 global Parquet header for 2026-12-16.0, no row scan.",
+        "attribution_url": "https://docs.overturemaps.org/attribution/",
+        "sample": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-12-16.0/theme=addresses/type=address/part-00000-d67a370f-55af-5e48-bf81-292accabac25-c000.zstd.parquet"
+      },
+      {
+        "dataset": "addr:* tags",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/africa/congo-democratic-republic/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened, full anonymous extract in osm_extract",
+        "role": "sample only",
+        "notes": "Sparse and concentrated around Kinshasa. No CD street index proposed yet."
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "Help points",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/africa/congo-democratic-republic/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened, full anonymous extract in osm_extract",
+        "role": "primary",
+        "notes": "Counts from the builder. No AED class. Function, opening hours and current access not checked."
+      },
+      {
+        "dataset": "GRID3 COD - Health Facilities v10.0",
+        "publisher": "Center for Integrated Earth System Information (CIESIN), Columbia University, Ministère de la Santé Publique, Hygiène et Prévention, Democratic Republic of the Congo, and GRID3",
+        "url": "https://doi.org/10.7916/az7c-5076",
+        "licence": "CC-BY-4.0",
+        "attribution": "Center for Integrated Earth System Information (CIESIN), Columbia University, Ministère de la Santé Publique, Hygiène et Prévention, Democratic Republic of the Congo, and GRID3. 2026. GRID3 COD - Health Facilities v10.0. New York: Columbia University. https://doi.org/10.7916/az7c-5076. Accessed 29 December 2026.",
+        "verified": "opened metadata, release notes, anonymous count, sample, full national and Kinshasa GeoPackages. Unique grid3id totals match service by province. SQLite quick_check ok. Hub page is a JavaScript shell.",
+        "role": "candidate, separate database",
+        "notes": "Item and licence section give CC BY 4.0. Shared bibliography mentions IPIS, no IPIS source tags found. Includes 305 zone offices and 154 null types. Some points may be closed or inaccurate. Confirm function and recency before import.",
+        "item": "https://www.arcgis.com/sharing/rest/content/items/13407cb0b380400cb9ef283d196d85bd?f=json",
+        "metadata": "https://www.arcgis.com/sharing/rest/content/items/13407cb0b380400cb9ef283d196d85bd/info/metadata/metadata.xml",
+        "service": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_COD_health_facilities_v10_0/FeatureServer/0",
+        "count_url": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_COD_health_facilities_v10_0/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
+        "release_notes": "https://academiccommons.columbia.edu/doi/10.7916/tsd9-7k65/download",
+        "national": {
+          "rows": 37836,
+          "url": "https://academiccommons.columbia.edu/doi/10.7916/nwbb-rq39/download",
+          "bytes": 14049280,
+          "sha256": "5da30f38316a372379f6518ca63c6dc880ea152d73e38d5ad0873674aa7c7bde"
+        },
+        "kinshasa": {
+          "rows": 5025,
+          "url": "https://academiccommons.columbia.edu/doi/10.7916/9nc0-a432/download",
+          "bytes": 2019328,
+          "sha256": "5b980a94ffadb4517bc1e40189ba8fe46b6075be27011fc3457981c995707539"
+        },
+        "hub": "https://data.grid3.org/datasets/GRID3::grid3-cod-health-facilities-v10-0/about",
+        "release_notes_date": "2026-12-18",
+        "title": "GRID3 COD - Health Facilities v10.0 | Academic Commons"
+      }
+    ]
+  },
+  "osm_extract": {
+    "dataset": "Download OpenStreetMap for Congo (Democratic Republic/Kinshasa) | Geofabrik Download Server",
+    "publisher": "Geofabrik, OpenStreetMap contributors",
+    "licence": "ODbL-1.0",
+    "page": "https://download.geofabrik.de/africa/congo-democratic-republic/index.html",
+    "url": "https://download.geofabrik.de/africa/congo-democratic-republic/congo-democratic-republic-261228.osm.pbf",
+    "bytes": 419641383,
+    "sha256": "b4a8d37caa3bbd0ab4383c3164fa4fc5ddf7452d18bfec5c561800b98ddb7068",
+    "data_up_to": "2026-12-28T21:21:02Z",
+    "verified": "opened, full anonymous download. Matched published MD5. Pin these bytes, as the rolling URL changes."
+  },
+  "bbox_source": {
+    "dataset": "geoBoundaries gbOpen COD ADM1, Provinces",
+    "publisher": "William & Mary geoLab and contributors, from OpenStreetMap via Wambacher",
+    "boundary_id": "COD-ADM1-28894549",
+    "url": "https://www.geoboundaries.org/api/current/gbOpen/COD/ADM1/",
+    "licence": "ODbL-1.0",
+    "credit_url": "https://www.geoboundaries.org/",
+    "attribution": "geoBoundaries (https://www.geoboundaries.org/), © OpenStreetMap contributors, ODbL 1.0",
+    "verified": "opened, anonymous full-resolution GeoJSON and metadata",
+    "download": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/COD/ADM1/geoBoundaries-COD-ADM1.geojson",
+    "bytes": 5291826,
+    "sha256": "10bfee8f65085203c466a63dc9d270b0bda1d7e14a51c2101f4f5fc37009520b",
+    "reference_year": 2017,
+    "source_update": "2023-01-19",
+    "build_date": "2026-11-06",
+    "features": 26,
+    "polygons": 40,
+    "method": "CRS84 longitude, latitude. Minima and maxima over all vertices and all components by shapeISO. Subtract 0.15 west and south, add 0.15 east and north, then round outward to hundredths of a degree.",
+    "cross_check": [
+      {
+        "dataset": "Natural Earth 1:10m Admin 0 – Countries v5.1.1",
+        "url": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_admin_0_countries.zip",
+        "bytes": 4930492,
+        "sha256": "ce1ac7036499a0edd641fbc093cd209a98f96a49d2eca8480aaacad35138a7f6",
+        "licence": "Public domain according to project README",
+        "source": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/README.md",
+        "verified": "opened README and archive. Terms page search only, direct requests failed.",
+        "bbox": [
+          12.210541212000066,
+          -13.45835052399994,
+          31.280446818000087,
+          5.375280253000085
+        ]
+      },
+      {
+        "dataset": "HDX cod_admin0.geojson and combined extent of cod_admin1.geojson",
+        "url": "https://data.humdata.org/dataset/cod-ab-cod",
+        "licence": "unresolved",
+        "verified": "opened. See country_layers.places for the ZIP.",
+        "bbox": [
+          12.195656745,
+          -13.455676079,
+          31.31180015000001,
+          5.392325669
+        ]
+      }
+    ]
+  },
+  "country": {
+    "code": "CD",
+    "name": "Democratic Republic of the Congo",
+    "name_fr": "République démocratique du Congo",
+    "name_kg": "Repubilika ya Kongo ya Dimokalasi",
+    "name_sw": "Jamhuri ya Kidemokrasia ya Kongo",
+    "admin_level": "country",
+    "members": [
+      "CD-BC",
+      "CD-BU",
+      "CD-EQ",
+      "CD-HK",
+      "CD-HL",
+      "CD-HU",
+      "CD-IT",
+      "CD-KC",
+      "CD-KE",
+      "CD-KG",
+      "CD-KL",
+      "CD-KN",
+      "CD-KS",
+      "CD-LO",
+      "CD-LU",
+      "CD-MA",
+      "CD-MN",
+      "CD-MO",
+      "CD-NK",
+      "CD-NU",
+      "CD-SA",
+      "CD-SK",
+      "CD-SU",
+      "CD-TA",
+      "CD-TO",
+      "CD-TU"
+    ],
+    "bbox": {
+      "west": 12.2009869,
+      "south": -13.459035,
+      "east": 31.277423072584575,
+      "north": 5.3920026
+    },
+    "bbox_with_margin": {
+      "west": 12.05,
+      "south": -13.61,
+      "east": 31.43,
+      "north": 5.55
+    },
+    "layers": "country_layers",
+    "area_km2": 2345409,
+    "area_source": "https://anicns.gouv.cd/restapi/uploads/documents/pnds_2019_2022.pdf",
+    "constitution": "https://presidence.cd/uploads/files/Constitution%20de%20la%20RDC%20%202011.pdf",
+    "verified": "opened. Official area from the Ministry of Health plan, section 2.1, separate from polygon areas.",
+    "polygons_in_source": 40,
+    "bbox_source": "bbox_source"
+  },
+  "boundary_notes": [
+    "25 provinces plus Kinshasa with provincial status. Kongo-Central has 14 parts, Tanganyika two. No interior rings in this file. No separate overseas unit identified.",
+    "The HDX series uses a different shoreline. Its download contains no separate _em layer. Geographic envelopes are not jurisdictional claims.",
+    "French display names with local alternatives only where tagged in OSM. name_kg, name_ln, name_sw and name_lua are observed strings, not validated translations. Keep the CD-KC Lulua variants for review only."
+  ],
+  "addressing": {
+    "languages": "French official. Kikongo, Lingala, Swahili and Tshiluba national (Constitution art. 1, opened). Keep original Unicode and language tags. Search aliases with accent and punctuation variants.",
+    "order": "Urban: recipient, street and premises, optional quartier, commune, code plus province, country. Number-first forms also occur. Rural: village, secteur, territoire, code plus province, country. Separate B.P. and poste restante.",
+    "postal_code": {
+      "format": "Seven digits before locality. 2 province, 2 ville/commune, 2 secteur/quartier, 1 delivery zone/post office. Keep optional as text. Use in practice and a distributable directory not checked.",
+      "example_pattern": "1003071 KINSHASA",
+      "source": {
+        "dataset": "Congo (Dem. Rep.)",
+        "publisher": "Universal Postal Union",
+        "url": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/codEn.pdf",
+        "french": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/codFr.pdf",
+        "licence": "n/a",
+        "verified": "opened English and French sheets, 09/2022, pages 1–2",
+        "french_title": "Congo (Rép. Dém.)"
+      },
+      "directory": {
+        "url": "https://scpt.cd/web/page/3/",
+        "verified": "search only, operator site timed out. Directory contents and nationwide use not checked."
+      }
+    },
+    "parcel": {
+      "url": "https://servicepublic.gouv.cd/service/7790",
+      "verified": "opened Masina municipal numbering procedure. Background only.",
+      "notes": "Keep avenue, parcel number, any suffix, building or unit, quartier and commune separately. No general sub-unit syntax verified.",
+      "title": "Attestation de numérotation de parcelle pour les nationaux délivrée à la commune - Catalogue des Services Publics"
+    },
+    "measured_at": "2ec41fb, engine/address_search.py and synthetic one-row addresses/CD-KN.sqlite fixtures",
+    "examples": {
+      "1004131 KINSHASA": "US house number 1004131.",
+      "Avenue de la Poste N°1, COM LIMETE, 1004131 KINSHASA": "_parts_de picks 1004131 as house number.",
+      "95, Blvd du 30 juin, Building INSS": "Not a US query. German parser takes 30.",
+      "12B Avenue de la Poste": "US query. A slash in 12/B prevents detection.",
+      "1 Avenue de la Poste CD-MO": "US state MO, cd remains in street.",
+      "Équateur": "quateur",
+      "Kasaï": "kasa",
+      "Avenue de la Révolution": "ave de la r volution",
+      "Mbuji-Mayi": "mbuji mayi"
+    },
+    "current_code": "US or de-1 norms. One number-first hit with us, no hit for hypothetical cd-1. tools/build_addresses.py filters US, truncates postcode to five characters and region to two. Regional places take one alternate from zh, zh-Hans, zh-Hant, en, ru, es, fr, ar."
+  },
+  "box_overlap": {
+    "method": "Positive-area rectangle intersections. Each point counted once per inclusive box using lon and lat. GRID3 own means its province field (DHIS2), matched after folding accents, case and punctuation. All GRID3 rows are in their own padded box. OSM membership is by coordinates only.",
+    "pairs_possible": 325,
+    "raw_pairs": 66,
+    "padded_pairs": 71,
+    "padded_area_square_degrees": {
+      "country": 371.3208,
+      "sum": 421.3015,
+      "union": 238.6662
+    },
+    "grid3_settlements": {
+      "rows": 136755,
+      "raw_hits": 231065,
+      "raw_outside_own": 149,
+      "padded_hits": 262681,
+      "padded_in_more_than_one": 91713
+    },
+    "grid3_health": {
+      "rows": 37836,
+      "raw_hits": 65658,
+      "raw_outside_own": 27,
+      "padded_hits": 74558,
+      "padded_in_more_than_one": 26687
+    },
+    "osm_outside_all_padded_boxes": {
+      "places": 27,
+      "pois": 1
+    }
+  },
+  "regions": [
+    {
+      "code": "CD-BC",
+      "name": "Kongo-Central",
+      "name_fr": "Kongo-Central",
+      "name_kg": "Kôngo ya Kati",
+      "name_ln": "Kɔ́ngɔ ya Káti",
+      "name_sw": "Kongo Kati",
+      "osm_relation": "r193090",
+      "country": "Democratic Republic of the Congo",
+      "country_iso": "CD",
+      "admin_level": "province",
+      "shape_name": "Kongo-Central",
+      "polygons_in_source": 14,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 12.2009869,
+        "south": -6.0257066,
+        "east": 16.2675114,
+        "north": -4.2782437
+      },
+      "bbox_with_margin": {
+        "west": 12.05,
+        "south": -6.18,
+        "east": 16.42,
+        "north": -4.12
+      },
+      "overlapping_margin_boxes": [
+        "CD-KG",
+        "CD-KL",
+        "CD-KN",
+        "CD-MN"
+      ],
+      "grid3_settlements": {
+        "province": 9981,
+        "other_in_box": 11011,
+        "own_outside_box": 3,
+        "other_with_margin": 11332
+      },
+      "grid3_health_facilities": {
+        "province": 1250,
+        "other_in_box": 4893,
+        "own_outside_box": 0,
+        "other_with_margin": 5003
+      },
+      "layers": "country_layers",
+      "osm": {
+        "places_in_bbox": 959,
+        "places_in_bbox_with_margin": 988,
+        "pois_in_bbox": 2561,
+        "pois_in_bbox_with_margin": 2585
+      }
+    },
+    {
+      "code": "CD-BU",
+      "name": "Bas-Uélé",
+      "name_fr": "Bas-Uélé",
+      "name_kg": "Uwele ya Mitiu",
+      "name_ln": "Wɛlɛ ya Nsé",
+      "name_sw": "Wele Chini",
+      "osm_relation": "r192820",
+      "country": "Democratic Republic of the Congo",
+      "country_iso": "CD",
+      "admin_level": "province",
+      "shape_name": "Lower Uele",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 22.4334008,
+        "south": 1.9382098,
+        "east": 27.7020961,
+        "north": 5.3920026
+      },
+      "bbox_with_margin": {
+        "west": 22.28,
+        "south": 1.78,
+        "east": 27.86,
+        "north": 5.55
+      },
+      "overlapping_margin_boxes": [
+        "CD-HU",
+        "CD-IT",
+        "CD-MO",
+        "CD-NU",
+        "CD-TO",
+        "CD-TU"
+      ],
+      "grid3_settlements": {
+        "province": 1686,
+        "other_in_box": 2185,
+        "own_outside_box": 1,
+        "other_with_margin": 3320
+      },
+      "grid3_health_facilities": {
+        "province": 208,
+        "other_in_box": 704,
+        "own_outside_box": 0,
+        "other_with_margin": 1018
+      },
+      "layers": "country_layers",
+      "osm": {
+        "places_in_bbox": 627,
+        "places_in_bbox_with_margin": 689,
+        "pois_in_bbox": 21,
+        "pois_in_bbox_with_margin": 26
+      }
+    },
+    {
+      "code": "CD-EQ",
+      "name": "Équateur",
+      "name_fr": "Équateur",
+      "name_kg": "Ekwatelo",
+      "name_ln": "Ekwatéli",
+      "osm_relation": "r193084",
+      "country": "Democratic Republic of the Congo",
+      "country_iso": "CD",
+      "admin_level": "province",
+      "shape_name": "Équateur",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 16.5280661,
+        "south": -2.00056,
+        "east": 20.7817595,
+        "north": 2.1264124
+      },
+      "bbox_with_margin": {
+        "west": 16.37,
+        "south": -2.16,
+        "east": 20.94,
+        "north": 2.28
+      },
+      "overlapping_margin_boxes": [
+        "CD-MN",
+        "CD-MO",
+        "CD-SU",
+        "CD-TU"
+      ],
+      "grid3_settlements": {
+        "province": 3375,
+        "other_in_box": 2729,
+        "own_outside_box": 0,
+        "other_with_margin": 3888
+      },
+      "grid3_health_facilities": {
+        "province": 365,
+        "other_in_box": 574,
+        "own_outside_box": 0,
+        "other_with_margin": 863
+      },
+      "layers": "country_layers",
+      "osm": {
+        "places_in_bbox": 753,
+        "places_in_bbox_with_margin": 883,
+        "pois_in_bbox": 181,
+        "pois_in_bbox_with_margin": 183
+      }
+    },
+    {
+      "code": "CD-HK",
+      "name": "Haut-Katanga",
+      "name_fr": "Haut-Katanga",
+      "name_kg": "Katanga ya Minani",
+      "name_sw": "Katanga Juu",
+      "osm_relation": "r193085",
+      "country": "Democratic Republic of the Congo",
+      "country_iso": "CD",
+      "admin_level": "province",
+      "shape_name": "Haut-Katanga",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 25.4868189,
+        "south": -13.459035,
+        "east": 29.81479,
+        "north": -7.5803099
+      },
+      "bbox_with_margin": {
+        "west": 25.33,
+        "south": -13.61,
+        "east": 29.97,
+        "north": -7.43
+      },
+      "overlapping_margin_boxes": [
+        "CD-HL",
+        "CD-LO",
+        "CD-LU",
+        "CD-TA"
+      ],
+      "grid3_settlements": {
+        "province": 6900,
+        "other_in_box": 4644,
+        "own_outside_box": 23,
+        "other_with_margin": 6045
+      },
+      "grid3_health_facilities": {
+        "province": 2686,
+        "other_in_box": 1140,
+        "own_outside_box": 5,
+        "other_with_margin": 1458
+      },
+      "layers": "country_layers",
+      "osm": {
+        "places_in_bbox": 972,
+        "places_in_bbox_with_margin": 1116,
+        "pois_in_bbox": 383,
+        "pois_in_bbox_with_margin": 398
+      }
+    },
+    {
+      "code": "CD-HL",
+      "name": "Haut-Lomami",
+      "name_fr": "Haut-Lomami",
+      "name_kg": "Lomami ya Minani",
+      "name_sw": "Lomami Juu",
+      "osm_relation": "r193086",
+      "country": "Democratic Republic of the Congo",
+      "country_iso": "CD",
+      "admin_level": "province",
+      "shape_name": "Haut-Lomami",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 23.6265697,
+        "south": -10.03467,
+        "east": 27.86413,
+        "north": -6.1598907
+      },
+      "bbox_with_margin": {
+        "west": 23.47,
+        "south": -10.19,
+        "east": 28.02,
+        "north": -6.0
+      },
+      "overlapping_margin_boxes": [
+        "CD-HK",
+        "CD-KC",
+        "CD-KE",
+        "CD-LO",
+        "CD-LU",
+        "CD-SA",
+        "CD-TA"
+      ],
+      "grid3_settlements": {
+        "province": 4433,
+        "other_in_box": 4290,
+        "own_outside_box": 2,
+        "other_with_margin": 6919
+      },
+      "grid3_health_facilities": {
+        "province": 760,
+        "other_in_box": 1179,
+        "own_outside_box": 0,
+        "other_with_margin": 2268
+      },
+      "layers": "country_layers",
+      "osm": {
+        "places_in_bbox": 664,
+        "places_in_bbox_with_margin": 791,
+        "pois_in_bbox": 97,
+        "pois_in_bbox_with_margin": 128
+      }
+    },
+    {
+      "code": "CD-HU",
+      "name": "Haut-Uélé",
+      "name_fr": "Haut-Uélé",
+      "name_kg": "Uwele ya Minani",
+      "name_ln": "Wɛlɛ ya Likólo",
+      "name_sw": "Wele Juu",
+      "osm_relation": "r192817",
+      "country": "Democratic Republic of the Congo",
+      "country_iso": "CD",
+      "admin_level": "province",
+      "shape_name": "Upper Uele",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 26.8697701,
+        "south": 1.4698499,
+        "east": 30.5787803,
+        "north": 5.2095206
+      },
+      "bbox_with_margin": {
+        "west": 26.71,
+        "south": 1.31,
+        "east": 30.73,
+        "north": 5.36
+      },
+      "overlapping_margin_boxes": [
+        "CD-BU",
+        "CD-IT",
+        "CD-TO"
+      ],
+      "grid3_settlements": {
+        "province": 2458,
+        "other_in_box": 2947,
+        "own_outside_box": 0,
+        "other_with_margin": 4479
+      },
+      "grid3_health_facilities": {
+        "province": 926,
+        "other_in_box": 916,
+        "own_outside_box": 0,
+        "other_with_margin": 1446
+      },
+      "layers": "country_layers",
+      "osm": {
+        "places_in_bbox": 710,
+        "places_in_bbox_with_margin": 994,
+        "pois_in_bbox": 206,
+        "pois_in_bbox_with_margin": 280
+      }
+    },
+    {
+      "code": "CD-IT",
+      "name": "Ituri",
+      "name_fr": "Ituri",
+      "osm_relation": "r192818",
+      "country": "Democratic Republic of the Congo",
+      "country_iso": "CD",
+      "admin_level": "province",
+      "shape_name": "Ituri",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 27.3882661,
+        "south": 0.5827008,
+        "east": 31.277423072584575,
+        "north": 3.6834614
+      },
+      "bbox_with_margin": {
+        "west": 27.23,
+        "south": 0.43,
+        "east": 31.43,
+        "north": 3.84
+      },
+      "overlapping_margin_boxes": [
+        "CD-BU",
+        "CD-HU",
+        "CD-NK",
+        "CD-TO"
+      ],
+      "grid3_settlements": {
+        "province": 6471,
+        "other_in_box": 2314,
+        "own_outside_box": 1,
+        "other_with_margin": 2837
+      },
+      "grid3_health_facilities": {
+        "province": 2168,
+        "other_in_box": 922,
+        "own_outside_box": 0,
+        "other_with_margin": 1348
+      },
+      "layers": "country_layers",
+      "osm": {
+        "places_in_bbox": 1617,
+        "places_in_bbox_with_margin": 1849,
+        "pois_in_bbox": 688,
+        "pois_in_bbox_with_margin": 1005
+      }
+    },
+    {
+      "code": "CD-KC",
+      "name": "Kasaï-Central",
+      "name_fr": "Kasaï-Central",
+      "name_kg": "Kizunga Luluwa",
+      "name_ln": "Kasai ya Káti",
+      "name_sw": "Lulua",
+      "osm_relation": "r5646599",
+      "country": "Democratic Republic of the Congo",
+      "country_iso": "CD",
+      "admin_level": "province",
+      "shape_name": "Central Kasai",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 21.4061635,
+        "south": -7.9187414,
+        "east": 23.7640269,
+        "north": -4.2018693
+      },
+      "bbox_with_margin": {
+        "west": 21.25,
+        "south": -8.07,
+        "east": 23.92,
+        "north": -4.05
+      },
+      "overlapping_margin_boxes": [
+        "CD-HL",
+        "CD-KE",
+        "CD-KS",
+        "CD-LO",
+        "CD-LU",
+        "CD-SA"
+      ],
+      "grid3_settlements": {
+        "province": 6733,
+        "other_in_box": 5195,
+        "own_outside_box": 1,
+        "other_with_margin": 6663
+      },
+      "grid3_health_facilities": {
+        "province": 1594,
+        "other_in_box": 2267,
+        "own_outside_box": 1,
+        "other_with_margin": 2783
+      },
+      "layers": "country_layers",
+      "osm": {
+        "places_in_bbox": 1031,
+        "places_in_bbox_with_margin": 1193,
+        "pois_in_bbox": 78,
+        "pois_in_bbox_with_margin": 87
+      }
+    },
+    {
+      "code": "CD-KE",
+      "name": "Kasaï-Oriental",
+      "name_fr": "Kasaï-Oriental",
+      "name_kg": "Kasâyi ya Esete",
+      "name_ln": "Kasai ya Monyɛlɛ",
+      "name_sw": "Kasai Mashariki",
+      "name_lua": "Kàsaayì wa mubàndu",
+      "osm_relation": "r3654168",
+      "country": "Democratic Republic of the Congo",
+      "country_iso": "CD",
+      "admin_level": "province",
+      "shape_name": "Kasai-Oriental",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 22.9324612,
+        "south": -6.7817697,
+        "east": 24.1758409,
+        "north": -5.6366634
+      },
+      "bbox_with_margin": {
+        "west": 22.78,
+        "south": -6.94,
+        "east": 24.33,
+        "north": -5.48
+      },
+      "overlapping_margin_boxes": [
+        "CD-HL",
+        "CD-KC",
+        "CD-LO",
+        "CD-SA"
+      ],
+      "grid3_settlements": {
+        "province": 2684,
+        "other_in_box": 955,
+        "own_outside_box": 0,
+        "other_with_margin": 1980
+      },
+      "grid3_health_facilities": {
+        "province": 1322,
+        "other_in_box": 334,
+        "own_outside_box": 0,
+        "other_with_margin": 623
+      },
+      "layers": "country_layers",
+      "osm": {
+        "places_in_bbox": 96,
+        "places_in_bbox_with_margin": 195,
+        "pois_in_bbox": 48,
+        "pois_in_bbox_with_margin": 72
+      }
+    },
+    {
+      "code": "CD-KG",
+      "name": "Kwango",
+      "name_fr": "Kwango",
+      "name_sw": "Kwango",
+      "osm_relation": "r193091",
+      "country": "Democratic Republic of the Congo",
+      "country_iso": "CD",
+      "admin_level": "province",
+      "shape_name": "Kwango",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 16.0959559,
+        "south": -8.131037,
+        "east": 19.9752279,
+        "north": -4.2899305
+      },
+      "bbox_with_margin": {
+        "west": 15.94,
+        "south": -8.29,
+        "east": 20.13,
+        "north": -4.13
+      },
+      "overlapping_margin_boxes": [
+        "CD-BC",
+        "CD-KL",
+        "CD-KN",
+        "CD-KS",
+        "CD-MN"
+      ],
+      "grid3_settlements": {
+        "province": 3549,
+        "other_in_box": 6603,
+        "own_outside_box": 6,
+        "other_with_margin": 7709
+      },
+      "grid3_health_facilities": {
+        "province": 852,
+        "other_in_box": 1461,
+        "own_outside_box": 2,
+        "other_with_margin": 1699
+      },
+      "layers": "country_layers",
+      "osm": {
+        "places_in_bbox": 2713,
+        "places_in_bbox_with_margin": 2968,
+        "pois_in_bbox": 72,
+        "pois_in_bbox_with_margin": 82
+      }
+    },
+    {
+      "code": "CD-KL",
+      "name": "Kwilu",
+      "name_fr": "Kwilu",
+      "name_kg": "Kwilu",
+      "osm_relation": "r5646653",
+      "country": "Democratic Republic of the Congo",
+      "country_iso": "CD",
+      "admin_level": "province",
+      "shape_name": "Kwilu",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 16.4790699,
+        "south": -6.4011226,
+        "east": 20.2051345,
+        "north": -3.2204058
+      },
+      "bbox_with_margin": {
+        "west": 16.32,
+        "south": -6.56,
+        "east": 20.36,
+        "north": -3.07
+      },
+      "overlapping_margin_boxes": [
+        "CD-BC",
+        "CD-KG",
+        "CD-KN",
+        "CD-KS",
+        "CD-MN"
+      ],
+      "grid3_settlements": {
+        "province": 8139,
+        "other_in_box": 2429,
+        "own_outside_box": 0,
+        "other_with_margin": 3257
+      },
+      "grid3_health_facilities": {
+        "province": 1918,
+        "other_in_box": 661,
+        "own_outside_box": 0,
+        "other_with_margin": 891
+      },
+      "layers": "country_layers",
+      "osm": {
+        "places_in_bbox": 3295,
+        "places_in_bbox_with_margin": 3400,
+        "pois_in_bbox": 85,
+        "pois_in_bbox_with_margin": 105
+      }
+    },
+    {
+      "code": "CD-KN",
+      "name": "Kinshasa",
+      "name_fr": "Kinshasa",
+      "name_kg": "Kinsasa",
+      "name_ln": "Kinsásá",
+      "name_sw": "Kinshasa",
+      "name_lua": "Cìnsansà",
+      "osm_relation": "r5646651",
+      "country": "Democratic Republic of the Congo",
+      "country_iso": "CD",
+      "admin_level": "city with provincial status",
+      "shape_name": "Kinshasa",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 15.1282208,
+        "south": -5.0325362,
+        "east": 16.5340748,
+        "north": -3.9276112
+      },
+      "bbox_with_margin": {
+        "west": 14.97,
+        "south": -5.19,
+        "east": 16.69,
+        "north": -3.77
+      },
+      "overlapping_margin_boxes": [
+        "CD-BC",
+        "CD-KG",
+        "CD-KL",
+        "CD-MN"
+      ],
+      "grid3_settlements": {
+        "province": 11329,
+        "other_in_box": 707,
+        "own_outside_box": 1,
+        "other_with_margin": 1200
+      },
+      "grid3_health_facilities": {
+        "province": 5025,
+        "other_in_box": 94,
+        "own_outside_box": 0,
+        "other_with_margin": 163
+      },
+      "layers": "country_layers",
+      "osm": {
+        "places_in_bbox": 302,
+        "places_in_bbox_with_margin": 315,
+        "pois_in_bbox": 2446,
+        "pois_in_bbox_with_margin": 2449
+      }
+    },
+    {
+      "code": "CD-KS",
+      "name": "Kasaï",
+      "name_fr": "Kasaï",
+      "name_ln": "Kasai",
+      "osm_relation": "r3652373",
+      "country": "Democratic Republic of the Congo",
+      "country_iso": "CD",
+      "admin_level": "province",
+      "shape_name": "Kasai",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 19.6737754,
+        "south": -7.283333,
+        "east": 22.5385608,
+        "north": -2.4645493
+      },
+      "bbox_with_margin": {
+        "west": 19.52,
+        "south": -7.44,
+        "east": 22.69,
+        "north": -2.31
+      },
+      "overlapping_margin_boxes": [
+        "CD-KC",
+        "CD-KG",
+        "CD-KL",
+        "CD-MN",
+        "CD-SA",
+        "CD-TU"
+      ],
+      "grid3_settlements": {
+        "province": 6172,
+        "other_in_box": 5470,
+        "own_outside_box": 2,
+        "other_with_margin": 6755
+      },
+      "grid3_health_facilities": {
+        "province": 1828,
+        "other_in_box": 1253,
+        "own_outside_box": 0,
+        "other_with_margin": 1635
+      },
+      "layers": "country_layers",
+      "osm": {
+        "places_in_bbox": 1489,
+        "places_in_bbox_with_margin": 1718,
+        "pois_in_bbox": 138,
+        "pois_in_bbox_with_margin": 142
+      }
+    },
+    {
+      "code": "CD-LO",
+      "name": "Lomami",
+      "name_fr": "Lomami",
+      "name_kg": "Lomami",
+      "osm_relation": "r5646600",
+      "country": "Democratic Republic of the Congo",
+      "country_iso": "CD",
+      "admin_level": "province",
+      "shape_name": "Lomami",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 23.0152241,
+        "south": -7.997032,
+        "east": 26.2782604,
+        "north": -4.8136533
+      },
+      "bbox_with_margin": {
+        "west": 22.86,
+        "south": -8.15,
+        "east": 26.43,
+        "north": -4.66
+      },
+      "overlapping_margin_boxes": [
+        "CD-HK",
+        "CD-HL",
+        "CD-KC",
+        "CD-KE",
+        "CD-LU",
+        "CD-MA",
+        "CD-SA",
+        "CD-TA"
+      ],
+      "grid3_settlements": {
+        "province": 4010,
+        "other_in_box": 5290,
+        "own_outside_box": 9,
+        "other_with_margin": 6275
+      },
+      "grid3_health_facilities": {
+        "province": 1518,
+        "other_in_box": 1848,
+        "own_outside_box": 5,
+        "other_with_margin": 2081
+      },
+      "layers": "country_layers",
+      "osm": {
+        "places_in_bbox": 319,
+        "places_in_bbox_with_margin": 518,
+        "pois_in_bbox": 102,
+        "pois_in_bbox_with_margin": 105
+      }
+    },
+    {
+      "code": "CD-LU",
+      "name": "Lualaba",
+      "name_fr": "Lualaba",
+      "name_kg": "Luwalaba",
+      "name_sw": "Lualaba",
+      "osm_relation": "r5646601",
+      "country": "Democratic Republic of the Congo",
+      "country_iso": "CD",
+      "admin_level": "province",
+      "shape_name": "Lualaba",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 21.7515421,
+        "south": -11.7082938,
+        "east": 27.1500397,
+        "north": -7.6575861
+      },
+      "bbox_with_margin": {
+        "west": 21.6,
+        "south": -11.86,
+        "east": 27.31,
+        "north": -7.5
+      },
+      "overlapping_margin_boxes": [
+        "CD-HK",
+        "CD-HL",
+        "CD-KC",
+        "CD-LO",
+        "CD-TA"
+      ],
+      "grid3_settlements": {
+        "province": 6117,
+        "other_in_box": 4378,
+        "own_outside_box": 1,
+        "other_with_margin": 5414
+      },
+      "grid3_health_facilities": {
+        "province": 1401,
+        "other_in_box": 1102,
+        "own_outside_box": 0,
+        "other_with_margin": 1371
+      },
+      "layers": "country_layers",
+      "osm": {
+        "places_in_bbox": 468,
+        "places_in_bbox_with_margin": 536,
+        "pois_in_bbox": 92,
+        "pois_in_bbox_with_margin": 96
+      }
+    },
+    {
+      "code": "CD-MA",
+      "name": "Maniema",
+      "name_fr": "Maniema",
+      "name_kg": "Maniema",
+      "name_ln": "Maniema",
+      "name_sw": "Maniema",
+      "osm_relation": "r5642697",
+      "country": "Democratic Republic of the Congo",
+      "country_iso": "CD",
+      "admin_level": "province",
+      "shape_name": "Maniema",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 24.4707881,
+        "south": -5.0,
+        "east": 28.7998243,
+        "north": 0.0095165
+      },
+      "bbox_with_margin": {
+        "west": 24.32,
+        "south": -5.15,
+        "east": 28.95,
+        "north": 0.16
+      },
+      "overlapping_margin_boxes": [
+        "CD-LO",
+        "CD-NK",
+        "CD-SA",
+        "CD-SK",
+        "CD-TA",
+        "CD-TO",
+        "CD-TU"
+      ],
+      "grid3_settlements": {
+        "province": 5911,
+        "other_in_box": 5002,
+        "own_outside_box": 82,
+        "other_with_margin": 7756
+      },
+      "grid3_health_facilities": {
+        "province": 1530,
+        "other_in_box": 915,
+        "own_outside_box": 14,
+        "other_with_margin": 1621
+      },
+      "layers": "country_layers",
+      "osm": {
+        "places_in_bbox": 1649,
+        "places_in_bbox_with_margin": 2137,
+        "pois_in_bbox": 138,
+        "pois_in_bbox_with_margin": 415
+      }
+    },
+    {
+      "code": "CD-MN",
+      "name": "Mai-Ndombe",
+      "name_fr": "Mai-Ndombe",
+      "name_kg": "Mayi-Ndombe",
+      "osm_relation": "r5647368",
+      "country": "Democratic Republic of the Congo",
+      "country_iso": "CD",
+      "admin_level": "province",
+      "shape_name": "Mai-Ndombe",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 15.8947221,
+        "south": -4.3826984,
+        "east": 21.0052978,
+        "north": -0.73528
+      },
+      "bbox_with_margin": {
+        "west": 15.74,
+        "south": -4.54,
+        "east": 21.16,
+        "north": -0.58
+      },
+      "overlapping_margin_boxes": [
+        "CD-BC",
+        "CD-EQ",
+        "CD-KG",
+        "CD-KL",
+        "CD-KN",
+        "CD-KS",
+        "CD-TU"
+      ],
+      "grid3_settlements": {
+        "province": 4069,
+        "other_in_box": 3646,
+        "own_outside_box": 2,
+        "other_with_margin": 5171
+      },
+      "grid3_health_facilities": {
+        "province": 1118,
+        "other_in_box": 857,
+        "own_outside_box": 0,
+        "other_with_margin": 1211
+      },
+      "layers": "country_layers",
+      "osm": {
+        "places_in_bbox": 1577,
+        "places_in_bbox_with_margin": 2032,
+        "pois_in_bbox": 136,
+        "pois_in_bbox_with_margin": 155
+      }
+    },
+    {
+      "code": "CD-MO",
+      "name": "Mongala",
+      "name_fr": "Mongala",
+      "name_kg": "Mongala",
+      "name_sw": "Mongala",
+      "osm_relation": "r192821",
+      "country": "Democratic Republic of the Congo",
+      "country_iso": "CD",
+      "admin_level": "province",
+      "shape_name": "Mongala",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 19.2085301,
+        "south": 0.7256176,
+        "east": 23.5796067,
+        "north": 3.3333298
+      },
+      "bbox_with_margin": {
+        "west": 19.05,
+        "south": 0.57,
+        "east": 23.73,
+        "north": 3.49
+      },
+      "overlapping_margin_boxes": [
+        "CD-BU",
+        "CD-EQ",
+        "CD-NU",
+        "CD-SU",
+        "CD-TO",
+        "CD-TU"
+      ],
+      "grid3_settlements": {
+        "province": 4409,
+        "other_in_box": 4196,
+        "own_outside_box": 0,
+        "other_with_margin": 5432
+      },
+      "grid3_health_facilities": {
+        "province": 1148,
+        "other_in_box": 1206,
+        "own_outside_box": 0,
+        "other_with_margin": 1581
+      },
+      "layers": "country_layers",
+      "osm": {
+        "places_in_bbox": 738,
+        "places_in_bbox_with_margin": 879,
+        "pois_in_bbox": 16,
+        "pois_in_bbox_with_margin": 18
+      }
+    },
+    {
+      "code": "CD-NK",
+      "name": "Nord-Kivu",
+      "name_fr": "Nord-Kivu",
+      "name_kg": "Kivu ya Node",
+      "name_ln": "Kivu ya Nole",
+      "name_sw": "Kivu Kaskazini",
+      "osm_relation": "r5642698",
+      "country": "Democratic Republic of the Congo",
+      "country_iso": "CD",
+      "admin_level": "province",
+      "shape_name": "North Kivu",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 27.2062397,
+        "south": -2.0657702,
+        "east": 29.9872541,
+        "north": 0.96417
+      },
+      "bbox_with_margin": {
+        "west": 27.05,
+        "south": -2.22,
+        "east": 30.14,
+        "north": 1.12
+      },
+      "overlapping_margin_boxes": [
+        "CD-IT",
+        "CD-MA",
+        "CD-SK",
+        "CD-TO"
+      ],
+      "grid3_settlements": {
+        "province": 5620,
+        "other_in_box": 643,
+        "own_outside_box": 0,
+        "other_with_margin": 1253
+      },
+      "grid3_health_facilities": {
+        "province": 2115,
+        "other_in_box": 224,
+        "own_outside_box": 0,
+        "other_with_margin": 394
+      },
+      "layers": "country_layers",
+      "osm": {
+        "places_in_bbox": 1894,
+        "places_in_bbox_with_margin": 2074,
+        "pois_in_bbox": 2617,
+        "pois_in_bbox_with_margin": 2656
+      }
+    },
+    {
+      "code": "CD-NU",
+      "name": "Nord-Ubangi",
+      "name_fr": "Nord-Ubangi",
+      "name_kg": "Ubangi ya Node",
+      "name_ln": "Ubangi ya Nole",
+      "name_sw": "Ubangi Kaskazini",
+      "name_lua": "Ubangi wa kumutù",
+      "osm_relation": "r192822",
+      "country": "Democratic Republic of the Congo",
+      "country_iso": "CD",
+      "admin_level": "province",
+      "shape_name": "Nord-Ubangi",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 19.015929,
+        "south": 2.8842723,
+        "east": 23.5156819,
+        "north": 5.1506273
+      },
+      "bbox_with_margin": {
+        "west": 18.86,
+        "south": 2.73,
+        "east": 23.67,
+        "north": 5.31
+      },
+      "overlapping_margin_boxes": [
+        "CD-BU",
+        "CD-MO",
+        "CD-SU"
+      ],
+      "grid3_settlements": {
+        "province": 2470,
+        "other_in_box": 2056,
+        "own_outside_box": 1,
+        "other_with_margin": 2819
+      },
+      "grid3_health_facilities": {
+        "province": 227,
+        "other_in_box": 786,
+        "own_outside_box": 0,
+        "other_with_margin": 1072
+      },
+      "layers": "country_layers",
+      "osm": {
+        "places_in_bbox": 834,
+        "places_in_bbox_with_margin": 973,
+        "pois_in_bbox": 13,
+        "pois_in_bbox_with_margin": 15
+      }
+    },
+    {
+      "code": "CD-SA",
+      "name": "Sankuru",
+      "name_fr": "Sankuru",
+      "name_kg": "Sankuru",
+      "name_sw": "Sankuru",
+      "osm_relation": "r193099",
+      "country": "Democratic Republic of the Congo",
+      "country_iso": "CD",
+      "admin_level": "province",
+      "shape_name": "Sankuru",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 21.7005764,
+        "south": -5.8573519,
+        "east": 25.1167469,
+        "north": -1.6939097
+      },
+      "bbox_with_margin": {
+        "west": 21.55,
+        "south": -6.01,
+        "east": 25.27,
+        "north": -1.54
+      },
+      "overlapping_margin_boxes": [
+        "CD-HL",
+        "CD-KC",
+        "CD-KE",
+        "CD-KS",
+        "CD-LO",
+        "CD-MA",
+        "CD-TO",
+        "CD-TU"
+      ],
+      "grid3_settlements": {
+        "province": 3284,
+        "other_in_box": 3029,
+        "own_outside_box": 0,
+        "other_with_margin": 5678
+      },
+      "grid3_health_facilities": {
+        "province": 1301,
+        "other_in_box": 781,
+        "own_outside_box": 0,
+        "other_with_margin": 1388
+      },
+      "layers": "country_layers",
+      "osm": {
+        "places_in_bbox": 701,
+        "places_in_bbox_with_margin": 843,
+        "pois_in_bbox": 15,
+        "pois_in_bbox_with_margin": 35
+      }
+    },
+    {
+      "code": "CD-SK",
+      "name": "Sud-Kivu",
+      "name_fr": "Sud-Kivu",
+      "name_kg": "Kivu ya Sudi",
+      "name_ln": "Kivu ya Sidi",
+      "name_sw": "Kivu Kusini",
+      "osm_relation": "r5642699",
+      "country": "Democratic Republic of the Congo",
+      "country_iso": "CD",
+      "admin_level": "province",
+      "shape_name": "South Kivu",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 26.8106492,
+        "south": -5.0103229,
+        "east": 29.2645,
+        "north": -1.5836911
+      },
+      "bbox_with_margin": {
+        "west": 26.66,
+        "south": -5.17,
+        "east": 29.42,
+        "north": -1.43
+      },
+      "overlapping_margin_boxes": [
+        "CD-MA",
+        "CD-NK",
+        "CD-TA",
+        "CD-TO"
+      ],
+      "grid3_settlements": {
+        "province": 5833,
+        "other_in_box": 2293,
+        "own_outside_box": 4,
+        "other_with_margin": 3512
+      },
+      "grid3_health_facilities": {
+        "province": 1158,
+        "other_in_box": 655,
+        "own_outside_box": 0,
+        "other_with_margin": 852
+      },
+      "layers": "country_layers",
+      "osm": {
+        "places_in_bbox": 1850,
+        "places_in_bbox_with_margin": 2135,
+        "pois_in_bbox": 971,
+        "pois_in_bbox_with_margin": 1021
+      }
+    },
+    {
+      "code": "CD-SU",
+      "name": "Sud-Ubangi",
+      "name_fr": "Sud-Ubangi",
+      "name_kg": "Ubangi ya Sudi",
+      "name_ln": "Ubangi ya Sidi",
+      "name_sw": "Ubangi Kusini",
+      "name_lua": "Ubangi wa kumàndà",
+      "osm_relation": "r193101",
+      "country": "Democratic Republic of the Congo",
+      "country_iso": "CD",
+      "admin_level": "province",
+      "shape_name": "Sud-Ubangi",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 18.071944,
+        "south": 1.8843323,
+        "east": 20.9064333,
+        "north": 4.7748413
+      },
+      "bbox_with_margin": {
+        "west": 17.92,
+        "south": 1.73,
+        "east": 21.06,
+        "north": 4.93
+      },
+      "overlapping_margin_boxes": [
+        "CD-EQ",
+        "CD-MO",
+        "CD-NU",
+        "CD-TU"
+      ],
+      "grid3_settlements": {
+        "province": 3803,
+        "other_in_box": 1977,
+        "own_outside_box": 0,
+        "other_with_margin": 2715
+      },
+      "grid3_health_facilities": {
+        "province": 1633,
+        "other_in_box": 257,
+        "own_outside_box": 0,
+        "other_with_margin": 373
+      },
+      "layers": "country_layers",
+      "osm": {
+        "places_in_bbox": 1031,
+        "places_in_bbox_with_margin": 1117,
+        "pois_in_bbox": 34,
+        "pois_in_bbox_with_margin": 35
+      }
+    },
+    {
+      "code": "CD-TA",
+      "name": "Tanganyika",
+      "name_fr": "Tanganyika",
+      "name_sw": "Tanganyika",
+      "osm_relation": "r193102",
+      "country": "Democratic Republic of the Congo",
+      "country_iso": "CD",
+      "admin_level": "province",
+      "shape_name": "Tanganyika",
+      "polygons_in_source": 2,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 25.9414692,
+        "south": -8.3955573,
+        "east": 30.59375,
+        "north": -4.9999469
+      },
+      "bbox_with_margin": {
+        "west": 25.79,
+        "south": -8.55,
+        "east": 30.75,
+        "north": -4.84
+      },
+      "overlapping_margin_boxes": [
+        "CD-HK",
+        "CD-HL",
+        "CD-LO",
+        "CD-LU",
+        "CD-MA",
+        "CD-SK"
+      ],
+      "grid3_settlements": {
+        "province": 6642,
+        "other_in_box": 2236,
+        "own_outside_box": 9,
+        "other_with_margin": 3198
+      },
+      "grid3_health_facilities": {
+        "province": 772,
+        "other_in_box": 328,
+        "own_outside_box": 0,
+        "other_with_margin": 510
+      },
+      "layers": "country_layers",
+      "osm": {
+        "places_in_bbox": 1867,
+        "places_in_bbox_with_margin": 1987,
+        "pois_in_bbox": 101,
+        "pois_in_bbox_with_margin": 128
+      }
+    },
+    {
+      "code": "CD-TO",
+      "name": "Tshopo",
+      "name_fr": "Tshopo",
+      "name_kg": "Tshópo",
+      "name_sw": "Tshopo",
+      "osm_relation": "r192819",
+      "country": "Democratic Republic of the Congo",
+      "country_iso": "CD",
+      "admin_level": "province",
+      "shape_name": "Tshopo",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 22.2607298,
+        "south": -1.9810165,
+        "east": 28.182346,
+        "north": 2.3999025
+      },
+      "bbox_with_margin": {
+        "west": 22.11,
+        "south": -2.14,
+        "east": 28.34,
+        "north": 2.55
+      },
+      "overlapping_margin_boxes": [
+        "CD-BU",
+        "CD-HU",
+        "CD-IT",
+        "CD-MA",
+        "CD-MO",
+        "CD-NK",
+        "CD-SA",
+        "CD-SK",
+        "CD-TU"
+      ],
+      "grid3_settlements": {
+        "province": 6399,
+        "other_in_box": 4343,
+        "own_outside_box": 0,
+        "other_with_margin": 5229
+      },
+      "grid3_health_facilities": {
+        "province": 2033,
+        "other_in_box": 1371,
+        "own_outside_box": 0,
+        "other_with_margin": 1621
+      },
+      "layers": "country_layers",
+      "osm": {
+        "places_in_bbox": 612,
+        "places_in_bbox_with_margin": 716,
+        "pois_in_bbox": 100,
+        "pois_in_bbox_with_margin": 103
+      }
+    },
+    {
+      "code": "CD-TU",
+      "name": "Tshuapa",
+      "name_fr": "Tshuapa",
+      "name_kg": "Tshuapa",
+      "name_sw": "Tshuapa",
+      "osm_relation": "r193083",
+      "country": "Democratic Republic of the Congo",
+      "country_iso": "CD",
+      "admin_level": "province",
+      "shape_name": "Tshuapa",
+      "polygons_in_source": 1,
+      "bbox_source": "bbox_source",
+      "bbox": {
+        "west": 19.4599991,
+        "south": -2.6687915,
+        "east": 24.4123887,
+        "north": 1.7626171
+      },
+      "bbox_with_margin": {
+        "west": 19.3,
+        "south": -2.82,
+        "east": 24.57,
+        "north": 1.92
+      },
+      "overlapping_margin_boxes": [
+        "CD-BU",
+        "CD-EQ",
+        "CD-KS",
+        "CD-MA",
+        "CD-MN",
+        "CD-MO",
+        "CD-SA",
+        "CD-SU",
+        "CD-TO"
+      ],
+      "grid3_settlements": {
+        "province": 4278,
+        "other_in_box": 3891,
+        "own_outside_box": 1,
+        "other_with_margin": 5090
+      },
+      "grid3_health_facilities": {
+        "province": 980,
+        "other_in_box": 1121,
+        "own_outside_box": 0,
+        "other_with_margin": 1449
+      },
+      "layers": "country_layers",
+      "osm": {
+        "places_in_bbox": 739,
+        "places_in_bbox_with_margin": 756,
+        "pois_in_bbox": 16,
+        "pois_in_bbox_with_margin": 20
+      }
+    }
+  ],
+  "osm_tags": {
+    "verified": "opened, measured over all nodes, ways and relations in the uncut extract, including any border spill. Counts are objects, not distinct locations.",
+    "counts": {
+      "addr:street": 7072,
+      "amenity=police": 230,
+      "addr:housenumber": 9699,
+      "number+street": 4248,
+      "amenity=pharmacy": 529,
+      "number+street_alpha": 188,
+      "amenity=hospital": 649,
+      "amenity=clinic": 1098,
+      "waterway=dam": 97,
+      "amenity=shelter": 67,
+      "amenity=drinking_water": 1344,
+      "addr:postcode": 243,
+      "amenity=fire_station": 7,
+      "emergency=ambulance_station": 3,
+      "waterway=weir": 20,
+      "emergency=water_tank": 23,
+      "water=reservoir": 995,
+      "waterway=river": 19581,
+      "man_made=embankment": 13,
+      "emergency=defibrillator": 0,
+      "addr:unit": 0,
+      "number+street+postcode": 70
+    },
+    "notes": "Of 243 addr:postcode values, 141 were 00243. At least 2,886 number-and-street objects have addr:city=Kinshasa ignoring case."
+  },
+  "trial_build": {
+    "tool": "tools/build_places_region.py",
+    "commit": "2ec41fbaaff490e63fbc0a6e9e9342c90163e3f1",
+    "verified": "opened, measured from new scratch directories, each run over the full pinned OSM PBF. SQLite main files after close. No base-map geometry or UI trial.",
+    "versions": {
+      "python": "3.13.13",
+      "sqlite": "3.50.4",
+      "osmium": "4.4.0"
+    },
+    "CD": {
+      "region": "CD",
+      "bbox": null,
+      "places.sqlite": {
+        "rows": 18033,
+        "bytes": 2854912,
+        "sha256": "e965ab182a557699881ea8f82994200fc7a339a511ce9123230d154a26d15a4f",
+        "integrity_check": "ok",
+        "counts": {
+          "city": 61,
+          "farm": 102,
+          "hamlet": 1741,
+          "island": 80,
+          "islet": 60,
+          "isolated_dwelling": 65,
+          "locality": 371,
+          "neighbourhood": 229,
+          "quarter": 162,
+          "suburb": 220,
+          "town": 569,
+          "village": 14373
+        },
+        "bbox_counts": {
+          "country_hits": 18033,
+          "province_hits": 29507,
+          "by_number_of_province_boxes": {
+            "0": 43,
+            "1": 8383,
+            "2": 7857,
+            "3": 1597,
+            "4": 146,
+            "5": 7
+          }
+        },
+        "bbox_with_margin_counts": {
+          "country_hits": 18033,
+          "province_hits": 33802,
+          "by_number_of_province_boxes": {
+            "0": 27,
+            "1": 6175,
+            "2": 8389,
+            "3": 2955,
+            "4": 451,
+            "5": 36
+          }
+        },
+        "outside_all_province_polygons": 758,
+        "with_alternate": 102,
+        "fts_first_by_rank": {
+          "Kinshasa": [
+            "Kinshasa",
+            "city"
+          ],
+          "Lubumbashi": [
+            "Lubumbashi",
+            "city"
+          ],
+          "Mbuji-Mayi": [
+            "Mbuji-Mayi",
+            "city"
+          ],
+          "Kisangani": [
+            "Kisangani",
+            "city"
+          ],
+          "Goma": [
+            "Goma",
+            "city"
+          ],
+          "Bukavu": [
+            "Bukavu",
+            "city"
+          ],
+          "Matadi": [
+            "Matadi",
+            "city"
+          ],
+          "Kananga": [
+            "Kananga",
+            "city"
+          ],
+          "Mbuji Mayi": [
+            "Mbuji-Mayi",
+            "city"
+          ],
+          "Mbujimayi": [
+            "Mbujimayi",
+            "village"
+          ],
+          "Kinsásá": null,
+          "Kinsasa": null,
+          "Cìnsansà": null,
+          "Brazzaville": null
+        }
+      },
+      "national.sqlite": {
+        "rows": 7780,
+        "bytes": 921600,
+        "sha256": "5a39f2392c312a5139908189a7e32421126e47daa248c6fc827c7b352373fae2",
+        "integrity_check": "ok",
+        "counts": {
+          "ambulance_station": 3,
+          "camp_site": 86,
+          "clinic": 1041,
+          "community_centre": 266,
+          "dentist": 5,
+          "doctors": 1578,
+          "doityourself": 3,
+          "drinking_water": 1340,
+          "fire_station": 7,
+          "fuel": 331,
+          "hardware": 44,
+          "hospital": 632,
+          "pharmacy": 528,
+          "police": 230,
+          "ranger_station": 4,
+          "shelter": 41,
+          "social_facility": 69,
+          "supermarket": 480,
+          "toilets": 123,
+          "water_point": 946,
+          "water_tank": 23
+        },
+        "bbox_counts": {
+          "country_hits": 7777,
+          "province_hits": 11355,
+          "by_number_of_province_boxes": {
+            "0": 8,
+            "1": 4331,
+            "2": 3307,
+            "3": 126,
+            "4": 8
+          }
+        },
+        "bbox_with_margin_counts": {
+          "country_hits": 7780,
+          "province_hits": 12344,
+          "by_number_of_province_boxes": {
+            "0": 1,
+            "1": 3528,
+            "2": 4001,
+            "3": 189,
+            "4": 58,
+            "5": 3
+          }
+        },
+        "outside_all_province_polygons": 573,
+        "unnamed": 980
+      },
+      "total_bytes": 3776512,
+      "before_duplicate_suppression": {
+        "places": 18052,
+        "pois": 8093
+      }
+    },
+    "CD-KN": {
+      "region": "CD-KN",
+      "bbox": {
+        "west": 14.97,
+        "south": -5.19,
+        "east": 16.69,
+        "north": -3.77
+      },
+      "places.sqlite": {
+        "rows": 315,
+        "bytes": 98304,
+        "sha256": "e3484662291737174122aa3866474d7d05fc833cea32d84ca58952734478ea48",
+        "integrity_check": "ok",
+        "counts": {
+          "city": 1,
+          "farm": 1,
+          "hamlet": 30,
+          "island": 5,
+          "islet": 8,
+          "isolated_dwelling": 2,
+          "locality": 67,
+          "neighbourhood": 11,
+          "quarter": 67,
+          "suburb": 45,
+          "town": 12,
+          "village": 66
+        },
+        "intersects_kinshasa": 275,
+        "outside_all_province_polygons": 2,
+        "with_alternate": 5,
+        "fts_first_by_rank": {
+          "Kinshasa": [
+            "Kinshasa",
+            "city"
+          ],
+          "Lubumbashi": null,
+          "Mbuji-Mayi": null,
+          "Kisangani": null,
+          "Goma": null,
+          "Bukavu": null,
+          "Matadi": [
+            "Matadi Mayo",
+            "locality"
+          ],
+          "Kananga": null,
+          "Mbuji Mayi": null,
+          "Mbujimayi": null,
+          "Kinsásá": null,
+          "Kinsasa": null,
+          "Cìnsansà": null,
+          "Brazzaville": null
+        }
+      },
+      "national.sqlite": {
+        "rows": 2449,
+        "bytes": 303104,
+        "sha256": "85502266fe1415f53762555c569d42a9c5396a2393e3f54c43a6e23e0a687cb5",
+        "integrity_check": "ok",
+        "counts": {
+          "camp_site": 3,
+          "clinic": 215,
+          "community_centre": 93,
+          "dentist": 2,
+          "doctors": 895,
+          "drinking_water": 2,
+          "fire_station": 4,
+          "fuel": 143,
+          "hardware": 16,
+          "hospital": 226,
+          "pharmacy": 385,
+          "police": 101,
+          "shelter": 24,
+          "social_facility": 22,
+          "supermarket": 273,
+          "toilets": 5,
+          "water_point": 39,
+          "water_tank": 1
+        },
+        "intersects_kinshasa": 2437,
+        "outside_all_province_polygons": 0,
+        "unnamed": 225
+      },
+      "total_bytes": 401408,
+      "before_duplicate_suppression": {
+        "places": 315,
+        "pois": 2454
+      }
+    },
+    "fts_method": "AND of quoted FTS5 word prefixes ordered by p.rank, bm25(place_fts), p.id. No server fallback or reranking."
+  },
+  "pilot": {
+    "code": "CD",
+    "scope": "OSM places and help points only, isolated outputs for a later merge. CD-KN regression cut. No setup, publishing, runtime or full map changes.",
+    "pin": [
+      "osm_extract.sha256",
+      "bbox_source.sha256 for CD-KN"
+    ],
+    "measured_bytes": 3776512
+  }
+}

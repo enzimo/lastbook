@@ -1,0 +1,1264 @@
+{
+  "about": "Proposed region definitions for Malaysia. Discussion only (docs/REGIONS-MY.md). No code reads this file and nothing ships. The 16 subdivisions share country_layers. The two landmass groups are planning units without assigned IDs.",
+  "status": "proposal",
+  "checked": "2026-12-29",
+  "how_checked": "UTC. The mark 'opened' means the page, file or API response itself was read. 'search only' means only a listing or link was seen. 'not checked' identifies missing evidence. Measured values come from local probes at 2ec41fb, without an installed map.",
+  "codes": {
+    "proposal": "MY nationally. ISO 3166-2:MY subdivisions MY-01, MY-02, MY-03, MY-04, MY-05, MY-06, MY-07, MY-08, MY-09, MY-10, MY-11, MY-12, MY-13, MY-14, MY-15, MY-16. Keep the two numeric digits and the full prefix.",
+    "why": "No intersection with the 52 US keys in either STATE_CODES (engine/address_search.py) or NAMES (packaging/state_maps.py), even testing the bare numeric suffixes. Map IDs fit NAME but address-index IDs and carry-over filenames still require two capital letters.",
+    "verified": "opened: all 16 shapeISO values, MyInvois State Codes and EKI. MyInvois 17 is Not Applicable. ISO's own table not checked (HTTP 403 and JavaScript shell).",
+    "references": [
+      {
+        "title": "State Codes",
+        "url": "https://sdk.myinvois.hasil.gov.my/codes/state-codes/",
+        "download": "https://sdk.myinvois.hasil.gov.my/files/StateCodes.json"
+      },
+      {
+        "title": "ISO 3166-2: Aasia 3 (K–O) - EKI teatmik",
+        "url": "https://teatmik.eki.ee/teatmik/iso-3166-2-aasia-3-k-o/"
+      },
+      {
+        "title": "MyGovernment Portal for Non-Citizen",
+        "url": "https://rai.malaysia.gov.my/visit"
+      }
+    ],
+    "iso_not_checked": "https://www.iso.org/obp/ui/#iso:code:3166:MY"
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (nid part today)",
+    "crops": "crops.sqlite (land cover only)",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (OSM today)",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "ODbL-1.0": {
+      "name": "Open Database License 1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors",
+      "share_alike": true,
+      "verified": "opened: Copyright and License | OpenStreetMap, OSMF attribution guidelines and ODbL §§4.2–4.6. Name and link ODbL in the database and documentation, keep notices and offer the derivative database or all changes in machine-readable form.",
+      "copyright": "https://www.openstreetmap.org/copyright",
+      "guidelines": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+      "boundary_credit": "geoBoundaries (https://www.geoboundaries.org/), gbOpen MYS ADM1, OpenStreetMap / Wambacher. © OpenStreetMap contributors. ODbL 1.0.",
+      "boundary_terms": "https://www.geoboundaries.org/#usage"
+    },
+    "DOSM-Open-Data": {
+      "name": "Open Data License",
+      "url": "https://raw.githubusercontent.com/dosm-malaysia/data-open/21a78e98efd4cd9b022a27a1bf67d167076b7591/LICENSE.md",
+      "attribution": "Department of Statistics Malaysia (DOSM), administrative_1_state.geojson, revision 21a78e9.",
+      "share_alike": false,
+      "verified": "opened: suggested credit, no fixed wording. Commercial reuse and adaptation permitted. No implied endorsement or official status. Excludes personal data, third-party and industrial rights. Cross-check only."
+    },
+    "CC-BY-4.0": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "legal_code": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "attribution": "Postcode Dataset (June 2026), Malaysian Communications and Multimedia Commission via data.gov.my, https://data.gov.my/data-catalogue/poskod. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Reformatted for offline lookup.",
+      "share_alike": false,
+      "verified": "opened: catalogue and legal code. Suggested credit for a reformatted copy, no prescribed sentence. Retain supplied credits, notices and modification history, link source and licence and mark actual changes."
+    },
+    "CC-BY-4.0-WorldCover": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "legal_code": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "attribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "citation": "Zanaga et al. (2022), ESA WorldCover 10 m 2021 v200. https://doi.org/10.5281/zenodo.7254221",
+      "share_alike": false,
+      "verified": "opened: ESA map credit, Zenodo record and CC BY 4.0 terms. Link licence and source, retain notices and identify any changes."
+    },
+    "Copernicus-WorldDEM-30": {
+      "name": "Licence for Copernicus DEM instance COP-DEM-GLO-30-F Global 30m Full, Free & Open",
+      "url": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+      "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+      "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30",
+      "share_alike": false,
+      "verified": "opened: Articles 4 and 6. Modified-data notice for derived tiles, include disclaimer and pass the Article 6 obligations downstream. No implied endorsement.",
+      "consolidated": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+      "unmodified_attribution": "© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved."
+    },
+    "not-specified": {
+      "name": "No verified open redistribution grant for the proposed use",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "not checked where blocked. For pages opened, access alone does not establish a grant. Not usable as found."
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "Copernicus DEM GLO-30 Public (2021), 30 m DSM",
+        "publisher": "European Union and ESA, DLR and Airbus",
+        "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+        "licence": "Copernicus-WorldDEM-30",
+        "verified": "opened: product, licence, AWS index and two anonymous HTTP 206 TIFF headers. No full raster test.",
+        "role": "primary",
+        "notes": "Surface includes trees and buildings. Use unsigned AWS access. The Copernicus Data Space route requires registration.",
+        "registry": "https://registry.opendata.aws/copernicus-dem/",
+        "index": "https://copernicus-dem-30m.s3.eu-central-1.amazonaws.com/tileList.txt",
+        "samples": [
+          "https://copernicus-dem-30m.s3.eu-central-1.amazonaws.com/Copernicus_DSM_COG_10_N05_00_E100_00_DEM/Copernicus_DSM_COG_10_N05_00_E100_00_DEM.tif",
+          "https://copernicus-dem-30m.s3.eu-central-1.amazonaws.com/Copernicus_DSM_COG_10_N05_00_E115_00_DEM/Copernicus_DSM_COG_10_N05_00_E115_00_DEM.tif"
+        ],
+        "polygon_tiles": 58,
+        "page_title": "Copernicus DEM - Global and European Digital Elevation Model | Copernicus Data Space Ecosystem"
+      }
+    ],
+    "water": [
+      {
+        "dataset": "OSM waterways and water areas",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/malaysia-singapore-brunei/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened: anonymous PBF, see osm_extract",
+        "role": "primary",
+        "notes": "Clip lines and polygons. No inference of potability or flood state."
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "OSM dams, reservoirs and dykes",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/malaysia-singapore-brunei/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened: anonymous PBF, see osm_extract",
+        "role": "primary",
+        "notes": "Partial structures only. No completeness or live safety claim."
+      },
+      {
+        "dataset": "Main – Laman Web Rasmi Public Infobanjir",
+        "publisher": "Department of Irrigation and Drainage (JPS)",
+        "url": "https://publicinfobanjir.water.gov.my/main/",
+        "licence": "not-specified",
+        "verified": "opened: no verified open redistribution licence",
+        "role": "not usable as found",
+        "notes": "Anonymous station and alert JSON are dynamic, with no established reuse rights.",
+        "feeds": [
+          "https://publicinfobanjir.water.gov.my/wp-content/themes/enlighten/data/newrtureadings.json",
+          "https://publicinfobanjir.water.gov.my/wp-content/themes/enlighten/data/floodalertannouncement.json"
+        ],
+        "copyright": "https://www.water.gov.my/index.php/pages/view/342"
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "ESA WorldCover 10 m 2021 v200, Map",
+        "publisher": "ESA WorldCover consortium",
+        "url": "https://esa-worldcover.org/en/data-access",
+        "licence": "CC-BY-4.0-WorldCover",
+        "verified": "opened: product, licence, AWS index and two anonymous HTTP 206 TIFF headers. No full raster test.",
+        "role": "land cover",
+        "notes": "11 classes, no identification of individual crop species. Use unsigned S3 instead of the login-based Terrascope download.",
+        "registry": "https://registry.opendata.aws/esa-worldcover-vito/index.html",
+        "index": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/?list-type=2&prefix=v200/2021/map/ESA_WorldCover_10m_2021_v200_N0",
+        "samples": [
+          "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N03E099_Map.tif",
+          "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N03E114_Map.tif"
+        ],
+        "polygon_tiles": 14,
+        "listed_bytes": 279714031,
+        "page_title": "DATA | WORLDCOVER"
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "OSM building footprints and tagged heights",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/malaysia-singapore-brunei/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened: anonymous PBF, see osm_extract",
+        "role": "primary",
+        "notes": "Coverage and height completeness not checked. Do not invent heights."
+      }
+    ],
+    "places": [
+      {
+        "dataset": "OSM named places",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/malaysia-singapore-brunei/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened: anonymous PBF, see osm_extract",
+        "role": "primary",
+        "notes": "Place nodes and area centroids with one alternate name where selected by build_places_region.py."
+      },
+      {
+        "dataset": "geoBoundaries gbOpen MYS ADM1 (MYS-ADM1-15666254)",
+        "publisher": "William & Mary geoLab, from OpenStreetMap, Wambacher",
+        "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/MYS/ADM1/geoBoundaries-MYS-ADM1.geojson",
+        "licence": "ODbL-1.0",
+        "verified": "opened: see bbox_source",
+        "role": "boundaries",
+        "notes": "Intersect points with actual state polygons, respecting holes and detached parts."
+      },
+      {
+        "dataset": "administrative_1_state.geojson",
+        "publisher": "Department of Statistics Malaysia",
+        "url": "https://raw.githubusercontent.com/dosm-malaysia/data-open/21a78e98efd4cd9b022a27a1bf67d167076b7591/datasets/geodata/administrative_1_state.geojson",
+        "licence": "DOSM-Open-Data",
+        "verified": "opened: anonymous file and licence",
+        "role": "cross-check",
+        "notes": "See bbox_source.cross_check."
+      },
+      {
+        "dataset": "Fundamental Geospatial Data",
+        "publisher": "MyGeoportal",
+        "url": "https://www.mygeoportal.gov.my/en/faq-0",
+        "licence": "not-specified",
+        "verified": "opened: government copyright and access limits",
+        "role": "not usable as found",
+        "notes": "Access restricted to registered government users. See copyright notice.",
+        "copyright": "https://www.mygeoportal.gov.my/en/copyright-notice"
+      },
+      {
+        "dataset": "National Digital Cadastral Database (NDCDB)",
+        "publisher": "JUPEM",
+        "url": "https://www.jupem.gov.my/en/carian/papar/post/756",
+        "licence": "not-specified",
+        "verified": "opened: no verified open redistribution licence",
+        "role": "not usable as found",
+        "notes": "Purchase and copyright application route. No open licence verified for this geometry.",
+        "faq": "https://www.jupem.gov.my/en/faq"
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "OSM road network",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/malaysia-singapore-brunei/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened: anonymous PBF, see osm_extract",
+        "role": "primary",
+        "notes": "Clip actual features at borders after resolving way and relation members. No base-map build tested."
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "Postcode Dataset | data.gov.my",
+        "publisher": "Malaysian Communications and Multimedia Commission",
+        "url": "https://data.gov.my/data-catalogue/poskod",
+        "licence": "CC-BY-4.0",
+        "verified": "opened: June 2026 data. CSV parsed and three API rows read without login or key.",
+        "role": "postal locality lookup only",
+        "notes": "Five digits stored as text. Separate attribution and file from OSM. No coordinates or premises.",
+        "download": "https://storage.data.gov.my/dictionaries/postcodes.csv",
+        "api_sample": "https://api.data.gov.my/data-catalogue/?id=poskod&limit=3",
+        "bytes": 75450,
+        "sha256": "18e653d7600922c7de55a7e03b0a35aaac8cde8c0b3f0ed3c6a10f72c3e54bb7"
+      },
+      {
+        "dataset": "OSM addr:housenumber and addr:street",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/malaysia-singapore-brunei/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened: anonymous PBF, see osm_extract",
+        "role": "candidate",
+        "notes": "Measured nodes only. No complete index verified."
+      },
+      {
+        "dataset": "Overview | Overture Documentation",
+        "publisher": "Overture Maps Foundation",
+        "url": "https://docs.overturemaps.org/guides/addresses/",
+        "licence": "not-specified",
+        "verified": "opened: December 2026 address guide. Bulk files and individual source licences not checked.",
+        "role": "not usable as found",
+        "notes": "MY absent from the per-country table. Coverage outside the table unknown."
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "OSM help points",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/asia/malaysia-singapore-brunei/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened: anonymous PBF, see osm_extract",
+        "role": "primary",
+        "notes": "Hospital, clinic, pharmacy, fire, police and other builder classes. Shelter tags do not establish evacuation status. AED nodes counted separately, not emitted as a class."
+      },
+      {
+        "dataset": "Portal Bencana - Home",
+        "publisher": "NADMA",
+        "url": "https://portalbencana.nadma.gov.my/en/",
+        "licence": "not-specified",
+        "verified": "opened: no verified open redistribution licence",
+        "role": "not usable as found",
+        "notes": "Public dashboard with temporary evacuation centre counts. No redistributable station register verified.",
+        "dashboard": "https://portalbencana.nadma.gov.my/map/map_main.php"
+      },
+      {
+        "dataset": "Temporary evacuation centres (PPS)",
+        "publisher": "Department of Social Welfare (JKM)",
+        "url": "https://infobencanajkmv2.jkm.gov.my/landing/",
+        "licence": "not-specified",
+        "verified": "search only: linked by NADMA",
+        "role": "not usable as found",
+        "notes": "Both JKM URLs timed out. Licence and access conditions not checked.",
+        "other_url": "https://infobencanajkmv2.jkm.gov.my/portal/index"
+      }
+    ]
+  },
+  "addressing": {
+    "order": "Recipient, unit or floor and building as applicable, house or lot and road, neighbourhood or village, five-digit postcode before postal locality, state, country for international mail.",
+    "postal_code": {
+      "format": "Five ASCII digits stored as text. First two delivery area, last three main delivery office.",
+      "example_pattern": "^[0-9]{5}$",
+      "source": {
+        "dataset": "Malaysia (02/2010)",
+        "publisher": "Universal Postal Union",
+        "url": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/mysEn.pdf",
+        "verified": "opened, reference only"
+      },
+      "s42": {
+        "dataset": "STANDARDIZED ADDRESS FORMAT DESCRIPTION (SAFD) MALAYSIA",
+        "url": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/s42/mysEn.pdf",
+        "verified": "opened, reference only"
+      },
+      "csv": {
+        "rows": 2932,
+        "distinct_codes": 2930,
+        "leading_zero_rows": 237,
+        "distinct_trimmed_triples": 2931,
+        "columns": [
+          "state",
+          "city",
+          "postcode"
+        ],
+        "examples": {
+          "10200": [
+            "Pulau Pinang"
+          ],
+          "40160": [
+            "Sungai Buloh",
+            "Shah Alam"
+          ],
+          "50050": [
+            "Kuala Lumpur"
+          ],
+          "71000": [
+            "Port Dickson"
+          ],
+          "88000": [
+            "Kota Kinabalu"
+          ],
+          "93000": [
+            "Kuching"
+          ],
+          "01000": [
+            "Kangar"
+          ],
+          "05000": [
+            "Alor Setar"
+          ]
+        },
+        "notes": "Trim whitespace including the two trailing spaces on one Negeri Sembilan label. Retain multiple postal localities per postcode. No point geometry."
+      }
+    },
+    "notes": "The US parser treats postcode before locality as house number. Only us and de-1 indexes are searched. Preserve slash street numbers, hyphens, suffixes, original scripts and explicit Malay, English, Chinese, Tamil and Jawi aliases separately."
+  },
+  "bbox_source": {
+    "dataset": "geoBoundaries gbOpen MYS ADM1 (MYS-ADM1-15666254)",
+    "publisher": "William & Mary geoLab, from OpenStreetMap, Wambacher",
+    "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/MYS/ADM1/geoBoundaries-MYS-ADM1.geojson",
+    "metadata": "https://www.geoboundaries.org/api/current/gbOpen/MYS/ADM1/",
+    "licence": "ODbL-1.0",
+    "verified": "opened: anonymous full GeoJSON and per-file licence metadata. Represents 2017, source update 2023-01-19, built 2026-11-02.",
+    "sha256": "39d49890fe8999e7b8a84cce8e5383b3bc100279655d0260b4a8b562d28c33c1",
+    "bytes": 3334942,
+    "features": 16,
+    "polygons": 109,
+    "method": "CRS84 longitude and latitude extrema over every vertex, including islands. Subtract 0.15 degrees west and south, add 0.15 east and north, round outward to hundredths. Sum source polygon counts before dissolving. Margin boxes are for fetching only.",
+    "cross_check": {
+      "dataset": "administrative_1_state.geojson",
+      "publisher": "Department of Statistics Malaysia",
+      "url": "https://raw.githubusercontent.com/dosm-malaysia/data-open/21a78e98efd4cd9b022a27a1bf67d167076b7591/datasets/geodata/administrative_1_state.geojson",
+      "licence": "DOSM-Open-Data",
+      "sha256": "538f9301431c9f4a7c9262b419c9f6705fdfc57275aedf44c7bbbd7aff748587",
+      "bytes": 391521,
+      "features": 16,
+      "polygons": 302,
+      "bbox": {
+        "west": 99.6409,
+        "south": 0.85539,
+        "east": 119.26899,
+        "north": 7.36098
+      },
+      "verified": "opened: anonymous file and pinned licence. MY-13 self-intersects and other features overlap in slivers. The government file is a comparison, not the clip."
+    },
+    "secondary_check": {
+      "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/MYS/ADM0/geoBoundaries-MYS-ADM0.geojson",
+      "metadata": "https://www.geoboundaries.org/api/current/gbOpen/MYS/ADM0/",
+      "licence": "ODbL-1.0",
+      "verified": "opened: matches ADM1 to seven decimals. Shares OSM ancestry."
+    }
+  },
+  "osm_extract": {
+    "dataset": "Download OpenStreetMap for Malaysia, Singapore, and Brunei | Geofabrik Download Server",
+    "url": "https://download.geofabrik.de/asia/malaysia-singapore-brunei/index.html",
+    "file": "malaysia-singapore-brunei-261228.osm.pbf",
+    "download": "https://download.geofabrik.de/asia/malaysia-singapore-brunei/malaysia-singapore-brunei-261228.osm.pbf",
+    "md5_url": "https://download.geofabrik.de/asia/malaysia-singapore-brunei/malaysia-singapore-brunei-261228.osm.pbf.md5",
+    "md5": "30bf819325b90b2fa1af413ae9bb7e5f",
+    "sha256": "d43de2c993edbbc75254873e2bc282db4c764c665286e2eb1b0756603cb2f18b",
+    "bytes": 255702924,
+    "data_up_to": "2026-12-28T21:21:02Z",
+    "licence": "ODbL-1.0",
+    "verified": "opened: anonymous full PBF. MD5 agrees with both published sidecars. Malaysia, Singapore and Brunei share this file. Always apply polygon membership to output points."
+  },
+  "emergency_numbers": {
+    "emergency": "999",
+    "publisher": "MyGovernment Portal for Non-Citizen",
+    "url": "https://rai.malaysia.gov.my/live",
+    "verified": "opened: reference only. No emergency content change proposed."
+  },
+  "country": {
+    "code": "MY",
+    "name": "Malaysia",
+    "name_ms": "Malaysia",
+    "admin_level": "country",
+    "members": [
+      "MY-01",
+      "MY-02",
+      "MY-03",
+      "MY-04",
+      "MY-05",
+      "MY-06",
+      "MY-07",
+      "MY-08",
+      "MY-09",
+      "MY-10",
+      "MY-11",
+      "MY-12",
+      "MY-13",
+      "MY-14",
+      "MY-15",
+      "MY-16"
+    ],
+    "polygons_in_source": 109,
+    "bbox": {
+      "west": 99.64049690000013,
+      "south": 0.853821,
+      "east": 119.26912470000002,
+      "north": 7.3628175
+    },
+    "bbox_with_margin": {
+      "west": 99.49,
+      "south": 0.7,
+      "east": 119.42,
+      "north": 7.52
+    },
+    "layers": "country_layers",
+    "trial_build": {
+      "padded_box_places": 21465,
+      "padded_box_pois": 33500,
+      "places": 19192,
+      "pois": 27976,
+      "places_sqlite_bytes": 3678208,
+      "national_sqlite_bytes": 2977792
+    }
+  },
+  "grouped": [
+    {
+      "code": null,
+      "name": "Peninsular Malaysia",
+      "name_ms": "Semenanjung Malaysia",
+      "admin_level": "proposed grouping",
+      "members": [
+        "MY-01",
+        "MY-02",
+        "MY-03",
+        "MY-04",
+        "MY-05",
+        "MY-06",
+        "MY-07",
+        "MY-08",
+        "MY-09",
+        "MY-10",
+        "MY-11",
+        "MY-14",
+        "MY-16"
+      ],
+      "polygons_in_source": 56,
+      "bbox": {
+        "west": 99.64049690000013,
+        "south": 1.2659043,
+        "east": 104.5409774,
+        "north": 6.726082
+      },
+      "bbox_with_margin": {
+        "west": 99.49,
+        "south": 1.11,
+        "east": 104.7,
+        "north": 6.88
+      },
+      "layers": "country_layers",
+      "trial_build": {
+        "padded_box_places": 15750,
+        "padded_box_pois": 29052,
+        "places": 14240,
+        "pois": 24343,
+        "places_sqlite_bytes": 2801664,
+        "national_sqlite_bytes": 2576384
+      }
+    },
+    {
+      "code": null,
+      "name": "East Malaysia",
+      "name_ms": "Malaysia Timur",
+      "admin_level": "proposed grouping",
+      "members": [
+        "MY-12",
+        "MY-13",
+        "MY-15"
+      ],
+      "polygons_in_source": 53,
+      "bbox": {
+        "west": 109.538003,
+        "south": 0.853821,
+        "east": 119.26912470000002,
+        "north": 7.3628175
+      },
+      "bbox_with_margin": {
+        "west": 109.38,
+        "south": 0.7,
+        "east": 119.42,
+        "north": 7.52
+      },
+      "layers": "country_layers",
+      "trial_build": {
+        "padded_box_places": 5715,
+        "padded_box_pois": 4448,
+        "places": 4952,
+        "pois": 3633,
+        "places_sqlite_bytes": 942080,
+        "national_sqlite_bytes": 421888
+      }
+    }
+  ],
+  "boundary_notes": [
+    "Keep two detailed packs, with a single country place finder. Group IDs remain undecided. Padded rectangles are fetch windows. Select polygon parts including islands, honour holes and screen borders.",
+    "Selangor has holes for Kuala Lumpur and Putrajaya. Compare DOSM for the water villages and small islands of Labuan and for Pulau Tioman (MY-01 here, MY-06 in DOSM). Do not infer jurisdiction from these files.",
+    "Hold 10 places and 1 POI in MY-13 for review because both Malaysian files and the coarse Brunei comparison include them. No point intersects more than one selected MY ADM1 feature in this run."
+  ],
+  "trial_build": {
+    "verified": "measured 2026-12-29 UTC, Python 3.13.13, pyosmium 4.4.0, Shapely 2.2.0, SQLite 3.50.4",
+    "method": "Unmodified tools/build_places_region.py over the full PBF with --region Malaysia, then a scratch point filter on place and poi in ID order using intersects_xy. Retain the union of selected ADM1 parts, withhold points matching any of the four neighbouring comparison masks, use open_dbs in fresh directories and rebuild place_fts. No map installation. Bytes are uncompressed. Box counts use the shared input before membership checks.",
+    "shared": {
+      "places": 21466,
+      "pois": 33500,
+      "places_sqlite_bytes": 4136960,
+      "national_sqlite_bytes": 3555328
+    },
+    "before_border_review": {
+      "places": 19202,
+      "pois": 27977
+    },
+    "border_checks": [
+      {
+        "country": "SGP",
+        "metadata": "https://www.geoboundaries.org/api/current/gbOpen/SGP/ADM0/",
+        "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/SGP/ADM0/geoBoundaries-SGP-ADM0.geojson",
+        "sha256": "447c800d49a1470280adae2005c7fa2a5ebf6af020cb5999957ad597c24b0174",
+        "verified": "opened: comparison only. Source dataset link ends at Dataset not found. Licence chain not checked to completion. Not usable as found for redistribution.",
+        "shared_places": 1188,
+        "shared_pois": 4665,
+        "overlap_places": 0,
+        "overlap_pois": 0
+      },
+      {
+        "country": "BRN",
+        "metadata": "https://www.geoboundaries.org/api/current/gbOpen/BRN/ADM0/",
+        "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/BRN/ADM0/geoBoundaries-BRN-ADM0.geojson",
+        "sha256": "05ac981826d846a6c8b099b0f2d77b2173b025d3ea29d735c44a1c693bf08994",
+        "verified": "opened: comparison only. Metadata cites a public domain Wikimedia map. Coarse and unsuitable for assigning border localities.",
+        "shared_places": 375,
+        "shared_pois": 763,
+        "overlap_places": 10,
+        "overlap_pois": 1
+      },
+      {
+        "country": "THA",
+        "metadata": "https://www.geoboundaries.org/api/current/gbOpen/THA/ADM0/",
+        "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/THA/ADM0/geoBoundaries-THA-ADM0.geojson",
+        "sha256": "ca6cae79145a89632045ae5a40875f6809218655822609784540efdebcb90f68",
+        "verified": "opened: comparison only. OSM / Wambacher, ODbL 1.0 per metadata.",
+        "shared_places": 3,
+        "shared_pois": 8,
+        "overlap_places": 0,
+        "overlap_pois": 0
+      },
+      {
+        "country": "IDN",
+        "metadata": "https://www.geoboundaries.org/api/current/gbOpen/IDN/ADM0/",
+        "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/IDN/ADM0/geoBoundaries-IDN-ADM0.geojson",
+        "sha256": "e8e122b791832676b9e2f3a0c631686f5caf47926d69709514d5da09c94c91d4",
+        "verified": "opened: comparison only. OSM / Wambacher, ODbL 1.0 per metadata.",
+        "shared_places": 57,
+        "shared_pois": 6,
+        "overlap_places": 0,
+        "overlap_pois": 0
+      }
+    ],
+    "remaining_neighbour_matches": 0,
+    "screened_pois": {
+      "ambulance_station": 13,
+      "camp_site": 455,
+      "clinic": 3054,
+      "community_centre": 1668,
+      "dentist": 586,
+      "doctors": 232,
+      "doityourself": 733,
+      "drinking_water": 415,
+      "fire_station": 351,
+      "fuel": 3940,
+      "hardware": 850,
+      "hospital": 485,
+      "pharmacy": 1410,
+      "police": 1017,
+      "ranger_station": 12,
+      "shelter": 842,
+      "social_facility": 252,
+      "supermarket": 9625,
+      "toilets": 1927,
+      "water_point": 52,
+      "water_tank": 57
+    },
+    "raw_tag_probe": {
+      "method": "Separate node-only pass inside the MY ADM1 polygons before neighbour comparison. No ways, relations or completeness inference.",
+      "housenumber": 26614,
+      "with_street": 22018,
+      "shelter": 1934,
+      "public_transport_shelter": 344,
+      "defibrillator": 17
+    },
+    "search_method": "Count all screened MY place_fts rows matching the AND of quoted word prefixes in name and detail, before server routing, limiting, reordering or fallback.",
+    "fts_counts": {
+      "Kuala Lumpur": 2,
+      "吉隆坡": 2,
+      "George Town": 1,
+      "喬治市": 0,
+      "乔治市": 1,
+      "Penang": 0,
+      "Pulau Pinang": 2,
+      "Malacca": 0,
+      "Melaka": 16,
+      "马六甲": 1,
+      "馬六甲": 0,
+      "Johor Bahru": 1,
+      "新山": 2,
+      "Ipoh": 21,
+      "Kuching": 8,
+      "Kota Kinabalu": 1,
+      "கோலாலம்பூர்": 0,
+      "کوالا لومڤور": 0,
+      "Jalan": 43,
+      "Lorong": 1,
+      "Persiaran": 1,
+      "Taman": 4969,
+      "Kampung": 6393,
+      "No. 12": 0,
+      "01000": 0,
+      "05000": 0,
+      "50050 Kuala Lumpur": 0,
+      "10200 George Town": 0,
+      "88000 Kota Kinabalu": 0,
+      "93000 Kuching": 0,
+      "01000 Kangar": 0,
+      "05000 Alor Setar": 0,
+      "12 Jalan Ampang": 0,
+      "12A Lorong Bunga": 0,
+      "12 Persiaran Perdana": 0,
+      "12 Taman Desa": 0,
+      "12 Kampung Baru": 1,
+      "Singapore": 0,
+      "Bandar Seri Begawan": 0,
+      "Labuan": 2,
+      "Victoria": 2,
+      "Putrajaya": 2,
+      "Pulau Tioman": 1,
+      "ولايه ڤرسكوتوان كوالا لومڤور": 0,
+      "布城": 1,
+      "புத்ராஜாயா": 0,
+      "ڤوتراجاي": 0,
+      "Presint 9": 1,
+      "Kuala Lumpur City Centre": 1
+    },
+    "way_probe": {
+      "method": "Separate OSM way scan. Count ways whose first vertex has a valid position inside MY ADM1 before neighbour review. No relation assembly or geometry clipping.",
+      "highway": 1691066,
+      "closed_building_excluding_no": 1546972,
+      "of_those_with_height": 7991,
+      "natural_water": 23397,
+      "waterway_stream": 17334,
+      "waterway_river": 15149,
+      "reservoir_water_or_landuse": 1008,
+      "waterway_dam": 137,
+      "man_made_dyke": 4
+    },
+    "window_comparison": {
+      "method": "Square degrees of padded fetch rectangles, not land area. Counts in each trial_build use the corresponding padded box for candidates and the screened polygon for outputs.",
+      "national": 135.9226,
+      "two_groups": 98.5345,
+      "sixteen_sum": 76.2101,
+      "sixteen_union": 62.4519,
+      "intersecting_pairs": 31
+    }
+  },
+  "pilot": {
+    "code": "MY-16",
+    "scope": "Local places and help points only, one valid Putrajaya polygon. Use osm_extract and bbox_source pins. No external border crosses this polygon. See trial_build for the independent checks.",
+    "padded_box_places": 1768,
+    "padded_box_pois": 5131,
+    "places": 20,
+    "pois": 85,
+    "places_sqlite_bytes": 36864,
+    "national_sqlite_bytes": 20480,
+    "poi_classes": {
+      "clinic": 5,
+      "community_centre": 5,
+      "doityourself": 3,
+      "drinking_water": 1,
+      "fire_station": 3,
+      "fuel": 11,
+      "hardware": 1,
+      "hospital": 3,
+      "pharmacy": 1,
+      "police": 3,
+      "shelter": 3,
+      "supermarket": 26,
+      "toilets": 20
+    },
+    "fts_counts": {
+      "Putrajaya": 2,
+      "布城": 1,
+      "Presint 9": 1,
+      "Kuala Lumpur": 0,
+      "Singapore": 0,
+      "Bandar Seri Begawan": 0,
+      "புத்ராஜாயா": 0,
+      "ڤوتراجاي": 0
+    },
+    "inputs": [
+      "osm_extract",
+      "bbox_source"
+    ],
+    "expected_bytes": 57344
+  },
+  "regions": [
+    {
+      "code": "MY-01",
+      "name": "Johor",
+      "name_ms": "Johor",
+      "country": "Malaysia",
+      "country_iso": "MY",
+      "admin_level": "state",
+      "polygons_in_source": 16,
+      "bbox": {
+        "west": 102.4708831,
+        "south": 1.2659043,
+        "east": 104.5409774,
+        "north": 2.9199904
+      },
+      "bbox_with_margin": {
+        "west": 102.32,
+        "south": 1.11,
+        "east": 104.7,
+        "north": 3.07
+      },
+      "bbox_source": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/MYS/ADM1/geoBoundaries-MYS-ADM1.geojson",
+      "layers": "country_layers",
+      "trial_build": {
+        "padded_box_places": 3167,
+        "padded_box_pois": 7947,
+        "places": 1587,
+        "pois": 2973,
+        "places_sqlite_bytes": 356352,
+        "national_sqlite_bytes": 323584
+      },
+      "bbox_source_sha256": "39d49890fe8999e7b8a84cce8e5383b3bc100279655d0260b4a8b562d28c33c1"
+    },
+    {
+      "code": "MY-02",
+      "name": "Kedah",
+      "name_ms": "Kedah",
+      "country": "Malaysia",
+      "country_iso": "MY",
+      "admin_level": "state",
+      "polygons_in_source": 10,
+      "bbox": {
+        "west": 99.64049690000013,
+        "south": 5.075540100000035,
+        "east": 101.127939,
+        "north": 6.545111500000075
+      },
+      "bbox_with_margin": {
+        "west": 99.49,
+        "south": 4.92,
+        "east": 101.28,
+        "north": 6.7
+      },
+      "bbox_source": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/MYS/ADM1/geoBoundaries-MYS-ADM1.geojson",
+      "layers": "country_layers",
+      "trial_build": {
+        "padded_box_places": 3277,
+        "padded_box_pois": 4275,
+        "places": 1629,
+        "pois": 1968,
+        "places_sqlite_bytes": 356352,
+        "national_sqlite_bytes": 229376
+      },
+      "bbox_source_sha256": "39d49890fe8999e7b8a84cce8e5383b3bc100279655d0260b4a8b562d28c33c1"
+    },
+    {
+      "code": "MY-03",
+      "name": "Kelantan",
+      "name_ms": "Kelantan",
+      "country": "Malaysia",
+      "country_iso": "MY",
+      "admin_level": "state",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 101.3339797,
+        "south": 4.5590019,
+        "east": 102.663263,
+        "north": 6.2442093
+      },
+      "bbox_with_margin": {
+        "west": 101.18,
+        "south": 4.4,
+        "east": 102.82,
+        "north": 6.4
+      },
+      "bbox_source": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/MYS/ADM1/geoBoundaries-MYS-ADM1.geojson",
+      "layers": "country_layers",
+      "trial_build": {
+        "padded_box_places": 1528,
+        "padded_box_pois": 1527,
+        "places": 1002,
+        "pois": 1063,
+        "places_sqlite_bytes": 229376,
+        "national_sqlite_bytes": 135168
+      },
+      "bbox_source_sha256": "39d49890fe8999e7b8a84cce8e5383b3bc100279655d0260b4a8b562d28c33c1"
+    },
+    {
+      "code": "MY-04",
+      "name": "Malacca",
+      "name_ms": "Melaka",
+      "country": "Malaysia",
+      "country_iso": "MY",
+      "admin_level": "state",
+      "polygons_in_source": 2,
+      "bbox": {
+        "west": 101.9701107,
+        "south": 2.0991106,
+        "east": 102.5929129,
+        "north": 2.4980802
+      },
+      "bbox_with_margin": {
+        "west": 101.82,
+        "south": 1.94,
+        "east": 102.75,
+        "north": 2.65
+      },
+      "bbox_source": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/MYS/ADM1/geoBoundaries-MYS-ADM1.geojson",
+      "layers": "country_layers",
+      "trial_build": {
+        "padded_box_places": 844,
+        "padded_box_pois": 1301,
+        "places": 484,
+        "pois": 713,
+        "places_sqlite_bytes": 143360,
+        "national_sqlite_bytes": 102400
+      },
+      "bbox_source_sha256": "39d49890fe8999e7b8a84cce8e5383b3bc100279655d0260b4a8b562d28c33c1"
+    },
+    {
+      "code": "MY-05",
+      "name": "Negeri Sembilan",
+      "name_ms": "Negeri Sembilan",
+      "country": "Malaysia",
+      "country_iso": "MY",
+      "admin_level": "state",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 101.70242710000007,
+        "south": 2.3899271,
+        "east": 102.7010171,
+        "north": 3.2877773
+      },
+      "bbox_with_margin": {
+        "west": 101.55,
+        "south": 2.23,
+        "east": 102.86,
+        "north": 3.44
+      },
+      "bbox_source": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/MYS/ADM1/geoBoundaries-MYS-ADM1.geojson",
+      "layers": "country_layers",
+      "trial_build": {
+        "padded_box_places": 3467,
+        "padded_box_pois": 9172,
+        "places": 839,
+        "pois": 1136,
+        "places_sqlite_bytes": 208896,
+        "national_sqlite_bytes": 147456
+      },
+      "bbox_source_sha256": "39d49890fe8999e7b8a84cce8e5383b3bc100279655d0260b4a8b562d28c33c1"
+    },
+    {
+      "code": "MY-06",
+      "name": "Pahang",
+      "name_ms": "Pahang",
+      "country": "Malaysia",
+      "country_iso": "MY",
+      "admin_level": "state",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 101.3346334,
+        "south": 2.457941,
+        "east": 103.6385046,
+        "north": 4.7923097
+      },
+      "bbox_with_margin": {
+        "west": 101.18,
+        "south": 2.3,
+        "east": 103.79,
+        "north": 4.95
+      },
+      "bbox_source": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/MYS/ADM1/geoBoundaries-MYS-ADM1.geojson",
+      "layers": "country_layers",
+      "trial_build": {
+        "padded_box_places": 6121,
+        "padded_box_pois": 13412,
+        "places": 1285,
+        "pois": 1589,
+        "places_sqlite_bytes": 299008,
+        "national_sqlite_bytes": 188416
+      },
+      "bbox_source_sha256": "39d49890fe8999e7b8a84cce8e5383b3bc100279655d0260b4a8b562d28c33c1"
+    },
+    {
+      "code": "MY-07",
+      "name": "Penang",
+      "name_ms": "Pulau Pinang",
+      "country": "Malaysia",
+      "country_iso": "MY",
+      "admin_level": "state",
+      "polygons_in_source": 3,
+      "bbox": {
+        "west": 100.1751148,
+        "south": 5.1219713,
+        "east": 100.55061720000008,
+        "north": 5.585677899999975
+      },
+      "bbox_with_margin": {
+        "west": 100.02,
+        "south": 4.97,
+        "east": 100.71,
+        "north": 5.74
+      },
+      "bbox_source": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/MYS/ADM1/geoBoundaries-MYS-ADM1.geojson",
+      "layers": "country_layers",
+      "trial_build": {
+        "padded_box_places": 1774,
+        "padded_box_pois": 2648,
+        "places": 1130,
+        "pois": 1917,
+        "places_sqlite_bytes": 274432,
+        "national_sqlite_bytes": 225280
+      },
+      "bbox_source_sha256": "39d49890fe8999e7b8a84cce8e5383b3bc100279655d0260b4a8b562d28c33c1"
+    },
+    {
+      "code": "MY-08",
+      "name": "Perak",
+      "name_ms": "Perak",
+      "country": "Malaysia",
+      "country_iso": "MY",
+      "admin_level": "state",
+      "polygons_in_source": 4,
+      "bbox": {
+        "west": 100.3607428,
+        "south": 3.667616,
+        "east": 101.7522762,
+        "north": 5.934389
+      },
+      "bbox_with_margin": {
+        "west": 100.21,
+        "south": 3.51,
+        "east": 101.91,
+        "north": 6.09
+      },
+      "bbox_source": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/MYS/ADM1/geoBoundaries-MYS-ADM1.geojson",
+      "layers": "country_layers",
+      "trial_build": {
+        "padded_box_places": 4647,
+        "padded_box_pois": 5752,
+        "places": 2145,
+        "pois": 2261,
+        "places_sqlite_bytes": 471040,
+        "national_sqlite_bytes": 262144
+      },
+      "bbox_source_sha256": "39d49890fe8999e7b8a84cce8e5383b3bc100279655d0260b4a8b562d28c33c1"
+    },
+    {
+      "code": "MY-09",
+      "name": "Perlis",
+      "name_ms": "Perlis",
+      "country": "Malaysia",
+      "country_iso": "MY",
+      "admin_level": "state",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 100.1203879,
+        "south": 6.2532452,
+        "east": 100.37814750000007,
+        "north": 6.726082
+      },
+      "bbox_with_margin": {
+        "west": 99.97,
+        "south": 6.1,
+        "east": 100.53,
+        "north": 6.88
+      },
+      "bbox_source": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/MYS/ADM1/geoBoundaries-MYS-ADM1.geojson",
+      "layers": "country_layers",
+      "trial_build": {
+        "padded_box_places": 562,
+        "padded_box_pois": 823,
+        "places": 76,
+        "pois": 105,
+        "places_sqlite_bytes": 45056,
+        "national_sqlite_bytes": 36864
+      },
+      "bbox_source_sha256": "39d49890fe8999e7b8a84cce8e5383b3bc100279655d0260b4a8b562d28c33c1"
+    },
+    {
+      "code": "MY-10",
+      "name": "Selangor",
+      "name_ms": "Selangor",
+      "country": "Malaysia",
+      "country_iso": "MY",
+      "admin_level": "state",
+      "polygons_in_source": 7,
+      "bbox": {
+        "west": 100.80959060000004,
+        "south": 2.594131100000084,
+        "east": 101.97115830000001,
+        "north": 3.870184800000059
+      },
+      "bbox_with_margin": {
+        "west": 100.65,
+        "south": 2.44,
+        "east": 102.13,
+        "north": 4.03
+      },
+      "bbox_source": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/MYS/ADM1/geoBoundaries-MYS-ADM1.geojson",
+      "layers": "country_layers",
+      "trial_build": {
+        "padded_box_places": 4199,
+        "padded_box_pois": 11099,
+        "places": 2788,
+        "pois": 6435,
+        "places_sqlite_bytes": 585728,
+        "national_sqlite_bytes": 696320
+      },
+      "bbox_source_sha256": "39d49890fe8999e7b8a84cce8e5383b3bc100279655d0260b4a8b562d28c33c1"
+    },
+    {
+      "code": "MY-11",
+      "name": "Terengganu",
+      "name_ms": "Terengganu",
+      "country": "Malaysia",
+      "country_iso": "MY",
+      "admin_level": "state",
+      "polygons_in_source": 8,
+      "bbox": {
+        "west": 102.3755855,
+        "south": 3.932839400000018,
+        "east": 103.69099760000012,
+        "north": 5.93836820000007
+      },
+      "bbox_with_margin": {
+        "west": 102.22,
+        "south": 3.78,
+        "east": 103.85,
+        "north": 6.09
+      },
+      "bbox_source": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/MYS/ADM1/geoBoundaries-MYS-ADM1.geojson",
+      "layers": "country_layers",
+      "trial_build": {
+        "padded_box_places": 1662,
+        "padded_box_pois": 1835,
+        "places": 936,
+        "pois": 933,
+        "places_sqlite_bytes": 225280,
+        "national_sqlite_bytes": 114688
+      },
+      "bbox_source_sha256": "39d49890fe8999e7b8a84cce8e5383b3bc100279655d0260b4a8b562d28c33c1"
+    },
+    {
+      "code": "MY-12",
+      "name": "Sabah",
+      "name_ms": "Sabah",
+      "country": "Malaysia",
+      "country_iso": "MY",
+      "admin_level": "state",
+      "polygons_in_source": 46,
+      "bbox": {
+        "west": 115.3392303814876,
+        "south": 4.114879,
+        "east": 119.26912470000002,
+        "north": 7.3628175
+      },
+      "bbox_with_margin": {
+        "west": 115.18,
+        "south": 3.96,
+        "east": 119.42,
+        "north": 7.52
+      },
+      "bbox_source": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/MYS/ADM1/geoBoundaries-MYS-ADM1.geojson",
+      "layers": "country_layers",
+      "trial_build": {
+        "padded_box_places": 2400,
+        "padded_box_pois": 1462,
+        "places": 2018,
+        "pois": 1374,
+        "places_sqlite_bytes": 409600,
+        "national_sqlite_bytes": 163840
+      },
+      "bbox_source_sha256": "39d49890fe8999e7b8a84cce8e5383b3bc100279655d0260b4a8b562d28c33c1"
+    },
+    {
+      "code": "MY-13",
+      "name": "Sarawak",
+      "name_ms": "Sarawak",
+      "country": "Malaysia",
+      "country_iso": "MY",
+      "admin_level": "state",
+      "polygons_in_source": 4,
+      "bbox": {
+        "west": 109.538003,
+        "south": 0.853821,
+        "east": 115.678031,
+        "north": 4.990089100000045
+      },
+      "bbox_with_margin": {
+        "west": 109.38,
+        "south": 0.7,
+        "east": 115.83,
+        "north": 5.15
+      },
+      "bbox_source": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/MYS/ADM1/geoBoundaries-MYS-ADM1.geojson",
+      "layers": "country_layers",
+      "trial_build": {
+        "padded_box_places": 3385,
+        "padded_box_pois": 3048,
+        "places": 2901,
+        "pois": 2209,
+        "places_sqlite_bytes": 573440,
+        "national_sqlite_bytes": 266240
+      },
+      "bbox_source_sha256": "39d49890fe8999e7b8a84cce8e5383b3bc100279655d0260b4a8b562d28c33c1"
+    },
+    {
+      "code": "MY-14",
+      "name": "Kuala Lumpur",
+      "name_ms": "Wilayah Persekutuan Kuala Lumpur",
+      "country": "Malaysia",
+      "country_iso": "MY",
+      "admin_level": "federal territory",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 101.615081,
+        "south": 3.033554200000013,
+        "east": 101.75919990000006,
+        "north": 3.244325200000053
+      },
+      "bbox_with_margin": {
+        "west": 101.46,
+        "south": 2.88,
+        "east": 101.91,
+        "north": 3.4
+      },
+      "bbox_source": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/MYS/ADM1/geoBoundaries-MYS-ADM1.geojson",
+      "layers": "country_layers",
+      "trial_build": {
+        "padded_box_places": 2222,
+        "padded_box_pois": 8158,
+        "places": 319,
+        "pois": 3165,
+        "places_sqlite_bytes": 106496,
+        "national_sqlite_bytes": 360448
+      },
+      "bbox_source_sha256": "39d49890fe8999e7b8a84cce8e5383b3bc100279655d0260b4a8b562d28c33c1"
+    },
+    {
+      "code": "MY-15",
+      "name": "Labuan",
+      "name_ms": "Wilayah Persekutuan Labuan",
+      "country": "Malaysia",
+      "country_iso": "MY",
+      "admin_level": "federal territory",
+      "polygons_in_source": 3,
+      "bbox": {
+        "west": 115.1209621,
+        "south": 5.216227,
+        "east": 115.3293338,
+        "north": 5.3933023
+      },
+      "bbox_with_margin": {
+        "west": 114.97,
+        "south": 5.06,
+        "east": 115.48,
+        "north": 5.55
+      },
+      "bbox_source": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/MYS/ADM1/geoBoundaries-MYS-ADM1.geojson",
+      "layers": "country_layers",
+      "trial_build": {
+        "padded_box_places": 48,
+        "padded_box_pois": 51,
+        "places": 33,
+        "pois": 50,
+        "places_sqlite_bytes": 36864,
+        "national_sqlite_bytes": 20480
+      },
+      "bbox_source_sha256": "39d49890fe8999e7b8a84cce8e5383b3bc100279655d0260b4a8b562d28c33c1"
+    },
+    {
+      "code": "MY-16",
+      "name": "Putrajaya",
+      "name_ms": "Wilayah Persekutuan Putrajaya",
+      "country": "Malaysia",
+      "country_iso": "MY",
+      "admin_level": "federal territory",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": 101.65968750000002,
+        "south": 2.876832600000029,
+        "east": 101.7326821,
+        "north": 2.9824445
+      },
+      "bbox_with_margin": {
+        "west": 101.5,
+        "south": 2.72,
+        "east": 101.89,
+        "north": 3.14
+      },
+      "bbox_source": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/MYS/ADM1/geoBoundaries-MYS-ADM1.geojson",
+      "layers": "country_layers",
+      "trial_build": {
+        "padded_box_places": 1768,
+        "padded_box_pois": 5131,
+        "places": 20,
+        "pois": 85,
+        "places_sqlite_bytes": 36864,
+        "national_sqlite_bytes": 20480
+      },
+      "bbox_source_sha256": "39d49890fe8999e7b8a84cce8e5383b3bc100279655d0260b4a8b562d28c33c1"
+    }
+  ]
+}

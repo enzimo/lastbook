@@ -1,0 +1,1966 @@
+{
+  "about": "One map for Israel with six district alternatives. Discussion proposal in docs/REGIONS-IL.md. No code reads this file and nothing ships. The boundary examples describe data sources only.",
+  "status": "proposal",
+  "checked": "2026-12-29",
+  "how_checked": "UTC. Anonymous publisher pages, APIs and downloads. Opened means read, search only means snippets, not checked identifies missing evidence. Measured figures use base 2ec41fb and scratch files. A web reader could read some pages blocked to direct HTTP.",
+  "codes": {
+    "proposal": "IL-ALL is an internal suggestion. Use IL only as country metadata. ISO 3166-2 district alternatives are IL-JM, IL-Z, IL-HA, IL-M, IL-TA, IL-D.",
+    "why": "IL is Illinois in both engine/address_search.py STATE_CODES and packaging/state_maps.py NAMES. None of the full district ids or suffixes collide. Never use IL.sqlite or Lastbook-Map-IL.zip for Israel.",
+    "verified": "opened · geoBoundaries shapeISO agrees with the secondary listing. Local names are reference spellings. ISO itself not checked (403).",
+    "secondary": "https://en.wikipedia.org/wiki/ISO_3166-2:IL",
+    "iso": "https://www.iso.org/obp/ui/en/#iso:code:3166:IL",
+    "index_names": "Setup address ids and carry-over filenames still require two uppercase letters. Map ids permit hyphens."
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (nid part today)",
+    "crops": "crops.sqlite (land cover and possible OSM supplements)",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (OSM today)",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "ODbL-1.0": {
+      "name": "Open Data Commons Open Database License (ODbL) v1.0 — Open Data Commons: legal tools for open data",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors",
+      "share_alike": true,
+      "verified": "opened · Geofabrik footer, OSM copyright and OSMF attribution, ODbL §§4.2–4.6. Jerusalem and Haifa name ODbL on their records. Credit each separately.",
+      "osm_copyright": "https://www.openstreetmap.org/copyright/en",
+      "guidance": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+      "conditions": "Show the source and licence URI offline. Retain notices and offer a machine-readable derivative database or the qualifying alterations under the licence. The database share-alike does not automatically cover independent databases.",
+      "municipal_notice": "Contains information from DATABASE NAME, which is made available here under the Open Database License (ODbL).",
+      "municipal_sources": [
+        {
+          "database": "מקלטים ציבוריים",
+          "municipality": "Jerusalem",
+          "uri": "https://jerusalem.datacity.org.il/dataset/public-shelters"
+        },
+        {
+          "database": "דפיברילטורים",
+          "municipality": "Jerusalem",
+          "uri": "https://jerusalem.datacity.org.il/dataset/defibrillators"
+        },
+        {
+          "database": "מיגון בעיר",
+          "municipality": "Haifa",
+          "uri": "https://opendata.haifa.muni.il/dataset/migun"
+        }
+      ],
+      "notice_note": "Section 4.3 example. Substitute each database name and give its URI and the licence URI. No city-specific fixed wording seen on these records."
+    },
+    "geoBoundaries-ISR-ADM1": {
+      "name": "geoBoundaries gbOpen attribution, Public Domain underlying image",
+      "url": "https://www.geoboundaries.org/",
+      "attribution": "geoBoundaries https://www.geoboundaries.org/",
+      "share_alike": false,
+      "verified": "opened · ISR ADM1 metadata and Ynhockey’s Commons declaration say Public Domain. geoBoundaries requires its own name with link or visible URL in offline credits/help.",
+      "source_licence": "https://commons.wikimedia.org/wiki/File:Israel_districts.png"
+    },
+    "Copernicus-WorldDEM-30": {
+      "name": "Licence for the use of the Copernicus WorldDEM-30",
+      "url": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+      "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+      "share_alike": false,
+      "verified": "opened · COP-DEM-GLO-30-F, free and open, Articles 4–6. See the 30 m section, not the restrictive product terms elsewhere in the PDF.",
+      "unmodified": "© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+      "mandatory_notice": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30",
+      "conditions": "Use the modified notice for derived tiles, include the liability sentence either way, bind subsequent users to these duties and imply no endorsement.",
+      "sha256": "bb4a01dcd7f61acefa81c9ccd76af975e12096158169acf0d7b5c44c26c8701f"
+    },
+    "CC-BY-4.0": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "share_alike": false,
+      "verified": "opened · ESA data page, Zenodo record and CC BY 4.0. Map credit shown for WorldCover only. Keep the licence and supplied notices, cite the source and flag changes.",
+      "legalcode": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "citation": "Zanaga et al. (2022), ESA WorldCover 10 m 2021 v200. https://doi.org/10.5281/zenodo.7254221"
+    },
+    "data.gov.il": {
+      "name": "מאגרי המידע הממשלתיים | תנאי שימוש",
+      "url": "https://data.gov.il/he/terms-of-use",
+      "attribution": "בשימוש במידע, עליך לציין את מקור המידע.",
+      "share_alike": false,
+      "verified": "opened · web reader, direct 403. Portal default dated 30 August 2025 permits reuse including adaptation and redistribution unless specific terms override.",
+      "conditions": "Instruction to cite the source, no fixed byline. Exception for extracts losing original selection and arrangement. Check each release for overrides and third-party rights, avoid privacy harm, misleading reuse and endorsement."
+    },
+    "CBS-site": {
+      "name": "CBS Site - End-User License",
+      "url": "https://www.cbs.gov.il/en/Pages/Enduser-license.aspx",
+      "attribution": "The Central Bureau of Statistics (CBS), [file name / product], [(date of access)], available online: [link to the Information] copied and distributed as is - as is - according to the CBS license at the website [link to the terms of use].",
+      "share_alike": false,
+      "verified": "opened · English v2.1, for CBS site material retaining selection and arrangement. For extracted data losing the original selection or arrangement the text says not to acknowledge. Check exceptions and third-party rights. Context only."
+    },
+    "Tel-Aviv-Yafo": {
+      "name": "Tel Aviv Open Data - FAQ and Terms of Use",
+      "url": "https://opendatasource.tel-aviv.gov.il/en/Pages/FAQ.aspx",
+      "attribution": "appropriate credit",
+      "share_alike": false,
+      "verified": "opened · English and Hebrew portal terms via web reader. Sharing and adaptation for any purpose with credit. No fixed form or express share-alike seen. Indemnity §8, jurisdiction §10.",
+      "hebrew_url": "https://opendatasource.tel-aviv.gov.il/he/Pages/FAQ.aspx",
+      "conditions": "Confirm the scope for each ArcGIS layer, whose copyright field was blank. Suggested credit only: Tel Aviv-Yafo Municipality, layer name, date and source URL."
+    },
+    "Survey-institutional": {
+      "name": "רישיון ארגוני ותנאי השימוש במוצרי המרכז למיפוי ישראל ללקוח מוסדי",
+      "url": "https://www.gov.il/BlobFolder/generalpage/license-use/he/Termsofuse.pdf",
+      "attribution": null,
+      "share_alike": null,
+      "verified": "opened · institutional use §§5.5–5.9 restrict transfer. No open redistribution verified. Not usable as found."
+    },
+    "GovMap-viewer": {
+      "name": "מפת שירותים חיוניים בישראל",
+      "url": "https://www.govmap.gov.il/sites/emergency-services/index.html",
+      "attribution": null,
+      "share_alike": null,
+      "verified": "opened · viewer terms via web reader. Restrictions on copying and automated extraction. No offline grant verified. Not usable as found."
+    },
+    "NE-PD": {
+      "name": "Natural Earth public domain",
+      "url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "attribution": "Made with Natural Earth.",
+      "share_alike": false,
+      "verified": "opened · optional credit. Comparison only."
+    },
+    "PSE-comparison": {
+      "name": "CC BY 4.0 per geoBoundaries metadata, upstream terms incomplete",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "geoBoundaries https://www.geoboundaries.org/",
+      "share_alike": false,
+      "verified": "opened · metadata and alternate Sentinel notice. Original licence link failed and intermediate ImageServer licence not checked. Not usable as found. Comparison only.",
+      "sentinel_notice_url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "sentinel_notice": "Contains modified Copernicus Sentinel data [Year]",
+      "upstream": "https://env1.arcgis.com/arcgis/rest/services/Sentinel2_10m_LandCover/ImageServer",
+      "failed_link": "https://sentinel.esa.int/documents/247904/690755/Sentinel_Data_Legal_Notice"
+    },
+    "not-specified": {
+      "name": "No verified redistribution terms for this input",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "not checked · no usable dataset grant. Not usable as found."
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "Copernicus DEM - Global and European Digital Elevation Model | Copernicus Data Space Ecosystem",
+        "publisher": "ESA / Airbus, distributed on AWS by Sinergise",
+        "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+        "licence": "Copernicus-WorldDEM-30",
+        "role": "primary",
+        "verified": "opened · anonymous tile list and HTTP 206 TIFF headers for nine tiles",
+        "notes": "GLO-30 Public DSM, 2021 AWS release. Surface heights. Pixel values and voids not checked.",
+        "registry": {
+          "dataset": "Copernicus Digital Elevation Model (DEM) - Registry of Open Data on AWS",
+          "url": "https://registry.opendata.aws/copernicus-dem/",
+          "verified": "opened"
+        },
+        "documentation": {
+          "dataset": "Copernicus Digital Elevation Model datasets",
+          "url": "https://copernicus-dem-30m.s3.amazonaws.com/readme.html",
+          "verified": "opened"
+        },
+        "sample_urls": [
+          "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N29_00_E034_00_DEM/Copernicus_DSM_COG_10_N29_00_E034_00_DEM.tif",
+          "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N29_00_E035_00_DEM/Copernicus_DSM_COG_10_N29_00_E035_00_DEM.tif",
+          "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N30_00_E034_00_DEM/Copernicus_DSM_COG_10_N30_00_E034_00_DEM.tif",
+          "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N30_00_E035_00_DEM/Copernicus_DSM_COG_10_N30_00_E035_00_DEM.tif",
+          "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N31_00_E034_00_DEM/Copernicus_DSM_COG_10_N31_00_E034_00_DEM.tif",
+          "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N31_00_E035_00_DEM/Copernicus_DSM_COG_10_N31_00_E035_00_DEM.tif",
+          "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N32_00_E035_00_DEM/Copernicus_DSM_COG_10_N32_00_E035_00_DEM.tif",
+          "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N33_00_E035_00_DEM/Copernicus_DSM_COG_10_N33_00_E035_00_DEM.tif",
+          "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N32_00_E034_00_DEM/Copernicus_DSM_COG_10_N32_00_E034_00_DEM.tif"
+        ],
+        "endpoint": "https://copernicus-dem-30m.s3.amazonaws.com/tileList.txt",
+        "licence_section": "COP-DEM-GLO-30-F, Article 6",
+        "licence_document": "COPERNICUS CONTRIBUTING MISSION DATA ACCESS LICENCE BETWEEN ESA AND COPERNICUS USER FOR THE USE OF DATA SUBJECT TO RESTRICTIVE LICENSING TERMS (Issue date: 21/02/2025)"
+      },
+      {
+        "dataset": "מצגת של PowerPoint",
+        "publisher": "Survey of Israel",
+        "url": "https://www.gov.il/BlobFolder/generalpage/links-shop/he/mehiron2024.pdf",
+        "licence": "Survey-institutional",
+        "role": "not usable as found",
+        "verified": "opened · 2024 price list and institutional terms. Product not checked.",
+        "notes": "Priced products, no anonymous open release verified. See pp. 33–36 and 39–40."
+      }
+    ],
+    "water": [
+      {
+        "dataset": "Download OpenStreetMap for Israel and Palestine | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik GmbH",
+        "url": "https://download.geofabrik.de/asia/israel-and-palestine.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened · full anonymous PBF, measured before clipping",
+        "notes": "Waterways and water areas. Seasonal flow and drinking safety cannot be inferred.",
+        "extract": "osm_extract"
+      },
+      {
+        "dataset": "נחלים shape",
+        "publisher": "Survey of Israel",
+        "url": "https://data.gov.il/api/3/action/package_show?id=rivers",
+        "licence": "data.gov.il",
+        "role": "not usable as found",
+        "verified": "opened · CKAN record. File not checked (403)",
+        "notes": "Blank licence field. Verify the actual file and any terms before use.",
+        "endpoint": "https://e.data.gov.il/dataset/1fa94390-b665-4317-a8f9-84795ae7fd2f/resource/2c86e008-7503-42ca-a99b-d79aaac82bb9/download/rivers.zip"
+      },
+      {
+        "dataset": "שכבת נחלים",
+        "publisher": "Survey of Israel",
+        "url": "https://data.gov.il/api/3/action/package_show?id=933",
+        "licence": "data.gov.il",
+        "role": "not usable as found",
+        "verified": "opened · CKAN record. File not checked (redirect to script-dependent landing page)",
+        "notes": "Blank licence field. Verify the actual file and any terms before use.",
+        "endpoint": "http://mapi.gov.il/professionalinfo/softwaretodownload/documents/datagov/riverLIsr.xml"
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "Download OpenStreetMap for Israel and Palestine | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik GmbH",
+        "url": "https://download.geofabrik.de/asia/israel-and-palestine.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened · full anonymous PBF, measured before clipping",
+        "notes": "Dam, weir, dyke and reservoir features only. No completeness or flood-protection claim.",
+        "extract": "osm_extract"
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "DATA | WORLDCOVER",
+        "publisher": "ESA WorldCover consortium",
+        "url": "https://esa-worldcover.org/en/data-access",
+        "licence": "CC-BY-4.0",
+        "role": "land cover only",
+        "verified": "opened · anonymous HTTP 206 TIFF headers for three tiles",
+        "notes": "2021 v200, 10 m. General cropland cannot resolve US crop classes. Pixel values not checked.",
+        "registry": {
+          "dataset": "ESA WorldCover - Registry of Open Data on AWS",
+          "url": "https://registry.opendata.aws/esa-worldcover-vito/",
+          "verified": "opened"
+        },
+        "sample_urls": [
+          "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N27E033_Map.tif",
+          "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N30E033_Map.tif",
+          "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N33E033_Map.tif"
+        ],
+        "endpoint": "https://doi.org/10.5281/zenodo.7254221"
+      },
+      {
+        "dataset": "Download OpenStreetMap for Israel and Palestine | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik GmbH",
+        "url": "https://download.geofabrik.de/asia/israel-and-palestine.html",
+        "licence": "ODbL-1.0",
+        "role": "supplement",
+        "verified": "opened · full anonymous PBF, measured before clipping",
+        "notes": "Orchard and vineyard tags. No verification of crop type, yield or access.",
+        "extract": "osm_extract"
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "Download OpenStreetMap for Israel and Palestine | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik GmbH",
+        "url": "https://download.geofabrik.de/asia/israel-and-palestine.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened · full anonymous PBF, measured before clipping",
+        "notes": "Footprints with explicit heights where present. Check geometry and height units before use.",
+        "extract": "osm_extract"
+      },
+      {
+        "dataset": "מצגת של PowerPoint",
+        "publisher": "Survey of Israel",
+        "url": "https://www.gov.il/BlobFolder/generalpage/links-shop/he/mehiron2024.pdf",
+        "licence": "Survey-institutional",
+        "role": "not usable as found",
+        "verified": "opened · 2024 price list and institutional terms. Product not checked.",
+        "notes": "Priced products, no anonymous open release verified. See pp. 33–36 and 39–40."
+      },
+      {
+        "dataset": "National Topographic Database (BNTAL) Survey of Israel",
+        "publisher": "Survey of Israel",
+        "url": "https://www.gov.il/en/pages/bntal",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "search only · HTTP 200 JavaScript shell",
+        "notes": "BNTAL. No open footprint download verified."
+      }
+    ],
+    "places": [
+      {
+        "dataset": "Download OpenStreetMap for Israel and Palestine | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik GmbH",
+        "url": "https://download.geofabrik.de/asia/israel-and-palestine.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened · full anonymous PBF, measured before clipping",
+        "notes": "Name plus one alias today. Test name:he, name:ar and name:en together. See trial_build.",
+        "extract": "osm_extract"
+      },
+      {
+        "dataset": "רשימת ישובים בישראל",
+        "publisher": "Population and Immigration Authority",
+        "url": "https://data.gov.il/api/3/action/package_show?id=citiesandsettelments",
+        "licence": "data.gov.il",
+        "role": "cross-check",
+        "verified": "opened · anonymous CKAN metadata and DataStore JSON, direct file 403",
+        "notes": "1,331 locality rows, no coordinates. Other (Open).",
+        "resource": "רשימת ישובים בישראל - מתעדכן",
+        "endpoint": "https://data.gov.il/api/3/action/datastore_search?resource_id=5c78e9fa-c2e2-4771-93ff-7f400a12f7ba&limit=2000"
+      },
+      {
+        "dataset": "יישובים בישראל - קובצי יישובים",
+        "publisher": "Israel Central Bureau of Statistics",
+        "url": "https://data.gov.il/api/3/action/package_show?id=localities-in-israel",
+        "licence": "data.gov.il",
+        "role": "cross-check",
+        "verified": "opened · anonymous CKAN metadata and DataStore JSON, direct file 403",
+        "notes": "1,484 rows, 2023. Hebrew and English, 33 missing packed coordinates. Includes statistical area 7. Other (Open).",
+        "resource": "קובץ היישובים 2023",
+        "endpoint": "https://data.gov.il/api/3/action/datastore_search?resource_id=d47a54ff-87f0-44b3-b33a-f284c0c38e5a&limit=2000"
+      },
+      {
+        "dataset": "שכבת מרכזי ישובים",
+        "publisher": "Survey of Israel",
+        "url": "https://data.gov.il/api/3/action/package_show?id=setl-mid-point",
+        "licence": "data.gov.il",
+        "role": "cross-check",
+        "verified": "opened · anonymous CKAN metadata and DataStore JSON, direct file 403",
+        "notes": "1,746 locality centres, 2017 resource. Includes עזה and ראמאללה. Blank licence field.",
+        "resource": "שכבת מרכזי ישובים",
+        "endpoint": "https://data.gov.il/api/3/action/datastore_search?resource_id=70ba1705-3b25-416f-939c-985999f87f35&limit=2000"
+      },
+      {
+        "dataset": "יישובים ומדינות (עברית, אנגלית, ערבית ורוסית)",
+        "publisher": "National Digital Agency",
+        "url": "https://data.gov.il/api/3/action/package_show?id=unified",
+        "licence": "data.gov.il",
+        "role": "cross-check",
+        "verified": "opened · anonymous CKAN metadata and DataStore JSON, direct file 403",
+        "notes": "1,256 rows. Mixed, unofficial sources in four languages. Other (Open). Use to check spellings only.",
+        "resource": "יישובים בשפות עברית, אנגלית, ערבית, רוסית",
+        "endpoint": "https://data.gov.il/api/3/action/datastore_search?resource_id=e9701dcb-9f1c-43bb-bd44-eb380ade542f&limit=2000"
+      },
+      {
+        "dataset": "gbOpen ISR-ADM1-19161824 (JSON)",
+        "publisher": "William & Mary geoLab / Wikimedia",
+        "url": "https://www.geoboundaries.org/api/current/gbOpen/ISR/ADM1/",
+        "licence": "geoBoundaries-ISR-ADM1",
+        "role": "historical boundaries",
+        "verified": "opened · anonymous GeoJSON",
+        "notes": "See bbox_source. Maintainer approval required before adopting any mask.",
+        "endpoint": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/ISR/ADM1/geoBoundaries-ISR-ADM1.geojson"
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "Download OpenStreetMap for Israel and Palestine | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik GmbH",
+        "url": "https://download.geofabrik.de/asia/israel-and-palestine.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened · full anonymous PBF, measured before clipping",
+        "notes": "Clip geometry to an approved polygon after assembling ways and relations.",
+        "extract": "osm_extract"
+      },
+      {
+        "dataset": "שכבת דרכים",
+        "publisher": "Survey of Israel",
+        "url": "https://data.gov.il/api/3/action/package_show?id=931",
+        "licence": "data.gov.il",
+        "role": "not usable as found",
+        "verified": "opened · CKAN record. File not checked (redirect to script-dependent landing page)",
+        "notes": "Blank licence field. Verify the actual file and any terms before use.",
+        "endpoint": "http://mapi.gov.il/professionalinfo/softwaretodownload/documents/datagov/roadLIsr.xml"
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "Download OpenStreetMap for Israel and Palestine | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik GmbH",
+        "url": "https://download.geofabrik.de/asia/israel-and-palestine.html",
+        "licence": "ODbL-1.0",
+        "role": "partial candidate",
+        "verified": "opened · full anonymous PBF, measured before clipping",
+        "notes": "Sparse addr:street + addr:housenumber pairs with few seven-digit postcodes. No national index proposed.",
+        "extract": "osm_extract"
+      },
+      {
+        "dataset": "מצגת של PowerPoint",
+        "publisher": "Survey of Israel",
+        "url": "https://www.gov.il/BlobFolder/generalpage/links-shop/he/mehiron2024.pdf",
+        "licence": "Survey-institutional",
+        "role": "not usable as found",
+        "verified": "opened · 2024 price list and institutional terms. Product not checked.",
+        "notes": "Priced products, no anonymous open release verified. See pp. 33–36 and 39–40."
+      },
+      {
+        "dataset": "רשימת רחובות ישראל",
+        "publisher": "Population and Immigration Authority",
+        "url": "https://data.gov.il/api/3/action/package_show?id=321",
+        "licence": "data.gov.il",
+        "role": "cross-check",
+        "verified": "opened · anonymous CKAN metadata and DataStore JSON, direct file 403",
+        "notes": "64,191 rows reported, two sampled. Locality and street codes/names only. Blank licence field.",
+        "resource": "רשימת רחובות בישראל - מתעדכן",
+        "endpoint": "https://data.gov.il/api/3/action/datastore_search?resource_id=9ad3862c-8391-4b2f-84a4-2d4c68625f4b&limit=2"
+      },
+      {
+        "dataset": "רשימת רחובות בישראל - קובץ עם סינונימיים",
+        "publisher": "Population and Immigration Authority",
+        "url": "https://data.gov.il/api/3/action/package_show?id=israel-streets-synom",
+        "licence": "data.gov.il",
+        "role": "cross-check",
+        "verified": "opened · anonymous CKAN metadata and DataStore JSON, direct file 403",
+        "notes": "Synonyms, street_name_status and official_code. Two rows sampled. Blank licence field.",
+        "resource": "רשימת רחובות בישראל - קובץ עם סינונימיים - מתעדכן",
+        "endpoint": "https://data.gov.il/api/3/action/datastore_search?resource_id=bf185c7f-1a4e-4662-88c5-fa118a244bda&limit=2"
+      },
+      {
+        "dataset": "Attribution and Licensing | Overture Documentation",
+        "publisher": "Overture Maps Foundation",
+        "url": "https://docs.overturemaps.org/attribution/",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened · address attribution list, country data not checked",
+        "notes": "No Israel heading found. No claim about the contents of all releases."
+      },
+      {
+        "dataset": "Layer: כתובות (ID: 1)",
+        "publisher": "Tel Aviv-Yafo Municipality",
+        "url": "https://gisn.tel-aviv.gov.il/arcgis/rest/services/WM/IView2MapHebWM/MapServer/1",
+        "licence": "Tel-Aviv-Yafo",
+        "role": "not usable as found",
+        "verified": "opened · schema and inventory via web reader. Anonymous count and rows not checked successfully (571).",
+        "notes": "Layer-specific grant and key requirements unresolved. Point addresses with entrances, no explicit postcode or apartment.",
+        "inventory": {
+          "dataset": "מאגרים עיריית תל אביב",
+          "url": "https://opendatasource.tel-aviv.gov.il/OpenData_Ducaments/Accessible/TelAvivInfo.pdf",
+          "verified": "opened"
+        },
+        "inventory_id": 527,
+        "sample_query": "https://gisn.tel-aviv.gov.il/arcgis/rest/services/WM/IView2MapHebWM/MapServer/1/query?where=1%3D1&outFields=t_rechov,t_rechov_eng,ms_bayit,knisa&returnGeometry=false&resultRecordCount=1&f=json",
+        "endpoint": "https://gisn.tel-aviv.gov.il/arcgis/rest/services/WM/IView2MapHebWM/MapServer/1/query?where=1%3D1&returnCountOnly=true&f=json"
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "Download OpenStreetMap for Israel and Palestine | Geofabrik Download Server",
+        "publisher": "OpenStreetMap contributors via Geofabrik GmbH",
+        "url": "https://download.geofabrik.de/asia/israel-and-palestine.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened · full anonymous PBF, measured before clipping",
+        "notes": "Standard help classes only. No emergency=defibrillator mapping and no dedicated bomb-shelter class.",
+        "extract": "osm_extract"
+      },
+      {
+        "dataset": "Layer: מקלטים (ID: 592)",
+        "publisher": "Tel Aviv-Yafo Municipality",
+        "url": "https://gisn.tel-aviv.gov.il/arcgis/rest/services/IView2/MapServer/592",
+        "licence": "Tel-Aviv-Yafo",
+        "role": "not usable as found",
+        "verified": "opened · schema and inventory via web reader. Anonymous count and rows not checked successfully (571).",
+        "notes": "Layer-specific grant and key requirements unresolved. Mixed protection types and status fields. No live claim.",
+        "inventory": {
+          "dataset": "מאגרים עיריית תל אביב",
+          "url": "https://opendatasource.tel-aviv.gov.il/OpenData_Ducaments/Accessible/TelAvivInfo.pdf",
+          "verified": "opened"
+        },
+        "inventory_id": 592,
+        "endpoint": "https://gisn.tel-aviv.gov.il/arcgis/rest/services/IView2/MapServer/592/query?where=1%3D1&returnCountOnly=true&f=json"
+      },
+      {
+        "dataset": "מקלטים ציבוריים - פריטי מידע - ירושלים",
+        "publisher": "Jerusalem Municipality",
+        "url": "https://jerusalem.datacity.org.il/dataset/public-shelters",
+        "licence": "ODbL-1.0",
+        "role": "historical cross-check",
+        "verified": "opened · anonymous 302 to 200, uploaded 27 July 2025",
+        "notes": "June 2025 snapshot. 215 points, 206 distinct shelter number values. Current access not checked.",
+        "sha256": "9c7f135e1664b4631e2275a74395af0cd8749d1259a678e9e6fff31a8032de77",
+        "endpoint": "https://jerusalem.datacity.org.il/dataset/3e97d0fc-4268-4aea-844d-12588f55d809/resource/d8a3f5c9-c123-4ed7-88f4-62e1e2504032/download/data.geojson"
+      },
+      {
+        "dataset": "דפיברילטורים - פריטי מידע - ירושלים",
+        "publisher": "Jerusalem Municipality",
+        "url": "https://jerusalem.datacity.org.il/dataset/defibrillators",
+        "licence": "ODbL-1.0",
+        "role": "historical cross-check",
+        "verified": "opened · anonymous 302 to 200, uploaded 27 July 2025",
+        "notes": "English AED workbook. 58 data rows. X appears to be latitude. Verify the axes. Current access not checked.",
+        "sha256": "9ad5f2d0610550aa180f5a6f101c85141cbffc1ddcd1c735c268778aba5d30a3",
+        "endpoint": "https://jerusalem.datacity.org.il/dataset/cf0a64c1-c5a7-47c9-bd11-7f57f708e3f8/resource/94391cbe-de5b-4a9a-aff6-6122dec8642a/download/defibrillator-locations-in-jerusalem-1.xlsx"
+      },
+      {
+        "dataset": "מיגון בעיר - פריטי מידע - Haifa Data Portal",
+        "publisher": "Haifa Municipality",
+        "url": "https://opendata.haifa.muni.il/dataset/migun",
+        "licence": "ODbL-1.0",
+        "role": "not usable as found",
+        "verified": "opened · catalogue via web reader. Files not checked (482).",
+        "notes": "Multiple types of protection. Eight downloads blocked. Key requirements unknown.",
+        "endpoints": [
+          "https://opendata.haifa.muni.il/dataset/5d0cd14d-c738-488f-84fa-310270ef5d0b/resource/366f6b6c-9398-46c1-a744-23442091ceb8/download/shapefile.zip",
+          "https://opendata.haifa.muni.il/dataset/5d0cd14d-c738-488f-84fa-310270ef5d0b/resource/f3ef0c7b-ec7a-4572-8392-d7cf444c8de7/download/gis.csv",
+          "https://opendata.haifa.muni.il/dataset/5d0cd14d-c738-488f-84fa-310270ef5d0b/resource/31295d7a-998a-41e5-87a4-8eb9ef8aaacf/download/gis.xlsx",
+          "https://opendata.haifa.muni.il/dataset/5d0cd14d-c738-488f-84fa-310270ef5d0b/resource/cdd1571a-c55f-4d5d-aef1-0135a68d8d9e/download/gis.geojson",
+          "https://opendata.haifa.muni.il/dataset/5d0cd14d-c738-488f-84fa-310270ef5d0b/resource/e8e8e0f8-3a3c-49d8-9af0-6808868e385f/download/gis.xml",
+          "https://opendata.haifa.muni.il/dataset/5d0cd14d-c738-488f-84fa-310270ef5d0b/resource/c9b316d2-5edf-40b6-9bbf-d529f9e3375f/download/gis.kml",
+          "https://opendata.haifa.muni.il/dataset/5d0cd14d-c738-488f-84fa-310270ef5d0b/resource/494bcb41-fde5-450e-b7e0-465bb9b1fca9/download/gis.xlsx",
+          "https://opendata.haifa.muni.il/dataset/5d0cd14d-c738-488f-84fa-310270ef5d0b/resource/6e32f602-9163-409e-a867-b640b127c598/download/data.geojson"
+        ]
+      },
+      {
+        "dataset": "מפת שירותים חיוניים בישראל",
+        "publisher": "GovMap / Survey of Israel",
+        "url": "https://www.govmap.gov.il/sites/emergency-services/index.html",
+        "licence": "GovMap-viewer",
+        "role": "not usable as found",
+        "verified": "opened · viewer terms and JavaScript API documentation",
+        "notes": "Registered domain token required for JavaScript functions. No permission verified for extraction.",
+        "api": {
+          "dataset": "פונקציות JavaScript | Govmap API",
+          "url": "https://api.govmap.gov.il/docs/intro/javascript-functions",
+          "verified": "opened"
+        }
+      }
+    ]
+  },
+  "addressing": {
+    "levels": "Locality, street, house including letters, entrance, apartment or floor. Keep a postal box separate.",
+    "order": "UPU international example: 16 Yafo Street / 9414219 JERUSALEM / ISRAEL. Also support street before house in local input.",
+    "postal_code": {
+      "format": "Seven digits, to the left of the locality in the UPU example. Keep as text.",
+      "example_pattern": "^[0-9]{7}$",
+      "source": {
+        "dataset": "Israel",
+        "url": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/isrEn.pdf",
+        "verified": "opened",
+        "publisher": "Universal Postal Union",
+        "edition": "10/2022",
+        "licence": "n/a"
+      }
+    },
+    "supporting": [
+      {
+        "dataset": "הנחיות למי שלא קיבלו דואר מחו\"ל | דואר ישראל",
+        "url": "https://israelpost.co.il/pages/receiving_parcels",
+        "verified": "opened · via web reader, direct 403"
+      },
+      {
+        "dataset": "איתור מיקוד | דואר ישראל",
+        "url": "https://doar.israelpost.co.il/locatezip",
+        "verified": "search only · direct 403"
+      },
+      {
+        "dataset": "עדכון כתובת | דואר ישראל",
+        "url": "https://israelpost.co.il/שירותים/עדכון-כתובת/",
+        "verified": "search only · direct 403"
+      },
+      {
+        "dataset": "תיבות דואר 24 בסניפי הדואר | דואר ישראל",
+        "url": "https://israelpost.co.il/דואר-בארץ/תיבות-דואר-24-בסניפי-הדואר/?Click=&OpenDocument=",
+        "verified": "search only · direct 403"
+      }
+    ],
+    "notes": "Preserve Hebrew and Arabic in logical order, plus Latin aliases. Both existing address normalizers discard both RTL scripts. A seven-digit token is never a five-digit postcode. See trial_build for observed parses."
+  },
+  "bbox_source": {
+    "dataset": "gbOpen ISR-ADM1-19161824 (JSON)",
+    "publisher": "William & Mary geoLab",
+    "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/ISR/ADM1/geoBoundaries-ISR-ADM1.geojson",
+    "metadata": "https://www.geoboundaries.org/api/current/gbOpen/ISR/ADM1/",
+    "source": "geoBoundaries, Wikimedia",
+    "licence": "geoBoundaries-ISR-ADM1",
+    "verified": "opened · anonymous full-resolution GeoJSON and metadata",
+    "boundary_id": "ISR-ADM1-19161824",
+    "year": "2006",
+    "built": "Nov 02, 2026",
+    "bytes": 111085,
+    "sha256": "cab8595674982f011bd4687d7bdd91202d7608ac9f57a62c5480f2d81326ce21",
+    "features": 6,
+    "method": "All vertices of each shapeISO feature, WGS 84 longitude and latitude. Raw decimal extrema. Subtract 0.15 degrees west/south and add 0.15 east/north, floor the minima and ceil the maxima to 0.01 degree.",
+    "cross_check": "The union of six 2006 districts differs from both country outlines below. Each comparison is independent of the proposed production footprint."
+  },
+  "country": {
+    "code": "IL-ALL",
+    "country_iso": "IL",
+    "name": "Israel",
+    "name_he": "ישראל",
+    "name_ar": "إسرائيل",
+    "admin_level": "country",
+    "members": [
+      "IL-JM",
+      "IL-Z",
+      "IL-HA",
+      "IL-M",
+      "IL-TA",
+      "IL-D"
+    ],
+    "polygons_in_source": 6,
+    "holes": 0,
+    "bbox": {
+      "west": 34.266393526000059,
+      "south": 29.493185654000058,
+      "east": 35.684245790000034,
+      "north": 33.289623225000071
+    },
+    "bbox_with_margin": {
+      "west": 34.11,
+      "south": 29.34,
+      "east": 35.84,
+      "north": 33.44
+    },
+    "bbox_source": "bbox_source",
+    "layers": "country_layers",
+    "note": "Proposed internal id. Six source polygons dissolve to one component. Figures are for the historical test mask only. Production boundary undecided.",
+    "trial_build": {
+      "table_counts_order": [
+        "place",
+        "poi"
+      ],
+      "raw_bbox": [
+        5378,
+        17756
+      ],
+      "bbox_with_margin": [
+        5462,
+        17872
+      ],
+      "margin_also_in_PSE_ADM0": [
+        1479,
+        7805
+      ],
+      "mask_also_in_PSE_ADM0": [
+        11,
+        78
+      ],
+      "places_sqlite": {
+        "rows": 3699,
+        "bytes": 815104,
+        "sha256": "0b0f357cd7650a5b42a3bae740e8d9d4bc41394fe8d16e3f14a50500f6e9fa31"
+      },
+      "national_sqlite_poi_only": {
+        "rows": 9219,
+        "bytes": 966656,
+        "sha256": "0765e0cdf21f9f5ded1ca8cb105177fe3f1b07fb42bd6ecbf3b5d173b939162c"
+      }
+    },
+    "polygons_after_union": 1
+  },
+  "boundary_comparison": {
+    "ISR_ADM0": {
+      "dataset": "gbOpen ISR-ADM0-37499698 (JSON)",
+      "publisher": "William & Mary geoLab",
+      "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/ISR/ADM0/geoBoundaries-ISR-ADM0.geojson",
+      "metadata": "https://www.geoboundaries.org/api/current/gbOpen/ISR/ADM0/",
+      "source": "OpenStreetMap, Wambacher",
+      "licence": "ODbL-1.0",
+      "verified": "opened · anonymous full-resolution GeoJSON and metadata",
+      "boundary_id": "ISR-ADM0-37499698",
+      "year": "2017",
+      "built": "Nov 02, 2026",
+      "bytes": 530552,
+      "sha256": "638456fae03e3637697de9fb36971b3f2487a1da29d05e814f3332c1ca79fbbe",
+      "features": 1,
+      "polygons_in_source": 1,
+      "holes": 0,
+      "bbox": {
+        "west": 34.267499400000027,
+        "south": 29.490619900000027,
+        "east": 35.8950234,
+        "north": 33.335631700000036
+      },
+      "bbox_with_margin": {
+        "west": 34.11,
+        "south": 29.34,
+        "east": 36.05,
+        "north": 33.49
+      },
+      "trial_build": {
+        "table_counts_order": [
+          "place",
+          "poi"
+        ],
+        "raw_bbox": [
+          5473,
+          17871
+        ],
+        "bbox_with_margin": [
+          5478,
+          17876
+        ],
+        "margin_also_in_PSE_ADM0": [
+          1479,
+          7805
+        ],
+        "mask_also_in_PSE_ADM0": [
+          0,
+          0
+        ],
+        "places_sqlite": {
+          "rows": 3874,
+          "bytes": 827392,
+          "sha256": "3e825f6c4490987520739d93a3f51eac614231e2b491da09aa874e6f629d2fbc"
+        },
+        "national_sqlite_poi_only": {
+          "rows": 10054,
+          "bytes": 1052672,
+          "sha256": "c1b41c44cb5f0ebce494922810db03e07bc6028897638eaff36fd657ddbdd7ce"
+        }
+      },
+      "additional_credit": "geoBoundaries https://www.geoboundaries.org/"
+    },
+    "PSE_ADM0": {
+      "dataset": "gbOpen PSE-ADM0-62339095 (JSON)",
+      "publisher": "William & Mary geoLab",
+      "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/PSE/ADM0/geoBoundaries-PSE-ADM0.geojson",
+      "metadata": "https://www.geoboundaries.org/api/current/gbOpen/PSE/ADM0/",
+      "source": "raster2polygon from Sentinel-2 10m Land Cover where Image Year = 2021 / exclude gridcode = 1 (water) / dissolve / erase adm0 overlap / processed by IMB",
+      "licence": "PSE-comparison",
+      "verified": "opened · anonymous full-resolution GeoJSON and metadata",
+      "boundary_id": "PSE-ADM0-62339095",
+      "year": "2021",
+      "built": "Nov 02, 2026",
+      "bytes": 665330,
+      "sha256": "c3ab7c0b59e799b50671e1185513e9e0e7d5f9697d0daf211aa9a64eaf510774",
+      "features": 1,
+      "polygons_in_source": 10,
+      "holes": 63,
+      "bbox": {
+        "west": 34.218975998343694,
+        "south": 31.220128900128714,
+        "east": 35.573494599696062,
+        "north": 32.552147900105581
+      },
+      "bbox_with_margin": {
+        "west": 34.06,
+        "south": 31.07,
+        "east": 35.73,
+        "north": 32.71
+      },
+      "additional_credit": "geoBoundaries https://www.geoboundaries.org/"
+    },
+    "natural_earth_ISR": {
+      "dataset": "Natural Earth » Blog Archive » Admin 0 – Countries - Free vector and raster map data at 1:10m, 1:50m, and 1:110m scales",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+      "verified": "opened",
+      "licence": "NE-PD",
+      "file": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_admin_0_countries.zip",
+      "sha256": "ce1ac7036499a0edd641fbc093cd209a98f96a49d2eca8480aaacad35138a7f6",
+      "version": "5.1.1",
+      "polygons_in_source": 1,
+      "holes": 0,
+      "bbox": {
+        "west": 34.24835085700005,
+        "south": 29.48969147300005,
+        "east": 35.88807255000012,
+        "north": 33.406721700000006
+      },
+      "bbox_with_margin": {
+        "west": 34.09,
+        "south": 29.33,
+        "east": 36.04,
+        "north": 33.56
+      }
+    },
+    "areas_method": "Approximate square kilometres from cylindrical equal-area projection of vertices, sphere radius 6371.0088 km. NE denotes Natural Earth. ISRADM1 means the six districts dissolved.",
+    "area_comparison": {
+      "ISRADM1 vs ISRADM0": {
+        "overlap_km2": 20716.763,
+        "first_only_km2": 207.478,
+        "second_only_km2": 1366.422
+      },
+      "ISRADM1 vs PSEADM0": {
+        "overlap_km2": 62.441,
+        "first_only_km2": 20861.8,
+        "second_only_km2": 5851.243
+      },
+      "ISRADM1 vs NE": {
+        "overlap_km2": 20248.714,
+        "first_only_km2": 675.527,
+        "second_only_km2": 1871.08
+      },
+      "ISRADM0 vs PSEADM0": {
+        "overlap_km2": 0.0,
+        "first_only_km2": 22083.185,
+        "second_only_km2": 5913.684
+      },
+      "ISRADM0 vs NE": {
+        "overlap_km2": 21453.626,
+        "first_only_km2": 629.559,
+        "second_only_km2": 666.217
+      },
+      "PSEADM0 vs NE": {
+        "overlap_km2": 119.84,
+        "first_only_km2": 5793.843,
+        "second_only_km2": 21999.953
+      }
+    },
+    "point_checks": [
+      {
+        "near": "Tel Aviv",
+        "x": 34.78,
+        "y": 32.08,
+        "covers": [
+          "IL-TA",
+          "ISRADM1",
+          "ISRADM0",
+          "NE"
+        ]
+      },
+      {
+        "near": "Haifa",
+        "x": 34.99,
+        "y": 32.8,
+        "covers": [
+          "IL-HA",
+          "ISRADM1",
+          "ISRADM0",
+          "NE"
+        ]
+      },
+      {
+        "near": "Eilat",
+        "x": 34.95,
+        "y": 29.56,
+        "covers": [
+          "IL-D",
+          "ISRADM1",
+          "ISRADM0",
+          "NE"
+        ]
+      },
+      {
+        "near": "Beersheba",
+        "x": 34.79,
+        "y": 31.25,
+        "covers": [
+          "IL-D",
+          "ISRADM1",
+          "ISRADM0",
+          "NE"
+        ]
+      },
+      {
+        "near": "Nazareth",
+        "x": 35.3,
+        "y": 32.7,
+        "covers": [
+          "IL-Z",
+          "ISRADM1",
+          "ISRADM0",
+          "NE"
+        ]
+      },
+      {
+        "near": "West Jerusalem",
+        "x": 35.21,
+        "y": 31.78,
+        "covers": [
+          "IL-JM",
+          "ISRADM1",
+          "ISRADM0",
+          "NE"
+        ]
+      },
+      {
+        "near": "Jerusalem Old City",
+        "x": 35.233,
+        "y": 31.778,
+        "covers": [
+          "ISRADM0",
+          "NE"
+        ]
+      },
+      {
+        "near": "East Jerusalem",
+        "x": 35.25,
+        "y": 31.79,
+        "covers": [
+          "ISRADM0",
+          "NE"
+        ]
+      },
+      {
+        "near": "Ramallah",
+        "x": 35.2,
+        "y": 31.9,
+        "covers": [
+          "PSEADM0"
+        ]
+      },
+      {
+        "near": "Nablus",
+        "x": 35.26,
+        "y": 32.22,
+        "covers": [
+          "PSEADM0"
+        ]
+      },
+      {
+        "near": "Ariel",
+        "x": 35.17,
+        "y": 32.1,
+        "covers": [
+          "PSEADM0"
+        ]
+      },
+      {
+        "near": "Maale Adumim",
+        "x": 35.3,
+        "y": 31.78,
+        "covers": [
+          "PSEADM0"
+        ]
+      },
+      {
+        "near": "Bethlehem",
+        "x": 35.2,
+        "y": 31.705,
+        "covers": [
+          "PSEADM0"
+        ]
+      },
+      {
+        "near": "Gaza City",
+        "x": 34.46,
+        "y": 31.5,
+        "covers": [
+          "PSEADM0"
+        ]
+      },
+      {
+        "near": "Khan Yunis",
+        "x": 34.3,
+        "y": 31.35,
+        "covers": [
+          "PSEADM0"
+        ]
+      },
+      {
+        "near": "Golan / Katzrin",
+        "x": 35.69,
+        "y": 32.99,
+        "covers": [
+          "ISRADM0",
+          "NE"
+        ]
+      },
+      {
+        "near": "Golan / Majdal Shams",
+        "x": 35.77,
+        "y": 33.27,
+        "covers": [
+          "ISRADM0",
+          "NE"
+        ]
+      },
+      {
+        "near": "Tiberias",
+        "x": 35.53,
+        "y": 32.79,
+        "covers": [
+          "IL-Z",
+          "ISRADM1",
+          "ISRADM0",
+          "NE"
+        ]
+      }
+    ],
+    "osm_relations": {
+      "verified": "opened · assembled from the same PBF. Sample points as above.",
+      "country": 1473946,
+      "country_bbox": {
+        "west": 34.2674994,
+        "south": 29.4533796,
+        "east": 35.8950234,
+        "north": 33.3356317
+      },
+      "covers_samples": [
+        "West Jerusalem",
+        "East Jerusalem",
+        "Jerusalem Old City",
+        "Golan / Katzrin",
+        "Tel Aviv city node",
+        "Haifa city node"
+      ],
+      "excludes_samples": [
+        "Gaza City",
+        "Ramallah",
+        "Ariel"
+      ],
+      "other_relations_at_samples": {
+        "Gaza City": 1473938,
+        "Ramallah": 1613659,
+        "Ariel": 1803010
+      },
+      "tel_aviv": 1400916,
+      "tel_aviv_rows_in_both_masks": [
+        328,
+        1743
+      ],
+      "tel_aviv_rows_only_in_ADM1": [
+        5,
+        33
+      ],
+      "tel_aviv_rows_only_in_OSM": [
+        11,
+        144
+      ],
+      "order": [
+        "place",
+        "poi"
+      ],
+      "covered_by_jerusalem_district_1384720": [
+        "West Jerusalem",
+        "East Jerusalem",
+        "Jerusalem Old City"
+      ],
+      "covered_by_northern_district_1375620": [
+        "Golan / Katzrin"
+      ]
+    },
+    "official_context": [
+      {
+        "dataset": "CBS Dictionary / geo / districts",
+        "url": "https://api.cbs.gov.il/Dictionary/geo/districts?expand=false&format=json",
+        "verified": "opened"
+      },
+      {
+        "dataset": "STATE OF ISRAEL Districts, Sub-Districts and Natural Regions 2020",
+        "url": "https://www.cbs.gov.il/he/publications/DocLib/2021/1.ShnatonGeography/01_01e_2021.pdf",
+        "verified": "opened"
+      },
+      {
+        "dataset": "Explanatory Notes",
+        "url": "https://www.cbs.gov.il/he/publications/doclib/2021/atlas18_70/%D7%90%D7%98%D7%9C%D7%A1_70_164.pdf",
+        "verified": "opened"
+      },
+      {
+        "dataset": "מפת שירותים חיוניים בישראל",
+        "url": "https://www.govmap.gov.il/sites/emergency-services/index.html",
+        "verified": "opened"
+      },
+      {
+        "dataset": "שכבת מרכזי ישובים",
+        "url": "https://data.gov.il/api/3/action/package_show?id=setl-mid-point",
+        "verified": "opened"
+      },
+      {
+        "dataset": "שכבת מרכזי ישובים",
+        "url": "https://data.gov.il/api/3/action/datastore_search?resource_id=70ba1705-3b25-416f-939c-985999f87f35&limit=2000",
+        "verified": "opened"
+      }
+    ]
+  },
+  "boundary_notes": [
+    "#725 boundary_policy_review. Maintainers must choose the mask, overlap treatment, labels and boundary display under REGIONS.md item 6. No position implied.",
+    "Statistical area 7 is separate from the six CBS districts. Locality lists, mail routes, viewer extents and extract names do not determine borders.",
+    "11 of 15 pairs of padded district rectangles intersect in area. The six district polygons have no mutual area overlap."
+  ],
+  "regions": [
+    {
+      "code": "IL-JM",
+      "name": "Jerusalem",
+      "name_he": "ירושלים",
+      "name_ar": "القدس",
+      "country": "Israel",
+      "country_iso": "IL",
+      "admin_level": "district",
+      "polygons_in_source": 1,
+      "holes": 0,
+      "bbox": {
+        "west": 34.829316305000077,
+        "south": 31.60093475900004,
+        "east": 35.230346243000042,
+        "north": 31.854033116000039
+      },
+      "bbox_with_margin": {
+        "west": 34.67,
+        "south": 31.45,
+        "east": 35.39,
+        "north": 32.01
+      },
+      "bbox_source": {
+        "boundary_id": "ISR-ADM1-19161824",
+        "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/ISR/ADM1/geoBoundaries-ISR-ADM1.geojson",
+        "sha256": "cab8595674982f011bd4687d7bdd91202d7608ac9f57a62c5480f2d81326ce21",
+        "licence": "geoBoundaries-ISR-ADM1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers",
+      "trial_build": {
+        "table_counts_order": [
+          "place",
+          "poi"
+        ],
+        "raw_bbox": [
+          509,
+          1542
+        ],
+        "bbox_with_margin": [
+          1537,
+          5539
+        ],
+        "margin_also_in_PSE_ADM0": [
+          645,
+          2684
+        ],
+        "mask_also_in_PSE_ADM0": [
+          3,
+          21
+        ],
+        "places_sqlite": {
+          "rows": 281,
+          "bytes": 106496,
+          "sha256": "c1f4ab8f4f9f344677b6b741134d52bcc9eb325debd8a83c96ccdae028311b18"
+        },
+        "national_sqlite_poi_only": {
+          "rows": 856,
+          "bytes": 106496,
+          "sha256": "81394120098eba7c2859833e9d2988b3da094a338b6204245ec285bb1f1a67e1"
+        }
+      }
+    },
+    {
+      "code": "IL-Z",
+      "name": "Northern",
+      "name_he": "הצפון",
+      "name_ar": "الشمالي",
+      "country": "Israel",
+      "country_iso": "IL",
+      "admin_level": "district",
+      "polygons_in_source": 1,
+      "holes": 0,
+      "bbox": {
+        "west": 35.029739992000032,
+        "south": 32.386650701000065,
+        "east": 35.684245790000034,
+        "north": 33.289623225000071
+      },
+      "bbox_with_margin": {
+        "west": 34.87,
+        "south": 32.23,
+        "east": 35.84,
+        "north": 33.44
+      },
+      "bbox_source": {
+        "boundary_id": "ISR-ADM1-19161824",
+        "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/ISR/ADM1/geoBoundaries-ISR-ADM1.geojson",
+        "sha256": "cab8595674982f011bd4687d7bdd91202d7608ac9f57a62c5480f2d81326ce21",
+        "licence": "geoBoundaries-ISR-ADM1"
+      },
+      "margin_box_contains": [
+        "IL-HA"
+      ],
+      "layers": "country_layers",
+      "trial_build": {
+        "table_counts_order": [
+          "place",
+          "poi"
+        ],
+        "raw_bbox": [
+          1317,
+          2324
+        ],
+        "bbox_with_margin": [
+          1954,
+          4529
+        ],
+        "margin_also_in_PSE_ADM0": [
+          277,
+          1719
+        ],
+        "mask_also_in_PSE_ADM0": [
+          1,
+          3
+        ],
+        "places_sqlite": {
+          "rows": 956,
+          "bytes": 237568,
+          "sha256": "650cff1f8d4df1de40f1d81ea99a1f29af9673de9c95d53fe20c938cf30b6061"
+        },
+        "national_sqlite_poi_only": {
+          "rows": 1304,
+          "bytes": 147456,
+          "sha256": "160236522613d2f54bec35fbf63656d7d8bdd67a4b510afca71e035d10933717"
+        }
+      }
+    },
+    {
+      "code": "IL-HA",
+      "name": "Haifa",
+      "name_he": "חיפה",
+      "name_ar": "حيفا",
+      "country": "Israel",
+      "country_iso": "IL",
+      "admin_level": "district",
+      "polygons_in_source": 1,
+      "holes": 0,
+      "bbox": {
+        "west": 34.871221258000048,
+        "south": 32.370075660000055,
+        "east": 35.212161552000055,
+        "north": 32.887958403000027
+      },
+      "bbox_with_margin": {
+        "west": 34.72,
+        "south": 32.22,
+        "east": 35.37,
+        "north": 33.04
+      },
+      "bbox_source": {
+        "boundary_id": "ISR-ADM1-19161824",
+        "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/ISR/ADM1/geoBoundaries-ISR-ADM1.geojson",
+        "sha256": "cab8595674982f011bd4687d7bdd91202d7608ac9f57a62c5480f2d81326ce21",
+        "licence": "geoBoundaries-ISR-ADM1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers",
+      "trial_build": {
+        "table_counts_order": [
+          "place",
+          "poi"
+        ],
+        "raw_bbox": [
+          585,
+          1624
+        ],
+        "bbox_with_margin": [
+          1351,
+          4065
+        ],
+        "margin_also_in_PSE_ADM0": [
+          239,
+          1831
+        ],
+        "mask_also_in_PSE_ADM0": [
+          3,
+          37
+        ],
+        "places_sqlite": {
+          "rows": 378,
+          "bytes": 126976,
+          "sha256": "ed19c412cc61133b9f08f05d2e423ea043c8d9bf0c3679889aeb06fd4c5f65ff"
+        },
+        "national_sqlite_poi_only": {
+          "rows": 1132,
+          "bytes": 143360,
+          "sha256": "f8f3bbd34ef02a8cfa5c05dffc27dedfe1e7a81d4d947b5b48dcc602aca22503"
+        }
+      }
+    },
+    {
+      "code": "IL-M",
+      "name": "Central",
+      "name_he": "המרכז",
+      "name_ar": "الأوسط",
+      "country": "Israel",
+      "country_iso": "IL",
+      "admin_level": "district",
+      "polygons_in_source": 1,
+      "holes": 0,
+      "bbox": {
+        "west": 34.674397996000039,
+        "south": 31.755052973000033,
+        "east": 35.056486903000064,
+        "north": 32.410830476000058
+      },
+      "bbox_with_margin": {
+        "west": 34.52,
+        "south": 31.6,
+        "east": 35.21,
+        "north": 32.57
+      },
+      "bbox_source": {
+        "boundary_id": "ISR-ADM1-19161824",
+        "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/ISR/ADM1/geoBoundaries-ISR-ADM1.geojson",
+        "sha256": "cab8595674982f011bd4687d7bdd91202d7608ac9f57a62c5480f2d81326ce21",
+        "licence": "geoBoundaries-ISR-ADM1"
+      },
+      "margin_box_contains": [
+        "IL-TA"
+      ],
+      "layers": "country_layers",
+      "trial_build": {
+        "table_counts_order": [
+          "place",
+          "poi"
+        ],
+        "raw_bbox": [
+          1344,
+          5510
+        ],
+        "bbox_with_margin": [
+          2443,
+          9160
+        ],
+        "margin_also_in_PSE_ADM0": [
+          601,
+          3143
+        ],
+        "mask_also_in_PSE_ADM0": [
+          4,
+          17
+        ],
+        "places_sqlite": {
+          "rows": 810,
+          "bytes": 212992,
+          "sha256": "cf100625dbfc83770486fd9a0d01cb12bc3c6214e7548d95ffb1eb91bc5c60c0"
+        },
+        "national_sqlite_poi_only": {
+          "rows": 2671,
+          "bytes": 290816,
+          "sha256": "7add3664bffc96f3e556f2e3ebf537757d9068997c6b7938322e084f4c02d012"
+        }
+      }
+    },
+    {
+      "code": "IL-TA",
+      "name": "Tel Aviv",
+      "name_he": "תל אביב",
+      "name_ar": "تل أبيب",
+      "country": "Israel",
+      "country_iso": "IL",
+      "admin_level": "district",
+      "polygons_in_source": 1,
+      "holes": 0,
+      "bbox": {
+        "west": 34.736771383000075,
+        "south": 31.988155522000056,
+        "east": 34.877413005000051,
+        "north": 32.198905430000025
+      },
+      "bbox_with_margin": {
+        "west": 34.58,
+        "south": 31.83,
+        "east": 35.03,
+        "north": 32.35
+      },
+      "bbox_source": {
+        "boundary_id": "ISR-ADM1-19161824",
+        "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/ISR/ADM1/geoBoundaries-ISR-ADM1.geojson",
+        "sha256": "cab8595674982f011bd4687d7bdd91202d7608ac9f57a62c5480f2d81326ce21",
+        "licence": "geoBoundaries-ISR-ADM1"
+      },
+      "margin_box_contains": [],
+      "layers": "country_layers",
+      "trial_build": {
+        "table_counts_order": [
+          "place",
+          "poi"
+        ],
+        "raw_bbox": [
+          401,
+          2275
+        ],
+        "bbox_with_margin": [
+          1071,
+          4977
+        ],
+        "margin_also_in_PSE_ADM0": [
+          49,
+          458
+        ],
+        "mask_also_in_PSE_ADM0": [
+          0,
+          0
+        ],
+        "places_sqlite": {
+          "rows": 333,
+          "bytes": 114688,
+          "sha256": "a36f6cef1840c548fb8096fb67f493791fb11d94c0dee1df41121aa8a6d7dee5"
+        },
+        "national_sqlite_poi_only": {
+          "rows": 1776,
+          "bytes": 204800,
+          "sha256": "8c5ef127d68d0893973f93dd06ed67321293fd4fabaa7e7a80a7d74d051a40b9"
+        }
+      }
+    },
+    {
+      "code": "IL-D",
+      "name": "Southern",
+      "name_he": "הדרום",
+      "name_ar": "الجنوبي",
+      "country": "Israel",
+      "country_iso": "IL",
+      "admin_level": "district",
+      "polygons_in_source": 1,
+      "holes": 0,
+      "bbox": {
+        "west": 34.266393526000059,
+        "south": 29.493185654000058,
+        "east": 35.476224010000067,
+        "north": 31.882668055000067
+      },
+      "bbox_with_margin": {
+        "west": 34.11,
+        "south": 29.34,
+        "east": 35.63,
+        "north": 32.04
+      },
+      "bbox_source": {
+        "boundary_id": "ISR-ADM1-19161824",
+        "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/ISR/ADM1/geoBoundaries-ISR-ADM1.geojson",
+        "sha256": "cab8595674982f011bd4687d7bdd91202d7608ac9f57a62c5480f2d81326ce21",
+        "licence": "geoBoundaries-ISR-ADM1"
+      },
+      "margin_box_contains": [
+        "IL-JM"
+      ],
+      "layers": "country_layers",
+      "trial_build": {
+        "table_counts_order": [
+          "place",
+          "poi"
+        ],
+        "raw_bbox": [
+          2049,
+          5985
+        ],
+        "bbox_with_margin": [
+          2625,
+          9172
+        ],
+        "margin_also_in_PSE_ADM0": [
+          879,
+          4550
+        ],
+        "mask_also_in_PSE_ADM0": [
+          0,
+          0
+        ],
+        "places_sqlite": {
+          "rows": 941,
+          "bytes": 237568,
+          "sha256": "b3e9321571f411898ece0a8177f72236af6343d36383b1655ad0069ec0b47fae"
+        },
+        "national_sqlite_poi_only": {
+          "rows": 1480,
+          "bytes": 176128,
+          "sha256": "07388a368aca79bf984db957feac6c2f95d8eeec2ef1e87a12964c3c09b94625"
+        }
+      }
+    }
+  ],
+  "osm_extract": {
+    "dataset": "Download OpenStreetMap for Israel and Palestine | Geofabrik Download Server",
+    "publisher": "OpenStreetMap contributors via Geofabrik GmbH",
+    "licence": "ODbL-1.0",
+    "url": "https://download.geofabrik.de/asia/israel-and-palestine.html",
+    "latest": "https://download.geofabrik.de/asia/israel-and-palestine-latest.osm.pbf",
+    "file": "https://download.geofabrik.de/asia/israel-and-palestine/israel-and-palestine-261228.osm.pbf",
+    "bytes": 123120816,
+    "sha256": "76f612bdcf0abda447727c486164faba88123379d3b81b2a10bb78ded7c54285",
+    "md5_url": "https://download.geofabrik.de/asia/israel-and-palestine-latest.osm.pbf.md5",
+    "data_up_to": "2026-12-28T21:21:02Z",
+    "verified": "opened · anonymous, publisher MD5 matched. Dated file may rotate out. Verify SHA-256 before building.",
+    "extent_url": "https://download.geofabrik.de/asia/israel-and-palestine/israel-and-palestine.geojson",
+    "extent_sha256": "d058c87b9ffb3861d9277b853ab92ff2ccc8697f18d3081ca9701c70a7d46567",
+    "extent_bbox": {
+      "west": 33.99994,
+      "south": 29.4396,
+      "east": 35.91531,
+      "north": 33.45436
+    },
+    "notes": "Shared Israel and Palestine extract. Explicit approved polygon clipping mandatory for every layer. Neither the extract extent nor a padded box is a country mask."
+  },
+  "trial_build": {
+    "base": "2ec41fbaaff490e63fbc0a6e9e9342c90163e3f1",
+    "verified": "measured · Python 3.13.13, pyosmium 4.4.0, Shapely 2.2.0, SQLite 3.50.4. No installed app test.",
+    "method": "Run tools/build_places_region.py on the shared extract with --region Shared and an empty --out. Read unique rows by id. Retain emitted coordinates covered by each polygon, replace the Shared detail suffix with the region id, write new files through open_dbs and rebuild place_fts. No geometry layer built. SHA-256s of SQLite files describe this run only.",
+    "shared_unclipped": {
+      "places": {
+        "rows": 5478,
+        "bytes": 1155072,
+        "sha256": "1cc76ab465e039dd6a507938187d330313a3a1991a15a378fb60dde0618232bb"
+      },
+      "pois": {
+        "rows": 17876,
+        "bytes": 2064384,
+        "sha256": "23f1bee14f32c0531305ee54ef0735e54b47ccd03c97419b01eaf5da120b1846"
+      }
+    },
+    "help_points_in_district_union": {
+      "ambulance_station": 47,
+      "camp_site": 255,
+      "clinic": 596,
+      "community_centre": 610,
+      "dentist": 105,
+      "doctors": 62,
+      "doityourself": 77,
+      "drinking_water": 2353,
+      "fire_station": 75,
+      "fuel": 1000,
+      "hardware": 153,
+      "hospital": 97,
+      "pharmacy": 412,
+      "police": 152,
+      "ranger_station": 3,
+      "shelter": 51,
+      "social_facility": 164,
+      "supermarket": 2219,
+      "toilets": 780,
+      "water_point": 3,
+      "water_tank": 5
+    },
+    "help_points_in_pilot": {
+      "ambulance_station": 8,
+      "camp_site": 1,
+      "clinic": 109,
+      "community_centre": 105,
+      "dentist": 14,
+      "doctors": 11,
+      "doityourself": 16,
+      "drinking_water": 474,
+      "fire_station": 13,
+      "fuel": 110,
+      "hardware": 29,
+      "hospital": 9,
+      "pharmacy": 118,
+      "police": 26,
+      "shelter": 4,
+      "social_facility": 37,
+      "supermarket": 536,
+      "toilets": 155,
+      "water_point": 1
+    },
+    "search_method": "IL-ALL test mask. all_terms counts raw unicode61 prefix matches with every token. places_first includes word dropping by server.py places, isolated without other layers, address indexes, pack or proximity. The US and German parser functions were also called directly. No address file means no test of real house recall.",
+    "place_queries": [
+      {
+        "query": "תל אביב-יפו",
+        "all_terms": 2,
+        "places_first": "תל אביב–יפו",
+        "places_kind": "city",
+        "normalized": "",
+        "normalized_de": "",
+        "number_first": false
+      },
+      {
+        "query": "ירושלים",
+        "all_terms": 4,
+        "places_first": "ירושלים",
+        "places_kind": "city",
+        "normalized": "",
+        "normalized_de": "",
+        "number_first": false
+      },
+      {
+        "query": "חיפה",
+        "all_terms": 1,
+        "places_first": "חיפה",
+        "places_kind": "city",
+        "normalized": "",
+        "normalized_de": "",
+        "number_first": false
+      },
+      {
+        "query": "באר שבע",
+        "all_terms": 3,
+        "places_first": "באר שבע",
+        "places_kind": "city",
+        "normalized": "",
+        "normalized_de": "",
+        "number_first": false
+      },
+      {
+        "query": "אילת",
+        "all_terms": 2,
+        "places_first": "אילת",
+        "places_kind": "city",
+        "normalized": "",
+        "normalized_de": "",
+        "number_first": false
+      },
+      {
+        "query": "تل أبيب",
+        "all_terms": 0,
+        "places_first": "ابو تلول الشهبي",
+        "places_kind": "village",
+        "normalized": "",
+        "normalized_de": "",
+        "number_first": false
+      },
+      {
+        "query": "حيفا",
+        "all_terms": 0,
+        "places_first": null,
+        "places_kind": null,
+        "normalized": "",
+        "normalized_de": "",
+        "number_first": false
+      },
+      {
+        "query": "القدس",
+        "all_terms": 1,
+        "places_first": "ירושלים | القدس",
+        "places_kind": "city",
+        "normalized": "",
+        "normalized_de": "",
+        "number_first": false
+      },
+      {
+        "query": "الناصرة",
+        "all_terms": 3,
+        "places_first": "الناصرة",
+        "places_kind": "town",
+        "normalized": "",
+        "normalized_de": "",
+        "number_first": false
+      },
+      {
+        "query": "Tel Aviv",
+        "all_terms": 5,
+        "places_first": "תל־אביב–יפו",
+        "places_kind": "city",
+        "normalized": "tel aviv",
+        "normalized_de": "tel aviv",
+        "number_first": false
+      },
+      {
+        "query": "Jerusalem",
+        "all_terms": 2,
+        "places_first": "ירושלים",
+        "places_kind": "city",
+        "normalized": "jerusalem",
+        "normalized_de": "jerusalem",
+        "number_first": false
+      },
+      {
+        "query": "Haifa",
+        "all_terms": 0,
+        "places_first": null,
+        "places_kind": null,
+        "normalized": "haifa",
+        "normalized_de": "haifa",
+        "number_first": false
+      },
+      {
+        "query": "Beersheba",
+        "all_terms": 1,
+        "places_first": "אזור התעשייה באר שבע",
+        "places_kind": "suburb",
+        "normalized": "beersheba",
+        "normalized_de": "beersheba",
+        "number_first": false
+      },
+      {
+        "query": "Nazareth",
+        "all_terms": 0,
+        "places_first": null,
+        "places_kind": null,
+        "normalized": "nazareth",
+        "normalized_de": "nazareth",
+        "number_first": false
+      },
+      {
+        "query": "Eilat",
+        "all_terms": 1,
+        "places_first": "אילת",
+        "places_kind": "city",
+        "normalized": "eilat",
+        "normalized_de": "eilat",
+        "number_first": false
+      }
+    ],
+    "other_queries": [
+      {
+        "query": "9414219",
+        "all_terms": 0,
+        "places_first": null,
+        "normalized": "9414219",
+        "number_first": false,
+        "us_parts": null,
+        "de_parts": null
+      },
+      {
+        "query": "9414219 JERUSALEM",
+        "all_terms": 0,
+        "places_first": null,
+        "normalized": "9414219 jerusalem",
+        "number_first": true,
+        "us_parts": [
+          "9414219",
+          [
+            "jerusalem"
+          ],
+          "",
+          "",
+          [
+            "jerusalem"
+          ]
+        ],
+        "de_parts": null
+      },
+      {
+        "query": "16 Yafo Street 9414219 JERUSALEM",
+        "all_terms": 0,
+        "places_first": null,
+        "normalized": "16 yafo st 9414219 jerusalem",
+        "number_first": true,
+        "us_parts": [
+          "16",
+          [
+            "yafo",
+            "st",
+            "9414219",
+            "jerusalem"
+          ],
+          "",
+          "",
+          [
+            "yafo",
+            "street",
+            "9414219",
+            "jerusalem"
+          ]
+        ],
+        "de_parts": [
+          "9414219",
+          [
+            "16",
+            "yafo",
+            "street"
+          ],
+          "",
+          [
+            "jerusalem"
+          ]
+        ]
+      },
+      {
+        "query": "יפו 16, ירושלים 9414219",
+        "all_terms": 0,
+        "places_first": null,
+        "normalized": "16 9414219",
+        "number_first": false,
+        "us_parts": null,
+        "de_parts": null
+      },
+      {
+        "query": "12א דיזנגוף Tel Aviv 6100001",
+        "all_terms": 0,
+        "places_first": null,
+        "normalized": "12 tel aviv 6100001",
+        "number_first": true,
+        "us_parts": [
+          "12א",
+          [
+            "tel",
+            "aviv",
+            "6100001"
+          ],
+          "",
+          "",
+          [
+            "tel",
+            "aviv",
+            "6100001"
+          ]
+        ],
+        "de_parts": [
+          "6100001",
+          [
+            "12",
+            "tel",
+            "aviv"
+          ],
+          "",
+          []
+        ]
+      },
+      {
+        "query": "דיזנגוף 12A Tel Aviv 6100001",
+        "all_terms": 0,
+        "places_first": null,
+        "normalized": "12a tel aviv 6100001",
+        "number_first": false,
+        "us_parts": null,
+        "de_parts": [
+          "6100001",
+          [
+            "12a",
+            "tel",
+            "aviv"
+          ],
+          "",
+          []
+        ]
+      },
+      {
+        "query": "شارع يافا 16 Jerusalem 9414219",
+        "all_terms": 0,
+        "places_first": null,
+        "normalized": "16 jerusalem 9414219",
+        "number_first": false,
+        "us_parts": null,
+        "de_parts": [
+          "9414219",
+          [
+            "16",
+            "jerusalem"
+          ],
+          "",
+          []
+        ]
+      },
+      {
+        "query": "תל Aviv",
+        "all_terms": 3,
+        "places_first": "תל־אביב–יפו",
+        "normalized": "aviv",
+        "number_first": false,
+        "us_parts": null,
+        "de_parts": null
+      },
+      {
+        "query": "تل Aviv",
+        "all_terms": 0,
+        "places_first": "תל־אביב–יפו",
+        "normalized": "aviv",
+        "number_first": false,
+        "us_parts": null,
+        "de_parts": null
+      },
+      {
+        "query": "12 Yafo IL",
+        "all_terms": 0,
+        "places_first": null,
+        "normalized": "12 yafo il",
+        "number_first": true,
+        "us_parts": [
+          "12",
+          [
+            "yafo"
+          ],
+          "IL",
+          "",
+          [
+            "yafo"
+          ]
+        ],
+        "de_parts": null
+      },
+      {
+        "query": "תֵּל אָבִיב",
+        "all_terms": 0,
+        "places_first": null,
+        "normalized": "",
+        "number_first": false,
+        "us_parts": null,
+        "de_parts": null
+      }
+    ],
+    "pilot": {
+      "code": "IL-TA",
+      "feature": "19161824B77983365125372",
+      "input_sha256": "76f612bdcf0abda447727c486164faba88123379d3b81b2a10bb78ded7c54285",
+      "mask_sha256": "cab8595674982f011bd4687d7bdd91202d7608ac9f57a62c5480f2d81326ce21",
+      "scope": "Places only after explicit approval of the fixture. No POIs, addresses, shipping or other layers.",
+      "filtered_from_shared": {
+        "rows": 333,
+        "bytes": 114688,
+        "sha256": "a36f6cef1840c548fb8096fb67f493791fb11d94c0dee1df41121aa8a6d7dee5"
+      },
+      "independent_run": {
+        "method": "Scratch subclass of Extract adds polygon.covers(Point(lon,lat)) to the padded box predicate before insertion. --region IL-TA --no-poi. No repository code modified. All place rows matched in both directions. Only pages 8 and 9 (build_meta and its index) differ due to the order of metadata insertion.",
+        "bytes": 114688,
+        "sha256": "0b10527b22d2d4daee14d53ebc63d910365ffd523b69b674b5e3329de97f779d",
+        "rows": 333
+      }
+    },
+    "osm_tag_counts_shared_unclipped": {
+      "scope": "Full PBF before clipping, including Israel and Palestine. Counts of tagged objects, not distinct facilities.",
+      "addr:street and addr:housenumber": 171020,
+      "both plus seven-digit addr:postcode": 1723,
+      "addr:housenumber contains Hebrew letter": 7130,
+      "addr:housenumber contains Latin letter": 146,
+      "waterway=dam": 88,
+      "waterway=weir": 43,
+      "man_made=dyke": 1,
+      "natural=water": 4371,
+      "waterway=stream": 19224,
+      "closed building ways excluding building=no": 1028553,
+      "of these with height": 6013,
+      "highway ways": 546317,
+      "landuse=orchard": 6811,
+      "landuse=vineyard": 534,
+      "emergency=defibrillator": 99,
+      "amenity=shelter and shelter_type=bomb_shelter": 364
+    }
+  },
+  "additional_checks": [
+    {
+      "dataset": "CKAN package_search — fq=organization:israel_mapping_center&rows=100",
+      "url": "https://data.gov.il/api/3/action/package_search?fq=organization:israel_mapping_center&rows=100",
+      "verified": "opened"
+    },
+    {
+      "dataset": "CKAN package_search — fq=organization:israel_mapping_center&rows=100&start=100",
+      "url": "https://data.gov.il/api/3/action/package_search?fq=organization:israel_mapping_center&rows=100&start=100",
+      "verified": "opened"
+    },
+    {
+      "dataset": "מצגת של PowerPoint",
+      "url": "https://www.gov.il/BlobFolder/generalpage/links-shop/he/mehiron2024.pdf",
+      "verified": "opened"
+    },
+    {
+      "dataset": "רישיון ארגוני ותנאי השימוש במוצרי המרכז למיפוי ישראל ללקוח מוסדי",
+      "url": "https://www.gov.il/BlobFolder/generalpage/license-use/he/Termsofuse.pdf",
+      "verified": "opened"
+    },
+    {
+      "dataset": "CBS Site - End-User License",
+      "url": "https://www.cbs.gov.il/en/Pages/Enduser-license.aspx",
+      "verified": "opened"
+    },
+    {
+      "dataset": "Tel Aviv Open Data - FAQ and Terms of Use",
+      "url": "https://opendatasource.tel-aviv.gov.il/en/Pages/FAQ.aspx",
+      "verified": "opened"
+    },
+    {
+      "dataset": "Tel Aviv Open Data - מידע על האתר ותנאי שימוש",
+      "url": "https://opendatasource.tel-aviv.gov.il/he/Pages/FAQ.aspx",
+      "verified": "opened"
+    },
+    {
+      "dataset": "מאגרים עיריית תל אביב",
+      "url": "https://opendatasource.tel-aviv.gov.il/OpenData_Ducaments/Accessible/TelAvivInfo.pdf",
+      "verified": "opened"
+    },
+    {
+      "dataset": "Open administrative boundary data | geoBoundaries",
+      "url": "https://www.geoboundaries.org/",
+      "verified": "opened"
+    },
+    {
+      "dataset": "File:Israel districts.png - Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Israel_districts.png",
+      "verified": "opened"
+    },
+    {
+      "dataset": "Licence/Attribution Guidelines - OpenStreetMap Foundation",
+      "url": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+      "verified": "opened"
+    },
+    {
+      "dataset": "Copyright and License | OpenStreetMap",
+      "url": "https://www.openstreetmap.org/copyright/en",
+      "verified": "opened"
+    }
+  ]
+}

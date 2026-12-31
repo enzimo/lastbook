@@ -1,0 +1,1361 @@
+{
+  "about": "One proposed Serbia map for the reviewed source footprint, with 25 ADM1 boxes as alternatives and Podunavlje as a local experiment. See docs/REGIONS-RS.md. For discussion only. No code reads this file and nothing here ships.",
+  "status": "proposal",
+  "checked": "2026-12-29",
+  "how_checked": "Anonymous reads on 29 December 2026 UTC. Opened means the stated material was read, search only means a result without the page, not checked marks gaps. Measured figures use the pinned inputs and repository at 2ec41fb. No installed app test.",
+  "codes": {
+    "proposal": "RS is the country code. Retain the existing eu-rs packaging key. ISO 3166-2:RS gives RS-00 for Beograd, RS-01 through RS-29 for districts and RS-VO and RS-KM for autonomous provinces.",
+    "why": "No matches against either of the 52-entry US lists STATE_CODES and NAMES for RS, XK, eu-rs, eu-xk, the full subdivision codes, 00–29, VO or KM. The country keys already exist separately in packaging/europe-countries.json. Neither is opted in via country-publication.json.",
+    "index_names": "RS fits [A-Z]{2} for address manifests and carry-over. eu-rs and RS-10 do not. Preserve the full code and leading zeroes for subdivisions.",
+    "verified": "opened. ISO newsletter II-1, corrected 2010-02-19, p. 31 via web reader. Current ISO OBP not checked (403). ADM1 shapeISO values RS-00 through RS-24 measured. RS-25 through RS-29 have no matching features in this file. Local district labels follow the RGZ-hosted guide. For RS-02 that guide has Средњобанатски (Srednjobanatski), while pycountry 26.2.16 spells it Srednjebanatski.",
+    "source": "https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-1_corrected_2010-02-19.pdf#page=31",
+    "current_record": "https://www.iso.org/obp/ui/#iso:code:3166:RS"
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (NID part today)",
+    "crops": "crops.sqlite",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (OSM today)",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "ODbL-1.0": {
+      "name": "Open Data Commons Open Database License (ODbL) v1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors. Data under the Open Database License (ODbL) 1.0.",
+      "share_alike": true,
+      "source": "https://www.openstreetmap.org/copyright/en",
+      "guidelines": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+      "conditions": "Keep notices and licence text or URI with the database. Display credit legibly on the map and in search. For public use of a derivative database or works from it, offer the derivative or the full changes and method including additions under ODbL. Keep independent databases separate.",
+      "verified": "opened. OSM copyright, OSMF attribution guidelines and ODbL §§4.2–4.7. Suggested wording. For the ADM files also credit geoBoundaries."
+    },
+    "Copernicus-WorldDEM-30": {
+      "name": "Licence for Copernicus DEM instance COP-DEM-GLO-30-F Global 30m Full, Free & Open",
+      "url": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+      "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+      "unmodified_attribution": "© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+      "liability_notice": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30",
+      "share_alike": false,
+      "conditions": "Use the applicable credit and the liability notice together. Pass the duties on. No implied endorsement.",
+      "verified": "opened. licence PDF, arts. 4–7, and GLO-30-F annex. The main attribution here is for modified data."
+    },
+    "CC-BY-4.0": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "share_alike": false,
+      "conditions": "Credit Zanaga et al. (2022), ESA WorldCover 10 m 2021 v200, https://doi.org/10.5281/zenodo.7254221. Keep notices, link the licence, identify modifications, add no restrictions.",
+      "verified": "opened. DATA | WORLDCOVER, 2021 map credit, Zenodo record, CC deed and legal code."
+    },
+    "sodl": {
+      "name": "Српска лиценца за отворене податке",
+      "url": "https://data.gov.rs/sr/terms/",
+      "attribution": "Републички геодетски завод — Адресни регистар (АР), https://data.gov.rs/sr/datasets/adresni-registar/ [resource URL], downloaded [actual date]. Changes [all edits, transformations and redesign].",
+      "share_alike": false,
+      "conditions": "No fixed sentence. Substitute each actual provider, dataset, download URL, date and all changes on every reuse. Free commercial and non-commercial redistribution, adaptation and combination. Applies only to covered records.",
+      "verified": "opened. Услови - Портал отворених података, clauses 1–6. The licence catalogue names sodl but its URL field is null. The linked bilingual portal terms give the conditions.",
+      "catalogue": "https://data.gov.rs/api/1/datasets/licenses/"
+    },
+    "Natural-Earth": {
+      "name": "Natural Earth public domain",
+      "url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "attribution": "Made with Natural Earth.",
+      "share_alike": false,
+      "verified": "opened. Terms of Use. Credit optional. Cross-check only."
+    },
+    "not-specified": {
+      "name": "Open redistribution unverified",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "not checked. no applicable open grant established. Not usable as found."
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "Copernicus Digital Elevation Model (DEM) - Registry of Open Data on AWS",
+        "publisher": "EU / ESA, Airbus Defence and Space GmbH",
+        "url": "https://registry.opendata.aws/copernicus-dem/",
+        "licence": "Copernicus-WorldDEM-30",
+        "verified": "opened. Anonymous AWS listing and bytes 0–4095 of N44 E020 (206, TIFF). Full tiles and pixels not checked.",
+        "role": "primary",
+        "product": "Copernicus GLO-30 Public (2021 release)",
+        "tile_list": "https://copernicus-dem-30m.s3.amazonaws.com/tileList.txt",
+        "sample": "https://copernicus-dem-30m.s3.eu-central-1.amazonaws.com/Copernicus_DSM_COG_10_N44_00_E020_00_DEM/Copernicus_DSM_COG_10_N44_00_E020_00_DEM.tif",
+        "notes": "Surface including vegetation and buildings. Separate Copernicus Data Space bulk route uses credentials."
+      },
+      {
+        "dataset": "RGZ - Digital Terrain Model",
+        "publisher": "Републички геодетски завод (RGZ)",
+        "url": "https://www.rgz.gov.rs/digital-terrain-model",
+        "licence": "not-specified",
+        "verified": "opened. Description and fee reference only. Anonymous bulk and redistribution not verified.",
+        "role": "not usable as found"
+      }
+    ],
+    "water": [
+      {
+        "dataset": "Waterways and water areas",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/serbia/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened. Anonymous PBF downloaded and measured. See osm_extract.",
+        "role": "primary",
+        "notes": "1,726 waterway=river and 5,480 natural=water objects. No drinking-water inference."
+      },
+      {
+        "dataset": "RGZ - Hydrography",
+        "publisher": "Републички геодетски завод (RGZ)",
+        "url": "https://www.rgz.gov.rs/hydrography",
+        "licence": "not-specified",
+        "verified": "opened. Topographic products including lines, areas, springs and wells. No open bulk verified.",
+        "role": "not usable as found"
+      },
+      {
+        "dataset": "Извештај о водостају и стању леда | РХМЗ",
+        "publisher": "Republički hidrometeorološki zavod Srbije (RHMZ)",
+        "url": "https://www.hidmet.gov.rs/ciril/hidrologija/radio.php",
+        "licence": "not-specified",
+        "verified": "opened. Daily station observations. No static inventory or open grant verified.",
+        "role": "not usable as found"
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "Mapped dams, reservoirs and dykes",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/serbia/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened. Anonymous PBF downloaded and measured. See osm_extract.",
+        "role": "primary",
+        "notes": "242 waterway=dam, 324 water=reservoir, 196 man_made=dyke. Counts are objects, with no safety or completeness check."
+      },
+      {
+        "dataset": "RGZ - Constructions",
+        "publisher": "Републички геодетски завод (RGZ)",
+        "url": "https://www.rgz.gov.rs/constructions",
+        "licence": "not-specified",
+        "verified": "opened. Describes dams and reservoirs. No open bulk verified.",
+        "role": "not usable as found"
+      },
+      {
+        "dataset": "СРБИЈАВОДЕ - Карте угрожености и карте ризика од поплава",
+        "publisher": "Srbijavode",
+        "url": "https://www.srbijavode.rs/karte-ugrozenosti-i-karte-rizika-od-poplava.html",
+        "licence": "not-specified",
+        "verified": "opened. Anonymous Dunav 1 hazard and risk ZIP prefixes read (200, PDF members). Planning use specified. No verified grant or defence inventory.",
+        "role": "not usable as found",
+        "samples": [
+          "https://www.srbijavode.rs/images/karte-rizika-i-ugrozenosti/1.%20Dunav%201/KUP%20Dunav%201.zip",
+          "https://www.srbijavode.rs/images/karte-rizika-i-ugrozenosti/1.%20Dunav%201/KRP%20Dunav%201.zip"
+        ]
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "DATA | WORLDCOVER",
+        "publisher": "ESA WorldCover consortium",
+        "url": "https://esa-worldcover.org/en/data-access",
+        "licence": "CC-BY-4.0",
+        "verified": "opened. Anonymous S3 listings and bytes 0–4095 of N42E018 (206, TIFF). Full tiles and pixels not checked.",
+        "role": "primary land cover",
+        "product": "ESA WorldCover 10 m 2021 v200",
+        "doi": "https://doi.org/10.5281/zenodo.7254221",
+        "manual": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/docs/WorldCover_PUM_V2.0.pdf",
+        "sample": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N42E018_Map.tif",
+        "notes": "Class 40 covers annual crops. Perennial woody crops can be trees or shrubs. Viewer downloads require login."
+      },
+      {
+        "dataset": "Mapped orchards and vineyards",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/serbia/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened. Anonymous PBF downloaded and measured. See osm_extract.",
+        "role": "supplement",
+        "notes": "14,965 landuse=orchard and 1,542 landuse=vineyard objects. Keep separate from raster classes."
+      },
+      {
+        "dataset": "RGZ - Land Cover",
+        "publisher": "Републички геодетски завод (RGZ)",
+        "url": "https://www.rgz.gov.rs/land-cover",
+        "licence": "not-specified",
+        "verified": "opened. Orchards and vineyards described. No open bulk verified.",
+        "role": "not usable as found"
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "Building outlines and optional heights",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/serbia/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened. Anonymous PBF downloaded and measured. See osm_extract.",
+        "role": "primary",
+        "notes": "2,169,839 objects have the building key. Usable polygons and heights not checked."
+      },
+      {
+        "dataset": "RGZ - Constructions",
+        "publisher": "Републички геодетски завод (RGZ)",
+        "url": "https://www.rgz.gov.rs/constructions",
+        "licence": "not-specified",
+        "verified": "opened. Generalised roof edges. No open bulk verified.",
+        "role": "not usable as found"
+      }
+    ],
+    "places": [
+      {
+        "dataset": "Named places",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/serbia/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened. Anonymous PBF downloaded and measured. See osm_extract.",
+        "role": "primary",
+        "notes": "Tested the existing builder and its FTS5 index. Preserve both Serbian scripts and local aliases."
+      },
+      {
+        "dataset": "geoBoundaries gbOpen SRB ADM1 (SRB-ADM1-41074048)",
+        "publisher": "William & Mary geoLab, from OpenStreetMap via Wambacher",
+        "url": "https://www.geoboundaries.org/api/current/gbOpen/SRB/ADM1/",
+        "licence": "ODbL-1.0",
+        "verified": "opened. API and full-resolution GeoJSON, no key. See bbox_source.",
+        "role": "boundary comparison and pilot box"
+      },
+      {
+        "dataset": "RGZ - Administrative Units Register",
+        "publisher": "Републички геодетски завод (RGZ)",
+        "url": "https://www.rgz.gov.rs/administrative-units-register",
+        "licence": "not-specified",
+        "verified": "opened. Polygon register described. Anonymous district file and redistribution rights unverified.",
+        "role": "not usable as found"
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "Roads and paths",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/serbia/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened. Anonymous PBF downloaded and measured. See osm_extract.",
+        "role": "primary",
+        "notes": "714,874 objects have the highway key. Routing and road lengths not checked."
+      },
+      {
+        "dataset": "RGZ - Transportation Network",
+        "publisher": "Републички геодетски завод (RGZ)",
+        "url": "https://www.rgz.gov.rs/transportation-network",
+        "licence": "not-specified",
+        "verified": "opened. Transport vectors described. No open bulk verified.",
+        "role": "not usable as found"
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "Адресни регистар (АР) - Портал отворених података",
+        "publisher": "Републички геодетски завод (RGZ)",
+        "url": "https://data.gov.rs/sr/datasets/adresni-registar/",
+        "licence": "sodl",
+        "verified": "opened. Catalogue, API, agency description and terms. Files not checked due to four connection timeouts. Account or key requirement unknown.",
+        "role": "candidate after export verification",
+        "api": "https://data.gov.rs/api/1/datasets/adresni-registar/",
+        "description": "https://www.rgz.gov.rs/adresni-registar",
+        "resources": [
+          {
+            "name": "Адресни регистар - кућни бројеви (CSV)",
+            "permalink": "https://data.gov.rs/sr/datasets/r/a0243982-aed3-47fe-b5fb-ff106d982a60",
+            "url": "https://download.geosrbija.rs/download-api/opendata-proxy/export?category=ar&layer=kucni_broj_ar&geometry=true&fileName=kucni_br_csv&format=csv",
+            "verified": "opened redirect (302). Payload not checked. Anonymous GET timed out before HTTP."
+          },
+          {
+            "name": "Адресни регистар - кућни бројеви (GPKG)",
+            "permalink": "https://data.gov.rs/sr/datasets/r/be7c80e3-206b-46af-b31d-4b9f6ae596f9",
+            "url": "https://download.geosrbija.rs/download-api/opendata-proxy/export?category=ar&layer=kucni_broj_ar&geometry=true&fileName=kucni_br_gpkg&format=gpkg",
+            "verified": "opened redirect (302). Payload not checked. Anonymous GET timed out before HTTP."
+          },
+          {
+            "name": "Адресни регистар - улице (CSV)",
+            "permalink": "https://data.gov.rs/sr/datasets/r/7e7baa18-77b2-4c22-9c5a-5677b09e6e08",
+            "url": "https://download.geosrbija.rs/download-api/opendata-proxy/export?category=ar&layer=ulica_ar&geometry=true&fileName=ulica_csv&format=csv",
+            "verified": "opened redirect (302). Payload not checked. Anonymous GET timed out before HTTP."
+          },
+          {
+            "name": "Адресни регистар - улице (GPKG)",
+            "permalink": "https://data.gov.rs/sr/datasets/r/35cfd3a9-7b7b-471b-b899-4db5337b98ff",
+            "url": "https://download.geosrbija.rs/download-api/opendata-proxy/export?category=ar&layer=ulica_ar&geometry=true&fileName=ulica_gpkg&format=gpkg",
+            "verified": "opened redirect (302). Payload not checked. Anonymous GET timed out before HTTP."
+          }
+        ],
+        "notes": "Weekly per publisher. Resource changes dated 2026-10-22. House-number geometry (x,y) and street geometry advertised. Actual schema, coordinates, CRS, row counts, currency and coverage unverified."
+      },
+      {
+        "dataset": "Tagged house numbers",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/serbia/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened. Anonymous PBF downloaded and measured. See osm_extract.",
+        "role": "fallback for evaluation",
+        "notes": "2,504,338 objects have addr:housenumber. Distinct addresses, street links and accuracy not checked."
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "Amenities and emergency tags",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/serbia/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened. Anonymous PBF downloaded and measured. See osm_extract.",
+        "role": "primary",
+        "notes": "14 emergency=defibrillator nodes. No AED class in this builder. See trial_build."
+      },
+      {
+        "dataset": "Здравствене установе и апотеке (ГУ Зрењанин) - Портал отворених података",
+        "publisher": "Град Зрењанин",
+        "url": "https://data.gov.rs/sr/datasets/zdravstvene-ustanove-i-apoteke/",
+        "licence": "sodl",
+        "verified": "opened. Anonymous GeoJSON and CSV. 67 distinct points including 29 pharmacy rows. No AED field. Currency not checked.",
+        "role": "municipal cross-check only",
+        "file": "https://data.gov.rs/s/resources/zdravstvene-ustanove-i-apoteke/20220211-174253/zrenjanin-zdravstveneustanove-tac.geojson",
+        "bytes": 19255,
+        "sha256": "0d8457ac53994a6ee37300daf63fe28611a34b9ae227aa6fac3077bf2d56c8e1",
+        "attribution": "Град Зрењанин — Здравствене установе и апотеке (ГУ Зрењанин), https://data.gov.rs/s/resources/zdravstvene-ustanove-i-apoteke/20220211-174253/zrenjanin-zdravstveneustanove-tac.geojson, downloaded 29 December 2026. Changes for this analysis included grouping by layer and counting points."
+      },
+      {
+        "dataset": "Списак приватних апотека и њихових огранака са којима је РФЗО склопио уговоре - Портал отворених података",
+        "publisher": "RFZO",
+        "url": "https://data.gov.rs/sr/datasets/spisak-privatnikh-apoteka-i-njikhovikh-ogranaka-sa-kojima-je-rfzo-sklopio-ugovore/",
+        "licence": "sodl",
+        "verified": "opened. Record and API (sodl). XLSX not checked, connection reset before HTTP. Access requirements unknown.",
+        "role": "candidate cross-check only",
+        "file": "https://www.rfzo.rs/download/dzu/privapo/apo1-1.xlsx",
+        "notes": "Contracted private pharmacies and branches. Addresses described, coordinates unverified."
+      }
+    ]
+  },
+  "national_access": {
+    "dataset": "RGZ - Basic Topographic Model",
+    "url": "https://www.rgz.gov.rs/basic-topographic-model",
+    "viewer_overview": "https://www.rgz.gov.rs/en-geo-srbija",
+    "terms": "https://www.rgz.gov.rs/general-terms-and-conditions-for-use-of-the-electronic-services-of-the-republic-geodetic-authority",
+    "licence": "not-specified",
+    "verified": "opened. Partial coverage described. Issuance subject to administrative fees. E-service terms §4 give no general open redistribution grant. GeoSrbija viewer and download access not checked beyond timeouts.",
+    "role": "not usable as found"
+  },
+  "addressing": {
+    "order": "Recipient, street and house number including letter or unit, settlement, delivery office number and name, PAK, country for international mail.",
+    "postal_code": {
+      "format": "Five digits before the delivery office name. Separately, PAK and six digits identify a street section.",
+      "example_pattern": "36103 KRALJEVO / PAK 563052",
+      "source": {
+        "dataset": "Serbia (01/2025)",
+        "publisher": "Universal Postal Union",
+        "url": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/srbEn.pdf",
+        "licence": "n/a",
+        "verified": "opened",
+        "role": "postal reference"
+      },
+      "instructions": "https://posta.rs/eng/privreda/usluga.aspx?usluga=postal-services%2Fproper-addressing",
+      "pak": "https://www.posta.rs/eng/privreda/usluga.aspx?usluga=postal-services%2Fpostal-address-code-pak"
+    },
+    "house_number": "Keep a suffix as text (2A or 2А). Parse 37/6 and 6 stan 2 without dropping the main number. Keep unnamed-street addresses and separate settlement and postal town.",
+    "languages": "Store source labels in Cyrillic and Latin. Preserve č ć đ š ž and digraphs. Index name:sr, name:sr-Latn, name:hu, name:sk, name:ro and other attested aliases. Match a folded alias at lower priority. No automatic reverse conversion of every nj or dž.",
+    "current_code": "Measured at 2ec41fb. Both normalizers drop Cyrillic. Niš becomes ni. _parts_de takes the PAK, slash component or flat for the house. 21000 Novi Sad is number-first. Only us and de-1 indexes are searched. A synthetic rs-1 index was ignored."
+  },
+  "bbox_source": {
+    "dataset": "geoBoundaries gbOpen SRB ADM1 (SRB-ADM1-41074048)",
+    "publisher": "William & Mary geoLab, from OpenStreetMap via Wambacher",
+    "url": "https://www.geoboundaries.org/api/current/gbOpen/SRB/ADM1/",
+    "licence": "ODbL-1.0",
+    "verified": "opened. Full unmodified GeoJSON. Anonymous GET 200. Applies to country and every regions entry.",
+    "role": "boundary comparison and pilot box",
+    "download": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/SRB/ADM1/geoBoundaries-SRB-ADM1.geojson",
+    "bytes": 1070901,
+    "sha256": "fbe67355ac93514c587bcbe1f83284870350fc94c87f123dc0fdec1af6937626",
+    "boundary_year": 2017,
+    "source_data_update": "2023-01-19",
+    "build_date": "2026-11-02",
+    "features": 25,
+    "polygons": 25,
+    "attribution": "geoBoundaries (https://www.geoboundaries.org/), SRB ADM1 via Wambacher, © OpenStreetMap contributors, ODbL 1.0. Envelopes derived and padded.",
+    "usage": "https://www.geoboundaries.org/",
+    "method": "Every vertex, all rings, decimal degrees in west, south, east, north order. Subtract 0.15 on minima and add 0.15 on maxima, then floor minima and ceil maxima to 0.01°. Country uses all 25 source features before dissolving.",
+    "cross_check": {
+      "adm0": {
+        "url": "https://www.geoboundaries.org/api/current/gbOpen/SRB/ADM0/",
+        "file": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/SRB/ADM0/geoBoundaries-SRB-ADM0.geojson",
+        "sha256": "8786fb697e13e061cf58e3e6adc26a1ec114bf90be7785e4f95700500975d99e",
+        "licence": "ODbL-1.0",
+        "verified": "opened. Same source family. Edges agree to seven decimals."
+      },
+      "natural_earth": {
+        "dataset": "Admin 0 – Countries, 1:10m v5.1.1",
+        "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/",
+        "file": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_admin_0_countries.zip",
+        "licence": "Natural-Earth",
+        "verified": "opened. Anonymous ZIP, separate SRB and KOS records. SRB shapefile record envelope rounded to seven decimals.",
+        "bbox": [
+          18.8449785,
+          42.2349448,
+          22.9845708,
+          46.1738752
+        ]
+      }
+    },
+    "crs": "OGC CRS84"
+  },
+  "osm_extract": {
+    "dataset": "Download OpenStreetMap for Serbia | Geofabrik Download Server",
+    "url": "https://download.geofabrik.de/europe/serbia/index.html",
+    "file": "https://download.geofabrik.de/europe/serbia/serbia-261228.osm.pbf",
+    "bytes": 245361364,
+    "sha256": "552f56bcd5bbbc9ff3ea517f43515c1ebdbcf024346cf564bdb0f67456314126",
+    "data_up_to": "2026-12-28T21:21:02Z",
+    "licence": "ODbL-1.0",
+    "verified": "opened. Full anonymous GET, matching MD5 and measured SHA-256. Timestamp from PBF header.",
+    "index": "https://download.geofabrik.de/index-v1.json",
+    "cuts": [
+      {
+        "id": "serbia",
+        "packaging": "eu-rs",
+        "bbox": [
+          18.80894,
+          42.22979,
+          23.01035,
+          46.19207
+        ],
+        "polygon": "https://download.geofabrik.de/europe/serbia/serbia.poly",
+        "packaging_bbox": [
+          18.8089,
+          42.2298,
+          23.0103,
+          46.1921
+        ]
+      },
+      {
+        "id": "kosovo",
+        "packaging": "eu-xk",
+        "bbox": [
+          20.01357,
+          41.85408,
+          21.79327,
+          43.27753
+        ],
+        "url": "https://download.geofabrik.de/europe/kosovo/index.html",
+        "verified": "opened. Index geometry and .poly. Only bytes 0–4095 of PBF retrieved, no build.",
+        "polygon": "https://download.geofabrik.de/europe/kosovo/kosovo.poly",
+        "packaging_bbox": [
+          20.0136,
+          41.8541,
+          21.7933,
+          43.2775
+        ]
+      }
+    ],
+    "object_counts": {
+      "scope": "Whole serbia PBF. Nodes, ways and relations with each tag before any selection or deduplication.",
+      "amenity=hospital": 236,
+      "amenity=clinic": 550,
+      "amenity=doctors": 324,
+      "amenity=pharmacy": 2101,
+      "amenity=police": 276,
+      "amenity=fire_station": 146,
+      "amenity=drinking_water": 1443,
+      "amenity=shelter": 623,
+      "amenity=shelter with shelter_type=public_transport": 120,
+      "emergency=ambulance_station": 61,
+      "emergency=defibrillator": 14
+    }
+  },
+  "boundary_notes": [
+    "REGIONS.md item 6 and #725. Source coverage only. No position on sovereignty. Maintainers decide lines, labels and any overlap or combination.",
+    "Opened the RGZ-hosted 2022 guide (fig. 5), showing Belgrade and 29 districts including five corresponding to RS-25 through RS-29. No official digital polygons or open grant verified. No substitute boxes.",
+    "ADM1 has 25 Polygon features and one interior ring before union. The Shapely 2.2.0 union has 81 interior rings versus two in ADM0. Review gaps before clipping.",
+    "At 19.416 E, 43.554 N the Zlatibor hole near Međurečje is absent from the serbia cut. Danube cadastral and channel lines also warrant review. No detached overseas features in this ADM1 file.",
+    "At 21.16 E, 42.66 N only the kosovo cut covers the point among ADM1 and the two Geofabrik cuts. At 21.41053 E, 42.79352 N all three do. Index and .poly geometries agree. Geofabrik lists RS-KM on kosovo. Packaging uses eu-xk and user-assigned XK.",
+    "33 places and 9 POIs in the Serbia output lie inside both extract polygons. 29 places and 2 POIs fall outside the serbia polygon. Actual duplication between extracts not checked."
+  ],
+  "boundary_references": [
+    {
+      "dataset": "ТОПОНИМИЈСКЕ СМЕРНИЦЕ РЕПУБЛИКЕ СРБИЈЕ (2022)",
+      "url": "https://www.rgz.gov.rs/content/images/stranice/dokumenta/2025/Standardizacija%20GI/Топонимијске%20смернице%20Републике%20Србије.pdf#page=33",
+      "verified": "opened. Printed map and language guidance, pp. 5–6, 9–12 and 33. Reference only."
+    },
+    {
+      "dataset": "Register of Administrative Districts",
+      "url": "https://mduls.gov.rs/en/registers-and-databases/register-of-administrative-districts/",
+      "verified": "opened. Reference only."
+    },
+    {
+      "dataset": "Administrative territorial division and NSTJ levels 1, 2, 3",
+      "url": "https://www.stat.gov.rs/en-US/oblasti/registar-prostornih-jedinica-i-gis/administrativno-teritorijalna-podela-i-nstj-nivoi-1-2-3",
+      "verified": "opened via web text despite direct HTTP 403. Reference only."
+    },
+    {
+      "dataset": "Međurečje: Bosnian enclave in Serbia",
+      "url": "https://ror.circle-u.eu/items/8c78c0ad-94af-4841-beb7-870409e50e72/full",
+      "verified": "opened. Abstract only."
+    },
+    {
+      "dataset": "Meandering Limits: The Danube Border Dispute Between Croatia and Serbia and Ways to Its Resolution",
+      "url": "https://hrcak.srce.hr/file/408419#page=10",
+      "verified": "opened via web reader. Reference only."
+    }
+  ],
+  "trial_build": {
+    "revision": "2ec41fbaaff490e63fbc0a6e9e9342c90163e3f1",
+    "builder": "tools/build_places_region.py",
+    "environment": "Windows, Python 3.13.13, osmium 4.4.0, SQLite 3.50.4",
+    "verified": "opened and measured. Separate new output directories, same PBF. SQL counts after duplicate suppression. PRAGMA integrity_check returned ok for all four databases. No map features or address index built.",
+    "whole_extract": {
+      "region": "Serbia",
+      "places.sqlite": {
+        "bytes": 1867776,
+        "sha256": "9b3ad64126689f25ace1b65e641efcf3160b45f642ac6a954a8af87377ed4e80",
+        "table": "place",
+        "rows": 9371
+      },
+      "national.sqlite": {
+        "bytes": 1409024,
+        "sha256": "f9bbcc9199d08e325873d0b62a5c7be40298742402625e74b4e86f2d3c267abb",
+        "table": "poi",
+        "rows": 13410,
+        "classes": {
+          "ambulance_station": 54,
+          "camp_site": 151,
+          "clinic": 550,
+          "community_centre": 243,
+          "dentist": 317,
+          "doctors": 324,
+          "doityourself": 121,
+          "drinking_water": 1441,
+          "fire_station": 146,
+          "fuel": 1564,
+          "hardware": 305,
+          "hospital": 236,
+          "pharmacy": 2101,
+          "police": 276,
+          "ranger_station": 4,
+          "shelter": 129,
+          "social_facility": 104,
+          "supermarket": 4892,
+          "toilets": 405,
+          "water_point": 47
+        }
+      },
+      "bbox": null,
+      "poi_candidates": 13412,
+      "total_bytes": 3276800
+    },
+    "pilot": {
+      "region": "Podunavlje",
+      "places.sqlite": {
+        "bytes": 126976,
+        "sha256": "b4b40053f3faee5eace326deb438d7467a97d95d5f32cf258bb6ee33609f7190",
+        "table": "place",
+        "rows": 401
+      },
+      "national.sqlite": {
+        "bytes": 106496,
+        "sha256": "a5879a52b4a4530ec95bc9941125faab00658a3a983ba5f50098b2d83a13cb11",
+        "table": "poi",
+        "rows": 834,
+        "classes": {
+          "ambulance_station": 2,
+          "camp_site": 7,
+          "clinic": 30,
+          "community_centre": 26,
+          "dentist": 9,
+          "doctors": 12,
+          "doityourself": 9,
+          "drinking_water": 43,
+          "fire_station": 14,
+          "fuel": 164,
+          "hardware": 13,
+          "hospital": 14,
+          "pharmacy": 173,
+          "police": 18,
+          "shelter": 3,
+          "social_facility": 2,
+          "supermarket": 275,
+          "toilets": 19,
+          "water_point": 1
+        }
+      },
+      "code": "RS-10",
+      "bbox": [
+        20.59,
+        44.07,
+        21.33,
+        44.88
+      ],
+      "total_bytes": 233472,
+      "inside_district": {
+        "places": 79,
+        "pois": 208
+      },
+      "notes": "Smallest padded box by longitude span times latitude span. Inside ADM0 and the serbia extract polygon, disjoint from the kosovo cut. Includes neighbours. Only places and help points proposed for the first local build.",
+      "hits": [
+        "Смедерево",
+        "Smederevo",
+        "Смедеревска Паланка",
+        "Smederevska Palanka",
+        "Велика Плана",
+        "Velika Plana"
+      ]
+    },
+    "overlap": {
+      "method": "For each stored whole-extract row count all padded ADM1 rectangles containing its point, edges inclusive.",
+      "places": {
+        "in_multiple": 8044,
+        "in_none": 8,
+        "total_memberships": 26906
+      },
+      "pois": {
+        "in_multiple": 12659,
+        "in_none": 0,
+        "total_memberships": 39442
+      }
+    },
+    "lookup": {
+      "method": "First all-token FTS5 prefix query as in server.py. For node counts require the row identified by name, kind and coordinates to match without a rank cutoff. Named city, town and village nodes only. ASCII uses changed fully ASCII forms after Đ/đ to Dj/dj, NFD and removal of combining marks.",
+      "matches_by_label": {
+        "name": {
+          "tested": 4354,
+          "matched": 4354
+        },
+        "name:sr": {
+          "tested": 4344,
+          "matched": 4313
+        },
+        "name:sr-Latn": {
+          "tested": 4337,
+          "matched": 3129
+        },
+        "ASCII": {
+          "tested": 1682,
+          "matched": 1190
+        },
+        "name:hu": {
+          "tested": 443,
+          "matched": 43
+        },
+        "name:sk": {
+          "tested": 39,
+          "matched": 15
+        },
+        "name:ro": {
+          "tested": 95,
+          "matched": 13
+        }
+      },
+      "examples": [
+        {
+          "target": "Београд",
+          "hits": [
+            "Београд"
+          ],
+          "misses": [
+            "Beograd",
+            "Belgrade"
+          ]
+        },
+        {
+          "target": "Нови Сад",
+          "hits": [
+            "Нови Сад"
+          ],
+          "misses": [
+            "Novi Sad",
+            "Újvidék",
+            "Ujvidek",
+            "Nový Sad"
+          ]
+        },
+        {
+          "target": "Ниш",
+          "hits": [
+            "Ниш"
+          ],
+          "misses": [
+            "Niš",
+            "Nis"
+          ]
+        },
+        {
+          "target": "Крагујевац",
+          "hits": [
+            "Крагујевац",
+            "Kragujevac"
+          ],
+          "misses": []
+        },
+        {
+          "target": "Вршац",
+          "hits": [
+            "Вршац",
+            "Vršac",
+            "Vrsac"
+          ],
+          "misses": [
+            "Vârșeț"
+          ]
+        }
+      ],
+      "notes": "A miss can still return other rows. local_name selects only one alternate, Chinese variants before English, Russian, Spanish, French and Arabic. UI fallback and ranking not checked."
+    }
+  },
+  "country": {
+    "code": "RS",
+    "name": "Serbia",
+    "name_sr_Latn": "Srbija",
+    "name_sr_Cyrl": "Србија",
+    "admin_level": "country",
+    "polygons_in_source": 25,
+    "bbox": {
+      "west": 18.8142875,
+      "south": 42.2322435,
+      "east": 23.006309,
+      "north": 46.1900524
+    },
+    "bbox_with_margin": {
+      "west": 18.66,
+      "south": 42.08,
+      "east": 23.16,
+      "north": 46.35
+    },
+    "layers": "country_layers",
+    "members": [
+      "RS-00",
+      "RS-01",
+      "RS-02",
+      "RS-03",
+      "RS-04",
+      "RS-05",
+      "RS-06",
+      "RS-07",
+      "RS-08",
+      "RS-09",
+      "RS-10",
+      "RS-11",
+      "RS-12",
+      "RS-13",
+      "RS-14",
+      "RS-15",
+      "RS-16",
+      "RS-17",
+      "RS-18",
+      "RS-19",
+      "RS-20",
+      "RS-21",
+      "RS-22",
+      "RS-23",
+      "RS-24"
+    ],
+    "interior_rings_before_union": 1
+  },
+  "regions": [
+    {
+      "code": "RS-00",
+      "name": "Belgrade",
+      "name_sr_Latn": "Grad Beograd",
+      "name_sr_Cyrl": "Град Београд",
+      "country": "Serbia",
+      "country_iso": "RS",
+      "admin_level": "city",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 19.9697527,
+        "south": 44.2631687,
+        "east": 20.8557792,
+        "north": 45.0956818
+      },
+      "bbox_with_margin": {
+        "west": 19.81,
+        "south": 44.11,
+        "east": 21.01,
+        "north": 45.25
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "RS-01",
+      "name": "North Bačka",
+      "name_sr_Latn": "Severnobački",
+      "name_sr_Cyrl": "Севернобачки",
+      "country": "Serbia",
+      "country_iso": "RS",
+      "admin_level": "district",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 19.2816008,
+        "south": 45.6110679,
+        "east": 19.8987306,
+        "north": 46.1900524
+      },
+      "bbox_with_margin": {
+        "west": 19.13,
+        "south": 45.46,
+        "east": 20.05,
+        "north": 46.35
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "RS-02",
+      "name": "Central Banat",
+      "name_sr_Latn": "Srednjobanatski",
+      "name_sr_Cyrl": "Средњобанатски",
+      "country": "Serbia",
+      "country_iso": "RS",
+      "admin_level": "district",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 20.0301481,
+        "south": 45.0742882,
+        "east": 21.0171231,
+        "north": 45.7974515
+      },
+      "bbox_with_margin": {
+        "west": 19.88,
+        "south": 44.92,
+        "east": 21.17,
+        "north": 45.95
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "RS-03",
+      "name": "North Banat",
+      "name_sr_Latn": "Severnobanatski",
+      "name_sr_Cyrl": "Севернобанатски",
+      "country": "Serbia",
+      "country_iso": "RS",
+      "admin_level": "district",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 19.7885696,
+        "south": 45.6020292,
+        "east": 20.6623637,
+        "north": 46.1772401
+      },
+      "bbox_with_margin": {
+        "west": 19.63,
+        "south": 45.45,
+        "east": 20.82,
+        "north": 46.33
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "RS-04",
+      "name": "South Banat",
+      "name_sr_Latn": "Južnobanatski",
+      "name_sr_Cyrl": "Јужнобанатски",
+      "country": "Serbia",
+      "country_iso": "RS",
+      "admin_level": "district",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 20.4116645,
+        "south": 44.6583894,
+        "east": 21.56,
+        "north": 45.3319156
+      },
+      "bbox_with_margin": {
+        "west": 20.26,
+        "south": 44.5,
+        "east": 21.71,
+        "north": 45.49
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "RS-05",
+      "name": "West Bačka",
+      "name_sr_Latn": "Zapadnobački",
+      "name_sr_Cyrl": "Западнобачки",
+      "country": "Serbia",
+      "country_iso": "RS",
+      "admin_level": "district",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 18.8142875,
+        "south": 45.4192589,
+        "east": 19.6261418,
+        "north": 46.0399876
+      },
+      "bbox_with_margin": {
+        "west": 18.66,
+        "south": 45.26,
+        "east": 19.78,
+        "north": 46.19
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "RS-06",
+      "name": "South Bačka",
+      "name_sr_Latn": "Južnobački",
+      "name_sr_Cyrl": "Јужнобачки",
+      "country": "Serbia",
+      "country_iso": "RS",
+      "admin_level": "district",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 18.9694652,
+        "south": 45.1345023,
+        "east": 20.3123645,
+        "north": 45.7637719
+      },
+      "bbox_with_margin": {
+        "west": 18.81,
+        "south": 44.98,
+        "east": 20.47,
+        "north": 45.92
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "RS-07",
+      "name": "Srem",
+      "name_sr_Latn": "Sremski",
+      "name_sr_Cyrl": "Сремски",
+      "country": "Serbia",
+      "country_iso": "RS",
+      "admin_level": "district",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 18.9892433,
+        "south": 44.6295954,
+        "east": 20.3626006,
+        "north": 45.2091401
+      },
+      "bbox_with_margin": {
+        "west": 18.83,
+        "south": 44.47,
+        "east": 20.52,
+        "north": 45.36
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "RS-08",
+      "name": "Mačva",
+      "name_sr_Latn": "Mačvanski",
+      "name_sr_Cyrl": "Мачвански",
+      "country": "Serbia",
+      "country_iso": "RS",
+      "admin_level": "district",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 19.1026321,
+        "south": 44.0969833,
+        "east": 19.9988068,
+        "north": 44.9401455
+      },
+      "bbox_with_margin": {
+        "west": 18.95,
+        "south": 43.94,
+        "east": 20.15,
+        "north": 45.1
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "RS-09",
+      "name": "Kolubara",
+      "name_sr_Latn": "Kolubarski",
+      "name_sr_Cyrl": "Колубарски",
+      "country": "Serbia",
+      "country_iso": "RS",
+      "admin_level": "district",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 19.4361872,
+        "south": 44.0695995,
+        "east": 20.4373106,
+        "north": 44.5888637
+      },
+      "bbox_with_margin": {
+        "west": 19.28,
+        "south": 43.91,
+        "east": 20.59,
+        "north": 44.74
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "RS-10",
+      "name": "Podunavlje",
+      "name_sr_Latn": "Podunavski",
+      "name_sr_Cyrl": "Подунавски",
+      "country": "Serbia",
+      "country_iso": "RS",
+      "admin_level": "district",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 20.745512,
+        "south": 44.2225218,
+        "east": 21.177396456701679,
+        "north": 44.7215272
+      },
+      "bbox_with_margin": {
+        "west": 20.59,
+        "south": 44.07,
+        "east": 21.33,
+        "north": 44.88
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "RS-11",
+      "name": "Braničevo",
+      "name_sr_Latn": "Braničevski",
+      "name_sr_Cyrl": "Браничевски",
+      "country": "Serbia",
+      "country_iso": "RS",
+      "admin_level": "district",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 21.0217046,
+        "south": 44.081828330069172,
+        "east": 22.0094236,
+        "north": 44.823230630069169
+      },
+      "bbox_with_margin": {
+        "west": 20.87,
+        "south": 43.93,
+        "east": 22.16,
+        "north": 44.98
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "RS-12",
+      "name": "Šumadija",
+      "name_sr_Latn": "Šumadijski",
+      "name_sr_Cyrl": "Шумадијски",
+      "country": "Serbia",
+      "country_iso": "RS",
+      "admin_level": "district",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 20.3993022,
+        "south": 43.7955002,
+        "east": 21.1832043,
+        "north": 44.441981189412957
+      },
+      "bbox_with_margin": {
+        "west": 20.24,
+        "south": 43.64,
+        "east": 21.34,
+        "north": 44.6
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "RS-13",
+      "name": "Pomoravlje",
+      "name_sr_Latn": "Pomoravski",
+      "name_sr_Cyrl": "Поморавски",
+      "country": "Serbia",
+      "country_iso": "RS",
+      "admin_level": "district",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 20.9277562,
+        "south": 43.7242188,
+        "east": 21.8230605,
+        "north": 44.317733130069172
+      },
+      "bbox_with_margin": {
+        "west": 20.77,
+        "south": 43.57,
+        "east": 21.98,
+        "north": 44.47
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "RS-14",
+      "name": "Bor",
+      "name_sr_Latn": "Borski",
+      "name_sr_Cyrl": "Борски",
+      "country": "Serbia",
+      "country_iso": "RS",
+      "admin_level": "district",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 21.7805184,
+        "south": 43.8963567,
+        "east": 22.7650531,
+        "north": 44.715515
+      },
+      "bbox_with_margin": {
+        "west": 21.63,
+        "south": 43.74,
+        "east": 22.92,
+        "north": 44.87
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "RS-15",
+      "name": "Zaječar",
+      "name_sr_Latn": "Zaječarski",
+      "name_sr_Cyrl": "Зајечарски",
+      "country": "Serbia",
+      "country_iso": "RS",
+      "admin_level": "district",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 21.6550886,
+        "south": 43.3231069,
+        "east": 22.6677549,
+        "north": 44.1881204
+      },
+      "bbox_with_margin": {
+        "west": 21.5,
+        "south": 43.17,
+        "east": 22.82,
+        "north": 44.34
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "RS-16",
+      "name": "Zlatibor",
+      "name_sr_Latn": "Zlatiborski",
+      "name_sr_Cyrl": "Златиборски",
+      "country": "Serbia",
+      "country_iso": "RS",
+      "admin_level": "district",
+      "polygons_in_source": 1,
+      "interior_rings": 1,
+      "bbox": {
+        "west": 19.2231009,
+        "south": 43.0070598,
+        "east": 20.3026267,
+        "north": 44.1652803
+      },
+      "bbox_with_margin": {
+        "west": 19.07,
+        "south": 42.85,
+        "east": 20.46,
+        "north": 44.32
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "RS-17",
+      "name": "Moravica",
+      "name_sr_Latn": "Moravički",
+      "name_sr_Cyrl": "Моравички",
+      "country": "Serbia",
+      "country_iso": "RS",
+      "admin_level": "district",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 19.9159098,
+        "south": 43.2742072,
+        "east": 20.6558304,
+        "north": 44.2662219
+      },
+      "bbox_with_margin": {
+        "west": 19.76,
+        "south": 43.12,
+        "east": 20.81,
+        "north": 44.42
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "RS-18",
+      "name": "Raška",
+      "name_sr_Latn": "Raški",
+      "name_sr_Cyrl": "Рашки",
+      "country": "Serbia",
+      "country_iso": "RS",
+      "admin_level": "district",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 20.0538233,
+        "south": 42.8321924,
+        "east": 20.9705096,
+        "north": 43.8810541
+      },
+      "bbox_with_margin": {
+        "west": 19.9,
+        "south": 42.68,
+        "east": 21.13,
+        "north": 44.04
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "RS-19",
+      "name": "Rasina",
+      "name_sr_Latn": "Rasinski",
+      "name_sr_Cyrl": "Расински",
+      "country": "Serbia",
+      "country_iso": "RS",
+      "admin_level": "district",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 20.7782119,
+        "south": 43.1475221,
+        "east": 21.5831015,
+        "north": 43.8546124
+      },
+      "bbox_with_margin": {
+        "west": 20.62,
+        "south": 42.99,
+        "east": 21.74,
+        "north": 44.01
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "RS-20",
+      "name": "Nišava",
+      "name_sr_Latn": "Nišavski",
+      "name_sr_Cyrl": "Нишавски",
+      "country": "Serbia",
+      "country_iso": "RS",
+      "admin_level": "district",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 21.4643136,
+        "south": 43.0605703,
+        "east": 22.3461164,
+        "north": 43.8187276
+      },
+      "bbox_with_margin": {
+        "west": 21.31,
+        "south": 42.91,
+        "east": 22.5,
+        "north": 43.97
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "RS-21",
+      "name": "Toplica",
+      "name_sr_Latn": "Toplički",
+      "name_sr_Cyrl": "Топлички",
+      "country": "Serbia",
+      "country_iso": "RS",
+      "admin_level": "district",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 20.9264449,
+        "south": 42.8665447,
+        "east": 21.8209828,
+        "north": 43.4014873
+      },
+      "bbox_with_margin": {
+        "west": 20.77,
+        "south": 42.71,
+        "east": 21.98,
+        "north": 43.56
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "RS-22",
+      "name": "Pirot",
+      "name_sr_Latn": "Pirotski",
+      "name_sr_Cyrl": "Пиротски",
+      "country": "Serbia",
+      "country_iso": "RS",
+      "admin_level": "district",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 22.1130907,
+        "south": 42.8628234,
+        "east": 23.006309,
+        "north": 43.4026572
+      },
+      "bbox_with_margin": {
+        "west": 21.96,
+        "south": 42.71,
+        "east": 23.16,
+        "north": 43.56
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "RS-23",
+      "name": "Jablanica",
+      "name_sr_Latn": "Jablanički",
+      "name_sr_Cyrl": "Јабланички",
+      "country": "Serbia",
+      "country_iso": "RS",
+      "admin_level": "district",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 21.3942191,
+        "south": 42.6663751,
+        "east": 22.5175804,
+        "north": 43.1708193
+      },
+      "bbox_with_margin": {
+        "west": 21.24,
+        "south": 42.51,
+        "east": 22.67,
+        "north": 43.33
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "RS-24",
+      "name": "Pčinja",
+      "name_sr_Latn": "Pčinjski",
+      "name_sr_Cyrl": "Пчињски",
+      "country": "Serbia",
+      "country_iso": "RS",
+      "admin_level": "district",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 21.5281928,
+        "south": 42.2322435,
+        "east": 22.559255,
+        "north": 42.833052
+      },
+      "bbox_with_margin": {
+        "west": 21.37,
+        "south": 42.08,
+        "east": 22.71,
+        "north": 42.99
+      },
+      "layers": "country_layers"
+    }
+  ]
+}

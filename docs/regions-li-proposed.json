@@ -1,0 +1,1307 @@
+{
+  "about": "One detailed map of Liechtenstein (LI). The country is the proposed unit. The eleven Gemeinde entries are alternatives and checks. Discussion only (docs/REGIONS-LI.md). No code reads this file and nothing ships.",
+  "status": "proposal",
+  "checked": "2026-12-29",
+  "how_checked": "UTC. Anonymous publisher downloads, metadata, licences and local trials at 2ec41fb. 'opened' means fetched and read, 'search only' means a result without the underlying record, 'not checked' identifies unavailable or untested evidence. Measurements refer to these snapshots.",
+  "codes": {
+    "proposal": "LI for Liechtenstein. Keep the existing eu-li pack key. Use LI-01 through LI-11 for municipalities, distinct from Swiss-style BFS numbers.",
+    "why": "Neither LI, LI-01 through LI-11 nor their two-digit suffixes occurs in STATE_CODES or NAMES (52 each). FL means Florida and NL-LI is Limburg. Only LI fits the current two-uppercase-letter address index rule among these Liechtenstein codes.",
+    "verified": "opened (pycountry, geoBoundaries shapeISO and OSM administrative relations agree). ISO's own record not checked (HTTP 403).",
+    "subdivisions_url": "https://raw.githubusercontent.com/pycountry/pycountry/main/src/pycountry/databases/iso3166-2.json",
+    "iso_url": "https://www.iso.org/obp/ui/#iso:code:3166:LI",
+    "packaging": {
+      "file": "packaging/europe-countries.json",
+      "key": "eu-li",
+      "title": "Liechtenstein",
+      "iso": "LI",
+      "extract": "liechtenstein",
+      "box": [
+        9.4711,
+        47.0477,
+        9.6362,
+        47.2713
+      ],
+      "country_box": [
+        9.3211,
+        46.8977,
+        9.7862,
+        47.4213
+      ],
+      "publication_enabled": false
+    }
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (NID part today)",
+    "crops": "crops.sqlite",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (OSM today)",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "ODbL-1.0": {
+      "name": "Open Database License 1.0",
+      "title": "Open Data Commons Open Database License (ODbL) v1.0 — Open Data Commons: legal tools for open data",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "verified": "opened",
+      "source": {
+        "title": "Copyright and License | OpenStreetMap",
+        "url": "https://www.openstreetmap.org/copyright",
+        "verified": "opened"
+      },
+      "attribution": "© OpenStreetMap contributors",
+      "share_alike": true,
+      "conditions": "Show credit, identify ODbL, include its URI or text with the database and documentation, keep notices and offer the public derivative database or machine-readable changes under the licence. Use ODbL for the pilot."
+    },
+    "LI-OGD-BY": {
+      "name": "Nutzungsbedingungen (\"OGD BY - CC BY\")",
+      "url": "https://service.geo.llv.li/download/ogd.txt",
+      "sha256": "c23d728ced9b419e66d8aa48288419054fd193582bf55f09ee8c4209f45fca1e",
+      "attribution": "Eine Quellenangabe muss in geeigneter Weise angebracht werden.",
+      "suggested_credit": "Liechtensteinische Landesverwaltung",
+      "share_alike": true,
+      "verified": "opened (ATG v1.0, 1 June 2026). No prescribed credit string here. The boundary ZIP's distinct licence.txt (ABI v1.0, 10 September 2018) repeats these reuse conditions.",
+      "conditions": "Commercial and non-commercial use and modifications allowed. Pass originals and changes on under the same conditions. Preserve source, dataset and terms. Access can be restricted for excessive or abusive use.",
+      "boundary_notice_sha256": "e44813beca3fa20d2225e14e334a3851ab21181f83806607b398cb9eb20cf6f8"
+    },
+    "LI-OGD-BY-ABI": {
+      "name": "Nutzungsbedingungen für die offiziellen Verzeichnisse der Strassen, der Gebäudeadressen und der Ortschaften der Liechtensteinischen Landesverwaltung",
+      "url": "https://service.geo.llv.li/download//getfile.php?theme=officialAdress",
+      "member": "AbiOGDLizenz.pdf",
+      "sha256": "d74448db79ef97b435bf378f98d5100976e2768d0b9b6e4a7daa23c847e0e8bd",
+      "also_apply": "LI-OGD-BY",
+      "portal_terms_url": "https://service.geo.llv.li/download/ogd.txt",
+      "attribution": "Liechtensteinische Landesverwaltung",
+      "share_alike": true,
+      "conditions": "Exact legible credit on digital and analogue graphics, publications and onward supply. Copy, enrich, process, combine and use commercially. Pass on free of charge and attach or link the PDF each time. Same-terms flag comes from the portal. Confirm the combination before redistribution.",
+      "verified": "opened (identical PDF in both directory ZIPs, ABI/OGD v2, 5 February 2021, section 3)."
+    },
+    "CC-BY-4.0": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "source": {
+        "title": "Nutzungsbedingungen - Liechtensteinische Landesverwaltung Opendata",
+        "url": "https://www.opendata.li/de/nutzungsbedingungen",
+        "verified": "opened"
+      },
+      "attribution": "Credit as supplied, link the licence and indicate changes.",
+      "share_alike": false,
+      "verified": "opened (general opendata.li statement and legal code). No assumption that this supersedes the download-specific conditions."
+    },
+    "LI-NC": {
+      "name": "Nutzungsbedingungen (\"CC-BY NON Commercial\")",
+      "url": "https://service.geo.llv.li/download/licence.txt",
+      "attribution": "Eine Quellenangabe muss in geeigneter Weise angebracht werden.",
+      "share_alike": true,
+      "verified": "opened (ATG v2.0, 1 June 2026). Non-commercial use only, same terms on onward distribution including changes. Names and hazards not usable as found for unrestricted redistribution."
+    },
+    "LI-GWR": {
+      "name": "Disclaimer",
+      "url": "https://service.geo.llv.li/download/gwrlicence.txt",
+      "attribution": "Gebäude- und Wohnungsregister des Amts für Statistik, Liechtenstein",
+      "share_alike": null,
+      "verified": "opened (1 December 2018). Use including commercial use allowed. Onward redistribution unclear, not usable as found."
+    },
+    "swisstopo-OGD": {
+      "name": "Terms of use for free geodata and geoservices (OGD) from swisstopo",
+      "url": "https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices",
+      "guidance": {
+        "title": "Attribution",
+        "url": "https://www.swisstopo.admin.ch/en/source-reference-ogd-swisstopo",
+        "verified": "opened"
+      },
+      "attribution": "©swisstopo",
+      "share_alike": false,
+      "verified": "opened (one accepted form for swissALTI3D). Commercial use, processing and distribution allowed with source acknowledgement."
+    },
+    "not-specified": {
+      "name": "No verified open redistribution terms",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "not checked for reuse beyond the cited pages. Not usable as found."
+    }
+  },
+  "catalogue": {
+    "title": "Geodatenportal der Liechtensteinischen Landesverwaltung",
+    "url": "https://service.geo.llv.li/download/",
+    "verified": "opened",
+    "heading": "Download-Bereich des Geodatenportals",
+    "access": "The web form requires acknowledging the linked conditions. The recorded GETs worked without a key or account. Separate terms per row and, for some datasets, within the ZIP."
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "swissALTI3D, 2 m terrain model",
+        "publisher": "Federal Office of Topography swisstopo",
+        "title": "swissALTI3D",
+        "url": "https://www.swisstopo.admin.ch/en/height-model-swissalti3d",
+        "verified": "opened (anonymous). All 205 intersecting 1 km squares have 2 m GeoTIFF links in the September update. One tile decoded, other 204 not checked. STAC bbox returned 503.",
+        "licence": "swisstopo-OGD",
+        "role": "primary",
+        "update": {
+          "title": "swissALTI3D Update September 2026",
+          "url": "https://www.swisstopo.admin.ch/en/height-model-swissalti3d-update-20260928",
+          "verified": "opened"
+        },
+        "catalogue": {
+          "title": "swissALTI3D",
+          "url": "https://www.geocat.ch/geonetwork/srv/api/records/691cb471-c3b5-48ec-a107-d0ad612fa70b/formatters/xml",
+          "verified": "opened (GeoCat XML)"
+        },
+        "collection_url": "https://data.geo.admin.ch/api/stac/v0.9/collections/ch.swisstopo.swissalti3d",
+        "asset_list_request": "https://ogd.swisstopo.admin.ch/services/swiseld/services/assets/ch.swisstopo.swissalti3d/search?from=1788220800000&to=1790812799999&csv=true",
+        "asset_list_sha256": "aaae102cca0c256a9c760ab6259313c9951f997c03658c06cafa8eda050a7f65",
+        "sample": {
+          "url": "https://data.geo.admin.ch/ch.swisstopo.swissalti3d/swissalti3d_2026_2758-1223/swissalti3d_2026_2758-1223_2_2056_5728.tif",
+          "bytes": 1366622,
+          "sha256": "c6b0b166f026764abd43167a06a048efbd409c8f198953fe6d583ba37876727c"
+        },
+        "notes": "Tile 2758-1223 centred in Vaduz, 500 × 500 Float32, EPSG:2056 / LN02, 453.26 to 1,108.32 m. Use the product terms and GeoCat attribution requirement despite generic STAC proprietary flag."
+      },
+      {
+        "dataset": "Reliefkarte 10m - 2001",
+        "publisher": "Amt für Tiefbau und Geoinformation",
+        "url": "https://service.geo.llv.li/download//getfile.php?theme=dhm10m",
+        "bytes": 3046778,
+        "sha256": "3bb17d54336803ad33083a03f864e9373a538e3867486d02e7463a9b35f63424",
+        "catalogue": {
+          "title": "Digitales Terrainmodell DTM (roh, grid 2m) 2001",
+          "url": "https://www.geocat.ch/geonetwork/srv/api/records/17037efd-8fb9-4e99-9346-f03bb7e9c40f/formatters/xml",
+          "verified": "opened (GeoCat XML)"
+        },
+        "description": {
+          "title": "Höhenmodelle - Produkte - Geoinformation - Amt für Tiefbau und Geoinformation - Landesverwaltung - Liechtensteinische Landesverwaltung",
+          "url": "https://www.llv.li/de/landesverwaltung/amt-fuer-tiefbau-und-geoinformation/geodateninfrastruktur/produkte/hoehenmodelle",
+          "verified": "opened"
+        },
+        "licence": "LI-OGD-BY",
+        "role": "reference only",
+        "verified": "opened (anonymous). Palette plus alpha 1487 × 2754 TIFF. The linked metadata describes a different 2 m grid. ATG raw grid download and open terms not checked, not usable as found for elevation."
+      }
+    ],
+    "water": [
+      {
+        "dataset": "Fliessgewässer inkl. Einzugsgebiete",
+        "publisher": "Amt für Umweltschutz",
+        "url": "https://service.geo.llv.li/download//getfile.php?theme=FliessgewaesserFL12LV95",
+        "bytes": 2121742,
+        "sha256": "26e47b963b557c858e90b7fbfecff57cd3bedde48522a996dcdf16e7901abb65",
+        "catalogue": {
+          "title": "Fliessgewässerkataster Liechtenstein",
+          "url": "https://www.geocat.ch/geonetwork/srv/api/records/e8921b7f-137c-4c6b-b610-1061319c0ff2/formatters/xml",
+          "verified": "opened (GeoCat XML)"
+        },
+        "licence": "LI-OGD-BY",
+        "role": "primary",
+        "verified": "opened (anonymous)",
+        "notes": "Fliesgewaesser.gpkg, EPSG:2056. Flige_Gewaesserabschnitt has 3,268 rows (3,124 gueltig=ja, 144 nein), Flige_Route 733 including Rhein, flige_einzugsgebiet 15. Stream geometry does not establish potability."
+      },
+      {
+        "dataset": "Amtliche Vermessung, BO_Bodenbedeckung",
+        "publisher": "Amt für Tiefbau und Geoinformation",
+        "url": "https://service.geo.llv.li/download/",
+        "downloads": "municipal_surveys",
+        "licence": "LI-OGD-BY",
+        "role": "supplement",
+        "verified": "opened (all 11 GeoPackages, no key). Confirm the fee discrepancy before reuse.",
+        "notes": "801 Gewaesser.fliessendes and 155 Gewaesser.stehendes polygons."
+      },
+      {
+        "dataset": "OpenStreetMap water",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/liechtenstein/liechtenstein-261228.osm.pbf",
+        "licence": "ODbL-1.0",
+        "role": "alternative",
+        "verified": "opened (dated PBF, no account or key)",
+        "in_trial": false,
+        "notes": "600 stream ways, 11 river ways, 133 natural=water ways before clipping."
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "OpenStreetMap dams and dykes",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/liechtenstein/liechtenstein-261228.osm.pbf",
+        "licence": "ODbL-1.0",
+        "role": "context only",
+        "verified": "opened (dated PBF, no account or key)",
+        "in_trial": false,
+        "notes": "Two waterway=dam ways and 22 man_made=dyke ways before clipping, including Rheindamm way 6078883 among the dykes. No verified national dam register.",
+        "rhine_context": {
+          "title": "Hochwassersicherheit am Rhein - Lokalaugenschein auf der Dammsanierungsbaustelle in Bendern",
+          "url": "https://www.llv.li/de/medienmitteilungen/hochwassersicherheit-am-rhein-lokalaugenschein-auf-der-dammsanierungsbaustelle-in-bendern",
+          "verified": "opened"
+        }
+      },
+      {
+        "dataset": "Amtliche Vermessung, EO_Einzelobjekt_Flaeche",
+        "publisher": "Amt für Tiefbau und Geoinformation",
+        "url": "https://service.geo.llv.li/download/",
+        "downloads": "municipal_surveys",
+        "licence": "LI-OGD-BY",
+        "role": "context only",
+        "verified": "opened (all 11 GeoPackages, no key). Confirm the fee discrepancy before reuse.",
+        "notes": "24 Uferverbauung, 63 Reservoir, 114 Schwelle records. No inference of dam type or protection level."
+      },
+      {
+        "dataset": "Gefahrenkartierung",
+        "publisher": "Amt für Bevölkerungsschutz",
+        "url": "https://service.geo.llv.li/download//getfile.php?theme=Hazard_Mapping_LV95_V1_3FL_V3",
+        "catalogue": {
+          "title": "Naturgefahrenkarten",
+          "url": "https://www.geocat.ch/geonetwork/srv/api/records/8f1c5a43-810b-4f23-b612-a183bc71a2c7/formatters/xml",
+          "verified": "opened (GeoCat XML)"
+        },
+        "licence": "LI-NC",
+        "role": "not usable as found",
+        "verified": "opened (anonymous ZIP prefix only, 131958 bytes). Hazard maps, no full inspection. Portal restricts use to non-commercial purposes."
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "Amtliche Vermessung, BO_Bodenbedeckung",
+        "publisher": "Amt für Tiefbau und Geoinformation",
+        "url": "https://service.geo.llv.li/download/",
+        "downloads": "municipal_surveys",
+        "licence": "LI-OGD-BY",
+        "role": "candidate",
+        "verified": "opened (all 11 GeoPackages, no key). Confirm the fee discrepancy before reuse.",
+        "notes": "44,961 rows. 95 humusiert.Intensivkultur.Reben, 2,792 humusiert.Acker_Wiese_Weide. Only the former identify vines. No orchard or berry inference."
+      },
+      {
+        "dataset": "OpenStreetMap land use",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/liechtenstein/liechtenstein-261228.osm.pbf",
+        "licence": "ODbL-1.0",
+        "role": "alternative",
+        "verified": "opened (dated PBF, no account or key)",
+        "in_trial": false,
+        "notes": "79 vineyard and 7 orchard ways before clipping. Coverage not checked."
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "Amtliche Vermessung, BO_Bodenbedeckung",
+        "publisher": "Amt für Tiefbau und Geoinformation",
+        "url": "https://service.geo.llv.li/download/",
+        "downloads": "municipal_surveys",
+        "licence": "LI-OGD-BY",
+        "role": "candidate",
+        "verified": "opened (all 11 GeoPackages, no key). Confirm the fee discrepancy before reuse.",
+        "notes": "17,403 Art=Gebaeude rows. Excludes 472 projected building rows. Linearise curves before conversion. Height completeness not checked."
+      },
+      {
+        "dataset": "OpenStreetMap buildings",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/liechtenstein/liechtenstein-261228.osm.pbf",
+        "licence": "ODbL-1.0",
+        "role": "alternative",
+        "verified": "opened (dated PBF, no account or key)",
+        "in_trial": false,
+        "notes": "17,909 building=* ways before clipping. Counts are ways, not a census."
+      },
+      {
+        "dataset": "Gebäude- und Wohnungsregister (öffentliche Merkmale)",
+        "publisher": "Amt für Statistik",
+        "url": "https://service.geo.llv.li/download//getfile.php?theme=gwr",
+        "bytes": 476959,
+        "sha256": "d341ff7d3037d318eb0494fe5bc0bd81c0b472909fd9be85b93d1a1af612de32",
+        "catalogue": {
+          "title": "Gebäude- und Wohnungsregister Liechtenstein",
+          "url": "https://www.geocat.ch/geonetwork/srv/api/records/9e245276-531f-437c-b92f-01081f64836e/formatters/xml",
+          "verified": "opened (GeoCat XML)"
+        },
+        "licence": "LI-GWR",
+        "role": "not usable as found",
+        "verified": "opened (anonymous). 18,144 rows in gwrli.csv, 17,855 distinct GEID, EXTDAT 17 December 2026. Redistribution unclear."
+      }
+    ],
+    "places": [
+      {
+        "dataset": "OpenStreetMap named places",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/liechtenstein/liechtenstein-261228.osm.pbf",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened (dated PBF, no account or key)",
+        "in_trial": true,
+        "notes": "110 place rows, 108 after country filter. Keep name and available aliases."
+      },
+      {
+        "dataset": "Hoheitsgrenzen",
+        "publisher": "Amt für Tiefbau und Geoinformation",
+        "url": "https://service.geo.llv.li/download//getfile.php?theme=hgredxf",
+        "licence": "LI-OGD-BY",
+        "role": "boundary check",
+        "verified": "opened (see bbox_source)"
+      },
+      {
+        "dataset": "Amtliche Vermessung, NO_Nomenklatur_Text",
+        "publisher": "Amt für Tiefbau und Geoinformation",
+        "url": "https://service.geo.llv.li/download/",
+        "downloads": "municipal_surveys",
+        "licence": "LI-OGD-BY",
+        "role": "cross-check",
+        "verified": "opened (all 11 GeoPackages, no key). Confirm the fee discrepancy before reuse.",
+        "notes": "1,847 labels including 11 Ortsname rows."
+      },
+      {
+        "dataset": "Flurnamenkarte/Namenbuch",
+        "publisher": "Amt für Kultur",
+        "url": "https://service.geo.llv.li/download//getfile.php?theme=FlurnamenskarteFL10LV95",
+        "bytes": 3128729,
+        "sha256": "7402803b4d584ee87da96ab7f222a62a12c4ff0c4468600e7a10af498cdb47b9",
+        "catalogue": {
+          "title": "Flurnamen der Liechtensteinischen Gemeinden",
+          "url": "https://www.geocat.ch/geonetwork/srv/api/records/00f86319-c80c-40d0-a127-82f3db833993/formatters/xml",
+          "verified": "opened (GeoCat XML)"
+        },
+        "licence": "LI-NC",
+        "role": "not usable as found",
+        "verified": "opened (anonymous). Follow the non-commercial portal terms despite the more permissive metadata."
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "OpenStreetMap roads and paths",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/liechtenstein/liechtenstein-261228.osm.pbf",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened (dated PBF, no account or key)",
+        "in_trial": false,
+        "notes": "14,699 highway=* ways before clipping. Routing not checked."
+      },
+      {
+        "dataset": "Verzeichnis der Strassen",
+        "publisher": "Amt für Tiefbau und Geoinformation",
+        "url": "https://service.geo.llv.li/download//getfile.php?theme=officialStreet",
+        "bytes": 841775,
+        "sha256": "6604ed5e171897058a669f990dce2b72b8077a168f42042088301e5d11602674",
+        "catalogue": {
+          "title": "Offizielles Verzeichnis der Strassen Liechtenstein",
+          "url": "https://www.geocat.ch/geonetwork/srv/api/records/e29068cd-3574-4226-b75c-ba5128fbdf88/formatters/xml",
+          "verified": "opened (GeoCat XML)"
+        },
+        "licence": "LI-OGD-BY-ABI",
+        "role": "name cross-check",
+        "verified": "opened (anonymous). 1,237 records in OfficialIndexOfStreetsStreet.dbf and 1 in the area DBF. dataset.csv has just the Alpila row. No routing claim."
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "Verzeichnis der Gebäudeadressen",
+        "publisher": "Amt für Tiefbau und Geoinformation",
+        "url": "https://service.geo.llv.li/download//getfile.php?theme=officialAdress",
+        "bytes": 1306445,
+        "sha256": "ea8592ccc2ef85a7db73473e5a21ac62be5a3b39bba6f16dcea597636983bcea",
+        "catalogue": {
+          "title": "Offizielles Verzeichnis der Gebäudeadressen Liechtenstein",
+          "url": "https://www.geocat.ch/geonetwork/srv/api/records/50b86c0b-242c-4be0-9bad-659aed6fe147/formatters/xml",
+          "verified": "opened (GeoCat XML)"
+        },
+        "licence": "LI-OGD-BY-ABI",
+        "role": "primary for a later index",
+        "verified": "opened (anonymous SHP, DBF, PRJ, CSV and licence PDF)",
+        "in_trial": false,
+        "notes": "All CSV EAST/NORTH pairs match the LV95 SHP points to millimetres. See addressing for the separate parser trial."
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "OpenStreetMap help points",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/liechtenstein/liechtenstein-261228.osm.pbf",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened (dated PBF, no account or key)",
+        "in_trial": true,
+        "notes": "220 raw rows, 217 after country filter. AED nodes counted separately. Access and service availability not verified."
+      },
+      {
+        "dataset": "Defibrillatoren in Triesen – Gemeinde Triesen",
+        "publisher": "Gemeinde Triesen",
+        "url": "https://www.triesen.li/defibrillatoren-in-triesen",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened (public reference page). No open redistribution licence verified for this local list."
+      }
+    ]
+  },
+  "bbox_source": {
+    "dataset": "Hoheitsgrenzen",
+    "publisher": "Amt für Tiefbau und Geoinformation",
+    "url": "https://service.geo.llv.li/download//getfile.php?theme=hgredxf",
+    "bytes": 1222448,
+    "sha256": "de7b69b23f1bc9f6f3511787e1009e9b4bea08db4fa29e095d6c1c6d634522ef",
+    "catalogue": {
+      "title": "Hoheitsgrenzen Liechtenstein",
+      "url": "https://www.geocat.ch/geonetwork/srv/api/records/7dd0cb7f-43f9-4db4-b83f-66b43a47f943/formatters/xml",
+      "verified": "opened (GeoCat XML)"
+    },
+    "alternate_url": "https://service.geo.llv.li/download/getfileByUUID.php?id=7dd0cb7f-43f9-4db4-b83f-66b43a47f943",
+    "licence": "LI-OGD-BY",
+    "verified": "opened (same ZIP by theme and by UUID, no account or key)",
+    "member": "Ge_Gemeindegrenze_A.shp",
+    "member_date": "2021-09-10",
+    "member_sha256": "72ba564ba43992078fc4e6f5a81a2937bf74762751ab8162dde27018cb5e115c",
+    "dbf_sha256": "cf39d3cca0838fccd8e812468b0bf85d89ebbb8f86481b61070230b096eb721b",
+    "source_rows": 30,
+    "source_vertices_including_ring_closures": 10231,
+    "municipalities": 11,
+    "crs_evidence": {
+      "title": "Referenzsysteme - Landesvermessung - Amt für Tiefbau und Geoinformation - Landesverwaltung - Liechtensteinische Landesverwaltung",
+      "url": "https://www.llv.li/de/landesverwaltung/amt-fuer-tiefbau-und-geoinformation/landesvermessung/referenzsysteme",
+      "verified": "opened"
+    },
+    "method": "No .prj. Interpret metre coordinates as CH1903+ / LV95 (EPSG:2056) from ATG's reference system, numeric ranges and alignment with all address points. GeoCat lists 21782, 4258 and 4326. Group by R2_NAME and R2_BFSNR, retain holes, dissolve in LV95, transform all vertices to EPSG:4326 with pyproj 3.8.0 / PROJ 9.8.1 (always_xy, CH1903+ to WGS 84 (1)). Check extents against all original parts. For each envelope subtract 0.15 from west and south and add 0.15 to east and north, then floor lower and ceil upper limits to 0.01 degree.",
+    "cross_check": {
+      "dataset": "geoBoundaries gbOpen LIE ADM1, LIE-ADM1-41692755",
+      "publisher": "geoBoundaries, from OpenStreetMap / Wambacher",
+      "metadata_url": "https://www.geoboundaries.org/api/current/gbOpen/LIE/ADM1/",
+      "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/LIE/ADM1/geoBoundaries-LIE-ADM1.geojson",
+      "bytes": 184574,
+      "sha256": "49b358b20a8d207ca219cdb601f5d3a02a6a23d8de1eadd5f212b61e23796769",
+      "licence": "ODbL-1.0",
+      "verified": "opened (11 features, 2017 data, build 2026-11-02)",
+      "bbox": {
+        "west": 9.4716736,
+        "south": 47.0484291,
+        "east": 9.6357143,
+        "north": 47.270581
+      },
+      "max_abs_difference_degrees": 0.000020903
+    }
+  },
+  "country": {
+    "code": "LI",
+    "name": "Liechtenstein",
+    "name_de": "Fürstentum Liechtenstein",
+    "country": "Liechtenstein",
+    "country_iso": "LI",
+    "admin_level": "country",
+    "polygons_in_source": 1,
+    "interior_rings": 0,
+    "bbox": {
+      "west": 9.471682943892443,
+      "south": 47.04842687106965,
+      "east": 9.635693397556745,
+      "north": 47.27057512282803
+    },
+    "bbox_with_margin": {
+      "west": 9.32,
+      "south": 46.89,
+      "east": 9.79,
+      "north": 47.43
+    },
+    "layers": "country_layers",
+    "members": [
+      "LI-01",
+      "LI-02",
+      "LI-03",
+      "LI-04",
+      "LI-05",
+      "LI-06",
+      "LI-07",
+      "LI-08",
+      "LI-09",
+      "LI-10",
+      "LI-11"
+    ],
+    "bbox_source": "bbox_source",
+    "area_km2_lv95": 160.47668742811229,
+    "addresses": 12966
+  },
+  "regions": [
+    {
+      "code": "LI-01",
+      "name": "Balzers",
+      "name_de": "Balzers",
+      "country": "Liechtenstein",
+      "country_iso": "LI",
+      "admin_level": "municipality",
+      "polygons_in_source": 3,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 9.471682943892443,
+        "south": 47.049089928166524,
+        "east": 9.634987508224055,
+        "north": 47.16461101320588
+      },
+      "bbox_with_margin": {
+        "west": 9.32,
+        "south": 46.89,
+        "east": 9.79,
+        "north": 47.32
+      },
+      "layers": "country_layers",
+      "bfs_number": 7003,
+      "addresses": 1621,
+      "addresses_outside_municipality": 0,
+      "addresses_in_margin_box": 12966,
+      "margin_box_contains": [
+        "LI-02",
+        "LI-03",
+        "LI-04",
+        "LI-05",
+        "LI-06",
+        "LI-07",
+        "LI-08",
+        "LI-09",
+        "LI-10",
+        "LI-11"
+      ],
+      "margin_box_intersects_others": 10,
+      "bbox_source": "bbox_source"
+    },
+    {
+      "code": "LI-02",
+      "name": "Eschen",
+      "name_de": "Eschen",
+      "country": "Liechtenstein",
+      "country_iso": "LI",
+      "admin_level": "municipality",
+      "polygons_in_source": 2,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 9.487876942014433,
+        "south": 47.186784004682295,
+        "east": 9.5789965038186,
+        "north": 47.229063284549014
+      },
+      "bbox_with_margin": {
+        "west": 9.33,
+        "south": 47.03,
+        "east": 9.73,
+        "north": 47.38
+      },
+      "layers": "country_layers",
+      "bfs_number": 7007,
+      "addresses": 1340,
+      "addresses_outside_municipality": 0,
+      "addresses_in_margin_box": 12966,
+      "margin_box_contains": [
+        "LI-01",
+        "LI-03",
+        "LI-04",
+        "LI-05",
+        "LI-06",
+        "LI-07",
+        "LI-08",
+        "LI-09",
+        "LI-10",
+        "LI-11"
+      ],
+      "margin_box_intersects_others": 10,
+      "bbox_source": "bbox_source"
+    },
+    {
+      "code": "LI-03",
+      "name": "Gamprin",
+      "name_de": "Gamprin",
+      "country": "Liechtenstein",
+      "country_iso": "LI",
+      "admin_level": "municipality",
+      "polygons_in_source": 2,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 9.492373356468649,
+        "south": 47.187079332078675,
+        "east": 9.56517368290041,
+        "north": 47.23344079756687
+      },
+      "bbox_with_margin": {
+        "west": 9.34,
+        "south": 47.03,
+        "east": 9.72,
+        "north": 47.39
+      },
+      "layers": "country_layers",
+      "bfs_number": 7009,
+      "addresses": 609,
+      "addresses_outside_municipality": 0,
+      "addresses_in_margin_box": 12966,
+      "margin_box_contains": [
+        "LI-01",
+        "LI-02",
+        "LI-04",
+        "LI-05",
+        "LI-06",
+        "LI-07",
+        "LI-08",
+        "LI-09",
+        "LI-10",
+        "LI-11"
+      ],
+      "margin_box_intersects_others": 10,
+      "bbox_source": "bbox_source"
+    },
+    {
+      "code": "LI-04",
+      "name": "Mauren",
+      "name_de": "Mauren",
+      "country": "Liechtenstein",
+      "country_iso": "LI",
+      "admin_level": "municipality",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 9.529348227800119,
+        "south": 47.19515092613378,
+        "east": 9.584879035379947,
+        "north": 47.23149935601457
+      },
+      "bbox_with_margin": {
+        "west": 9.37,
+        "south": 47.04,
+        "east": 9.74,
+        "north": 47.39
+      },
+      "layers": "country_layers",
+      "bfs_number": 7008,
+      "addresses": 1363,
+      "addresses_outside_municipality": 0,
+      "addresses_in_margin_box": 12966,
+      "margin_box_contains": [
+        "LI-01",
+        "LI-02",
+        "LI-03",
+        "LI-05",
+        "LI-06",
+        "LI-07",
+        "LI-08",
+        "LI-09",
+        "LI-10",
+        "LI-11"
+      ],
+      "margin_box_intersects_others": 10,
+      "bbox_source": "bbox_source"
+    },
+    {
+      "code": "LI-05",
+      "name": "Planken",
+      "name_de": "Planken",
+      "country": "Liechtenstein",
+      "country_iso": "LI",
+      "admin_level": "municipality",
+      "polygons_in_source": 5,
+      "interior_rings": 2,
+      "bbox": {
+        "west": 9.524357198093567,
+        "south": 47.15604213488927,
+        "east": 9.591220931339553,
+        "north": 47.192537566004
+      },
+      "bbox_with_margin": {
+        "west": 9.37,
+        "south": 47,
+        "east": 9.75,
+        "north": 47.35
+      },
+      "layers": "country_layers",
+      "bfs_number": 7006,
+      "addresses": 219,
+      "addresses_outside_municipality": 0,
+      "addresses_in_margin_box": 12966,
+      "margin_box_contains": [
+        "LI-01",
+        "LI-02",
+        "LI-03",
+        "LI-04",
+        "LI-06",
+        "LI-07",
+        "LI-08",
+        "LI-09",
+        "LI-10",
+        "LI-11"
+      ],
+      "margin_box_intersects_others": 10,
+      "bbox_source": "bbox_source"
+    },
+    {
+      "code": "LI-06",
+      "name": "Ruggell",
+      "name_de": "Ruggell",
+      "country": "Liechtenstein",
+      "country_iso": "LI",
+      "admin_level": "municipality",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 9.510319525407969,
+        "south": 47.22572791320241,
+        "east": 9.55793220155499,
+        "north": 47.27057512282803
+      },
+      "bbox_with_margin": {
+        "west": 9.36,
+        "south": 47.07,
+        "east": 9.71,
+        "north": 47.43
+      },
+      "layers": "country_layers",
+      "bfs_number": 7010,
+      "addresses": 851,
+      "addresses_outside_municipality": 0,
+      "addresses_in_margin_box": 11609,
+      "margin_box_contains": [
+        "LI-02",
+        "LI-03",
+        "LI-04",
+        "LI-05",
+        "LI-08",
+        "LI-10",
+        "LI-11"
+      ],
+      "margin_box_intersects_others": 10,
+      "bbox_source": "bbox_source"
+    },
+    {
+      "code": "LI-07",
+      "name": "Schaan",
+      "name_de": "Schaan",
+      "country": "Liechtenstein",
+      "country_iso": "LI",
+      "admin_level": "municipality",
+      "polygons_in_source": 5,
+      "interior_rings": 2,
+      "bbox": {
+        "west": 9.485849017202117,
+        "south": 47.06075515917251,
+        "east": 9.624707769551707,
+        "north": 47.194155227544336
+      },
+      "bbox_with_margin": {
+        "west": 9.33,
+        "south": 46.91,
+        "east": 9.78,
+        "north": 47.35
+      },
+      "layers": "country_layers",
+      "bfs_number": 7005,
+      "addresses": 1782,
+      "addresses_outside_municipality": 0,
+      "addresses_in_margin_box": 12966,
+      "margin_box_contains": [
+        "LI-01",
+        "LI-02",
+        "LI-03",
+        "LI-04",
+        "LI-05",
+        "LI-06",
+        "LI-08",
+        "LI-09",
+        "LI-10",
+        "LI-11"
+      ],
+      "margin_box_intersects_others": 10,
+      "bbox_source": "bbox_source"
+    },
+    {
+      "code": "LI-08",
+      "name": "Schellenberg",
+      "name_de": "Schellenberg",
+      "country": "Liechtenstein",
+      "country_iso": "LI",
+      "admin_level": "municipality",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 9.528440768997054,
+        "south": 47.224345958488406,
+        "east": 9.567393872411133,
+        "north": 47.25240530418223
+      },
+      "bbox_with_margin": {
+        "west": 9.37,
+        "south": 47.07,
+        "east": 9.72,
+        "north": 47.41
+      },
+      "layers": "country_layers",
+      "bfs_number": 7011,
+      "addresses": 438,
+      "addresses_outside_municipality": 0,
+      "addresses_in_margin_box": 11609,
+      "margin_box_contains": [
+        "LI-02",
+        "LI-03",
+        "LI-04",
+        "LI-05",
+        "LI-06",
+        "LI-10",
+        "LI-11"
+      ],
+      "margin_box_intersects_others": 10,
+      "bbox_source": "bbox_source"
+    },
+    {
+      "code": "LI-09",
+      "name": "Triesen",
+      "name_de": "Triesen",
+      "country": "Liechtenstein",
+      "country_iso": "LI",
+      "admin_level": "municipality",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 9.512778436000549,
+        "south": 47.04842687106965,
+        "east": 9.603479171105919,
+        "north": 47.124070094067974
+      },
+      "bbox_with_margin": {
+        "west": 9.36,
+        "south": 46.89,
+        "east": 9.76,
+        "north": 47.28
+      },
+      "layers": "country_layers",
+      "bfs_number": 7002,
+      "addresses": 1535,
+      "addresses_outside_municipality": 0,
+      "addresses_in_margin_box": 12966,
+      "margin_box_contains": [
+        "LI-01",
+        "LI-02",
+        "LI-03",
+        "LI-04",
+        "LI-05",
+        "LI-06",
+        "LI-07",
+        "LI-08",
+        "LI-10",
+        "LI-11"
+      ],
+      "margin_box_intersects_others": 10,
+      "bbox_source": "bbox_source"
+    },
+    {
+      "code": "LI-10",
+      "name": "Triesenberg",
+      "name_de": "Triesenberg",
+      "country": "Liechtenstein",
+      "country_iso": "LI",
+      "admin_level": "municipality",
+      "polygons_in_source": 2,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 9.530426700490985,
+        "south": 47.078139882893566,
+        "east": 9.635693397556745,
+        "north": 47.16654926850885
+      },
+      "bbox_with_margin": {
+        "west": 9.38,
+        "south": 46.92,
+        "east": 9.79,
+        "north": 47.32
+      },
+      "layers": "country_layers",
+      "bfs_number": 7004,
+      "addresses": 1626,
+      "addresses_outside_municipality": 0,
+      "addresses_in_margin_box": 12966,
+      "margin_box_contains": [
+        "LI-01",
+        "LI-02",
+        "LI-03",
+        "LI-04",
+        "LI-05",
+        "LI-06",
+        "LI-07",
+        "LI-08",
+        "LI-09",
+        "LI-11"
+      ],
+      "margin_box_intersects_others": 10,
+      "bbox_source": "bbox_source"
+    },
+    {
+      "code": "LI-11",
+      "name": "Vaduz",
+      "name_de": "Vaduz",
+      "country": "Liechtenstein",
+      "country_iso": "LI",
+      "admin_level": "municipality",
+      "polygons_in_source": 7,
+      "interior_rings": 0,
+      "bbox": {
+        "west": 9.495046579721286,
+        "south": 47.08709198500942,
+        "east": 9.61175271994873,
+        "north": 47.19407227318541
+      },
+      "bbox_with_margin": {
+        "west": 9.34,
+        "south": 46.93,
+        "east": 9.77,
+        "north": 47.35
+      },
+      "layers": "country_layers",
+      "bfs_number": 7001,
+      "addresses": 1582,
+      "addresses_outside_municipality": 0,
+      "addresses_in_margin_box": 12966,
+      "margin_box_contains": [
+        "LI-01",
+        "LI-02",
+        "LI-03",
+        "LI-04",
+        "LI-05",
+        "LI-06",
+        "LI-07",
+        "LI-08",
+        "LI-09",
+        "LI-10"
+      ],
+      "margin_box_intersects_others": 10,
+      "bbox_source": "bbox_source"
+    }
+  ],
+  "boundary_notes": [
+    "The country polygon is the union. Seven municipalities have more than one component. Two holes in Planken coincide with pieces of Vaduz and Schaan. Two in Schaan coincide with pieces of Vaduz and Planken.",
+    "All 12,966 address points lie in their COM_FOSNR municipality in LV95. Each margin box intersects every other municipality. Nine contain the entire country. Counting CSV rows per padded box gives 139,912 matches. The 307 rows outside municipalities' largest components are included.",
+    "Geofabrik masks measure possible overlap. Actual duplicate rows in the Swiss, Austrian and Alps PBFs were not checked."
+  ],
+  "municipal_surveys": {
+    "dataset": "Amtliche Vermessung",
+    "publisher": "Amt für Tiefbau und Geoinformation",
+    "catalogue": {
+      "title": "Amtliche Vermessung Fürstentum Liechtenstein",
+      "url": "https://www.geocat.ch/geonetwork/srv/api/records/f8ec7564-4d7f-4636-8368-efb9b7377017/formatters/xml",
+      "verified": "opened (GeoCat XML)"
+    },
+    "licence": "LI-OGD-BY",
+    "verified": "opened (all 11 ZIPs, anonymous, 122717602 bytes). Each portal entry points to ogd.txt. GeoCat flags fees. Resolve this before redistribution.",
+    "crs": "EPSG:2056",
+    "downloads": [
+      {
+        "code": "LI-01",
+        "url": "https://service.geo.llv.li/download//getfile.php?theme=av_Balzers",
+        "bytes": 12322732,
+        "sha256": "0152c10279dc314b883b6e64a8ab3c4687b94ca42991164751f668282815dd3d"
+      },
+      {
+        "code": "LI-02",
+        "url": "https://service.geo.llv.li/download//getfile.php?theme=av_Eschen",
+        "bytes": 12632792,
+        "sha256": "b600b5badc8c2dc0e09478f5402f115644490a0de58da7e7aff4289bd5e40094"
+      },
+      {
+        "code": "LI-03",
+        "url": "https://service.geo.llv.li/download//getfile.php?theme=av_Gamprin",
+        "bytes": 7298651,
+        "sha256": "cee26354f1c14db09683d2f1ebded2bdc7cde1fa23c2813bf99a514d3ed08e85"
+      },
+      {
+        "code": "LI-04",
+        "url": "https://service.geo.llv.li/download//getfile.php?theme=av_Mauren",
+        "bytes": 11288225,
+        "sha256": "afcfafccc6baa1ec1db7dd1ea4018befa9ac4f8e906e7b56ac443afb1e6fdcc8"
+      },
+      {
+        "code": "LI-05",
+        "url": "https://service.geo.llv.li/download//getfile.php?theme=av_Planken",
+        "bytes": 2617314,
+        "sha256": "efe1cb418f0c0b9caa1f7a54f2816b4c6f595ee9560f974a170579917f31c628"
+      },
+      {
+        "code": "LI-06",
+        "url": "https://service.geo.llv.li/download//getfile.php?theme=av_Ruggell",
+        "bytes": 7997664,
+        "sha256": "74f4109d737c04a7a3a60e26886b426af1cf7724a12ae598946486ebf4092058"
+      },
+      {
+        "code": "LI-07",
+        "url": "https://service.geo.llv.li/download//getfile.php?theme=av_Schaan",
+        "bytes": 17199679,
+        "sha256": "5148f2119db8857e6ab783193704ed84a169ba8ab78d9bbe80c92d8f3f0948c8"
+      },
+      {
+        "code": "LI-08",
+        "url": "https://service.geo.llv.li/download//getfile.php?theme=av_Schellenberg",
+        "bytes": 5226030,
+        "sha256": "b51a46dc1b65742be59ae9f8a6eff76e9c12ed1b6ca8ced196da9c417403e884"
+      },
+      {
+        "code": "LI-09",
+        "url": "https://service.geo.llv.li/download//getfile.php?theme=av_Triesen",
+        "bytes": 14076003,
+        "sha256": "f19bb11191b80ec79c552ee6a0597feca8723c7b35127c5116c6453a72efc262"
+      },
+      {
+        "code": "LI-10",
+        "url": "https://service.geo.llv.li/download//getfile.php?theme=av_Triesenberg",
+        "bytes": 16902819,
+        "sha256": "a79586ccc393f84f9b63017ada6799708332e772a0846d72b43bf7a97c927071"
+      },
+      {
+        "code": "LI-11",
+        "url": "https://service.geo.llv.li/download//getfile.php?theme=av_Vaduz",
+        "bytes": 15155693,
+        "sha256": "15cacbb246cea181fb9d1315ae9b7248e9fe6ca77d7daecb986b1b43c5030648"
+      }
+    ]
+  },
+  "osm_extract": {
+    "dataset": "Geofabrik Liechtenstein",
+    "publisher": "OpenStreetMap contributors via Geofabrik",
+    "licence": "ODbL-1.0",
+    "listing": {
+      "title": "Download OpenStreetMap for Liechtenstein | Geofabrik Download Server",
+      "url": "https://download.geofabrik.de/europe/liechtenstein.html",
+      "verified": "opened"
+    },
+    "latest": "https://download.geofabrik.de/europe/liechtenstein/liechtenstein-latest.osm.pbf",
+    "url": "https://download.geofabrik.de/europe/liechtenstein/liechtenstein-261228.osm.pbf",
+    "bytes": 3531737,
+    "sha256": "83e3683f01fce4e289c6c37c2eb1f4cdcfed1bf4708d0ce9dba5d9b8aec4005a",
+    "data_up_to": "2026-12-28T21:21:02Z",
+    "verified": "opened (anonymous latest redirected to dated extract, PBF header read)",
+    "country_relation": 1155955,
+    "bbox": {
+      "west": 9.4716829,
+      "south": 47.0484269,
+      "east": 9.6356933,
+      "north": 47.2705751
+    },
+    "masks": [
+      {
+        "extract": "liechtenstein",
+        "listing": {
+          "title": "Download OpenStreetMap for Liechtenstein | Geofabrik Download Server",
+          "url": "https://download.geofabrik.de/europe/liechtenstein.html",
+          "verified": "opened"
+        },
+        "url": "https://download.geofabrik.de/europe/liechtenstein/liechtenstein.poly",
+        "bytes": 3425,
+        "sha256": "0e3b94b2bf27d91dbcc412760d0c81c3ce047a42c5df4470d94f79c8b0ce7c3c",
+        "verified": "opened (mask only for neighbouring extracts)",
+        "intersection_with_li_km2_lv95": 160.47659,
+        "li_address_rows_covered": 12966,
+        "raw_places_covered": 110,
+        "raw_pois_covered": 219
+      },
+      {
+        "extract": "alps",
+        "listing": {
+          "title": "Download OpenStreetMap for Alps | Geofabrik Download Server",
+          "url": "https://download.geofabrik.de/europe/alps.html",
+          "verified": "opened"
+        },
+        "url": "https://download.geofabrik.de/europe/alps/alps.poly",
+        "bytes": 2867,
+        "sha256": "f84eadb7f1e87e5befdd0bd228b457ef54b1e2463763514ca25f7cd5359b30e9",
+        "verified": "opened (mask only for neighbouring extracts)",
+        "intersection_with_li_km2_lv95": 160.47669,
+        "li_address_rows_covered": 12966,
+        "raw_places_covered": 110,
+        "raw_pois_covered": 220
+      },
+      {
+        "extract": "switzerland",
+        "listing": {
+          "title": "Download OpenStreetMap for Switzerland | Geofabrik Download Server",
+          "url": "https://download.geofabrik.de/europe/switzerland.html",
+          "verified": "opened"
+        },
+        "url": "https://download.geofabrik.de/europe/switzerland/switzerland.poly",
+        "bytes": 26551,
+        "sha256": "4f254d87aaa51f0903df76052c114685672ccf2de043a334c246d7a3fb8db179",
+        "verified": "opened (mask only for neighbouring extracts)",
+        "intersection_with_li_km2_lv95": 9.51164,
+        "li_address_rows_covered": 61,
+        "raw_places_covered": 1,
+        "raw_pois_covered": 7
+      },
+      {
+        "extract": "austria",
+        "listing": {
+          "title": "Download OpenStreetMap for Austria | Geofabrik Download Server",
+          "url": "https://download.geofabrik.de/europe/austria.html",
+          "verified": "opened"
+        },
+        "url": "https://download.geofabrik.de/europe/austria/austria.poly",
+        "bytes": 15515,
+        "sha256": "64254d2b4cb9a3c7fb1d9ad9c5c2ce2184c0d632c921d1877a0d2a9139d22248",
+        "verified": "opened (mask only for neighbouring extracts)",
+        "intersection_with_li_km2_lv95": 16.10288,
+        "li_address_rows_covered": 219,
+        "raw_places_covered": 10,
+        "raw_pois_covered": 3
+      }
+    ]
+  },
+  "addressing": {
+    "order": "Write the street and house number including any letter, then four-digit postcode and postal locality, e.g. Städtle 36, 9490 Vaduz.",
+    "sources": [
+      {
+        "title": "Erfassung von Gebäuden in der Amtlichen Vermessung und im Gebäude- und Wohnungsregister",
+        "url": "https://www.llv.li/serviceportal2/amtsstellen/amt-fuer-tiefbau-und-geoinformation/richtlinie_av-gwr.pdf",
+        "verified": "opened"
+      },
+      {
+        "title": "Liechtensteinische Post AG",
+        "url": "https://post.li/?post_type=filialen",
+        "verified": "opened"
+      },
+      {
+        "title": "PLZ – Postleitzahlen Schweiz",
+        "url": "https://www.post.ch/de/kundencenter/onlinedienste/plz-suche/info",
+        "verified": "opened"
+      },
+      {
+        "title": "Amtliches Ortschaftenverzeichnis",
+        "url": "https://www.swisstopo.admin.ch/de/amtliches-ortschaftenverzeichnis",
+        "verified": "opened"
+      }
+    ],
+    "postal_code": {
+      "format": "Four digits in the shared Swiss and Liechtenstein directory. Keep ZIP_ZIP4 as text, separate from ZIP_ZIPA (0 throughout).",
+      "example_pattern": "9490 Vaduz",
+      "localities": {
+        "9485": "Nendeln",
+        "9486": "Schaanwald",
+        "9487": "Gamprin-Bendern",
+        "9488": "Schellenberg",
+        "9490": "Vaduz",
+        "9491": "Ruggell",
+        "9492": "Eschen",
+        "9493": "Mauren",
+        "9494": "Schaan",
+        "9495": "Triesen",
+        "9496": "Balzers",
+        "9497": "Triesenberg",
+        "9498": "Planken"
+      },
+      "notes": "Observed in dataset.csv and confirmed by the postcode and locality tables in Hoheitsgrenzen. No 9489 in these snapshots. Postal locality differs from municipality, e.g. 9497 spans 7001, 7004, 7005."
+    },
+    "snapshot": {
+      "csv": "dataset.csv",
+      "csv_member_date": "2026-08-18",
+      "latest_modified": "2026-08-10",
+      "csv_rows": 12966,
+      "shp": "OfficialIndexOfAddresses.shp",
+      "shp_points": 12966,
+      "dbf_rows": 12966,
+      "distinct_ADR_EGAID": 12966,
+      "distinct_BDG_EGID": 12757,
+      "distinct_STR_ESID": 944,
+      "distinct_STN_NAME": 861,
+      "real": 12733,
+      "planned": 233,
+      "real_official_reliable": 12693,
+      "digits_only": 12184,
+      "digits_plus_lowercase_letter": 782,
+      "coordinates": "EPSG:2056 EAST,NORTH in metres. For WGS84 longitude,latitude use WGS84_E,WGS84_N, reversing the CSV order.",
+      "keys": "Use ADR_EGAID for the address, STR_ESID for the street, COM_FOSNR for the municipality. ADR_EDID identifies an entrance. No apartment identifier verified."
+    },
+    "current_code": {
+      "verified": "measured, 2ec41fb. Parsed every CSV row, then ran example lookups against a separate scratch de-1 index of the 12,693 real, official, reliable rows.",
+      "with_postcode_mistaken_for_house_number": 12966,
+      "without_postcode_correct_house_number": 12966,
+      "examples": [
+        "Städtle 36, 9490 Vaduz -> house 9490, street staedtle 36, empty postcode, no match.",
+        "Städtle 36 Vaduz and Staedtle 36 Vaduz match. Stadtle 36 Vaduz misses.",
+        "9490 Vaduz passes is_address_query and fails is_german_postcode_query.",
+        "Landstrasse 20 matches in Balzers, Schaan and Triesenberg."
+      ],
+      "normalization": "de-1 collapses 861 source street strings to 859. Preserve originals and qualifiers. _parts_de, _parts_de_number_first and is_german_postcode_query expect five postcode digits. No LI-specific dispatch. tools/build_addresses.py filters to US."
+    }
+  },
+  "emergency": {
+    "source": {
+      "title": "Häufige Fragen / FAQ :: Landespolizei FL",
+      "url": "https://www.landespolizei.li/ueber-uns/haeufige-fragen-faq",
+      "verified": "opened"
+    },
+    "numbers": {
+      "112": "Euro-Notruf",
+      "117": "Polizei",
+      "118": "Feuerwehr",
+      "144": "Rettungsdienst"
+    },
+    "raw_osm_nodes": {
+      "defibrillator": 244,
+      "defibrillator_access": {
+        "yes": 123,
+        "permissive": 56,
+        "private": 54,
+        "no": 4,
+        "missing": 7
+      },
+      "siren": 23,
+      "assembly_point": 2
+    },
+    "verified": "opened (police FAQ). Measured tags, no AED class in this trial. Availability and completeness not checked."
+  },
+  "trial_build": {
+    "base": "2ec41fb",
+    "tool": "tools/build_places_region.py",
+    "region": "Liechtenstein",
+    "bbox": null,
+    "environment": "Python 3.13.13, osmium 4.4.0, SQLite 3.50.4, Shapely 2.2.0",
+    "verified": "measured (scratch only, no pack or app test)",
+    "method": "Run on pinned PBF with --region Liechtenstein and a new --out directory. Check each stored point or area centroid with covers on OSM relation 1155955. Filter separate SQLite backups, rebuild place_fts, run FTS integrity-check and PRAGMA integrity_check. No VACUUM.",
+    "files": {
+      "places.sqlite": {
+        "raw_count": 110,
+        "raw_bytes": 57344,
+        "raw_sha256": "c7338fadd7c0a6e3668ba2de3639fef8dabeace435da523d68598db9fa73789f",
+        "clipped_count": 108,
+        "clipped_bytes": 57344,
+        "clipped_sha256": "6e3cb8246e16d6e711f0322a9efc1f6365d5a020d13efba5fd689172c7a3e1cd"
+      },
+      "national.sqlite": {
+        "raw_count": 220,
+        "raw_bytes": 45056,
+        "raw_sha256": "346182178a9e7238bc663629df9b0b8f40ac23ea64a2035c6108366f388a55b0",
+        "clipped_count": 217,
+        "clipped_bytes": 45056,
+        "clipped_sha256": "6eb578c3857a421df3083683e86f9057a7a67dfe381a8d15ce7c3f70cb093b38"
+      }
+    },
+    "total_bytes_each_pair": 102400,
+    "raw_unnamed_pois": 125,
+    "clipped_pois_by_class": {
+      "ambulance_station": 4,
+      "camp_site": 3,
+      "clinic": 1,
+      "community_centre": 9,
+      "dentist": 3,
+      "doctors": 10,
+      "drinking_water": 71,
+      "fire_station": 12,
+      "fuel": 12,
+      "hardware": 1,
+      "hospital": 1,
+      "pharmacy": 6,
+      "police": 4,
+      "shelter": 4,
+      "social_facility": 4,
+      "supermarket": 23,
+      "toilets": 46,
+      "water_point": 2,
+      "water_tank": 1
+    },
+    "outside": [
+      "n5077256572 Bettlerjöchle",
+      "n5077256574 Gemsagrat",
+      "n3575437116 drinking_water",
+      "n11315861594 drinking_water",
+      "w9451729 Landeskrankenhaus Feldkirch"
+    ],
+    "checks": "Same five outside ATG and OSM. Retain w486420157 Liechtensteinisches Landesspital. Both files passed integrity checks. FTS matched all 11 municipality names and Bendern, Nendeln, Schaanwald, Malbun and Gritsch after filtering."
+  },
+  "pilot": {
+    "region": "LI",
+    "packaging_key": "eu-li",
+    "inputs": "osm_extract.url and SHA-256, with the administrative relation from that same PBF. bbox_source is a QA reference only.",
+    "scope": "Nationwide place finder and help points. Review near-border points before freezing a cut. Exclude addresses, other layers, AED ingestion, runtime, packaging and publication."
+  }
+}
