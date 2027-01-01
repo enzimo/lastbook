@@ -1,0 +1,1311 @@
+{
+  "about": "Detailed maps for Lithuania. One proposed country region, plus the ten county alternatives. See docs/REGIONS-LT.md for discussion. No code reads this file and nothing here ships.",
+  "status": "proposal",
+  "checked": "2026-12-31",
+  "how_checked": "Anonymous reads on 31 December 2026 UTC. 'opened' covers only the page or bytes described. 'search only' means a result without readable content. 'not checked' identifies missing tests. Measurements come from downloaded files or the unmodified repository at 7abe0b4. Retrieval dates do not date the underlying surveys.",
+  "codes": {
+    "proposal": "LT for Lithuania. Use full ISO 3166-2:LT codes if split by county. Municipalities have numeric suffixes LT-01 through LT-60.",
+    "verified": "opened: ISO 3166-2:LT - Wikipedia and all ten geoBoundaries ADM1 shapeISO values. ISO's own register not checked.",
+    "url": "https://en.wikipedia.org/wiki/ISO_3166-2:LT",
+    "why": "Both engine/address_search.py STATE_CODES and packaging/state_maps.py NAMES contain AL (Alabama) and UT (Utah). Neither contains LT, KL, KU, MR, PN, SA, TA, TE or VL.",
+    "index_names": "LT fits the two-capital address index rule in engine/setup/manifest.py and engine/setup/install.py. LT-AL and eu-lt do not. This says nothing about parser support.",
+    "packaging": {
+      "existing_key": "eu-lt",
+      "title": "Lithuania",
+      "iso": "LT",
+      "extract": "lithuania",
+      "box": [
+        20.6186,
+        53.8922,
+        26.8387,
+        56.4533
+      ],
+      "verified": "packaging/europe-countries.json, before the 0.15 degree margin. packaging/country-publication.json has an empty countries object. Keep eu-lt as the build key."
+    }
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (nid part today)",
+    "crops": "crops.sqlite",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "ODbL-1.0": {
+      "name": "Open Data Commons Open Database License (ODbL) v1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors. Data available under the Open Database License (ODbL) 1.0.",
+      "copyright_url": "https://www.openstreetmap.org/copyright",
+      "guidelines_url": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+      "share_alike": true,
+      "verified": "opened: OSM copyright, OSMF attribution guidelines and ODbL §§4.2–4.6. Display credit on the map, retain notices, include licence or URI with data and documentation, offer the derived database or qualifying changes in machine-readable form."
+    },
+    "CC-BY-4.0": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "deed": "https://creativecommons.org/licenses/by/4.0/deed.lt",
+      "attribution": "Valstybės įmonė Registrų centras, Lietuvos Respublikos adresų registras (AR), retrieved 2026-12-31 UTC. County bounds transformed to WGS 84 and rounded. Municipalities grouped by county. CC BY 4.0.",
+      "source_urls": [
+        "https://data.gov.lt/datasets/1344/",
+        "https://data.gov.lt/datasets/1345/"
+      ],
+      "share_alike": false,
+      "verified": "opened: Lithuanian deed and legal code §§3–4. Proposed wording. Include source and licence links, retain creator, copyright, disclaimer and prior change notices as supplied, identify modifications. Use the actual source record and changes for each layer.",
+      "additional_credits": {
+        "ar_addresses": "Valstybės įmonė Registrų centras, Lietuvos Respublikos adresų registras (AR). Address records joined, reprojected and indexed. CC BY 4.0.",
+        "grpk": "GRPK – Georeference base cadastre © Ministry of Environment of the Republic of Lithuania. Open subset supplied by VšĮ Statybos sektoriaus vystymo agentūra (SSVA), clipped and converted. CC BY 4.0.",
+        "hydro": "Annex I. Hidrografija, Aplinkos apsaugos agentūra and Lietuvos Respublikos žemės ūkio ministerija, via SSVA. Selected and reprojected. CC BY 4.0.",
+        "gdr50lt": "GDR50LT, Nacionalinė žemės tarnyba prie Aplinkos ministerijos. Converted for offline use. CC BY 4.0."
+      },
+      "credit_source": "https://www.geoportal.lt/geoportal/en/web/en/copyright"
+    },
+    "Copernicus-WorldDEM-30": {
+      "name": "Licence for Copernicus DEM instance COP-DEM-GLO-30-F Global 30m Full, Free & Open",
+      "url": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+      "bundle_url": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+      "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+      "unmodified": "© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+      "liability": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30",
+      "share_alike": false,
+      "verified": "opened: Article 6 in both PDFs. Include the applicable credit and liability notice, pass the obligations on to subsequent distributors and avoid implying endorsement."
+    },
+    "not-specified": {
+      "name": "No open redistribution licence verified",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "not checked: no grant verified for the particular release. Not usable as found. See each dataset record for access terms."
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "Copernicus DEM - Global and European Digital Elevation Model | Copernicus Data Space Ecosystem",
+        "publisher": "European Union and ESA, DLR and Airbus",
+        "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+        "licence": "Copernicus-WorldDEM-30",
+        "verified": "opened: CDSE collection and licence, AWS registry, readme, tile list and sample range GET",
+        "role": "primary",
+        "notes": "GLO-30 is a surface model. Includes trees and buildings. CDSE requires registration for downloads. AWS mirror (2021 release) anonymous, all 32 names for N53–56 × E020–027 listed, a superset. Only bytes 0–16383 of the 30,546,011-byte Vilnius tile read (206, 2400 × 3600 float32). Pixels and remaining files not checked.",
+        "mirror": "https://registry.opendata.aws/copernicus-dem/",
+        "readme": "https://copernicus-dem-30m.s3.amazonaws.com/readme.html",
+        "index": "https://copernicus-dem-30m.s3.amazonaws.com/tileList.txt",
+        "sample": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N54_00_E025_00_DEM/Copernicus_DSM_COG_10_N54_00_E025_00_DEM.tif"
+      }
+    ],
+    "water": [
+      {
+        "dataset": "Annex I. Hidrografija (INSPIRE parsisiuntimo paslauga)",
+        "publisher": "Aplinkos apsaugos agentūra and Lietuvos Respublikos žemės ūkio ministerija via SSVA",
+        "url": "https://www.geoportal.lt/metadata-catalog/catalog/search/resource/details.page?uuid=%7B3D3C80E8-8BA2-42C4-A694-7AF725EAAB44%7D",
+        "licence": "CC-BY-4.0",
+        "verified": "opened: HVD metadata and anonymous ZIP directory, one complete GML member by range",
+        "role": "primary",
+        "notes": "Monthly GML in EPSG:4258. Includes StandingWater, Watercourse and Wetland. Water features other than DamOrWeir not parsed.",
+        "download": "https://www.inspire-geoportal.lt/resources/atom/hy/data/AnnexI_HY_Hydrography.zip"
+      },
+      {
+        "dataset": "Lietuvos atvirų duomenų portalas| GRPK – Georeferencinio pagrindo kadastro atviri duomenys",
+        "publisher": "VšĮ Statybos sektoriaus vystymo agentūra (SSVA)",
+        "url": "https://data.gov.lt/datasets/3424/",
+        "licence": "CC-BY-4.0",
+        "verified": "opened: catalogue and first 4096 bytes of both public ZIPs without a key",
+        "role": "alternative",
+        "notes": "Reduced monthly GRPK subset includes water, transport, names and land cover. Full inventories not checked.",
+        "metadata": "https://www.geoportal.lt/metadata-catalog/catalog/search/resource/details.page?uuid=%7B83C067E7-7EE1-4AF2-B573-2CC09250E70C%7D",
+        "download": "https://www.geoportal.lt/download/opendata/GRPK/GRPK_Open_SHP.zip",
+        "gdb": "https://www.geoportal.lt/download/opendata/GRPK/GRPK_Open_GDB.zip"
+      },
+      {
+        "dataset": "Lietuvos atvirų duomenų portalas| Lietuvos Respublikos teritorijos M 1:50 000 georeferencinių erdvinių duomenų rinkinys GDR50LT",
+        "publisher": "Nacionalinė žemės tarnyba prie Aplinkos ministerijos (NŽT)",
+        "url": "https://data.gov.lt/datasets/2561/",
+        "licence": "CC-BY-4.0",
+        "verified": "opened: HVD catalogue, Geoportal metadata and distribution link to HTML only",
+        "role": "candidate",
+        "notes": "1:50,000 hydrography, land cover, relief, transport, names and boundaries. Catalogue licence confirmed, metadata uses generic restrictions. Anonymous vector download not verified. Hold until the file terms match.",
+        "metadata": "https://www.geoportal.lt/metadata-catalog/catalog/search/resource/details.page?uuid=%7BC8F4086B-03E0-38A5-F5EF-F7A29A15923B%7D",
+        "landing": "https://www.geoportal.lt/geoportal/web/gdr50lt#savedSearchId=%7B7E555272-FD39-4916-946C-4760C534E2A8%7D&collapsed=true"
+      },
+      {
+        "dataset": "GRPK – Georeferencinio pagrindo kadastro erdvinių duomenų rinkinys (statinis)",
+        "publisher": "Ministry of Environment of the Republic of Lithuania",
+        "url": "https://www.geoportal.lt/metadata-catalog/catalog/search/resource/details.page?uuid=%7B9F44EFEC-709F-1696-7D93-B0EA850A2D0E%7D",
+        "licence": "not-specified",
+        "verified": "opened: full 1:10,000 static record, resource identifier GDR10LT",
+        "role": "excluded",
+        "notes": "Generic copyright/licence only. Unrestricted anonymous download not checked. Not usable as found."
+      },
+      {
+        "dataset": "OpenStreetMap, Lithuania (natural=water, waterway)",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/lithuania/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened: full anonymous PBF, see osm_extract",
+        "role": "fallback",
+        "notes": "Separate ODbL fallback. No inference of potability."
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "Annex I. Hydrography (INSPIRE Download Service), AnnexI_HY_Dam.gml",
+        "publisher": "Aplinkos apsaugos agentūra and Lietuvos Respublikos žemės ūkio ministerija via SSVA",
+        "url": "https://www.geoportal.lt/metadata-catalog/catalog/search/resource/details.page?uuid=%7B3D3C80E8-8BA2-42C4-A694-7AF725EAAB44%7D",
+        "licence": "CC-BY-4.0",
+        "verified": "opened: anonymous range GETs, complete Dam GML member parsed",
+        "role": "primary",
+        "notes": "1,274 DamOrWeir points. Read latitude then longitude in EPSG:4258 before conversion. No height or width elements found, no standalone flood defence layer in the seven entries. Do not assign hazard ratings.",
+        "download": "https://www.inspire-geoportal.lt/resources/atom/hy/data/AnnexI_HY_Hydrography.zip",
+        "archive_bytes": 385448528,
+        "uncompressed_member_bytes": 2006248,
+        "uncompressed_member_sha256": "d653a530fc6d997bd375c0840dd427d5c1cca42d1deac59058982bdd1c4837df"
+      },
+      {
+        "dataset": "OpenStreetMap, Lithuania (waterway=dam/weir, man_made=dyke)",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/lithuania/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened: full anonymous PBF, see osm_extract",
+        "role": "alternative",
+        "notes": "Tag subset counted separately. Lines, nodes and relations can represent the same structure."
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "Lietuvos atvirų duomenų portalas| GRPK – Georeferencinio pagrindo kadastro atviri duomenys",
+        "publisher": "VšĮ Statybos sektoriaus vystymo agentūra (SSVA)",
+        "url": "https://data.gov.lt/datasets/3424/",
+        "licence": "CC-BY-4.0",
+        "verified": "opened: open release and anonymous SHP ZIP prefix",
+        "role": "primary",
+        "notes": "Land cover only. Orchard, vineyard and berry class mapping not checked. Keep the crop layer off until validated.",
+        "download": "https://www.geoportal.lt/download/opendata/GRPK/GRPK_Open_SHP.zip"
+      },
+      {
+        "dataset": "OpenStreetMap, Lithuania (landuse=orchard/vineyard)",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/lithuania/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened: full anonymous PBF, see osm_extract",
+        "role": "alternative",
+        "notes": "Supplement only. No completeness test."
+      },
+      {
+        "dataset": "Lietuvos atvirų duomenų portalas| Lietuvos Respublikos teritorijos žemės ūkio naudmenų ir pasėlių plotų, auginamų kultūrų duomenų rinkinys",
+        "publisher": "Nacionalinė mokėjimo agentūra prie Žemės ūkio ministerijos via SSVA",
+        "url": "https://data.gov.lt/datasets/3396/",
+        "licence": "not-specified",
+        "verified": "opened: public records, no direct download seen",
+        "role": "excluded",
+        "notes": "NMA-paseliai parcels. Copyright restrictions and no open licence verified, account requirements unknown. Not usable as found.",
+        "metadata": "https://www.geoportal.lt/metadata-catalog/catalog/search/resource/details.page?uuid=%7B7AF3F5B2-DC58-4EC5-916C-813E994B2DCF%7D"
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "OpenStreetMap, Lithuania (building, height, building:levels)",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/lithuania/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened: full anonymous PBF, see osm_extract",
+        "role": "primary",
+        "notes": "Footprints and height where mapped. No height or coverage audit."
+      }
+    ],
+    "places": [
+      {
+        "dataset": "OpenStreetMap, Lithuania (named place nodes and areas)",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/lithuania/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened: full anonymous PBF, see osm_extract",
+        "role": "primary",
+        "notes": "Scratch trial, including one alternative label at most."
+      },
+      {
+        "dataset": "Lietuvos atvirų duomenų portalas| Adresų registro gyvenamųjų vietovių tekstinių duomenų rinkinys",
+        "publisher": "Valstybės įmonė Registrų centras",
+        "url": "https://data.gov.lt/datasets/1287/",
+        "licence": "CC-BY-4.0",
+        "verified": "opened: catalogue and anonymous full file",
+        "role": "supplement",
+        "notes": "20,881 locality rows. VARDAS_K and VARDAS support inflected and nominative names. Join by GYV_KODAS.",
+        "download": "https://www.registrucentras.lt/aduomenys/?byla=adr_gyvenamosios_vietoves.csv"
+      },
+      {
+        "dataset": "Lietuvos atvirų duomenų portalas| Adresų registro apskričių erdviniai duomenys",
+        "publisher": "Valstybės įmonė Registrų centras",
+        "url": "https://data.gov.lt/datasets/1344/",
+        "licence": "CC-BY-4.0",
+        "verified": "opened: catalogue and anonymous full file",
+        "role": "boundary",
+        "notes": "County bounds and inclusion test. See bbox_source.",
+        "download": "https://www.registrucentras.lt/aduomenys/?byla=adr_gra_apskritys.json"
+      },
+      {
+        "dataset": "Lietuvos atvirų duomenų portalas| Adresų registro savivaldybių erdviniai duomenys",
+        "publisher": "Valstybės įmonė Registrų centras",
+        "url": "https://data.gov.lt/datasets/1345/",
+        "licence": "CC-BY-4.0",
+        "verified": "opened: catalogue and anonymous full file",
+        "role": "boundary",
+        "notes": "Municipal labels by SAV_KODAS, county by APS_KODAS.",
+        "download": "https://www.registrucentras.lt/aduomenys/?byla=adr_gra_savivaldybes.json"
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "OpenStreetMap, Lithuania (highway)",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/lithuania/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened: full anonymous PBF, see osm_extract",
+        "role": "primary",
+        "notes": "Base-map candidate. No linework built in the trial."
+      },
+      {
+        "dataset": "Lietuvos atvirų duomenų portalas| GRPK – Georeferencinio pagrindo kadastro atviri duomenys",
+        "publisher": "VšĮ Statybos sektoriaus vystymo agentūra (SSVA)",
+        "url": "https://data.gov.lt/datasets/3424/",
+        "licence": "CC-BY-4.0",
+        "verified": "opened: open catalogue and ZIP prefix",
+        "role": "alternative",
+        "notes": "Transport features. Routing topology not checked.",
+        "download": "https://www.geoportal.lt/download/opendata/GRPK/GRPK_Open_SHP.zip"
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "Lietuvos atvirų duomenų portalas| Adresų registro žemės sklypams ir pastatams suteiktų adresų erdviniai duomenys",
+        "publisher": "Valstybės įmonė Registrų centras",
+        "url": "https://data.gov.lt/datasets/1351/",
+        "licence": "CC-BY-4.0",
+        "verified": "opened: catalogue, old JSON prefix and separate anonymous national ZIP",
+        "role": "primary",
+        "notes": "Point geometry EPSG:3346. Join AOB_KODAS to the text file for numbers. The 2021 catalogue attachment and current RC ZIP differ. Geoportal describes open AR points, but the JS page did not confirm the exact current filename. Reconfirm release terms before packaging.",
+        "download": "https://www.registrucentras.lt/aduomenys/?byla=adr_gra_adresai_LT.zip",
+        "old_attachment": "https://data.gov.lt/media/filer_public/c7/57/c75751c9-7484-41e4-bb35-1f8f9a74de0e/adresai_lt.json",
+        "open_products": "https://www.geoportal.lt/geoportal/atviri-duomenys",
+        "discovery": "https://raw.githubusercontent.com/govlt/national-boundaries-api/main/create-database.sh"
+      },
+      {
+        "dataset": "Lietuvos atvirų duomenų portalas| Adresų registro žemės sklypams ir pastatams suteiktų adresų tekstiniai duomenys",
+        "publisher": "Valstybės įmonė Registrų centras",
+        "url": "https://data.gov.lt/datasets/1342/",
+        "licence": "CC-BY-4.0",
+        "verified": "opened: catalogue and anonymous full file",
+        "role": "component",
+        "notes": "Building and parcel text. NR, KORPUSO_NR, PASTO_KODAS, GAT_KODAS, GYV_KODAS and SAV_KODAS.",
+        "download": "https://www.registrucentras.lt/aduomenys/?byla=adr_stat_lr.csv"
+      },
+      {
+        "dataset": "Lietuvos atvirų duomenų portalas| Adresų registro gatvių tekstinių duomenų rinkinys",
+        "publisher": "Valstybės įmonė Registrų centras",
+        "url": "https://data.gov.lt/datasets/1293/",
+        "licence": "CC-BY-4.0",
+        "verified": "opened: catalogue and anonymous full file",
+        "role": "component",
+        "notes": "60,514 street rows. GAT_KODAS, VARDAS_K, TIPAS and TIPO_SANTRUMPA.",
+        "download": "https://www.registrucentras.lt/aduomenys/?byla=adr_gatves.csv"
+      },
+      {
+        "dataset": "Lietuvos atvirų duomenų portalas| Adresų registro gyvenamųjų ir negyvenamųjų patalpų adresus apibūdinantys tekstiniai duomenys",
+        "publisher": "Valstybės įmonė Registrų centras",
+        "url": "https://data.gov.lt/datasets/1343/",
+        "licence": "CC-BY-4.0",
+        "verified": "opened: catalogue and anonymous CSV prefix",
+        "role": "component",
+        "notes": "Separate premises table, PAT_KODAS and PATALPOS_NR by AOB_KODAS. Full join not checked.",
+        "download": "https://www.registrucentras.lt/aduomenys/?byla=adr_pat_lr.csv"
+      },
+      {
+        "dataset": "Lietuvos atvirų duomenų portalas| Administracinių-teritorinių vienetų ir seniūnijų, gyvenamųjų vietovių, gatvių, adresų (žemės sklypų ir (ar) pastatų, patalpų) tekstinių duomenų su koordinatėmis rinkinys",
+        "publisher": "Valstybės įmonė Registrų centras",
+        "url": "https://data.gov.lt/datasets/4084/",
+        "licence": "not-specified",
+        "verified": "opened: catalogue only, access marked Apriboti",
+        "role": "excluded",
+        "notes": "Restricted AR2 service. Anonymous bulk data and open licence not verified. Not usable as found."
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "OpenStreetMap, Lithuania (amenity, emergency, shop and tourism)",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/lithuania/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened: full anonymous PBF, see osm_extract",
+        "role": "primary",
+        "notes": "Scratch trial. The builder does not create an AED class. No verified national AED inventory or real-time availability checks."
+      }
+    ]
+  },
+  "addressing": {
+    "order": "Street and type, house with optional letter, block and/or flat, then five-digit code and locality. A rural settlement may precede the postal office or district municipality. Allow no street.",
+    "postal_code": {
+      "format": "LT-XXXXX on incoming international mail, prefix optional domestically. Preserve leading zeroes.",
+      "example": "Laisvės pr. 40-12, LT-04340 Vilnius",
+      "pattern": "^(?:LT-)?[0-9]{5}$"
+    },
+    "street_types": {
+      "g.": "gatvė",
+      "pr.": "prospektas",
+      "al.": "alėja",
+      "a.": "aikštė"
+    },
+    "references": [
+      "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/ltuEn.pdf",
+      "https://www.post.lt/lt/duk",
+      "https://www.post.lt/lt/prenumerata-verslui",
+      "https://raseiniai.lt/kalbos-klaidos/"
+    ],
+    "verified": "opened: UPU Lithuania, Lithuanian Post FAQ and subscription instructions, Raseiniai language guidance",
+    "current_code": [
+      "US number-first detection takes 04340 Vilnius as a house and street. Only a matching German index provides the postcode exception.",
+      "_parts_de takes 04340 as the house in the international example and 12 in the domestic one. Savanorių pr. 18 K1 yields None.",
+      "normalize and normalize_de both produce klaip da iauliai for Klaipėda Šiauliai. Only us and de-1 indexes are queried. tools/build_addresses.py filters US, takes five leading postcode characters and two region letters."
+    ],
+    "proposal": "Separate LT normalization. Preserve original Unicode, distinguish house, letter, block, flat and postcode before punctuation folding. Index diacritic-free keys and reviewed aliases separately. Do not infer a US state from al.",
+    "register_check": {
+      "verified": "measured on full downloads, separate from the OSM scratch trial. Point token counts and unique numeric AOB_KODAS sets, not validation of every geometry. CSV counts exclude headers.",
+      "zip_bytes": 62632861,
+      "zip_sha256": "2aba3232bfd1828a20ff927c8ce65f47016cfa564ab8fcc079e67ee6b20041b1",
+      "point_member_sha256": "d78b7a54cec9704cda07e672dece056c10b6d8510ef76436e6336f8d0bae5bdd",
+      "points": 1134110,
+      "building_parcel_csv_sha256": "da9b096ad451ee58db885065312cd63290338f7f8f81bc107e10428f6f187b91",
+      "text_rows": 1134252,
+      "shared_ids": 1134106,
+      "point_only": 4,
+      "text_only": 146,
+      "prefixed_postcodes": 1133936,
+      "leading_zero": 52434,
+      "empty_postcode": 316,
+      "empty_gat_kodas": 73090,
+      "nr_with_ascii_letter": 152987,
+      "nonempty_korpuso_nr": 3763,
+      "street_csv_sha256": "6a7dfab7ffad5e39481b6443f2f5c088f466b96c0be5ee1c0b901f3f11178dd0",
+      "locality_csv_sha256": "96fcef35d61f97da5b39e2ddcf5eaf2e8babf72ef5dec7f2022d7363b778070c",
+      "api_sample": "https://get.data.gov.lt/datasets/gov/rc/ar/adresotaskas/AdresoTaskas?limit(2)",
+      "api_result": "HTTP 200, empty _data for limit(2). No conclusion on national coverage."
+    }
+  },
+  "emergency_numbers": {
+    "numbers": [
+      {
+        "number": "112",
+        "use": "Emergency services",
+        "url": "https://bpc.lrv.lt/en/about-us/about-the-centre/",
+        "verified": "opened via web reader, direct HTTP 403"
+      }
+    ]
+  },
+  "bbox_source": {
+    "dataset": "Lietuvos atvirų duomenų portalas| Adresų registro apskričių erdviniai duomenys",
+    "publisher": "Valstybės įmonė Registrų centras",
+    "url": "https://data.gov.lt/datasets/1344/",
+    "download": "https://www.registrucentras.lt/aduomenys/?byla=adr_gra_apskritys.json",
+    "licence": "CC-BY-4.0",
+    "verified": "opened: catalogue, file and licence. Anonymous full GeoJSON download. The file URL can change in place.",
+    "formav_dat": "2026-12-01",
+    "bytes": 9590360,
+    "sha256": "63df82e2f97f9f9a5f39200aa78bc939a9a13cefd85ac5317781fa0cf16fd456",
+    "canonical_features_sha256": "9121135fe83ac60ef83fdb8758a51dfb9154e662c44f41ee4114e3b8d2ac81f3",
+    "canonical_method": "SHA-256 of json.dumps(features, sort_keys=True, separators=(',', ':')).encode('utf-8') on original features in file order before transformation. The file contains formav_dat and no request timestamp.",
+    "method": "Ten EPSG:3346 features. Transform each vertex with pyproj 3.8.0, PROJ 9.8.1, Transformer.from_crs(3346,4326,always_xy=True). Count ring closures. Feature IDs are file id values, including zero. Extrema in degrees rounded to 8 decimal places. From unrounded extrema subtract 0.15 west/south and floor to hundredths, add 0.15 east/north and ceil to hundredths.",
+    "municipalities": {
+      "dataset": "Lietuvos atvirų duomenų portalas| Adresų registro savivaldybių erdviniai duomenys",
+      "url": "https://data.gov.lt/datasets/1345/",
+      "download": "https://www.registrucentras.lt/aduomenys/?byla=adr_gra_savivaldybes.json",
+      "licence": "CC-BY-4.0",
+      "verified": "opened: 60 features, grouped by APS_KODAS using SAV_PAV as supplied",
+      "formav_dat": "2026-12-01",
+      "bytes": 18365159,
+      "sha256": "1928f02cbe0f01e84518e9e43e3447cf198da14527efeeacd70ec7f8720a4f4d",
+      "canonical_features_sha256": "4650f8c4e72fb5f8d091fe14a2c47ff4f58a9f5d2bfa62b95fc93a91cd144c37"
+    },
+    "cross_check": {
+      "publisher": "geoBoundaries gbOpen, from Registrų centras via the National Boundaries and Addresses API of Lithuania",
+      "licence": "CC-BY-4.0",
+      "verified": "opened: both metadata records and full GeoJSONs, build 2026-12-22. Separate processing of the same register. ADM0 and all ten ADM1 boxes agree to 8 decimals.",
+      "adm0": {
+        "id": "LTU-ADM0-93581863",
+        "url": "https://www.geoboundaries.org/api/current/gbOpen/LTU/ADM0/",
+        "download": "https://www.geoboundaries.org/data/snapshots/64c2d8ecd0fe8481558ab931dbeeb8a5f74353ee79406e3b10576d22fb4e03ed/gbOpen/LTU/ADM0/geoBoundaries-LTU-ADM0.geojson",
+        "sha256": "317b56009de3e4d1e338fa86b1d8082b724308c20bfa44f5f8340ec866f128e8",
+        "bbox": {
+          "west": 20.95398656,
+          "south": 53.89679137,
+          "east": 26.83551815,
+          "north": 56.45040651
+        }
+      },
+      "adm1": {
+        "id": "LTU-ADM1-58004394",
+        "url": "https://www.geoboundaries.org/api/current/gbOpen/LTU/ADM1/",
+        "download": "https://www.geoboundaries.org/data/snapshots/64c2d8ecd0fe8481558ab931dbeeb8a5f74353ee79406e3b10576d22fb4e03ed/gbOpen/LTU/ADM1/geoBoundaries-LTU-ADM1.geojson",
+        "sha256": "0e7821538406b38eaf541902ee5d24a4ab569817693b4ae5de6485cf9e4d5540"
+      }
+    }
+  },
+  "country": {
+    "code": "LT",
+    "name": "Lithuania",
+    "name_lt": "Lietuva",
+    "admin_level": "country",
+    "area_km2_approx": 65300,
+    "counties": 10,
+    "municipalities": 60,
+    "administration": {
+      "url": "https://www.mfa.lt/en/travel-and-residence/about-lithuania/1338",
+      "title": "About Lithuania | Ministry of Foreign Affairs of the Republic of Lithuania",
+      "verified": "opened via web reader, direct HTTP 403. Ten counties, 60 municipalities."
+    },
+    "members": [
+      "LT-AL",
+      "LT-KL",
+      "LT-KU",
+      "LT-MR",
+      "LT-PN",
+      "LT-SA",
+      "LT-TA",
+      "LT-TE",
+      "LT-UT",
+      "LT-VL"
+    ],
+    "bbox": {
+      "west": 20.95398656,
+      "south": 53.89679137,
+      "east": 26.83551815,
+      "north": 56.45040651
+    },
+    "bbox_with_margin": {
+      "west": 20.8,
+      "south": 53.74,
+      "east": 26.99,
+      "north": 56.61
+    },
+    "bbox_scope": "Extrema of all ten administrative county polygons. Includes waters represented in AR. No maritime entitlement inferred.",
+    "pilot_coverage_bbox": {
+      "west": 20.618591,
+      "south": 53.892206,
+      "east": 26.83873,
+      "north": 56.45329
+    },
+    "pilot_coverage_scope": "Geofabrik PBF header, before any administrative filter. The scratch trial used the full file. A later LT pilot should filter points by the county polygons.",
+    "layers": "country_layers"
+  },
+  "osm_extract": {
+    "dataset": "Download OpenStreetMap for Lithuania | Geofabrik Download Server",
+    "url": "https://download.geofabrik.de/europe/lithuania/index.html",
+    "download": "https://download.geofabrik.de/europe/lithuania/lithuania-261230.osm.pbf",
+    "licence": "ODbL-1.0",
+    "verified": "opened: dated PBF and MD5, downloaded anonymously and checked against the PBF header",
+    "bytes": 225405043,
+    "sha256": "101a41b8aa1883298a8be090fc9ce6fd32b7c8cf083c5b68ea1eb37710129b4b",
+    "md5_url": "https://download.geofabrik.de/europe/lithuania/lithuania-261230.osm.pbf.md5",
+    "md5": "1c2ef79f925b2d3183f7f791fa7f2344",
+    "data_up_to": "2026-12-30T21:21:26Z",
+    "polygon": {
+      "url": "https://download.geofabrik.de/europe/lithuania/lithuania.poly",
+      "sha256": "e39eed51feb99a540263bd825787ce14fdb0207a4b62e5439f199b49abd20f26",
+      "bbox": {
+        "west": 20.61859,
+        "south": 53.89221,
+        "east": 26.83873,
+        "north": 56.45329
+      },
+      "verified": "opened: contemporaneous .poly, lower precision than the PBF header. 39 LT-VL and 1 LT-KL county vertices fall outside it. Exact historic clipping geometry not checked."
+    }
+  },
+  "boundary_notes": [
+    "Curonian Spit crosses the Lithuania–Russia boundary. Nida and Juodkrantė are in LT-KL, as is Rusnė. Dieveniškės lies in the connected LT-VL polygon. No detached county parts or holes. The municipality file does contain holes and a two-piece Panevėžio district.",
+    "A point in the rectangular country box or in the PBF can fall outside every county. Use polygon membership, including the boundary, and handle country edges explicitly for lines and areas."
+  ],
+  "boundary_checks": {
+    "verified": "measured against the pinned PBF, the .poly and transformed AR polygons, longitude before latitude. Opened OSM node and Wikidata for the negative control.",
+    "coast": "https://whc.unesco.org/en/list/994/",
+    "coast_verified": "opened: Curonian Spit - UNESCO World Heritage Centre",
+    "inside": [
+      {
+        "name": "Nida",
+        "node_id": 32445754,
+        "lon": 21.0038475,
+        "lat": 55.3036064,
+        "county": "LT-KL"
+      },
+      {
+        "name": "Juodkrantė",
+        "node_id": 32445755,
+        "lon": 21.1217962,
+        "lat": 55.5428815,
+        "county": "LT-KL"
+      },
+      {
+        "name": "Rusnė",
+        "node_id": 1744042651,
+        "lon": 21.3761052,
+        "lat": 55.296635,
+        "county": "LT-KL"
+      },
+      {
+        "name": "Dieveniškės",
+        "node_id": 443310907,
+        "lon": 25.6259051,
+        "lat": 54.1940549,
+        "county": "LT-VL"
+      }
+    ],
+    "outside": {
+      "name": "Детское",
+      "name_lt": "Kindervietė",
+      "country": "Russia",
+      "node_id": 2201658578,
+      "lon": 22.7381488,
+      "lat": 54.6307977,
+      "osm_url": "https://www.openstreetmap.org/node/2201658578",
+      "api": "https://api.openstreetmap.org/api/0.6/node/2201658578.json",
+      "wikidata": "https://www.wikidata.org/wiki/Special:EntityData/Q1201567.json",
+      "in_pbf": true,
+      "in_geofabrik_poly": true,
+      "in_admin_bbox": true,
+      "in_any_county": false,
+      "metres_to_nearest_county_epsg3346": 502,
+      "in_scratch_trial": true
+    }
+  },
+  "help_points_osm_counts": {
+    "source": "osm_extract, data up to 2026-12-30T21:21:26Z",
+    "verified": "measured: selected raw tag subset, independent of stored builder POI rows. One match per tagged object per key/value. Includes open ways and relations, no spatial or shelter filters. Counts can overlap.",
+    "amenity=shelter": 1400,
+    "amenity=drinking_water": 347,
+    "amenity=pharmacy": 773,
+    "amenity=hospital": 183,
+    "amenity=doctors": 121,
+    "amenity=clinic": 307,
+    "amenity=police": 105,
+    "amenity=fire_station": 126,
+    "amenity=fuel": 773,
+    "emergency=defibrillator": 47,
+    "emergency=ambulance_station": 17,
+    "emergency=siren": 10,
+    "shelter_public_transport": 305
+  },
+  "other_raw_tags": {
+    "verified": "measured: same raw subset method, counts are objects, not unique sites",
+    "place=city": 5,
+    "place=town": 362,
+    "place=village": 18999,
+    "waterway=dam": 1427,
+    "waterway=weir": 190,
+    "landuse=orchard": 1739,
+    "landuse=vineyard": 6,
+    "man_made=dyke": 3
+  },
+  "trial_build": {
+    "verified": "measured scratch trial results, 2026-12-31 UTC. Full dated Lithuania PBF, no bbox or administrative filter. No pack built.",
+    "base": "7abe0b479b1f7087c81e630ceda1cf146f437caa",
+    "python": "3.13",
+    "osmium": "4.4.0",
+    "sqlite": "3.50.4",
+    "command": "python -B tools/build_places_region.py D:\\lastbook-builds\\regions\\lt\\lithuania-261230.osm.pbf --region Lithuania --out D:\\lastbook-builds\\regions\\lt\\trial",
+    "input": "osm_extract",
+    "region": "Lithuania",
+    "places": 22741,
+    "pois": 7748,
+    "unnamed_pois": 1954,
+    "by_class": {
+      "ambulance_station": 16,
+      "camp_site": 332,
+      "clinic": 307,
+      "community_centre": 180,
+      "dentist": 310,
+      "doctors": 121,
+      "doityourself": 212,
+      "drinking_water": 347,
+      "fire_station": 126,
+      "fuel": 773,
+      "hardware": 157,
+      "hospital": 183,
+      "pharmacy": 773,
+      "police": 105,
+      "ranger_station": 12,
+      "shelter": 58,
+      "social_facility": 99,
+      "supermarket": 2620,
+      "toilets": 1008,
+      "water_point": 5,
+      "water_tank": 4
+    },
+    "by_kind": {
+      "city": 5,
+      "farm": 1,
+      "hamlet": 1699,
+      "island": 7,
+      "islet": 94,
+      "isolated_dwelling": 449,
+      "locality": 662,
+      "neighbourhood": 106,
+      "quarter": 149,
+      "suburb": 212,
+      "town": 360,
+      "village": 18997
+    },
+    "files": {
+      "places.sqlite": {
+        "bytes": 3915776,
+        "sha256": "9d4e4a158e6ca79aac45ee2e6dad93a03a79f8a3acd307ba10647f8211bf46bc",
+        "integrity_check": "ok"
+      },
+      "national.sqlite": {
+        "bytes": 819200,
+        "sha256": "c43204206bcc2082a0f519b245ad9066c52afcb959684efb91cefbfc08d534f5",
+        "integrity_check": "ok",
+        "scope": "poi and build_meta only"
+      }
+    },
+    "coverage": {
+      "method": "Shapely 2.2.0 intersects_xy on stored representative points in WGS 84, inclusive on boundaries. No row intersected multiple counties. Box counts include all trial rows. Both unions of padded boxes cover every respective row.",
+      "places": {
+        "inside_counties": 22090,
+        "outside_counties": 651,
+        "outside_poly": 27,
+        "raw_box_sum": 36741,
+        "padded_box_sum": 50761,
+        "in_multiple_padded_boxes": 18397
+      },
+      "pois": {
+        "inside_counties": 7720,
+        "outside_counties": 28,
+        "outside_poly": 1,
+        "raw_box_sum": 10331,
+        "padded_box_sum": 13607,
+        "in_multiple_padded_boxes": 4130
+      },
+      "control": "Two Детское rows, one at the verified node. Both carry Lithuania (OpenStreetMap) as detail. No inference that every outside point is foreign."
+    },
+    "search": {
+      "verified": "measured in place_fts, unicode61. Double-quoted prefix per word joined by AND, ORDER BY p.rank, bm25(place_fts) LIMIT 200 before server re-ranking. Each pair below returned identical ordered name, kind and detail results with the intended name first.",
+      "city_node_ids": {
+        "Vilnius": 27193093,
+        "Kaunas": 27193090,
+        "Klaipėda": 27193094,
+        "Šiauliai": 27193269
+      },
+      "city_hits": {
+        "Vilnius": 2,
+        "Kaunas": 1,
+        "Klaipėda": 1,
+        "Šiauliai": 5
+      },
+      "diacritic_pairs": [
+        {
+          "name": "Drąsiai",
+          "query": "Drasiai",
+          "hits": 1
+        },
+        {
+          "name": "Čedasai",
+          "query": "Cedasai",
+          "hits": 2
+        },
+        {
+          "name": "Kęsai",
+          "query": "Kesai",
+          "hits": 1
+        },
+        {
+          "name": "Klaipėda",
+          "query": "Klaipeda",
+          "hits": 1
+        },
+        {
+          "name": "Įsoniai",
+          "query": "Isoniai",
+          "hits": 1
+        },
+        {
+          "name": "Šiauliai",
+          "query": "Siauliai",
+          "hits": 5
+        },
+        {
+          "name": "Kazlų Rūda",
+          "query": "Kazlu Ruda",
+          "hits": 1
+        },
+        {
+          "name": "Jūrė",
+          "query": "Jure",
+          "hits": 6
+        },
+        {
+          "name": "Panevėžys",
+          "query": "Panevezys",
+          "hits": 1
+        }
+      ],
+      "aliases": {
+        "first_match": {
+          "维尔纽斯": "Vilnius",
+          "考那斯": "Kaunas",
+          "克莱佩达": "Klaipėda",
+          "希奥利艾": "Šiauliai",
+          "Vilna": "Vilnaliai"
+        },
+        "zero_hits": [
+          "Wilno",
+          "Kowno",
+          "Kłajpeda",
+          "Szawle",
+          "Вильнюс",
+          "Каунас",
+          "Клайпеда",
+          "Шяуляй"
+        ],
+        "notes": "The four city nodes carry Polish and Russian names, but local_name takes the first populated key, Chinese first. The builder skips name:pl and alt_name. Vilna is an alt_name on node 27193093."
+      }
+    }
+  },
+  "pilot": {
+    "region": "LT",
+    "packaging_key": "eu-lt",
+    "scope": "Pin osm_extract and bbox_source by SHA-256. Build places and POIs only. Keep representative points inside or touching a county, rebuild FTS and test border cases. Review the AR/OSM boundary use and notices before redistribution. No setup, publishing, addresses, additional POI classes or other layers.",
+    "estimated_mib": "About 4.5 MiB for the two SQLite files, based on the unfiltered scratch trial. Complete map size not measured."
+  },
+  "regions": [
+    {
+      "code": "LT-AL",
+      "name": "Alytus County",
+      "name_lt": "Alytaus apskritis",
+      "country": "Lithuania",
+      "country_iso": "LT",
+      "admin_level": "county",
+      "aps_kodas": "1",
+      "municipalities": {
+        "count": 5,
+        "names": [
+          "Alytaus m. sav.",
+          "Alytaus r. sav.",
+          "Druskininkų sav.",
+          "Lazdijų r. sav.",
+          "Varėnos r. sav."
+        ]
+      },
+      "feature_id": 0,
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertex_count": 32206,
+      "bbox": {
+        "west": 23.31240721,
+        "south": 53.89679137,
+        "east": 25.02479062,
+        "north": 54.56349613
+      },
+      "bbox_with_margin": {
+        "west": 23.16,
+        "south": 53.74,
+        "east": 25.18,
+        "north": 54.72
+      },
+      "bbox_source": {
+        "url": "https://www.registrucentras.lt/aduomenys/?byla=adr_gra_apskritys.json",
+        "sha256": "63df82e2f97f9f9a5f39200aa78bc939a9a13cefd85ac5317781fa0cf16fd456"
+      },
+      "layers": "country_layers",
+      "trial_build": {
+        "places": {
+          "in_polygon": 1169,
+          "in_bbox": 1700,
+          "in_bbox_with_margin": 2985
+        },
+        "pois": {
+          "in_polygon": 381,
+          "in_bbox": 508,
+          "in_bbox_with_margin": 906
+        }
+      }
+    },
+    {
+      "code": "LT-KL",
+      "name": "Klaipėda County",
+      "name_lt": "Klaipėdos apskritis",
+      "country": "Lithuania",
+      "country_iso": "LT",
+      "admin_level": "county",
+      "aps_kodas": "3",
+      "municipalities": {
+        "count": 7,
+        "names": [
+          "Klaipėdos m. sav.",
+          "Klaipėdos r. sav.",
+          "Kretingos r. sav.",
+          "Neringos sav.",
+          "Palangos m. sav.",
+          "Skuodo r. sav.",
+          "Šilutės r. sav."
+        ]
+      },
+      "feature_id": 3,
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertex_count": 40379,
+      "bbox": {
+        "west": 20.95398656,
+        "south": 55.18038501,
+        "east": 22.02484717,
+        "north": 56.38514413
+      },
+      "bbox_with_margin": {
+        "west": 20.8,
+        "south": 55.03,
+        "east": 22.18,
+        "north": 56.54
+      },
+      "bbox_source": {
+        "url": "https://www.registrucentras.lt/aduomenys/?byla=adr_gra_apskritys.json",
+        "sha256": "63df82e2f97f9f9a5f39200aa78bc939a9a13cefd85ac5317781fa0cf16fd456"
+      },
+      "layers": "country_layers",
+      "trial_build": {
+        "places": {
+          "in_polygon": 1112,
+          "in_bbox": 1566,
+          "in_bbox_with_margin": 1951
+        },
+        "pois": {
+          "in_polygon": 933,
+          "in_bbox": 1073,
+          "in_bbox_with_margin": 1150
+        }
+      }
+    },
+    {
+      "code": "LT-KU",
+      "name": "Kaunas County",
+      "name_lt": "Kauno apskritis",
+      "country": "Lithuania",
+      "country_iso": "LT",
+      "admin_level": "county",
+      "aps_kodas": "2",
+      "municipalities": {
+        "count": 8,
+        "names": [
+          "Birštono sav.",
+          "Jonavos r. sav.",
+          "Kaišiadorių r. sav.",
+          "Kauno m. sav.",
+          "Kauno r. sav.",
+          "Kėdainių r. sav.",
+          "Prienų r. sav.",
+          "Raseinių r. sav."
+        ]
+      },
+      "feature_id": 2,
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertex_count": 25140,
+      "bbox": {
+        "west": 22.67003606,
+        "south": 54.45469416,
+        "east": 24.81160525,
+        "north": 55.5767429
+      },
+      "bbox_with_margin": {
+        "west": 22.52,
+        "south": 54.3,
+        "east": 24.97,
+        "north": 55.73
+      },
+      "bbox_source": {
+        "url": "https://www.registrucentras.lt/aduomenys/?byla=adr_gra_apskritys.json",
+        "sha256": "63df82e2f97f9f9a5f39200aa78bc939a9a13cefd85ac5317781fa0cf16fd456"
+      },
+      "layers": "country_layers",
+      "trial_build": {
+        "places": {
+          "in_polygon": 2658,
+          "in_bbox": 5756,
+          "in_bbox_with_margin": 8222
+        },
+        "pois": {
+          "in_polygon": 1301,
+          "in_bbox": 1964,
+          "in_bbox_with_margin": 2545
+        }
+      }
+    },
+    {
+      "code": "LT-MR",
+      "name": "Marijampolė County",
+      "name_lt": "Marijampolės apskritis",
+      "country": "Lithuania",
+      "country_iso": "LT",
+      "admin_level": "county",
+      "aps_kodas": "4",
+      "municipalities": {
+        "count": 5,
+        "names": [
+          "Kalvarijos sav.",
+          "Kazlų Rūdos sav.",
+          "Marijampolės sav.",
+          "Vilkaviškio r. sav.",
+          "Šakių r. sav."
+        ]
+      },
+      "feature_id": 4,
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertex_count": 22174,
+      "bbox": {
+        "west": 22.58924225,
+        "south": 54.25334036,
+        "east": 23.79379345,
+        "north": 55.10486491
+      },
+      "bbox_with_margin": {
+        "west": 22.43,
+        "south": 54.1,
+        "east": 23.95,
+        "north": 55.26
+      },
+      "bbox_source": {
+        "url": "https://www.registrucentras.lt/aduomenys/?byla=adr_gra_apskritys.json",
+        "sha256": "63df82e2f97f9f9a5f39200aa78bc939a9a13cefd85ac5317781fa0cf16fd456"
+      },
+      "layers": "country_layers",
+      "trial_build": {
+        "places": {
+          "in_polygon": 1538,
+          "in_bbox": 2028,
+          "in_bbox_with_margin": 2934
+        },
+        "pois": {
+          "in_polygon": 432,
+          "in_bbox": 598,
+          "in_bbox_with_margin": 1242
+        }
+      }
+    },
+    {
+      "code": "LT-PN",
+      "name": "Panevėžys County",
+      "name_lt": "Panevėžio apskritis",
+      "country": "Lithuania",
+      "country_iso": "LT",
+      "admin_level": "county",
+      "aps_kodas": "5",
+      "municipalities": {
+        "count": 6,
+        "names": [
+          "Biržų r. sav.",
+          "Kupiškio r. sav.",
+          "Panevėžio m. sav.",
+          "Panevėžio r. sav.",
+          "Pasvalio r. sav.",
+          "Rokiškio r. sav."
+        ]
+      },
+      "feature_id": 5,
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertex_count": 21832,
+      "bbox": {
+        "west": 23.87944419,
+        "south": 55.3866625,
+        "east": 26.04615172,
+        "north": 56.45040651
+      },
+      "bbox_with_margin": {
+        "west": 23.72,
+        "south": 55.23,
+        "east": 26.2,
+        "north": 56.61
+      },
+      "bbox_source": {
+        "url": "https://www.registrucentras.lt/aduomenys/?byla=adr_gra_apskritys.json",
+        "sha256": "63df82e2f97f9f9a5f39200aa78bc939a9a13cefd85ac5317781fa0cf16fd456"
+      },
+      "layers": "country_layers",
+      "trial_build": {
+        "places": {
+          "in_polygon": 2844,
+          "in_bbox": 5026,
+          "in_bbox_with_margin": 6862
+        },
+        "pois": {
+          "in_polygon": 638,
+          "in_bbox": 939,
+          "in_bbox_with_margin": 1241
+        }
+      }
+    },
+    {
+      "code": "LT-SA",
+      "name": "Šiauliai County",
+      "name_lt": "Šiaulių apskritis",
+      "country": "Lithuania",
+      "country_iso": "LT",
+      "admin_level": "county",
+      "aps_kodas": "6",
+      "municipalities": {
+        "count": 7,
+        "names": [
+          "Akmenės r. sav.",
+          "Joniškio r. sav.",
+          "Kelmės r. sav.",
+          "Pakruojo r. sav.",
+          "Radviliškio r. sav.",
+          "Šiaulių m. sav.",
+          "Šiaulių r. sav."
+        ]
+      },
+      "feature_id": 6,
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertex_count": 20310,
+      "bbox": {
+        "west": 22.46561526,
+        "south": 55.46302829,
+        "east": 24.18259871,
+        "north": 56.41485201
+      },
+      "bbox_with_margin": {
+        "west": 22.31,
+        "south": 55.31,
+        "east": 24.34,
+        "north": 56.57
+      },
+      "bbox_source": {
+        "url": "https://www.registrucentras.lt/aduomenys/?byla=adr_gra_apskritys.json",
+        "sha256": "63df82e2f97f9f9a5f39200aa78bc939a9a13cefd85ac5317781fa0cf16fd456"
+      },
+      "layers": "country_layers",
+      "trial_build": {
+        "places": {
+          "in_polygon": 2577,
+          "in_bbox": 3328,
+          "in_bbox_with_margin": 4658
+        },
+        "pois": {
+          "in_polygon": 840,
+          "in_bbox": 930,
+          "in_bbox_with_margin": 1232
+        }
+      }
+    },
+    {
+      "code": "LT-TA",
+      "name": "Tauragė County",
+      "name_lt": "Tauragės apskritis",
+      "country": "Lithuania",
+      "country_iso": "LT",
+      "admin_level": "county",
+      "aps_kodas": "7",
+      "municipalities": {
+        "count": 4,
+        "names": [
+          "Jurbarko r. sav.",
+          "Pagėgių sav.",
+          "Tauragės r. sav.",
+          "Šilalės r. sav."
+        ]
+      },
+      "feature_id": 7,
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertex_count": 16495,
+      "bbox": {
+        "west": 21.64993213,
+        "south": 55.02383168,
+        "east": 23.50427522,
+        "north": 55.68829524
+      },
+      "bbox_with_margin": {
+        "west": 21.49,
+        "south": 54.87,
+        "east": 23.66,
+        "north": 55.84
+      },
+      "bbox_source": {
+        "url": "https://www.registrucentras.lt/aduomenys/?byla=adr_gra_apskritys.json",
+        "sha256": "63df82e2f97f9f9a5f39200aa78bc939a9a13cefd85ac5317781fa0cf16fd456"
+      },
+      "layers": "country_layers",
+      "trial_build": {
+        "places": {
+          "in_polygon": 1250,
+          "in_bbox": 2679,
+          "in_bbox_with_margin": 4105
+        },
+        "pois": {
+          "in_polygon": 390,
+          "in_bbox": 615,
+          "in_bbox_with_margin": 926
+        }
+      }
+    },
+    {
+      "code": "LT-TE",
+      "name": "Telšiai County",
+      "name_lt": "Telšių apskritis",
+      "country": "Lithuania",
+      "country_iso": "LT",
+      "admin_level": "county",
+      "aps_kodas": "8",
+      "municipalities": {
+        "count": 4,
+        "names": [
+          "Mažeikių r. sav.",
+          "Plungės r. sav.",
+          "Rietavo sav.",
+          "Telšių r. sav."
+        ]
+      },
+      "feature_id": 8,
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertex_count": 22455,
+      "bbox": {
+        "west": 21.51201021,
+        "south": 55.59698017,
+        "east": 22.73815186,
+        "north": 56.43235396
+      },
+      "bbox_with_margin": {
+        "west": 21.36,
+        "south": 55.44,
+        "east": 22.89,
+        "north": 56.59
+      },
+      "bbox_source": {
+        "url": "https://www.registrucentras.lt/aduomenys/?byla=adr_gra_apskritys.json",
+        "sha256": "63df82e2f97f9f9a5f39200aa78bc939a9a13cefd85ac5317781fa0cf16fd456"
+      },
+      "layers": "country_layers",
+      "trial_build": {
+        "places": {
+          "in_polygon": 939,
+          "in_bbox": 1665,
+          "in_bbox_with_margin": 2706
+        },
+        "pois": {
+          "in_polygon": 301,
+          "in_bbox": 382,
+          "in_bbox_with_margin": 583
+        }
+      }
+    },
+    {
+      "code": "LT-UT",
+      "name": "Utena County",
+      "name_lt": "Utenos apskritis",
+      "country": "Lithuania",
+      "country_iso": "LT",
+      "admin_level": "county",
+      "aps_kodas": "9",
+      "municipalities": {
+        "count": 6,
+        "names": [
+          "Anykščių r. sav.",
+          "Ignalinos r. sav.",
+          "Molėtų r. sav.",
+          "Utenos r. sav.",
+          "Visagino sav.",
+          "Zarasų r. sav."
+        ]
+      },
+      "feature_id": 9,
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertex_count": 31587,
+      "bbox": {
+        "west": 24.65303828,
+        "south": 55.03087913,
+        "east": 26.83551815,
+        "north": 55.94410544
+      },
+      "bbox_with_margin": {
+        "west": 24.5,
+        "south": 54.88,
+        "east": 26.99,
+        "north": 56.1
+      },
+      "bbox_source": {
+        "url": "https://www.registrucentras.lt/aduomenys/?byla=adr_gra_apskritys.json",
+        "sha256": "63df82e2f97f9f9a5f39200aa78bc939a9a13cefd85ac5317781fa0cf16fd456"
+      },
+      "layers": "country_layers",
+      "trial_build": {
+        "places": {
+          "in_polygon": 3849,
+          "in_bbox": 5825,
+          "in_bbox_with_margin": 7541
+        },
+        "pois": {
+          "in_polygon": 554,
+          "in_bbox": 869,
+          "in_bbox_with_margin": 1048
+        }
+      }
+    },
+    {
+      "code": "LT-VL",
+      "name": "Vilnius County",
+      "name_lt": "Vilniaus apskritis",
+      "country": "Lithuania",
+      "country_iso": "LT",
+      "admin_level": "county",
+      "aps_kodas": "10",
+      "municipalities": {
+        "count": 8,
+        "names": [
+          "Elektrėnų sav.",
+          "Trakų r. sav.",
+          "Ukmergės r. sav.",
+          "Vilniaus m. sav.",
+          "Vilniaus r. sav.",
+          "Šalčininkų r. sav.",
+          "Širvintų r. sav.",
+          "Švenčionių r. sav."
+        ]
+      },
+      "feature_id": 1,
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertex_count": 36756,
+      "bbox": {
+        "west": 24.38668258,
+        "south": 54.12765523,
+        "east": 26.75936715,
+        "north": 55.51768731
+      },
+      "bbox_with_margin": {
+        "west": 24.23,
+        "south": 53.97,
+        "east": 26.91,
+        "north": 55.67
+      },
+      "bbox_source": {
+        "url": "https://www.registrucentras.lt/aduomenys/?byla=adr_gra_apskritys.json",
+        "sha256": "63df82e2f97f9f9a5f39200aa78bc939a9a13cefd85ac5317781fa0cf16fd456"
+      },
+      "layers": "country_layers",
+      "trial_build": {
+        "places": {
+          "in_polygon": 4154,
+          "in_bbox": 7168,
+          "in_bbox_with_margin": 8797
+        },
+        "pois": {
+          "in_polygon": 1950,
+          "in_bbox": 2453,
+          "in_bbox_with_margin": 2734
+        }
+      }
+    }
+  ]
+}

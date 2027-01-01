@@ -1,0 +1,2864 @@
+{
+  "about": "Detailed maps for Latvia (Latvija). One LV region for discussion in docs/REGIONS-LV.md. The country is the proposed unit, grouped holds five planning alternatives and regions holds 42 administrative alternatives. No code reads this file. Nothing ships.",
+  "status": "proposal",
+  "checked": "2026-12-31",
+  "how_checked": "Anonymous reads on 31 December 2026 UTC. 'opened' means the identified page, file, sample or response was read. 'search only' means a result snippet alone. 'not checked' identifies unavailable or untested evidence. Measurements use the pinned inputs and repository 7abe0b4. Retrieval dates do not imply effective dates.",
+  "codes": {
+    "proposal": "LV (ISO 3166-1 alpha-2) for the country. Retain the existing eu-lv packaging key. ISO 3166-2:LV uses LV- plus three digits for municipalities or three letters for city governments. Preserve leading zeroes. The five planning regions have no codes in this list.",
+    "why": "LV is absent from both STATE_CODES (engine/address_search.py) and NAMES (packaging/state_maps.py), 52 matching entries each. LV fits the address index filename and manifest checks. Longer codes and eu-lv fail those address checks.",
+    "verified": "Secondary list opened. Join by Latvian name after expanding nov. to novads and ignoring case, keeping the local atrib field as feature_id. The list includes LV-102 Varakļānu novads. That unit is absent from the 2026 file after the merger into Madonas novads (LV-059). ISO's own current list and any withdrawal of LV-102 were not checked (HTTP 403 and JavaScript shell).",
+    "secondary": {
+      "title": "ISO 3166-2:LV - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/ISO_3166-2:LV",
+      "verified": "opened"
+    },
+    "iso": {
+      "url": "https://www.iso.org/obp/ui/#iso:code:3166:LV",
+      "verified": "not checked"
+    },
+    "packaging": {
+      "source": "packaging/europe-countries.json",
+      "key": "eu-lv",
+      "iso": "LV",
+      "title": "Latvia",
+      "extract": "latvia",
+      "box": [
+        19.7335,
+        55.6611,
+        28.255,
+        58.0947
+      ],
+      "country_box": [
+        19.5835,
+        55.5111,
+        28.405,
+        58.2447
+      ],
+      "publication": "packaging/country-publication.json has an empty countries object. No opt-in."
+    }
+  },
+  "administration": {
+    "law": {
+      "title": "Administratīvo teritoriju un apdzīvoto vietu likums",
+      "url": "https://m.likumi.lv/ta/id/315654-administrativo-teritoriju-un-apdzivoto-vietu-likums",
+      "verified": "opened"
+    },
+    "planning": {
+      "title": "Noteikumi par plānošanas reģionu teritorijām",
+      "url": "https://m.likumi.lv/ta/id/324290-noteikumi-par-planosanas-regionu-teritorijam",
+      "verified": "opened"
+    },
+    "reform": {
+      "title": "Administratīvi teritoriālā reforma | Viedās administrācijas un reģionālās attīstības ministrija",
+      "url": "https://www.varam.gov.lv/lv/administrativi-teritoriala-reforma",
+      "verified": "opened via web reader. Direct HTTPS timed out or reset."
+    },
+    "reform_2021": {
+      "municipalities": 36,
+      "city_governments": 7,
+      "source": {
+        "url": "https://data.gov.lv/dati/dataset/7bb04db9-97ce-4a30-b93a-10ba8dafd104/resource/3ded58bd-c0dc-419a-97ff-59ba45a7b1b0/download/administrativas_teritorijas_2021.geojson",
+        "bytes": 12743193,
+        "sha256": "ed32d76444b1e6305e00f5b81b2b61be9cfe091054f5f7c386663696bcd90680",
+        "verified": "opened"
+      }
+    },
+    "current": {
+      "municipalities": 35,
+      "city_governments": 7,
+      "state_cities_by_settlement_status": 10,
+      "inside_municipalities": [
+        "Jēkabpils",
+        "Ogre",
+        "Valmiera"
+      ],
+      "planning_regions": 5
+    },
+    "area_km2": 64594,
+    "area_source": {
+      "title": "Latvia – EU country | European Union",
+      "url": "https://european-union.europa.eu/principles-countries-history/eu-countries/latvia_en",
+      "verified": "opened",
+      "note": "Eurostat 2026 figure. The accompanying 43-unit description still matches 2021."
+    }
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (nid part today)",
+    "crops": "crops.sqlite",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (OSM today)",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "CC0-1.0": {
+      "name": "CC0 1.0 Universal",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "legal_code": {
+        "title": "Legal Code - CC0 1.0 Universal - Creative Commons",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.en",
+        "verified": "opened"
+      },
+      "attribution": null,
+      "optional_credit": "VARAM, Administratīvās teritorijas - 2026 (GeoJSON), CC0 1.0. Bounds calculated by Lastbook.",
+      "share_alike": false,
+      "verified": "opened. No attribution required. Both the VARAM record and CSB cross-check link CC0.",
+      "title": "Deed - CC0 1.0 Universal - Creative Commons"
+    },
+    "CC-BY-4.0": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "legal_code": {
+        "title": "Legal Code - Attribution 4.0 International - Creative Commons",
+        "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+        "verified": "opened"
+      },
+      "attribution": "Credit the named source, link the data and licence, retain supplied notices, identify modifications and preserve earlier change notices. No endorsement.",
+      "share_alike": false,
+      "verified": "opened. VZD gives an example. No fixed wording found on the LĢIA products or Rīga record.",
+      "vzd_terms": {
+        "title": "Par datu izmantošanas noteikumiem | Valsts zemes dienests",
+        "url": "https://www.vzd.gov.lv/lv/par-datu-izmantosanas-noteikumiem",
+        "verified": "opened via web reader. Direct HTTPS timed out."
+      },
+      "vzd_example": "Izmantoti Valsts adrešu reģistra informācijas sistēmas dati",
+      "lgia_licence": {
+        "title": "Creative Commons Attiecinājums 4.0 Starptautiskā publiskā licence",
+        "url": "https://www.lgia.gov.lv/sites/lgia/files/document/Atverto%20datu%20licence%20CC%20BY_0.pdf",
+        "bytes": 190060,
+        "sha256": "faa5afcdd6990ed5b4b330666475a482f618b47c6b2d98f6650580494613e200",
+        "verified": "opened"
+      },
+      "proposed_credits": {
+        "var": "Valsts zemes dienests. Izmantoti Valsts adrešu reģistra informācijas sistēmas dati. CC BY 4.0. Lastbook filtered active records and indexed names.",
+        "terrain": "Latvijas Ģeotelpiskās informācijas aģentūra, Digitālais reljefa modelis. CC BY 4.0. Resampled by Lastbook.",
+        "topo": "Latvijas Ģeotelpiskās informācijas aģentūra, Topogrāfiskā karte mērogā 1:50 000, 2. izdevums. CC BY 4.0. Selected features reprojected by Lastbook.",
+        "hydro": "Latvijas Ģeotelpiskās informācijas aģentūra, Pakalpojums iekšzemes hidrogrāfijai. CC BY 4.0. Features selected by Lastbook.",
+        "riga": "Rīgas dome, Evakuācijas pulcēšanās vietas. CC BY 4.0. Points reprojected by Lastbook."
+      },
+      "title": "Deed - Attribution 4.0 International - Creative Commons"
+    },
+    "ODbL-1.0": {
+      "name": "Open Database License 1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "title": "Open Data Commons Open Database License (ODbL) v1.0 — Open Data Commons: legal tools for open data",
+      "attribution": "© OpenStreetMap contributors. Data available under the Open Database License (ODbL) 1.0.",
+      "share_alike": true,
+      "verified": "opened. Include the credit on the map, the ODbL link or text and notices with the database, and offer the derivative database or qualifying changes under ODbL per sections 4.2–4.6.",
+      "copyright": {
+        "title": "Copyright and License | OpenStreetMap",
+        "url": "https://www.openstreetmap.org/copyright",
+        "verified": "opened"
+      },
+      "guidelines": {
+        "title": "Licence/Attribution Guidelines - OpenStreetMap Foundation",
+        "url": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+        "verified": "opened"
+      }
+    },
+    "not-specified": {
+      "name": "No verified permission for redistribution",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "not checked for reuse. Not usable as found."
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "Digitālais reljefa modelis, 20 m",
+        "publisher": "Latvijas Ģeotelpiskās informācijas aģentūra (LĢIA)",
+        "title": "Digitālais reljefa modelis | Latvijas Ģeotelpiskās informācijas aģentūra",
+        "url": "https://www.lgia.gov.lv/lv/Digit%C4%81lais%20reljefa%20modelis",
+        "verified": "opened",
+        "licence": "CC-BY-4.0",
+        "role": "candidate",
+        "download": {
+          "url": "https://s3.storage.pub.lvdc.gov.lv/lgia-opendata/citi/dtm/DTM_Latvija_20m.7z",
+          "archive_bytes": 399143752,
+          "verified": "opened, HTTP 206. Read the first 4,096 and last 32,768 bytes only."
+        },
+        "catalogue": {
+          "title": "Digitālais reljefa modelis - Datu kopa - Latvijas Atvērto datu portāls",
+          "url": "https://data.gov.lv/dati/dataset/digitlais-reljefa-modelis",
+          "verified": "opened"
+        },
+        "notes": "XYZ sample in DTM_Latvija_20m.txt. Publisher gives LKS-2020 TM and LAS-2000,5 and links CC BY 4.0. Older catalogue says LKS-92 TM and CC0. Resolve the CRS and use publisher terms before building. Full coverage not checked."
+      }
+    ],
+    "water": [
+      {
+        "dataset": "Waterways and water areas",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "title": "Download OpenStreetMap for Latvia | Geofabrik Download Server",
+        "url": "https://download.geofabrik.de/europe/latvia/",
+        "verified": "opened",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "notes": "Preserve lines and polygons separately from drinking-water points."
+      },
+      {
+        "dataset": "Pakalpojums iekšzemes hidrogrāfijai",
+        "publisher": "Latvijas Ģeotelpiskās informācijas aģentūra (LĢIA)",
+        "title": "Pakalpojums iekšzemes hidrogrāfijai | Latvijas Ģeotelpiskās informācijas aģentūra",
+        "url": "https://www.lgia.gov.lv/lv/pakalpojums-iekszemes-hidrografijai-0",
+        "verified": "opened",
+        "licence": "CC-BY-4.0",
+        "role": "alternative",
+        "licence_source": {
+          "title": "Atvērtie dati | Latvijas Ģeotelpiskās informācijas aģentūra",
+          "url": "https://www.lgia.gov.lv/lv/atvertie-dati",
+          "verified": "opened"
+        },
+        "service": {
+          "title": "INSPIRE/INSPIRE_HY_PHW (MapServer)",
+          "url": "https://wms.lgia.gov.lv/open/rest/services/INSPIRE/INSPIRE_HY_PHW/MapServer",
+          "verified": "opened"
+        },
+        "watercourse_count_url": "https://wms.lgia.gov.lv/open/rest/services/INSPIRE/INSPIRE_HY_PHW/MapServer/2/query?where=1%3D1&returnCountOnly=true&f=json",
+        "notes": "Anonymous REST count of 134,987 line features in layer 2. Open data index supplies licence. No separate REST credit found. Full download not checked."
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "INSPIRE inland hydrography, layer 8",
+        "publisher": "Latvijas Ģeotelpiskās informācijas aģentūra (LĢIA)",
+        "title": "Layer: Man-made Object - Dam or Weir [Line] (ID: 8)",
+        "url": "https://wms.lgia.gov.lv/open/rest/services/INSPIRE/INSPIRE_HY_PHW/MapServer/8",
+        "verified": "opened",
+        "licence": "CC-BY-4.0",
+        "licence_source": {
+          "title": "Atvērtie dati | Latvijas Ģeotelpiskās informācijas aģentūra",
+          "url": "https://www.lgia.gov.lv/lv/atvertie-dati",
+          "verified": "opened"
+        },
+        "role": "candidate",
+        "count_url": "https://wms.lgia.gov.lv/open/rest/services/INSPIRE/INSPIRE_HY_PHW/MapServer/8/query?where=1%3D1&returnCountOnly=true&f=json",
+        "statistics_url": "https://wms.lgia.gov.lv/open/rest/services/INSPIRE/INSPIRE_HY_PHW/MapServer/8/query?where=1%3D1&groupByFieldsForStatistics=type_&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22OBJECTID%22%2C%22outStatisticFieldName%22%3A%22n%22%7D%5D&returnGeometry=false&f=json",
+        "sample_url": "https://wms.lgia.gov.lv/open/rest/services/INSPIRE/INSPIRE_HY_PHW/MapServer/8/query?where=1%3D1&outFields=*&resultRecordCount=1&outSR=4326&f=geojson",
+        "notes": "One GeoJSON LineString read. Grouped query found 3,202 lines including 156 Dam, 2,601 Embankment and 214 bridge. Page through the service and classify by type_. No verified inventory of safety, capacity or flood protection."
+      },
+      {
+        "dataset": "waterway=dam/weir and man_made=dyke",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "title": "Download OpenStreetMap for Latvia | Geofabrik Download Server",
+        "url": "https://download.geofabrik.de/europe/latvia/",
+        "verified": "opened",
+        "licence": "ODbL-1.0",
+        "role": "alternative",
+        "notes": "Raw tags only. No completeness test."
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "landuse=orchard and landuse=vineyard",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "title": "Download OpenStreetMap for Latvia | Geofabrik Download Server",
+        "url": "https://download.geofabrik.de/europe/latvia/",
+        "verified": "opened",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "notes": "Partial land use. No inference of berries from farmland."
+      },
+      {
+        "dataset": "Lauku informācija",
+        "publisher": "Lauku atbalsta dienests via ĢEOLatvija.lv",
+        "title": "Lauku informācija - Datu kopa - Latvijas Atvērto datu portāls",
+        "url": "https://data.gov.lv/dati/lv/dataset/lauku-informcija1",
+        "verified": "opened",
+        "role": "not usable as found",
+        "licence": "not-specified",
+        "catalogue_licence": "CC0-1.0",
+        "service_feed": "https://geolatvija.lv/api/v1/atom/70be397a-8109-43bd-83f6-fdec5c31fd29/serviceatoma",
+        "feed": "https://geolatvija.lv/api/v1/atom/ef3ea86f-6108-4850-acae-a83e772f8e0d/datasetatoma",
+        "metadata": "https://geolatvija.lv/geonetwork/srv/api/records/c106788e-73d2-4861-8bb4-25d8d0e83546/formatters/xml",
+        "archive": {
+          "url": "https://geolatvija.lv/api/v1/atom/f77afd65-69db-4836-93d5-2fbea81cabdb/file",
+          "bytes": 573776477,
+          "sha256": "69abc822a0aee3d4f94adeeda359beb20a24948a53f96c88d0712ddc90776c17",
+          "verified": "opened"
+        },
+        "notes": "LAD_lauki_2026_LKS2020.gpkg, table lauki_20261013, 413,566 rows. Read LKS-2020 / Latvia TM from the GeoPackage definition. Its srs_id 100000 is local. Catalogue says CC0 but metadata says conditions unknown and feed carries an all-rights-reserved notice. Clarify applicability before redistribution. Two DPPS links timed out. Atom file worked anonymously.",
+        "examples": {
+          "field": "PIETEIKTAIS_KULTURAS_KODS",
+          "labels": "KULTURAS_KODA_ATSIFREJUMS",
+          "counts": {
+            "911 Ābeles": 1880,
+            "926 Zemenes": 566,
+            "935 Vīnogas": 77
+          }
+        },
+        "unreachable": [
+          {
+            "url": "https://geo-dpps.viss.gov.lv/api/DPPSPackage/client/Lauku_info_185_noAUVF/27251720-693a-44d3-b700-82940c2b7ae4",
+            "verified": "not checked, connection timed out"
+          },
+          {
+            "url": "https://geo-dpps.viss.gov.lv/api/DPPSPackage/client/Lauku_info_181_YFkFzY/aeeb084e-de77-4964-8655-655d8d56a151",
+            "verified": "not checked, connection timed out"
+          }
+        ]
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "OSM building outlines and heights",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "title": "Download OpenStreetMap for Latvia | Geofabrik Download Server",
+        "url": "https://download.geofabrik.de/europe/latvia/",
+        "verified": "opened",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "notes": "Keep missing heights unknown. Footprint coverage not checked."
+      }
+    ],
+    "places": [
+      {
+        "dataset": "Named places, nodes and areas",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "title": "Download OpenStreetMap for Latvia | Geofabrik Download Server",
+        "url": "https://download.geofabrik.de/europe/latvia/",
+        "verified": "opened",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "notes": "The trial indexes name and detail with unicode61. At most one alternate is selected."
+      },
+      {
+        "dataset": "Administratīvās teritorijas - 2026 (GeoJSON)",
+        "publisher": "Viedās administrācijas un reģionālās attīstības ministrija (VARAM)",
+        "title": "Administratīvās teritorijas – 2021 / 2026 - Administratīvās teritorijas - 2026 (GeoJSON) - Latvijas Atvērto datu portāls",
+        "url": "https://data.gov.lv/dati/dataset/atr/resource/f1fe9a47-62af-4156-84ae-b11ac029b00f",
+        "verified": "opened",
+        "licence": "CC0-1.0",
+        "role": "boundaries",
+        "download": {
+          "url": "https://data.gov.lv/dati/dataset/7bb04db9-97ce-4a30-b93a-10ba8dafd104/resource/f1fe9a47-62af-4156-84ae-b11ac029b00f/download/administrativas_teritorijas_2026.geojson",
+          "bytes": 10730598,
+          "sha256": "50ea95a8bb00ea89ec2c03ecb867b53e4cb34d96998306fbf952ae20bb5774ec",
+          "verified": "opened"
+        }
+      },
+      {
+        "dataset": "Topogrāfiskā karte mērogā 1:50 000, 2. izdevums",
+        "publisher": "Latvijas Ģeotelpiskās informācijas aģentūra (LĢIA)",
+        "title": "Topogrāfiskā karte mērogā 1:50 000, 2. izdevums | Latvijas Ģeotelpiskās informācijas aģentūra",
+        "url": "https://www.lgia.gov.lv/lv/topografiska-karte-meroga-150-000-2-izdevums",
+        "verified": "opened",
+        "licence": "CC-BY-4.0",
+        "role": "cross-check",
+        "download": {
+          "url": "https://s3.storage.pub.lvdc.gov.lv/lgia-opendata/citi/1_50000_v2/1_50000_v2_geojson.7z",
+          "archive_bytes": 1047657184,
+          "verified": "opened, HTTP 206. Read the first 4,096 and last 32,768 bytes only."
+        },
+        "notes": "Directory and sample of the adm layer only. Legacy district line in EPSG:3059. Unsuitable for a current administrative cut."
+      },
+      {
+        "dataset": "State border maps",
+        "publisher": "Latvijas Ģeotelpiskās informācijas aģentūra (LĢIA)",
+        "title": "Valsts robežas kartes | Latvijas Ģeotelpiskās informācijas aģentūra",
+        "url": "https://www.lgia.gov.lv/en/valsts-robezas-kartes",
+        "verified": "opened",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "notes": "Foreign ministry coordination required. Open redistribution terms not verified."
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "OSM roads and base map",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "title": "Download OpenStreetMap for Latvia | Geofabrik Download Server",
+        "url": "https://download.geofabrik.de/europe/latvia/",
+        "verified": "opened",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "notes": "Build locally from the pinned PBF. The scratch trial does not produce road features."
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "Valsts adrešu reģistra atvērtie dati",
+        "publisher": "Valsts zemes dienests (VZD)",
+        "title": "Valsts adrešu reģistra atvērtie dati - Datu kopa - Latvijas Atvērto datu portāls",
+        "url": "https://data.gov.lv/dati/dataset/varis-atvertie-dati",
+        "verified": "opened",
+        "licence": "CC-BY-4.0",
+        "role": "primary",
+        "publisher_page": {
+          "title": "Adrešu reģistra atvērtie dati | Valsts zemes dienests",
+          "url": "https://www.vzd.gov.lv/lv/VAR-atversana",
+          "verified": "opened via web reader. Direct HTTPS timed out."
+        },
+        "resources": [
+          {
+            "title": "Valsts adrešu reģistra atvērtie dati - 5. Ielas - Latvijas Atvērto datu portāls",
+            "url": "https://data.gov.lv/dati/dataset/varis-atvertie-dati/resource/3c4ab802-76cf-433c-9c1c-89215e28d833",
+            "verified": "opened",
+            "file": "aw_iela.csv",
+            "download": {
+              "url": "https://data.gov.lv/dati/dataset/6b06a7e8-dedf-4705-a47b-2a7c51177473/resource/3c4ab802-76cf-433c-9c1c-89215e28d833/download/aw_iela.csv",
+              "bytes": 3340619,
+              "sha256": "e332d625d0ce47cf1c58730d46f8cd6db10f332af0a893e7cac61562d6d5f629",
+              "verified": "opened"
+            }
+          },
+          {
+            "title": "Valsts adrešu reģistra atvērtie dati - 6. Ēku un zemes vienību adreses - Latvijas Atvērto datu portāls",
+            "url": "https://data.gov.lv/dati/dataset/varis-atvertie-dati/resource/a510737a-18ce-400f-ad4b-04fce5228272",
+            "verified": "opened",
+            "file": "aw_eka.csv",
+            "download": {
+              "url": "https://data.gov.lv/dati/dataset/6b06a7e8-dedf-4705-a47b-2a7c51177473/resource/a510737a-18ce-400f-ad4b-04fce5228272/download/aw_eka.csv",
+              "bytes": 141920451,
+              "sha256": "c13093b6e939ee819581f00553e0efeffc2fad626f98de8cea4b55f4b51d5c93",
+              "verified": "opened"
+            }
+          },
+          {
+            "title": "Valsts adrešu reģistra atvērtie dati - 7. Telpu grupu adreses - Latvijas Atvērto datu portāls",
+            "url": "https://data.gov.lv/dati/dataset/varis-atvertie-dati/resource/b83be373-f444-4f50-9b98-28741845325e",
+            "verified": "opened",
+            "file": "aw_dziv.csv",
+            "download": {
+              "url": "https://data.gov.lv/dati/dataset/6b06a7e8-dedf-4705-a47b-2a7c51177473/resource/b83be373-f444-4f50-9b98-28741845325e/download/aw_dziv.csv",
+              "bytes": 143028376,
+              "sha256": "d40dea1406095afabb7083e04701478770f2a4bb80074c63997b2f74be1b752d",
+              "verified": "opened"
+            }
+          },
+          {
+            "title": "Valsts adrešu reģistra atvērtie dati - 21. Adrešu reģistra telpiskie dati - Latvijas Atvērto datu portāls",
+            "url": "https://data.gov.lv/dati/dataset/varis-atvertie-dati/resource/b643b1b3-223f-4394-9beb-18524f8b0b82",
+            "verified": "opened",
+            "file": "aw_shp.zip",
+            "download": {
+              "url": "https://data.gov.lv/dati/dataset/6b06a7e8-dedf-4705-a47b-2a7c51177473/resource/b643b1b3-223f-4394-9beb-18524f8b0b82/download/aw_shp.zip",
+              "bytes": 52629783,
+              "sha256": "0ea7fd152b40577f4e5ef17e16b8d8585ac88d1a3d789bdd29aee70c551ca3cc",
+              "verified": "opened"
+            }
+          }
+        ],
+        "notes": "Daily CSV and SHP, full anonymous downloads. EKS only. Preserve KODS as text. Match active AW_DZIV.VKUR_CD to AW_EKA.KODS. Keep proposed development plots separate. DD_E then DD_N for geographic points. Ekas.shp uses LKS-2020 TM, x=KOORD_Y and y=KOORD_X.",
+        "specification": {
+          "title": "Latvijas Atvērto datu portālā publicēto Adrešu reģistra teksta datu (aktuālo un vēsturisko) specifikācija",
+          "url": "https://www.vzd.gov.lv/lv/media/9209/download?attachment=",
+          "verified": "opened via web reader, version 7.1, p. 14. Direct GET timed out."
+        }
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "OSM help points",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "title": "Download OpenStreetMap for Latvia | Geofabrik Download Server",
+        "url": "https://download.geofabrik.de/europe/latvia/",
+        "verified": "opened",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "notes": "Use stored rows for class totals. The trial builder has no AED class."
+      },
+      {
+        "dataset": "Evakuācijas pulcēšanās vietas",
+        "publisher": "Rīgas dome",
+        "title": "Evakuācijas pulcēšanās vietas - Datu kopa - Latvijas Atvērto datu portāls",
+        "url": "https://data.gov.lv/dati/dataset/evakuacijas-pulcesanas-vietas",
+        "verified": "opened",
+        "licence": "CC-BY-4.0",
+        "role": "cross-check",
+        "download": {
+          "url": "https://data.gov.lv/dati/dataset/34edc7d7-7b35-41b7-ad69-a3fac7f4ea82/resource/d5c15b0e-860e-472a-a6f6-760e553fd586/download/caoip_evakuacijas_vietas.gpkg",
+          "bytes": 167936,
+          "sha256": "7f92b814bdacf06e026dbc43d6eaa0e9e4be62a9f89efe1b0c0e9eca76de9c4a",
+          "verified": "opened"
+        },
+        "notes": "Rīga only, 59 features in caoip_evakuacijas_vietas. Assembly sites may change with the incident. Exclude from the pilot and keep distinct from shelters."
+      }
+    ]
+  },
+  "addressing": {
+    "levels": "Street or named property, house and room group, locality, pagasts and novads where applicable, postcode.",
+    "order": "Street before house. A letter can adjoin the number. Preserve k-1 blocks, slash numbers and hyphenated units separately. Rural properties may have just a quoted name. International mail ends with LATVIA.",
+    "rules": {
+      "title": "Adresācijas noteikumi",
+      "url": "https://likumi.lv/ta/id/324387-adresacijas-noteikumi",
+      "verified": "opened"
+    },
+    "postal_code": {
+      "format": "LV- followed by four digits after the locality and comma",
+      "example_pattern": "LV-XXXX",
+      "source": {
+        "dataset": "Latvia (09/2023)",
+        "publisher": "Universal Postal Union",
+        "title": "Latvia (09/2023)",
+        "url": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/lvaEn.pdf",
+        "verified": "opened"
+      }
+    },
+    "notes": "Use STD for display. Prefer exact NFC forms and also index folded Latvian names. Treat translations as evidenced aliases. Engine normalizers us and de-1 break accented words and expect five-digit postcodes. A new norm such as lv-1 requires explicit engine support.",
+    "measurements": {
+      "streets": {
+        "active": 19331,
+        "ends_with": {
+          "iela": 18354,
+          "bulvāris": 30,
+          "gatve": 79
+        }
+      },
+      "eka": {
+        "rows": 611919,
+        "status": {
+          "EKS": 551537,
+          "ERR": 27785,
+          "DEL": 32597
+        },
+        "active_distinct_codes": 551537,
+        "active_data": {
+          "FOR_BUILD=N": 457250,
+          "PLAN_ADR=N": 546445,
+          "APSTIPR=Y": 551537,
+          "with_both_dd": 551537,
+          "LV-xxxx": 551537,
+          "approved_existing_building_with_dd": 457250,
+          "FOR_BUILD=Y": 94287,
+          "known_active_street": 324437,
+          "digit+letter": 56778,
+          "PLAN_ADR=Y": 5092,
+          "slash": 1734,
+          "k-": 17047
+        },
+        "active_valid_postcodes": 693,
+        "examples": {
+          "letter": "Skaņkalnes iela 4A, Skaņkalne, Skaņkalnes pag., Valmieras nov., LV-4215",
+          "slash": "Jāņu iela 11/13, Rūjiena, Valmieras nov., LV-4240",
+          "block": "Jumaras iela 195 k-1, Valmiera, Valmieras nov., LV-4201",
+          "iela": "Bruņinieku iela 56, Rīga, LV-1009",
+          "bulvāris": "Kalpaka bulvāris 4, Rīga, LV-1050",
+          "gatve": "Brīvības gatve 201, Rīga, LV-1039"
+        }
+      },
+      "dziv": {
+        "rows": 966866,
+        "status": {
+          "ERR": 70634,
+          "EKS": 869774,
+          "DEL": 26458
+        },
+        "active_data": {
+          "active_parent": 869774,
+          "approved_existing_building_with_dd_parent": 865608
+        },
+        "example": {
+          "unit": "\"Naukšēnu muiža\" - 1, Naukšēni, Naukšēnu pag., Valmieras nov., LV-4244"
+        }
+      },
+      "Ekas.shp": {
+        "shape_type": 1,
+        "bbox_lks2020_tm": [
+          313074.344,
+          172969.017,
+          762148.256,
+          438039.386
+        ],
+        "points": 551537,
+        "matched_active_eka_codes": 551537,
+        "unmatched_dbf_codes": 0,
+        "diff_shpx_koordy_shpy_koordx_gt_1cm": 0,
+        "maxdiff_m": 0
+      }
+    },
+    "probes": [
+      {
+        "query": "Kalpaka bulvāris 4, Rīga, LV-1050",
+        "is_address_query": false,
+        "_parts_de": [
+          "1050",
+          [
+            "kalpaka",
+            "bulv",
+            "ris",
+            "4",
+            "r",
+            "ga",
+            "lv"
+          ],
+          "",
+          []
+        ]
+      },
+      {
+        "query": "Brīvības gatve 201, Rīga, LV-1039",
+        "is_address_query": false,
+        "_parts_de": [
+          "1039",
+          [
+            "br",
+            "v",
+            "bas",
+            "gatve",
+            "201",
+            "r",
+            "ga",
+            "lv"
+          ],
+          "",
+          []
+        ]
+      }
+    ]
+  },
+  "bbox_source": {
+    "dataset": "Administratīvās teritorijas - 2026 (GeoJSON)",
+    "publisher": "Viedās administrācijas un reģionālās attīstības ministrija (VARAM)",
+    "title": "Administratīvās teritorijas – 2021 / 2026 - Administratīvās teritorijas - 2026 (GeoJSON) - Latvijas Atvērto datu portāls",
+    "catalogue": {
+      "title": "Administratīvās teritorijas – 2021 / 2026 - Datu kopa - Latvijas Atvērto datu portāls",
+      "url": "https://data.gov.lv/dati/dataset/atr",
+      "verified": "opened"
+    },
+    "resource_page": "https://data.gov.lv/dati/dataset/atr/resource/f1fe9a47-62af-4156-84ae-b11ac029b00f",
+    "url": "https://data.gov.lv/dati/dataset/7bb04db9-97ce-4a30-b93a-10ba8dafd104/resource/f1fe9a47-62af-4156-84ae-b11ac029b00f/download/administrativas_teritorijas_2026.geojson",
+    "bytes": 10730598,
+    "sha256": "50ea95a8bb00ea89ec2c03ecb867b53e4cb34d96998306fbf952ae20bb5774ec",
+    "verified": "opened",
+    "licence": "CC0-1.0",
+    "features": 42,
+    "polygons": 42,
+    "vertices": 245341,
+    "canonical_features_sha256": "a73bf17a9ae413c000d40b4e5c9f8d4a266704dfcf85a4aeeeec8a46e49a4b91",
+    "method": "Static GeoJSON with explicit EPSG:3059. Transform every vertex to EPSG:4326 using pyproj 3.8.0, PROJ 9.8.1, always_xy=True. Include closing vertices and holes. Take extrema before adding 0.15 degrees and flooring west/south or ceiling east/north to 0.01 degree. Hash the downloaded bytes. Additional hash over json.dumps(features, sort_keys=True, separators=(',', ':')).encode() in source order. Each region gives the original atrib as feature_id, vertex count and bounds_8dp in west, south, east, north order.",
+    "cross_check": {
+      "publisher": "Centrālā statistikas pārvalde",
+      "title": "Ģeneralizētas teritoriālo vienību robežas - Datu kopa - Latvijas Atvērto datu portāls",
+      "url": "https://data.gov.lv/dati/lv/dataset/robezas",
+      "verified": "opened",
+      "licence": "CC0-1.0",
+      "archive": {
+        "url": "https://data.gov.lv/dati/dataset/e3d606f2-6d38-444d-b767-119fdcc435fe/resource/52e41e8f-c102-4781-8809-a9c1fd7c128d/download/territorial_units_lv_1.2m_2026.01.01..zip",
+        "bytes": 446754,
+        "sha256": "b0b9fdf9d7f53298fd8c8a860cfff40f52ccbf6978c2c4c917c9ca4a50624316",
+        "verified": "opened"
+      },
+      "method": "1:1,200,000, 2026-01-01. Same transform on 32,198 vertices in 592 SHP records. Both sources use VZD data.",
+      "bbox": {
+        "west": 20.96211927310562,
+        "south": 55.674681364705364,
+        "east": 28.24149400288553,
+        "north": 58.085568779904534
+      }
+    }
+  },
+  "country": {
+    "code": "LV",
+    "name": "Latvia",
+    "name_lv": "Latvija",
+    "admin_level": "country",
+    "members": [
+      "LV-RIX",
+      "LV-DGV",
+      "LV-JEL",
+      "LV-JUR",
+      "LV-LPX",
+      "LV-REZ",
+      "LV-VEN",
+      "LV-002",
+      "LV-007",
+      "LV-111",
+      "LV-011",
+      "LV-015",
+      "LV-016",
+      "LV-022",
+      "LV-112",
+      "LV-026",
+      "LV-033",
+      "LV-041",
+      "LV-042",
+      "LV-047",
+      "LV-050",
+      "LV-052",
+      "LV-054",
+      "LV-056",
+      "LV-058",
+      "LV-059",
+      "LV-062",
+      "LV-067",
+      "LV-068",
+      "LV-073",
+      "LV-077",
+      "LV-080",
+      "LV-087",
+      "LV-088",
+      "LV-089",
+      "LV-091",
+      "LV-094",
+      "LV-097",
+      "LV-099",
+      "LV-101",
+      "LV-113",
+      "LV-106"
+    ],
+    "bbox": {
+      "west": 20.962119271404827,
+      "south": 55.674681365626924,
+      "east": 28.241493728745763,
+      "north": 58.08556879898216
+    },
+    "bbox_with_margin": {
+      "west": 20.81,
+      "south": 55.52,
+      "east": 28.4,
+      "north": 58.24
+    },
+    "bbox_scope": "All 42 VARAM administrative polygons. Excludes an offshore buffer. A box alone cannot determine national membership. The Kolka lighthouse island lies outside the polygons but within the envelope.",
+    "pilot_coverage_bbox": {
+      "west": 19.73348,
+      "south": 55.66109,
+      "east": 28.25501,
+      "north": 58.0947
+    },
+    "pilot_coverage_scope": "Envelope of the Geofabrik Latvia clipping polygon, confirmed by the PBF header. Input to the unfiltered scratch trial. The proposed pilot checks membership against VARAM and audits border exceptions.",
+    "bbox_source": "bbox_source",
+    "layers": "country_layers",
+    "polygons_in_source": 42
+  },
+  "grouped": [
+    {
+      "name_lv": "Kurzeme",
+      "code": null,
+      "members": [
+        "LV-LPX",
+        "LV-VEN",
+        "LV-112",
+        "LV-050",
+        "LV-088",
+        "LV-097",
+        "LV-099",
+        "LV-106"
+      ],
+      "bbox": {
+        "west": 20.962119271404827,
+        "south": 56.06920853768808,
+        "east": 23.55286115871128,
+        "north": 57.75896695463274
+      },
+      "bbox_with_margin": {
+        "west": 20.81,
+        "south": 55.91,
+        "east": 23.71,
+        "north": 57.91
+      }
+    },
+    {
+      "name_lv": "Latgale",
+      "code": null,
+      "members": [
+        "LV-DGV",
+        "LV-REZ",
+        "LV-111",
+        "LV-015",
+        "LV-047",
+        "LV-056",
+        "LV-058",
+        "LV-073",
+        "LV-077"
+      ],
+      "bbox": {
+        "west": 25.820430540179565,
+        "south": 55.674681365626924,
+        "east": 28.241493728745763,
+        "north": 57.37054395683857
+      },
+      "bbox_with_margin": {
+        "west": 25.67,
+        "south": 55.52,
+        "east": 28.4,
+        "north": 57.53
+      }
+    },
+    {
+      "name_lv": "Rīga",
+      "code": null,
+      "members": [
+        "LV-RIX",
+        "LV-JUR",
+        "LV-011",
+        "LV-052",
+        "LV-062",
+        "LV-068",
+        "LV-080",
+        "LV-087",
+        "LV-091"
+      ],
+      "bbox": {
+        "west": 23.473392371244223,
+        "south": 56.65951240913858,
+        "east": 25.157068224704666,
+        "north": 57.41006052550053
+      },
+      "bbox_with_margin": {
+        "west": 23.32,
+        "south": 56.5,
+        "east": 25.31,
+        "north": 57.57
+      }
+    },
+    {
+      "name_lv": "Vidzeme",
+      "code": null,
+      "members": [
+        "LV-007",
+        "LV-022",
+        "LV-033",
+        "LV-054",
+        "LV-059",
+        "LV-067",
+        "LV-089",
+        "LV-094",
+        "LV-101",
+        "LV-113"
+      ],
+      "bbox": {
+        "west": 24.332975804940133,
+        "south": 56.534882556988485,
+        "east": 27.69308044652823,
+        "north": 58.08556879898216
+      },
+      "bbox_with_margin": {
+        "west": 24.18,
+        "south": 56.38,
+        "east": 27.85,
+        "north": 58.24
+      }
+    },
+    {
+      "name_lv": "Zemgale",
+      "code": null,
+      "members": [
+        "LV-JEL",
+        "LV-002",
+        "LV-016",
+        "LV-026",
+        "LV-041",
+        "LV-042"
+      ],
+      "bbox": {
+        "west": 22.710577415422737,
+        "south": 56.05200236232877,
+        "east": 26.62489899264191,
+        "north": 56.89572635488814
+      },
+      "bbox_with_margin": {
+        "west": 22.56,
+        "south": 55.9,
+        "east": 26.78,
+        "north": 57.05
+      }
+    }
+  ],
+  "regions": [
+    {
+      "code": "LV-RIX",
+      "name": "Rīga",
+      "name_lv": "Rīga",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "state city",
+      "planning_region": "Rīga",
+      "feature_id": "0001000",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices": 1981,
+      "bbox": {
+        "west": 23.933642634392893,
+        "south": 56.85734619431508,
+        "east": 24.32450423344143,
+        "north": 57.08613695584149
+      },
+      "bbox_with_margin": {
+        "west": 23.78,
+        "south": 56.7,
+        "east": 24.48,
+        "north": 57.24
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bounds_8dp": [
+        "23.93364263",
+        "56.85734619",
+        "24.32450423",
+        "57.08613696"
+      ]
+    },
+    {
+      "code": "LV-DGV",
+      "name": "Daugavpils",
+      "name_lv": "Daugavpils",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "state city",
+      "planning_region": "Latgale",
+      "feature_id": "0002000",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices": 1589,
+      "bbox": {
+        "west": 26.43799874440989,
+        "south": 55.834751815816105,
+        "east": 26.636175196377494,
+        "north": 55.95757521418531
+      },
+      "bbox_with_margin": {
+        "west": 26.28,
+        "south": 55.68,
+        "east": 26.79,
+        "north": 56.11
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bounds_8dp": [
+        "26.43799874",
+        "55.83475182",
+        "26.63617520",
+        "55.95757521"
+      ]
+    },
+    {
+      "code": "LV-JEL",
+      "name": "Jelgava",
+      "name_lv": "Jelgava",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "state city",
+      "planning_region": "Zemgale",
+      "feature_id": "0003000",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices": 1068,
+      "bbox": {
+        "west": 23.623499521120124,
+        "south": 56.59686861519297,
+        "east": 23.799571462281584,
+        "north": 56.69183516211006
+      },
+      "bbox_with_margin": {
+        "west": 23.47,
+        "south": 56.44,
+        "east": 23.95,
+        "north": 56.85
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bounds_8dp": [
+        "23.62349952",
+        "56.59686862",
+        "23.79957146",
+        "56.69183516"
+      ]
+    },
+    {
+      "code": "LV-JUR",
+      "name": "Jūrmala",
+      "name_lv": "Jūrmala",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "state city",
+      "planning_region": "Rīga",
+      "feature_id": "0004000",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices": 827,
+      "bbox": {
+        "west": 23.473392371244223,
+        "south": 56.92380807165481,
+        "east": 23.970957010997047,
+        "north": 57.00988346466212
+      },
+      "bbox_with_margin": {
+        "west": 23.32,
+        "south": 56.77,
+        "east": 24.13,
+        "north": 57.16
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "LV-062"
+      ],
+      "bounds_8dp": [
+        "23.47339237",
+        "56.92380807",
+        "23.97095701",
+        "57.00988346"
+      ]
+    },
+    {
+      "code": "LV-LPX",
+      "name": "Liepāja",
+      "name_lv": "Liepāja",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "state city",
+      "planning_region": "Kurzeme",
+      "feature_id": "0005000",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices": 976,
+      "bbox": {
+        "west": 20.962119271404827,
+        "south": 56.46531193506017,
+        "east": 21.105740356149703,
+        "north": 56.6090432952324
+      },
+      "bbox_with_margin": {
+        "west": 20.81,
+        "south": 56.31,
+        "east": 21.26,
+        "north": 56.76
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bounds_8dp": [
+        "20.96211927",
+        "56.46531194",
+        "21.10574036",
+        "56.60904330"
+      ]
+    },
+    {
+      "code": "LV-REZ",
+      "name": "Rēzekne",
+      "name_lv": "Rēzekne",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "state city",
+      "planning_region": "Latgale",
+      "feature_id": "0006000",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices": 868,
+      "bbox": {
+        "west": 27.303222691224942,
+        "south": 56.477729533904075,
+        "east": 27.379543334836065,
+        "north": 56.53808801133318
+      },
+      "bbox_with_margin": {
+        "west": 27.15,
+        "south": 56.32,
+        "east": 27.53,
+        "north": 56.69
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bounds_8dp": [
+        "27.30322269",
+        "56.47772953",
+        "27.37954333",
+        "56.53808801"
+      ]
+    },
+    {
+      "code": "LV-VEN",
+      "name": "Ventspils",
+      "name_lv": "Ventspils",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "state city",
+      "planning_region": "Kurzeme",
+      "feature_id": "0007000",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices": 643,
+      "bbox": {
+        "west": 21.51734213134905,
+        "south": 57.34798778467411,
+        "east": 21.673473771408947,
+        "north": 57.470581251200876
+      },
+      "bbox_with_margin": {
+        "west": 21.36,
+        "south": 57.19,
+        "east": 21.83,
+        "north": 57.63
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bounds_8dp": [
+        "21.51734213",
+        "57.34798778",
+        "21.67347377",
+        "57.47058125"
+      ]
+    },
+    {
+      "code": "LV-002",
+      "name": "Aizkraukles novads",
+      "name_lv": "Aizkraukles novads",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "municipality",
+      "planning_region": "Zemgale",
+      "feature_id": "0020000",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices": 7924,
+      "bbox": {
+        "west": 24.8917501486127,
+        "south": 56.144911405177375,
+        "east": 25.948469606151733,
+        "north": 56.8293600517426
+      },
+      "bbox_with_margin": {
+        "west": 24.74,
+        "south": 55.99,
+        "east": 26.1,
+        "north": 56.98
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bounds_8dp": [
+        "24.89175015",
+        "56.14491141",
+        "25.94846961",
+        "56.82936005"
+      ]
+    },
+    {
+      "code": "LV-007",
+      "name": "Alūksnes novads",
+      "name_lv": "Alūksnes novads",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "municipality",
+      "planning_region": "Vidzeme",
+      "feature_id": "0021000",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices": 5688,
+      "bbox": {
+        "west": 26.594788325138623,
+        "south": 57.2251147426477,
+        "east": 27.69308044652823,
+        "north": 57.63331670104873
+      },
+      "bbox_with_margin": {
+        "west": 26.44,
+        "south": 57.07,
+        "east": 27.85,
+        "north": 57.79
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bounds_8dp": [
+        "26.59478833",
+        "57.22511474",
+        "27.69308045",
+        "57.63331670"
+      ]
+    },
+    {
+      "code": "LV-111",
+      "name": "Augšdaugavas novads",
+      "name_lv": "Augšdaugavas novads",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "municipality",
+      "planning_region": "Latgale",
+      "feature_id": "0022000",
+      "polygons_in_source": 1,
+      "interior_rings": 1,
+      "vertices": 9356,
+      "bbox": {
+        "west": 25.820430540179565,
+        "south": 55.674681365626924,
+        "east": 26.98455505617196,
+        "north": 56.20822688640438
+      },
+      "bbox_with_margin": {
+        "west": 25.67,
+        "south": 55.52,
+        "east": 27.14,
+        "north": 56.36
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "LV-DGV"
+      ],
+      "bounds_8dp": [
+        "25.82043054",
+        "55.67468137",
+        "26.98455506",
+        "56.20822689"
+      ]
+    },
+    {
+      "code": "LV-011",
+      "name": "Ādažu novads",
+      "name_lv": "Ādažu novads",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "municipality",
+      "planning_region": "Rīga",
+      "feature_id": "0023000",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices": 2879,
+      "bbox": {
+        "west": 24.116960604176207,
+        "south": 57.02674503581089,
+        "east": 24.50910545645907,
+        "north": 57.19591216962508
+      },
+      "bbox_with_margin": {
+        "west": 23.96,
+        "south": 56.87,
+        "east": 24.66,
+        "north": 57.35
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bounds_8dp": [
+        "24.11696060",
+        "57.02674504",
+        "24.50910546",
+        "57.19591217"
+      ]
+    },
+    {
+      "code": "LV-015",
+      "name": "Balvu novads",
+      "name_lv": "Balvu novads",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "municipality",
+      "planning_region": "Latgale",
+      "feature_id": "0024000",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices": 7297,
+      "bbox": {
+        "west": 26.856397061250043,
+        "south": 56.78043999210757,
+        "east": 27.870423096059497,
+        "north": 57.37054395683857
+      },
+      "bbox_with_margin": {
+        "west": 26.7,
+        "south": 56.63,
+        "east": 28.03,
+        "north": 57.53
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bounds_8dp": [
+        "26.85639706",
+        "56.78043999",
+        "27.87042310",
+        "57.37054396"
+      ]
+    },
+    {
+      "code": "LV-016",
+      "name": "Bauskas novads",
+      "name_lv": "Bauskas novads",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "municipality",
+      "planning_region": "Zemgale",
+      "feature_id": "0025000",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices": 5792,
+      "bbox": {
+        "west": 23.82793402053936,
+        "south": 56.24890303203049,
+        "east": 25.035733026158322,
+        "north": 56.71808292014209
+      },
+      "bbox_with_margin": {
+        "west": 23.67,
+        "south": 56.09,
+        "east": 25.19,
+        "north": 56.87
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bounds_8dp": [
+        "23.82793402",
+        "56.24890303",
+        "25.03573303",
+        "56.71808292"
+      ]
+    },
+    {
+      "code": "LV-022",
+      "name": "Cēsu novads",
+      "name_lv": "Cēsu novads",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "municipality",
+      "planning_region": "Vidzeme",
+      "feature_id": "0026000",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices": 11383,
+      "bbox": {
+        "west": 24.785124297765122,
+        "south": 56.92608035028542,
+        "east": 26.16637801996589,
+        "north": 57.50562656549838
+      },
+      "bbox_with_margin": {
+        "west": 24.63,
+        "south": 56.77,
+        "east": 26.32,
+        "north": 57.66
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bounds_8dp": [
+        "24.78512430",
+        "56.92608035",
+        "26.16637802",
+        "57.50562657"
+      ]
+    },
+    {
+      "code": "LV-112",
+      "name": "Dienvidkurzemes novads",
+      "name_lv": "Dienvidkurzemes novads",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "municipality",
+      "planning_region": "Kurzeme",
+      "feature_id": "0027000",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices": 12792,
+      "bbox": {
+        "west": 20.971444392457915,
+        "south": 56.06920853768808,
+        "east": 22.011643746654695,
+        "north": 56.97554601369568
+      },
+      "bbox_with_margin": {
+        "west": 20.82,
+        "south": 55.91,
+        "east": 22.17,
+        "north": 57.13
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "LV-LPX"
+      ],
+      "bounds_8dp": [
+        "20.97144439",
+        "56.06920854",
+        "22.01164375",
+        "56.97554601"
+      ]
+    },
+    {
+      "code": "LV-026",
+      "name": "Dobeles novads",
+      "name_lv": "Dobeles novads",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "municipality",
+      "planning_region": "Zemgale",
+      "feature_id": "0028000",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices": 4642,
+      "bbox": {
+        "west": 22.710577415422737,
+        "south": 56.30463833147728,
+        "east": 23.53032137081287,
+        "north": 56.81834770431992
+      },
+      "bbox_with_margin": {
+        "west": 22.56,
+        "south": 56.15,
+        "east": 23.69,
+        "north": 56.97
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bounds_8dp": [
+        "22.71057742",
+        "56.30463833",
+        "23.53032137",
+        "56.81834770"
+      ]
+    },
+    {
+      "code": "LV-033",
+      "name": "Gulbenes novads",
+      "name_lv": "Gulbenes novads",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "municipality",
+      "planning_region": "Vidzeme",
+      "feature_id": "0029000",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices": 8482,
+      "bbox": {
+        "west": 25.99621690317583,
+        "south": 56.943859740593425,
+        "east": 27.163065062625776,
+        "north": 57.408865446172314
+      },
+      "bbox_with_margin": {
+        "west": 25.84,
+        "south": 56.79,
+        "east": 27.32,
+        "north": 57.56
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bounds_8dp": [
+        "25.99621690",
+        "56.94385974",
+        "27.16306506",
+        "57.40886545"
+      ]
+    },
+    {
+      "code": "LV-041",
+      "name": "Jelgavas novads",
+      "name_lv": "Jelgavas novads",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "municipality",
+      "planning_region": "Zemgale",
+      "feature_id": "0030000",
+      "polygons_in_source": 1,
+      "interior_rings": 1,
+      "vertices": 5352,
+      "bbox": {
+        "west": 23.392456633920553,
+        "south": 56.32051797844264,
+        "east": 24.12296999516421,
+        "north": 56.89572635488814
+      },
+      "bbox_with_margin": {
+        "west": 23.24,
+        "south": 56.17,
+        "east": 24.28,
+        "north": 57.05
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "LV-JEL",
+        "LV-JUR",
+        "LV-062",
+        "LV-068"
+      ],
+      "bounds_8dp": [
+        "23.39245663",
+        "56.32051798",
+        "24.12297000",
+        "56.89572635"
+      ]
+    },
+    {
+      "code": "LV-042",
+      "name": "Jēkabpils novads",
+      "name_lv": "Jēkabpils novads",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "municipality",
+      "planning_region": "Zemgale",
+      "feature_id": "0031000",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices": 6505,
+      "bbox": {
+        "west": 25.2901315331786,
+        "south": 56.05200236232877,
+        "east": 26.62489899264191,
+        "north": 56.66540748066843
+      },
+      "bbox_with_margin": {
+        "west": 25.14,
+        "south": 55.9,
+        "east": 26.78,
+        "north": 56.82
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "LV-056"
+      ],
+      "bounds_8dp": [
+        "25.29013153",
+        "56.05200236",
+        "26.62489899",
+        "56.66540748"
+      ]
+    },
+    {
+      "code": "LV-047",
+      "name": "Krāslavas novads",
+      "name_lv": "Krāslavas novads",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "municipality",
+      "planning_region": "Latgale",
+      "feature_id": "0032000",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices": 13893,
+      "bbox": {
+        "west": 26.92813591729069,
+        "south": 55.78337808756744,
+        "east": 28.095863438852255,
+        "north": 56.261697549177924
+      },
+      "bbox_with_margin": {
+        "west": 26.77,
+        "south": 55.63,
+        "east": 28.25,
+        "north": 56.42
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bounds_8dp": [
+        "26.92813592",
+        "55.78337809",
+        "28.09586344",
+        "56.26169755"
+      ]
+    },
+    {
+      "code": "LV-050",
+      "name": "Kuldīgas novads",
+      "name_lv": "Kuldīgas novads",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "municipality",
+      "planning_region": "Kurzeme",
+      "feature_id": "0033000",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices": 7842,
+      "bbox": {
+        "west": 21.39422875253078,
+        "south": 56.49761519791449,
+        "east": 22.504341292947224,
+        "north": 57.18598381960586
+      },
+      "bbox_with_margin": {
+        "west": 21.24,
+        "south": 56.34,
+        "east": 22.66,
+        "north": 57.34
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bounds_8dp": [
+        "21.39422875",
+        "56.49761520",
+        "22.50434129",
+        "57.18598382"
+      ]
+    },
+    {
+      "code": "LV-052",
+      "name": "Ķekavas novads",
+      "name_lv": "Ķekavas novads",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "municipality",
+      "planning_region": "Rīga",
+      "feature_id": "0034000",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices": 1778,
+      "bbox": {
+        "west": 24.007612269580562,
+        "south": 56.65951240913858,
+        "east": 24.54400070082707,
+        "north": 56.910061214419976
+      },
+      "bbox_with_margin": {
+        "west": 23.85,
+        "south": 56.5,
+        "east": 24.7,
+        "north": 57.07
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "LV-087"
+      ],
+      "bounds_8dp": [
+        "24.00761227",
+        "56.65951241",
+        "24.54400070",
+        "56.91006121"
+      ]
+    },
+    {
+      "code": "LV-054",
+      "name": "Limbažu novads",
+      "name_lv": "Limbažu novads",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "municipality",
+      "planning_region": "Vidzeme",
+      "feature_id": "0035000",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices": 5979,
+      "bbox": {
+        "west": 24.332975804940133,
+        "south": 57.221448927588455,
+        "east": 25.099973311949043,
+        "north": 57.99051746803898
+      },
+      "bbox_with_margin": {
+        "west": 24.18,
+        "south": 57.07,
+        "east": 25.25,
+        "north": 58.15
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "LV-089"
+      ],
+      "bounds_8dp": [
+        "24.33297580",
+        "57.22144893",
+        "25.09997331",
+        "57.99051747"
+      ]
+    },
+    {
+      "code": "LV-056",
+      "name": "Līvānu novads",
+      "name_lv": "Līvānu novads",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "municipality",
+      "planning_region": "Latgale",
+      "feature_id": "0036000",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices": 2424,
+      "bbox": {
+        "west": 26.08205598018617,
+        "south": 56.1811506294159,
+        "east": 26.611080475287615,
+        "north": 56.52175168163831
+      },
+      "bbox_with_margin": {
+        "west": 25.93,
+        "south": 56.03,
+        "east": 26.77,
+        "north": 56.68
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bounds_8dp": [
+        "26.08205598",
+        "56.18115063",
+        "26.61108048",
+        "56.52175168"
+      ]
+    },
+    {
+      "code": "LV-058",
+      "name": "Ludzas novads",
+      "name_lv": "Ludzas novads",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "municipality",
+      "planning_region": "Latgale",
+      "feature_id": "0037000",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices": 14844,
+      "bbox": {
+        "west": 27.345042583822075,
+        "south": 56.136468664167914,
+        "east": 28.241493728745763,
+        "north": 56.879409845795394
+      },
+      "bbox_with_margin": {
+        "west": 27.19,
+        "south": 55.98,
+        "east": 28.4,
+        "north": 57.03
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "LV-REZ"
+      ],
+      "bounds_8dp": [
+        "27.34504258",
+        "56.13646866",
+        "28.24149373",
+        "56.87940985"
+      ]
+    },
+    {
+      "code": "LV-059",
+      "name": "Madonas novads",
+      "name_lv": "Madonas novads",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "municipality",
+      "planning_region": "Vidzeme",
+      "feature_id": "0038001",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices": 10180,
+      "bbox": {
+        "west": 25.479449538808087,
+        "south": 56.534882556988485,
+        "east": 26.99162927604542,
+        "north": 57.102065698552394
+      },
+      "bbox_with_margin": {
+        "west": 25.32,
+        "south": 56.38,
+        "east": 27.15,
+        "north": 57.26
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bounds_8dp": [
+        "25.47944954",
+        "56.53488256",
+        "26.99162928",
+        "57.10206570"
+      ]
+    },
+    {
+      "code": "LV-062",
+      "name": "Mārupes novads",
+      "name_lv": "Mārupes novads",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "municipality",
+      "planning_region": "Rīga",
+      "feature_id": "0039000",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices": 1507,
+      "bbox": {
+        "west": 23.494231262739245,
+        "south": 56.80081834353057,
+        "east": 24.082076192561402,
+        "north": 56.98911549425778
+      },
+      "bbox_with_margin": {
+        "west": 23.34,
+        "south": 56.65,
+        "east": 24.24,
+        "north": 57.14
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "LV-JUR"
+      ],
+      "bounds_8dp": [
+        "23.49423126",
+        "56.80081834",
+        "24.08207619",
+        "56.98911549"
+      ]
+    },
+    {
+      "code": "LV-067",
+      "name": "Ogres novads",
+      "name_lv": "Ogres novads",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "municipality",
+      "planning_region": "Vidzeme",
+      "feature_id": "0040000",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices": 6729,
+      "bbox": {
+        "west": 24.432696263668458,
+        "south": 56.54034087197186,
+        "east": 25.5504803636583,
+        "north": 56.99752166806597
+      },
+      "bbox_with_margin": {
+        "west": 24.28,
+        "south": 56.39,
+        "east": 25.71,
+        "north": 57.15
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bounds_8dp": [
+        "24.43269626",
+        "56.54034087",
+        "25.55048036",
+        "56.99752167"
+      ]
+    },
+    {
+      "code": "LV-068",
+      "name": "Olaines novads",
+      "name_lv": "Olaines novads",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "municipality",
+      "planning_region": "Rīga",
+      "feature_id": "0041000",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices": 2800,
+      "bbox": {
+        "west": 23.747765275117697,
+        "south": 56.66394267275904,
+        "east": 24.25635162428604,
+        "north": 56.88046150212451
+      },
+      "bbox_with_margin": {
+        "west": 23.59,
+        "south": 56.51,
+        "east": 24.41,
+        "north": 57.04
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "LV-JEL"
+      ],
+      "bounds_8dp": [
+        "23.74776528",
+        "56.66394267",
+        "24.25635162",
+        "56.88046150"
+      ]
+    },
+    {
+      "code": "LV-073",
+      "name": "Preiļu novads",
+      "name_lv": "Preiļu novads",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "municipality",
+      "planning_region": "Latgale",
+      "feature_id": "0042000",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices": 6334,
+      "bbox": {
+        "west": 26.290846667035996,
+        "south": 56.057751945416264,
+        "east": 27.144088873301392,
+        "north": 56.5605220928148
+      },
+      "bbox_with_margin": {
+        "west": 26.14,
+        "south": 55.9,
+        "east": 27.3,
+        "north": 56.72
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bounds_8dp": [
+        "26.29084667",
+        "56.05775195",
+        "27.14408887",
+        "56.56052209"
+      ]
+    },
+    {
+      "code": "LV-077",
+      "name": "Rēzeknes novads",
+      "name_lv": "Rēzeknes novads",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "municipality",
+      "planning_region": "Latgale",
+      "feature_id": "0043000",
+      "polygons_in_source": 1,
+      "interior_rings": 1,
+      "vertices": 10169,
+      "bbox": {
+        "west": 26.722784241319218,
+        "south": 56.171174644563216,
+        "east": 27.723128596577038,
+        "north": 56.83081634930021
+      },
+      "bbox_with_margin": {
+        "west": 26.57,
+        "south": 56.02,
+        "east": 27.88,
+        "north": 56.99
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "LV-REZ"
+      ],
+      "bounds_8dp": [
+        "26.72278424",
+        "56.17117464",
+        "27.72312860",
+        "56.83081635"
+      ]
+    },
+    {
+      "code": "LV-080",
+      "name": "Ropažu novads",
+      "name_lv": "Ropažu novads",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "municipality",
+      "planning_region": "Rīga",
+      "feature_id": "0044000",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices": 3070,
+      "bbox": {
+        "west": 24.153054850623878,
+        "south": 56.870241762085506,
+        "east": 24.820866214774604,
+        "north": 57.105649148103815
+      },
+      "bbox_with_margin": {
+        "west": 24,
+        "south": 56.72,
+        "east": 24.98,
+        "north": 57.26
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "LV-011",
+        "LV-087"
+      ],
+      "bounds_8dp": [
+        "24.15305485",
+        "56.87024176",
+        "24.82086621",
+        "57.10564915"
+      ]
+    },
+    {
+      "code": "LV-087",
+      "name": "Salaspils novads",
+      "name_lv": "Salaspils novads",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "municipality",
+      "planning_region": "Rīga",
+      "feature_id": "0045000",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices": 1177,
+      "bbox": {
+        "west": 24.191198994159226,
+        "south": 56.82174514453686,
+        "east": 24.517877838681624,
+        "north": 56.924741622886486
+      },
+      "bbox_with_margin": {
+        "west": 24.04,
+        "south": 56.67,
+        "east": 24.67,
+        "north": 57.08
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bounds_8dp": [
+        "24.19119899",
+        "56.82174514",
+        "24.51787784",
+        "56.92474162"
+      ]
+    },
+    {
+      "code": "LV-088",
+      "name": "Saldus novads",
+      "name_lv": "Saldus novads",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "municipality",
+      "planning_region": "Kurzeme",
+      "feature_id": "0046000",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices": 9692,
+      "bbox": {
+        "west": 21.932103296796992,
+        "south": 56.35157539584334,
+        "east": 22.928613473575314,
+        "north": 56.927947221219085
+      },
+      "bbox_with_margin": {
+        "west": 21.78,
+        "south": 56.2,
+        "east": 23.08,
+        "north": 57.08
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bounds_8dp": [
+        "21.93210330",
+        "56.35157540",
+        "22.92861347",
+        "56.92794722"
+      ]
+    },
+    {
+      "code": "LV-089",
+      "name": "Saulkrastu novads",
+      "name_lv": "Saulkrastu novads",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "municipality",
+      "planning_region": "Vidzeme",
+      "feature_id": "0047000",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices": 3551,
+      "bbox": {
+        "west": 24.336904886914397,
+        "south": 57.10810649902734,
+        "east": 24.684655727023873,
+        "north": 57.35028265765272
+      },
+      "bbox_with_margin": {
+        "west": 24.18,
+        "south": 56.95,
+        "east": 24.84,
+        "north": 57.51
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bounds_8dp": [
+        "24.33690489",
+        "57.10810650",
+        "24.68465573",
+        "57.35028266"
+      ]
+    },
+    {
+      "code": "LV-091",
+      "name": "Siguldas novads",
+      "name_lv": "Siguldas novads",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "municipality",
+      "planning_region": "Rīga",
+      "feature_id": "0048000",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices": 4171,
+      "bbox": {
+        "west": 24.498414795822985,
+        "south": 56.9228964688024,
+        "east": 25.157068224704666,
+        "north": 57.41006052550053
+      },
+      "bbox_with_margin": {
+        "west": 24.34,
+        "south": 56.77,
+        "east": 25.31,
+        "north": 57.57
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bounds_8dp": [
+        "24.49841480",
+        "56.92289647",
+        "25.15706822",
+        "57.41006053"
+      ]
+    },
+    {
+      "code": "LV-094",
+      "name": "Smiltenes novads",
+      "name_lv": "Smiltenes novads",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "municipality",
+      "planning_region": "Vidzeme",
+      "feature_id": "0049000",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices": 9347,
+      "bbox": {
+        "west": 25.507552690903697,
+        "south": 57.182514352418,
+        "east": 26.84278720014589,
+        "north": 57.587698224811085
+      },
+      "bbox_with_margin": {
+        "west": 25.35,
+        "south": 57.03,
+        "east": 27,
+        "north": 57.74
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bounds_8dp": [
+        "25.50755269",
+        "57.18251435",
+        "26.84278720",
+        "57.58769822"
+      ]
+    },
+    {
+      "code": "LV-097",
+      "name": "Talsu novads",
+      "name_lv": "Talsu novads",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "municipality",
+      "planning_region": "Kurzeme",
+      "feature_id": "0051000",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices": 7634,
+      "bbox": {
+        "west": 22.076572557098817,
+        "south": 57.003837462871644,
+        "east": 23.147304892260216,
+        "north": 57.75896695463274
+      },
+      "bbox_with_margin": {
+        "west": 21.92,
+        "south": 56.85,
+        "east": 23.3,
+        "north": 57.91
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bounds_8dp": [
+        "22.07657256",
+        "57.00383746",
+        "23.14730489",
+        "57.75896695"
+      ]
+    },
+    {
+      "code": "LV-099",
+      "name": "Tukuma novads",
+      "name_lv": "Tukuma novads",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "municipality",
+      "planning_region": "Kurzeme",
+      "feature_id": "0052000",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices": 6567,
+      "bbox": {
+        "west": 22.442702618087985,
+        "south": 56.688550076502494,
+        "east": 23.55286115871128,
+        "north": 57.31624464928769
+      },
+      "bbox_with_margin": {
+        "west": 22.29,
+        "south": 56.53,
+        "east": 23.71,
+        "north": 57.47
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bounds_8dp": [
+        "22.44270262",
+        "56.68855008",
+        "23.55286116",
+        "57.31624465"
+      ]
+    },
+    {
+      "code": "LV-101",
+      "name": "Valkas novads",
+      "name_lv": "Valkas novads",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "municipality",
+      "planning_region": "Vidzeme",
+      "feature_id": "0053000",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices": 5684,
+      "bbox": {
+        "west": 25.476204698964434,
+        "south": 57.49895887627514,
+        "east": 26.371746761301562,
+        "north": 57.924156282010124
+      },
+      "bbox_with_margin": {
+        "west": 25.32,
+        "south": 57.34,
+        "east": 26.53,
+        "north": 58.08
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bounds_8dp": [
+        "25.47620470",
+        "57.49895888",
+        "26.37174676",
+        "57.92415628"
+      ]
+    },
+    {
+      "code": "LV-113",
+      "name": "Valmieras novads",
+      "name_lv": "Valmieras novads",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "municipality",
+      "planning_region": "Vidzeme",
+      "feature_id": "0054000",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices": 7829,
+      "bbox": {
+        "west": 24.83396844395658,
+        "south": 57.383519605480934,
+        "east": 25.994393214620825,
+        "north": 58.08556879898216
+      },
+      "bbox_with_margin": {
+        "west": 24.68,
+        "south": 57.23,
+        "east": 26.15,
+        "north": 58.24
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [],
+      "bounds_8dp": [
+        "24.83396844",
+        "57.38351961",
+        "25.99439321",
+        "58.08556880"
+      ]
+    },
+    {
+      "code": "LV-106",
+      "name": "Ventspils novads",
+      "name_lv": "Ventspils novads",
+      "country": "Latvia",
+      "country_iso": "LV",
+      "admin_level": "municipality",
+      "planning_region": "Kurzeme",
+      "feature_id": "0056000",
+      "polygons_in_source": 1,
+      "interior_rings": 0,
+      "vertices": 6096,
+      "bbox": {
+        "west": 21.333888004472573,
+        "south": 56.938838503076575,
+        "east": 22.320048267329245,
+        "north": 57.65719961420075
+      },
+      "bbox_with_margin": {
+        "west": 21.18,
+        "south": 56.78,
+        "east": 22.48,
+        "north": 57.81
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_contains": [
+        "LV-VEN"
+      ],
+      "bounds_8dp": [
+        "21.33388800",
+        "56.93883850",
+        "22.32004827",
+        "57.65719961"
+      ]
+    }
+  ],
+  "osm_extract": {
+    "url": "https://download.geofabrik.de/europe/latvia/latvia-261230.osm.pbf",
+    "verified": "opened, full PBF and public listing",
+    "publisher": "Geofabrik",
+    "licence": "ODbL-1.0",
+    "latest_url": "https://download.geofabrik.de/europe/latvia/latvia-latest.osm.pbf",
+    "bytes": 142396909,
+    "sha256": "42c220e21d2685865f6de3e82aa6b2ac229681a60ba27d01bd96c0f7efc315f2",
+    "file": "latvia-261230.osm.pbf",
+    "data_up_to": "2026-12-30T21:21:26Z",
+    "clip": {
+      "url": "https://download.geofabrik.de/europe/latvia/latvia.geojson",
+      "bytes": 3372,
+      "sha256": "88d5f433580a8aefe5dda0a8d5159b763fb95c54881a219578e7409abbea6432",
+      "verified": "opened",
+      "polygons": 1,
+      "vertices": 151,
+      "bbox": {
+        "west": 19.73348,
+        "south": 55.66109,
+        "east": 28.25501,
+        "north": 58.0947
+      },
+      "licence_note": "Verification of input footprint only. Separate redistribution terms for the clipping polygon not checked. Do not ship it."
+    },
+    "notes": "Public GET, no account or key. Latest redirected to the dated URL. Check the digest, since dated files may rotate.",
+    "listing_url": "https://download.geofabrik.de/europe/latvia/",
+    "listing_title": "Download OpenStreetMap for Latvia | Geofabrik Download Server"
+  },
+  "access": {
+    "portal": {
+      "title": "| Latvijas Atvērto datu portāls",
+      "url": "https://data.gov.lv/lv",
+      "verified": "opened"
+    },
+    "guidance": {
+      "title": "Datu aprakstīšanas vadlīnijas | Latvijas Atvērto datu portāls",
+      "url": "https://data.gov.lv/lv/datu-aprakstisanas-vadlinijas",
+      "verified": "opened"
+    },
+    "verified": "opened. No account or API key used for the successful reads. Each product has its own terms. See layer notes for samples and exceptions."
+  },
+  "help_points_osm_counts": {
+    "about": "Raw tag subset independent of stored builder POI rows. Whole pinned PBF, exact matches on nodes (n), ways (w) and relations (r) with osmium.FileProcessor and TagFilter. Absent type means zero. Counts are objects with each tag before any spatial test, area conversion, class mapping, shelter filter or deduplication.",
+    "verified": "opened and measured",
+    "counts": {
+      "amenity=hospital": {
+        "n": 44,
+        "w": 81,
+        "r": 8,
+        "total": 133
+      },
+      "amenity=drinking_water": {
+        "n": 370,
+        "total": 370
+      },
+      "amenity=shelter": {
+        "n": 312,
+        "w": 1250,
+        "total": 1562
+      },
+      "amenity=pharmacy": {
+        "n": 666,
+        "w": 36,
+        "total": 702
+      },
+      "amenity=clinic": {
+        "n": 64,
+        "w": 41,
+        "r": 4,
+        "total": 109
+      },
+      "amenity=police": {
+        "n": 53,
+        "w": 28,
+        "total": 81
+      },
+      "amenity=fire_station": {
+        "n": 30,
+        "w": 55,
+        "r": 1,
+        "total": 86
+      },
+      "amenity=doctors": {
+        "n": 155,
+        "w": 28,
+        "r": 1,
+        "total": 184
+      },
+      "amenity=fuel": {
+        "n": 273,
+        "w": 347,
+        "r": 1,
+        "total": 621
+      },
+      "emergency=defibrillator": {
+        "n": 21,
+        "total": 21
+      },
+      "emergency=siren": {
+        "n": 17,
+        "w": 1,
+        "total": 18
+      },
+      "emergency=ambulance_station": {
+        "n": 12,
+        "w": 15,
+        "total": 27
+      },
+      "emergency=assembly_point": {
+        "n": 65,
+        "total": 65
+      },
+      "emergency=water_tank": {
+        "n": 1,
+        "w": 96,
+        "total": 97
+      }
+    }
+  },
+  "other_raw_tags": {
+    "waterway=dam": {
+      "n": 23,
+      "w": 171,
+      "r": 1,
+      "total": 195
+    },
+    "waterway=weir": {
+      "n": 146,
+      "w": 20,
+      "total": 166
+    },
+    "landuse=orchard": {
+      "w": 1253,
+      "r": 17,
+      "total": 1270
+    },
+    "landuse=vineyard": {
+      "w": 22,
+      "total": 22
+    },
+    "landuse=farmland": {
+      "w": 17440,
+      "r": 1168,
+      "total": 18608
+    },
+    "man_made=dyke": {
+      "w": 67,
+      "total": 67
+    }
+  },
+  "boundary_notes": [
+    "Dissolved projected geometry is a single polygon without holes. Three inland city holes match Daugavpils in Augšdaugavas novads, Jelgava in Jelgavas novads and Rēzekne in Rēzeknes novads.",
+    "The clipping polygon misses a small triangle in Valmieras novads (about 514 m² in EPSG:3059). It also includes neighbouring land. Stored coordinates may even fall outside the clipping polygon. A bounding box does not establish coverage."
+  ],
+  "overlap": {
+    "method": "Closed rectangles, longitude first. Count each EKS AW_EKA point (DD_E, DD_N) once per containing box. Fields below are total appearances, points in multiple boxes, maximum multiplicity and points in no box.",
+    "points": 551537,
+    "units_42": {
+      "intersecting_pairs": 106,
+      "padded_intersecting_pairs": 217,
+      "raw": [
+        985554,
+        337003,
+        5,
+        1
+      ],
+      "padded": [
+        2388247,
+        534438,
+        9,
+        0
+      ]
+    },
+    "planning_5": {
+      "intersecting_pairs": 7,
+      "padded_intersecting_pairs": 7,
+      "raw": [
+        786696,
+        201661,
+        3,
+        1
+      ],
+      "padded": [
+        1064007,
+        384989,
+        3,
+        0
+      ]
+    },
+    "outside_admin_polygon": 1,
+    "outside_extract_polygon": 0
+  },
+  "border_controls": [
+    {
+      "name": "Valga",
+      "osm_node": 29525427,
+      "url": "https://api.openstreetmap.org/api/0.6/node/29525427.json",
+      "verified": "opened, coordinates match the PBF",
+      "lon": 26.0315628,
+      "lat": 57.777034,
+      "administrative_units": [],
+      "inside_geofabrik": true,
+      "in_scratch_places": true,
+      "expected_inside_latvia": false
+    },
+    {
+      "name": "Valka",
+      "osm_node": 462007984,
+      "url": "https://api.openstreetmap.org/api/0.6/node/462007984.json",
+      "verified": "opened, coordinates match the PBF",
+      "lon": 26.0160341,
+      "lat": 57.7729106,
+      "administrative_units": [
+        "LV-101"
+      ],
+      "inside_geofabrik": true,
+      "in_scratch_places": true,
+      "expected_inside_latvia": true
+    }
+  ],
+  "offshore_control": {
+    "name": "Kolkas bāka",
+    "var_kods": "106515027",
+    "longitude": 22.633986,
+    "latitude": 57.80239,
+    "source": {
+      "title": "Kolkas bāka - Visit Talsi",
+      "url": "https://visittalsi.com/kurp-doties/bakas/kolkas-baka/",
+      "verified": "opened"
+    },
+    "osm_way": 995916575,
+    "inside_admin_polygon": false,
+    "inside_country_bbox": true,
+    "inside_geofabrik": true,
+    "notes": "Artificial island. Keep the register identity in Talsu novads for a future address build. The PBF lighthouse way lacks a place tag. The place trial has no corresponding row near the light."
+  },
+  "trial_build": {
+    "about": "Scratch trial results. Full Geofabrik Latvia PBF, no bbox. Counted from SQLite after the unchanged builder ran. No map pack or address index built.",
+    "checked": "2026-12-31",
+    "base": "7abe0b4",
+    "python": "3.13.13",
+    "osmium": "4.4.0",
+    "sqlite": "3.50.4",
+    "command": "python -B tools/build_places_region.py D:\\lastbook-builds\\regions\\lv\\lv.osm.pbf --region Latvia --out D:\\lastbook-builds\\regions\\lv\\trial",
+    "powershell": [
+      "$env:TMP = 'D:\\lastbook-builds\\regions\\lv'",
+      "$env:TEMP = $env:TMP",
+      "$env:PYTHONPATH = \"$env:TMP\\lib\"",
+      "$env:PYTHONUTF8 = '1'",
+      "$env:PYTHONIOENCODING = 'utf-8'",
+      "python -B tools/build_places_region.py D:\\lastbook-builds\\regions\\lv\\lv.osm.pbf --region Latvia --out D:\\lastbook-builds\\regions\\lv\\trial"
+    ],
+    "input_sha256": "42c220e21d2685865f6de3e82aa6b2ac229681a60ba27d01bd96c0f7efc315f2",
+    "stdout_candidates": {
+      "places": 78694,
+      "poi": 7112
+    },
+    "places": {
+      "rows": 78693,
+      "bytes": 14168064,
+      "sha256": "c8235f399dd434b473bfb392828835bf9c208aeac762573fb59f8949eeca164b",
+      "integrity_check": "ok",
+      "stored_bbox": [
+        20.9758796,
+        55.54399532461888,
+        28.364885375856776,
+        58.0697484
+      ],
+      "outside_admin_polygon": 424,
+      "outside_extract_polygon": 15,
+      "outside_extract_envelope": 5,
+      "by_kind": {
+        "archipelago": 1,
+        "city": 10,
+        "farm": 5,
+        "hamlet": 6882,
+        "island": 34,
+        "islet": 126,
+        "isolated_dwelling": 67762,
+        "locality": 546,
+        "neighbourhood": 324,
+        "quarter": 16,
+        "suburb": 327,
+        "town": 77,
+        "village": 2583
+      },
+      "file": "places.sqlite"
+    },
+    "pois": {
+      "rows": 7112,
+      "bytes": 704512,
+      "sha256": "32936b468140a051af2bb67cbe04dc35c841dbc4298c9cfa369d43a033974827",
+      "integrity_check": "ok",
+      "stored_bbox": [
+        20.9761121,
+        55.6838264,
+        28.194945797201214,
+        57.9506738
+      ],
+      "outside_admin_polygon": 106,
+      "outside_extract_polygon": 1,
+      "outside_extract_envelope": 0,
+      "by_class": {
+        "ambulance_station": 27,
+        "camp_site": 284,
+        "clinic": 109,
+        "community_centre": 229,
+        "dentist": 208,
+        "doctors": 184,
+        "doityourself": 135,
+        "drinking_water": 370,
+        "fire_station": 86,
+        "fuel": 621,
+        "hardware": 200,
+        "hospital": 133,
+        "pharmacy": 702,
+        "police": 81,
+        "ranger_station": 1,
+        "shelter": 40,
+        "social_facility": 103,
+        "supermarket": 2144,
+        "toilets": 1351,
+        "water_point": 7,
+        "water_tank": 97
+      },
+      "file": "national.sqlite (poi only, no road geometry)"
+    },
+    "fts": {
+      "method": "place_fts joined by rowid to place.id. MATCH quoted token plus * ordered by rank, bm25(place_fts), limit 200. Results precede server reranking. First holds name, kind and detail.",
+      "queries": {
+        "Rīga": {
+          "first": [
+            "Rīga",
+            "city",
+            "里加 · Latvia (OpenStreetMap)"
+          ],
+          "rows_up_to_200": 4
+        },
+        "Riga": {
+          "first": [
+            "Rīga",
+            "city",
+            "里加 · Latvia (OpenStreetMap)"
+          ],
+          "rows_up_to_200": 4
+        },
+        "RĪGA": {
+          "first": [
+            "Rīga",
+            "city",
+            "里加 · Latvia (OpenStreetMap)"
+          ],
+          "rows_up_to_200": 4
+        },
+        "Daugavpils": {
+          "first": [
+            "Daugavpils",
+            "city",
+            "陶格夫匹尔斯 · Latvia (OpenStreetMap)"
+          ],
+          "rows_up_to_200": 1
+        },
+        "Liepāja": {
+          "first": [
+            "Liepāja",
+            "city",
+            "利耶帕亚 · Latvia (OpenStreetMap)"
+          ],
+          "rows_up_to_200": 2
+        },
+        "Liepaja": {
+          "first": [
+            "Liepāja",
+            "city",
+            "利耶帕亚 · Latvia (OpenStreetMap)"
+          ],
+          "rows_up_to_200": 2
+        },
+        "Jūrmala": {
+          "first": [
+            "Jūrmala",
+            "city",
+            "尤爾馬拉 · Latvia (OpenStreetMap)"
+          ],
+          "rows_up_to_200": 2
+        },
+        "Jurmala": {
+          "first": [
+            "Jūrmala",
+            "city",
+            "尤爾馬拉 · Latvia (OpenStreetMap)"
+          ],
+          "rows_up_to_200": 2
+        },
+        "Рига": {
+          "first": null,
+          "rows_up_to_200": 0
+        },
+        "里加": {
+          "first": [
+            "Rīga",
+            "city",
+            "里加 · Latvia (OpenStreetMap)"
+          ],
+          "rows_up_to_200": 2
+        },
+        "Даугавпилс": {
+          "first": null,
+          "rows_up_to_200": 0
+        },
+        "Лиепая": {
+          "first": null,
+          "rows_up_to_200": 0
+        },
+        "Юрмала": {
+          "first": null,
+          "rows_up_to_200": 0
+        },
+        "Valga": {
+          "first": [
+            "Valga",
+            "town",
+            "瓦爾加 · Latvia (OpenStreetMap)"
+          ],
+          "rows_up_to_200": 7
+        },
+        "Valka": {
+          "first": [
+            "Valka",
+            "town",
+            "瓦爾卡 · Latvia (OpenStreetMap)"
+          ],
+          "rows_up_to_200": 4
+        }
+      },
+      "diacritics": "One selected pair per letter with a first result matching the accented form on both queries. Chosen inside official polygons. These selected controls cannot estimate recall.",
+      "pairs": {
+        "ā": [
+          "Liepāja",
+          "Liepaja"
+        ],
+        "č": [
+          "Strenči",
+          "Strenci"
+        ],
+        "ē": [
+          "Rēzekne",
+          "Rezekne"
+        ],
+        "ģ": [
+          "Špoģi",
+          "Spogi"
+        ],
+        "ī": [
+          "Līvāni",
+          "Livani"
+        ],
+        "ķ": [
+          "Ķekava",
+          "Kekava"
+        ],
+        "ļ": [
+          "Viļaka",
+          "Vilaka"
+        ],
+        "ņ": [
+          "Grobiņa",
+          "Grobina"
+        ],
+        "š": [
+          "Ikšķile",
+          "Ikskile"
+        ],
+        "ū": [
+          "Jūrmala",
+          "Jurmala"
+        ],
+        "ž": [
+          "Ādaži",
+          "Adazi"
+        ]
+      },
+      "city_nodes": [
+        {
+          "id": 26707967,
+          "name": "Rīga",
+          "names": {
+            "name:en": "Riga",
+            "name:lv": "Rīga",
+            "name:ru": "Рига",
+            "name:zh": "里加"
+          }
+        },
+        {
+          "id": 27155834,
+          "name": "Liepāja",
+          "names": {
+            "name:en": "Liepaja",
+            "name:lv": "Liepāja",
+            "name:ru": "Лиепая",
+            "name:zh": "利耶帕亚"
+          }
+        },
+        {
+          "id": 30391426,
+          "name": "Daugavpils",
+          "names": {
+            "name:en": "Daugavpils",
+            "name:lv": "Daugavpils",
+            "name:ru": "Даугавпилс",
+            "name:zh": "陶格夫匹尔斯"
+          }
+        },
+        {
+          "id": 1262375112,
+          "name": "Jūrmala",
+          "names": {
+            "name:lv": "Jūrmala",
+            "name:ru": "Юрмала",
+            "name:zh": "尤爾馬拉"
+          }
+        }
+      ]
+    },
+    "notes": "One duplicate place suppressed by INSERT OR IGNORE. A Chinese name takes priority over Russian in detail for the four city nodes. No AED class."
+  },
+  "pilot": {
+    "code": "LV",
+    "packaging_key": "eu-lv",
+    "scope": "Local place finder and help points. Pin osm_extract, its clip and bbox_source. Verify both border controls and review excluded points before labelling national coverage. No publication.",
+    "estimated_bytes_before_filtering": 14872576
+  },
+  "emergency_numbers": {
+    "single_emergency_number": "112",
+    "source": {
+      "title": "When to call 112 | Valsts ugunsdzēsības un glābšanas dienests",
+      "url": "https://www.vugd.gov.lv/en/when-call-112",
+      "verified": "opened via web reader. Direct HTTPS timed out."
+    }
+  }
+}

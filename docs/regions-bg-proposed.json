@@ -1,0 +1,1989 @@
+{
+  "about": "Detailed maps for Bulgaria. One proposed map covering all 28 provinces, with individual boxes for comparison. Discussion only (docs/REGIONS-BG.md). No code reads this file and nothing here ships.",
+  "status": "proposal",
+  "checked": "2026-12-31",
+  "how_checked": "UTC retrieval date. An AI assistant read publisher pages, service responses and files anonymously. Opened means the stated material was read, search only means evidence from a result, not checked means a specified gap. Counts are measurements of the stated inputs. No installed map test.",
+  "codes": {
+    "proposal": "BG for Bulgaria, BG-01 through BG-28 under ISO 3166-2:BG. Keep the existing eu-bg packaging key. Preserve leading zeros.",
+    "why": "At 7abe0b4 neither BG nor any of the 28 full codes occurs in STATE_CODES (engine/address_search.py) or NAMES (packaging/state_maps.py), 52 entries each.",
+    "verified": "opened — UK PCGN factfile p. 3, historical ISO newsletter II-3 p. 15 and the 28 shapeISO values. Current ISO OBP not checked (HTTP 403).",
+    "sources": [
+      {
+        "url": "https://assets.publishing.service.gov.uk/media/69b173d924c6431b84f0e46d/Bulgaria_Toponymic_factfile.pdf",
+        "verified": "opened",
+        "title": "Bulgaria Toponymic Factfile"
+      },
+      {
+        "url": "https://www.iso.org/files/live/sites/isoorg/files/archive/pdf/en/iso_3166-2_newsletter_ii-3_2011-12-13.pdf",
+        "verified": "opened via web reader, direct 403",
+        "title": "ISO 3166-2 Newsletter II-3"
+      },
+      {
+        "url": "https://www.iso.org/obp/ui/#iso:code:3166:BG",
+        "verified": "not checked — 403"
+      }
+    ],
+    "packaging": "packaging/europe-countries.json maps eu-bg to Bulgaria, ISO BG, extract bulgaria. packaging/country-publication.json has an empty countries object.",
+    "index_names": "Address IDs in engine/setup/manifest.py and carry-over in engine/setup/install.py require two capital letters. BG fits that shape, eu-bg and BG-xx do not. No BG search rule exists."
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (nid part today)",
+    "crops": "crops.sqlite",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (OSM today)",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "ODbL-1.0": {
+      "name": "Open Database License 1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors",
+      "attribution_url": "https://www.openstreetmap.org/copyright",
+      "guidelines": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+      "share_alike": true,
+      "verified": "opened — OSM copyright, OSMF attribution guidelines and ODbL §§4.2–4.6.",
+      "conditions": "Link the credit, identify ODbL 1.0 and include its URL offline. Retain notices and provide the machine-readable derivative database or qualifying alterations under the licence when publicly used.",
+      "title": "Open Data Commons Open Database License (ODbL) v1.0 — Open Data Commons: legal tools for open data"
+    },
+    "gbOpen-BGR": {
+      "name": "Public Domain in the BGR metadata, with geoBoundaries project credit",
+      "url": "https://www.geoboundaries.org/#usage",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bulgaria_municipalities.svg",
+      "attribution": "geoBoundaries — https://www.geoboundaries.org/ (gbOpen BGR ADM1, 2019, Wikimedia Commons, Bulgaria municipalities.svg). Province envelopes calculated and padded by Lastbook.",
+      "share_alike": false,
+      "verified": "opened — country metadata and Wikimedia public-domain dedication. Follow the project credit instructions in app credits or help. Suggested wording.",
+      "title": "Open administrative boundary data | geoBoundaries"
+    },
+    "Copernicus-WorldDEM-30": {
+      "name": "Licence for Copernicus DEM instance COP-DEM-GLO-30-F Global 30m Full, Free & Open",
+      "url": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+      "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+      "unmodified": "© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+      "liability": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30",
+      "share_alike": false,
+      "conditions": "Article 6. Include the liability notice for either form, avoid implied endorsement and bind onward distributors to the same obligations.",
+      "verified": "opened — GLO-30-F section of the ESA PDF, articles 4–6 and Copernicus citation page.",
+      "sha256": "bb4a01dcd7f61acefa81c9ccd76af975e12096158169acf0d7b5c44c26c8701f",
+      "title": "Licence for the use of the Copernicus WorldDEM-30"
+    },
+    "CC-BY-4.0": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "legal_code": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "deed_bg": "https://creativecommons.org/licenses/by/4.0/deed.bg",
+      "attribution": "ДФЗ-РА (State Fund Agriculture, Paying Agency), Декларирани земеделски парцели за кампания 2025, https://seu.dfz.bg/drupal/opendata, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Lastbook reprojected and grouped the declared crops.",
+      "share_alike": false,
+      "verified": "opened — agency page, 2025 parcel metadata, deeds and legal code. Proposed credit for a future adapted layer. No fixed sentence found.",
+      "conditions": "Retain supplied source, attribution, rights and disclaimer notices and previous modification notices. Identify changes and include the licence or its URL. The agency disclaims completeness, accuracy and fitness for the user's purpose.",
+      "title": "Legal Code - Attribution 4.0 International - Creative Commons",
+      "deed_title": "Deed - Признание 4.0 Международен - Creative Commons",
+      "licensor_disclaimer": "ДФЗ-РА не поема отговорност за пълнотата и точността на геопространствените данни. По-специално, ДФЗ-РА не поема гаранция, че геопространствените данни отговарят на изискванията и целите на потребителя. Потребителят носи отговорност за правилния избор и последствията от използването на геопространствените данни, както и за планираните или постигнати резултати."
+    },
+    "NSI-v2": {
+      "name": "License to use statistical information produced and disseminated by the NSI, v2.0",
+      "url": "https://www.nsi.bg/en/file/download/89d7b6548eacd55beb93af211dbcdf596ad2b5fd",
+      "attribution": "National Statistical Institute of Bulgaria (NSI)",
+      "share_alike": null,
+      "verified": "opened — v2.0 of 11 August 2022 and spatial archive description. Name author and source where applicable. No distribution of derivatives or collections under §§2.1.1–3. Scope for third-party geometry and EKATTE unclear. Not usable as found for map redistribution.",
+      "limited_scope": "Author and source credit for covered material. The archive asks for NSI credit. Contact the publisher about licence scope before adapting."
+    },
+    "not-specified": {
+      "name": "No dataset-specific open redistribution grant verified",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "not checked where inaccessible, otherwise no clear grant identified in the material opened. Not usable as found."
+    },
+    "Natural-Earth": {
+      "name": "Public domain",
+      "url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "share_alike": false,
+      "attribution": "Made with Natural Earth.",
+      "verified": "opened via web reader and repository README. Credit optional. Extent only."
+    }
+  },
+  "osm_extract": {
+    "dataset": "Download OpenStreetMap for Bulgaria | Geofabrik Download Server",
+    "url": "https://download.geofabrik.de/europe/bulgaria/index.html",
+    "publisher": "Geofabrik GmbH, data by OpenStreetMap contributors",
+    "licence": "ODbL-1.0",
+    "verified": "opened",
+    "access": "Anonymous HTTPS, no API key",
+    "file": "bulgaria-261230.osm.pbf",
+    "download_url": "https://download.geofabrik.de/europe/bulgaria/bulgaria-261230.osm.pbf",
+    "bytes": 181357241,
+    "sha256": "4209fafda158258722844dcc20723589ea0f910919f3efc162d6ff35150b3290",
+    "md5_url": "https://download.geofabrik.de/europe/bulgaria/bulgaria-261230.osm.pbf.md5",
+    "md5": "eff11779a01c9feb577cc1113a400825",
+    "data_up_to": "2026-12-30T21:21:26Z",
+    "retrieved": "2026-12-31",
+    "header_bbox": {
+      "west": 22.34875,
+      "south": 41.22681,
+      "east": 29.18819,
+      "north": 44.21777
+    },
+    "mask": {
+      "poly_url": "https://download.geofabrik.de/europe/bulgaria/bulgaria.poly",
+      "poly_sha256": "3b57c5073e24878406a2572135f845c1f89ac4c5a82d84ee01bdbfd467a4ea90",
+      "geojson_url": "https://download.geofabrik.de/europe/bulgaria/bulgaria.geojson",
+      "geojson_sha256": "ecc617c8d7dbc7e2110319085ebe4c61e10dec6883f5119f2d5c510e00f6541c",
+      "verified": "opened — 278 matching positions including closure. Comparison only. No separate outline licence verified."
+    },
+    "raw_node_bbox": {
+      "west": 19.9546909,
+      "south": 40.6925025,
+      "east": 41.6572472,
+      "north": 46.3452468
+    },
+    "scope": "Raw nodes include outliers far outside the mask. Their extrema do not describe continuous map coverage."
+  },
+  "public_data": {
+    "portal": {
+      "url": "https://data.egov.bg/",
+      "api": "https://data.egov.bg/api",
+      "listing": "https://data.egov.bg/api/listDatasets",
+      "verified": "not checked — three anonymous GETs and a read-only listDatasets POST returned 403. No portal licence or account requirement verified.",
+      "licence": "not-specified",
+      "access": "No account used. Public access requirements unresolved."
+    },
+    "ministry": [
+      {
+        "url": "https://midt.gov.bg/bg/digital-transformation/data/opendata",
+        "title": "Отворени данни :: МИДТ",
+        "verified": "opened"
+      },
+      {
+        "url": "https://midt.gov.bg/bg/digital-transformation/data/hvd",
+        "title": "Данни с висока стойност :: МИДТ",
+        "verified": "opened"
+      }
+    ],
+    "regulation": {
+      "dataset": "Commission Implementing Regulation (EU) 2023/138",
+      "url": "https://eur-lex.europa.eu/legal-content/BG/TXT/?uri=CELEX%3A32023R0138",
+      "english_pdf": "https://publications.europa.eu/resource/cellar/a278a3e0-9864-11ed-b508-01aa75ed71a1.0006.01/DOC_1",
+      "english_pdf_via": "https://publications.europa.eu/resource/celex/32023R0138",
+      "verified": "opened — EUR-Lex Bulgarian text and Publications Office PDF by content negotiation (Accept application/pdf, Accept-Language en). Article 4(3), Annex 1.1–1.2.",
+      "notes": "HVD reuse under CC0, CC BY 4.0 or equivalent or less restrictive terms. Check scope, licensor and attribution per file before redistribution.",
+      "title": "Регламент за изпълнение - 2023/138 - EN - EUR-Lex",
+      "english_pdf_sha256": "578ce6a9fdd08da21693cdb0fb848ba56ba9f58a360565c6d4fb465f165fa79c"
+    },
+    "guide": {
+      "url": "https://digital-strategy.ec.europa.eu/en/factpages/open-data-and-high-value-datasets-step-step-access-guide",
+      "title": "Open data and high-value datasets: step-by-step access guide | Shaping Europe’s digital future",
+      "verified": "opened"
+    },
+    "inspire": {
+      "dataset": "INSPIRE Geoportal",
+      "url": "https://inspire.egov.bg/en",
+      "csw": "https://inspireportal.egov.bg/geonetwork/srv/eng/csw?service=CSW&version=2.0.2&request=GetRecords&resultType=results&typeNames=csw:Record&elementSetName=brief&maxRecords=300",
+      "verified": "opened — discovery only."
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "Copernicus DEM GLO-30 Public (2021 release on AWS)",
+        "publisher": "ESA / Airbus Defence and Space, AWS mirror managed by Sinergise",
+        "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+        "licence": "Copernicus-WorldDEM-30",
+        "verified": "opened",
+        "role": "primary",
+        "access": "Unsigned S3 GET, no account or key",
+        "notes": "Surface heights include trees and buildings. 30 of the 32 one-degree cells in N41–44 E022–029 are listed. N42 E029 and N43 E029 are absent. All 28 cells across the ADM1 box are listed. One tile header read. Full mosaic not checked.",
+        "collection": {
+          "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+          "title": "Copernicus DEM - Global and European Digital Elevation Model | Copernicus Data Space Ecosystem",
+          "verified": "opened"
+        },
+        "registry": {
+          "url": "https://registry.opendata.aws/copernicus-dem/",
+          "title": "Copernicus Digital Elevation Model (DEM) - Registry of Open Data on AWS",
+          "verified": "opened"
+        },
+        "documentation": {
+          "url": "https://copernicus-dem-30m.s3.amazonaws.com/readme.html",
+          "title": "Copernicus Digital Elevation Model datasets",
+          "verified": "opened"
+        },
+        "tile_list": "https://copernicus-dem-30m.s3.amazonaws.com/tileList.txt",
+        "tile_list_sha256": "10604e3052c98a09e9216f1a8f0a555a04148419757575f783d4937fd44316dc",
+        "sample": {
+          "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N42_00_E023_00_DEM/Copernicus_DSM_COG_10_N42_00_E023_00_DEM.tif",
+          "http": 206,
+          "content_range": "bytes 0-16383/41776099",
+          "verified": "opened — TIFF header only",
+          "name": "Copernicus_DSM_COG_10_N42_00_E023_00_DEM.tif"
+        },
+        "aws_citation": "Copernicus Digital Elevation Model (DEM) was accessed on 2026-12-31 UTC from https://registry.opendata.aws/copernicus-dem/"
+      },
+      {
+        "dataset": "Digital Elevation Model",
+        "publisher": "Ministry of Agriculture and Food / Ministry of Defence, Military Geographic Service",
+        "url": "https://inspireportal.egov.bg/geonetwork/srv/api/records/ac4118bf-b7b8-460b-822e-06757790a54e/formatters/xml",
+        "licence": "not-specified",
+        "verified": "opened metadata, service not checked (timeout)",
+        "role": "not usable as found",
+        "access": "Metadata public, linked service timed out",
+        "notes": "Limited public access and charges. The linked Ministry of Agriculture page concerns orthophotos.",
+        "service": "https://gis.armf.bg/en/Services",
+        "fees": "https://www.mzh.government.bg/bg/politiki-i-programi/programi-za-finansirane/direktni-plashaniya/cifrova-ortofotokarta/"
+      },
+      {
+        "dataset": "Elevation – Border zone of the Republic of Bulgaria",
+        "publisher": "Border Police",
+        "url": "https://inspireportal.egov.bg/geonetwork/srv/api/records/a5f5b3c3-0376-4d0f-9358-a1fd5fdeab14/formatters/xml",
+        "licence": "not-specified",
+        "verified": "opened",
+        "role": "not usable as found",
+        "access": "Anonymous WMS capabilities",
+        "notes": "Contour metadata carries copyright restrictions. A view service does not provide an open national DEM.",
+        "wms": "https://inspire.asapeu.com/inspire/relief/wms?service=WMS&request=GetCapabilities",
+        "failed_url": "https://inspire.asapeu.com/geoserver/inspire/relief/ows?service=WMS&version=1.3.0&request=GetCapabilities"
+      }
+    ],
+    "water": [
+      {
+        "dataset": "OSM rivers, streams and water areas",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/bulgaria/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened",
+        "role": "primary",
+        "access": "Anonymous dated PBF, see osm_extract",
+        "notes": "Keep intermittent flags. A water shape says nothing about potability.",
+        "in_trial": false
+      },
+      {
+        "dataset": "HY.PhysicalWaters.Waterbodies.Watercourse",
+        "publisher": "Executive Environment Agency, Ministry of Environment and Water",
+        "url": "https://inspireportal.egov.bg/geonetwork/srv/api/records/FE2251AF-438E-4D5B-B69C-A70428F8A9F7/formatters/xml",
+        "licence": "not-specified",
+        "verified": "opened",
+        "role": "not usable as found",
+        "access": "Anonymous WFS 2.0.0",
+        "notes": "No conditions apply to access and use in metadata. No explicit redistribution licence verified.",
+        "capabilities": "https://inspire.eea.government.bg/geoserver/inspire/ows?service=wfs&version=2.0.0&request=GetCapabilities",
+        "wms": "https://inspire.eea.government.bg/geoserver/inspire/ows?service=wms&version=1.3.0&request=GetCapabilities",
+        "sample": {
+          "url": "https://inspire.eea.government.bg/geoserver/inspire/ows?service=wfs&version=2.0.0&request=GetFeature&typeNames=inspire:HY.PhysicalWaters.Waterbodies.Watercourse&count=1&outputFormat=application/json",
+          "http": 200,
+          "matched": 804,
+          "returned": 1,
+          "crs": "EPSG:32635",
+          "geometry": "LineString",
+          "verified": "opened"
+        }
+      },
+      {
+        "dataset": "HY.PhysicalWaters.Waterbodies.StandingWater",
+        "publisher": "Executive Environment Agency, Ministry of Environment and Water",
+        "url": "https://inspireportal.egov.bg/geonetwork/srv/api/records/491612BF-DFB5-4AA8-84E0-618A0DEFB068/formatters/xml",
+        "licence": "not-specified",
+        "verified": "opened",
+        "role": "not usable as found",
+        "access": "Anonymous WFS 2.0.0",
+        "notes": "No conditions apply to access and use in metadata. No explicit redistribution licence verified.",
+        "capabilities": "https://inspire.eea.government.bg/geoserver/inspire/ows?service=wfs&version=2.0.0&request=GetCapabilities",
+        "wms": "https://inspire.eea.government.bg/geoserver/inspire/ows?service=wms&version=1.3.0&request=GetCapabilities",
+        "sample": {
+          "url": "https://inspire.eea.government.bg/geoserver/inspire/ows?service=wfs&version=2.0.0&request=GetFeature&typeNames=inspire:HY.PhysicalWaters.Waterbodies.StandingWater&count=1&outputFormat=application/json",
+          "http": 200,
+          "matched": 37,
+          "returned": 1,
+          "crs": "EPSG:32635",
+          "geometry": "Polygon",
+          "verified": "opened"
+        }
+      },
+      {
+        "dataset": "Watercourse",
+        "publisher": "Military Geographic Service",
+        "url": "https://inspireportal.egov.bg/geonetwork/srv/api/records/ac581863-2d73-4bc0-a20c-d7cbc360edbc/formatters/xml",
+        "licence": "not-specified",
+        "verified": "opened metadata, service content not checked (timeout)",
+        "role": "not usable as found",
+        "access": "Anonymous catalogue only",
+        "notes": "No conditions apply to access and use in metadata. No verified file or grant for distribution.",
+        "wfs": "https://gis.armf.bg/geoserver/Inspire/wfs?request=GetCapabilities"
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "OSM dams, weirs, reservoirs and dykes",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/bulgaria/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened",
+        "role": "primary",
+        "access": "Anonymous dated PBF, see osm_extract",
+        "notes": "Opportunistic coverage only. No inventory or safety claim.",
+        "in_trial": false
+      },
+      {
+        "dataset": "Dam Or Weir",
+        "publisher": "Military Geographic Service",
+        "url": "https://inspireportal.egov.bg/geonetwork/srv/api/records/9715ccb2-654f-4bb2-abcf-8d1b0c0e4448/formatters/xml",
+        "licence": "not-specified",
+        "verified": "opened metadata, service content not checked (both timed out)",
+        "role": "not usable as found",
+        "access": "Public record. No service response.",
+        "notes": "No conditions apply to access and use in metadata. No named open grant or inventory verified.",
+        "wfs": "https://gis.armf.bg/geoserver/Inspire/wfs?request=GetCapabilities",
+        "wms": "https://gis.armf.bg/geoserver/Inspire/wms?request=GetCapabilities"
+      },
+      {
+        "dataset": "WFS for Flood Hazard and Risk Maps for the second cicle of implementation of the Directive 2007/60/EC (Floods Directive) in Bulgaria",
+        "publisher": "Ministry of Environment and Water",
+        "url": "https://inspireportal.egov.bg/geonetwork/srv/api/records/622ab1a3-fda5-4fa1-9c6e-cc7c75e33568/formatters/xml",
+        "licence": "not-specified",
+        "verified": "opened — WFS metadata, capabilities and one sample hazard area",
+        "role": "not usable as found",
+        "access": "Anonymous WFS",
+        "notes": "One nzHazardAreaS modelled area returned. No defence inventory or open grant verified.",
+        "capabilities": "https://isurn.moew.government.bg/arcgis/services/ISURN_Inspire/ISURN_Inspire/MapServer/WFSServer?service=WFS&request=GetCapabilities",
+        "sample_url": "https://isurn.moew.government.bg/arcgis/services/ISURN_Inspire/ISURN_Inspire/MapServer/WFSServer?service=WFS&version=2.0.0&request=GetFeature&typeNames=ISURN_Inspire_ISURN_Inspire:nzHazardAreaS&count=1",
+        "plans_url": "https://www.moew.government.bg/bg/planove-za-upravlenie-na-riska-ot-navodneniya-2022-2027/"
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "Декларирани земеделски парцели за кампания 2025",
+        "publisher": "ДФЗ-РА / State Fund Agriculture, Paying Agency",
+        "url": "https://seu.dfz.bg/drupal/opendata",
+        "licence": "CC-BY-4.0",
+        "verified": "opened — page and licence, metadata, ZIP directory, DBF header and sample, SHP header type 5. Full ZIP not checked.",
+        "role": "primary",
+        "access": "Anonymous ZIP ranges and full metadata ZIP",
+        "notes": "Declared areas and crops in aid applications only. Map crop codes separately before classifying. DBF header count, not a feature census.",
+        "title": "Споделяне на данни с висока стойност | Система за електронни услуги - ДФ \"Земеделие\"",
+        "file_url": "https://seu.dfz.bg/drupal/system/files/doc/ds_prc_2025_public_shp.zip",
+        "metadata_url": "https://seu.dfz.bg/drupal/system/files/doc/ds_prc_2025_public_shp_xml.zip",
+        "metadata_sha256": "687a1f222ae42d9b6572bf41afe7b33af31e5a0902ea965c3e5a0caa398d5614",
+        "zip_bytes": 479791600,
+        "dbf_header_records": 1122752,
+        "fields": [
+          "FID",
+          "CROP_CODE",
+          "CROP_NAME",
+          "IS_PG",
+          "IS_BIO",
+          "CLAIM_YEAR"
+        ],
+        "crs": "EPSG:32635"
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "OSM building footprints and tagged heights",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/bulgaria/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened",
+        "role": "primary",
+        "access": "Anonymous dated PBF, see osm_extract",
+        "notes": "Keep missing heights unknown. No building layer built.",
+        "in_trial": false
+      },
+      {
+        "dataset": "КАИС Портал — Отворени данни, сгради.zip",
+        "publisher": "AGKK / Geodesy, Cartography and Cadastre Agency",
+        "url": "https://kais.cadastre.bg/bg/OpenData",
+        "licence": "not-specified",
+        "verified": "opened",
+        "role": "not usable as found",
+        "access": "Anonymous POST with page session and form token, anonymous ZIP GET",
+        "notes": "28 province directories. BGS2005 polygons in two settlements of one municipality. No specific licence in either ZIP or confirmed for the directory. Separate services have restrictive terms.",
+        "directory_url": "https://kais.cadastre.bg/bg/OpenData/Read",
+        "agency": "https://www.cadastre.bg/",
+        "site_terms": "https://www.cadastre.bg/obshti-usloviya-za-polzvane-na-saita",
+        "service_terms": "https://kais.cadastre.bg/bg/Terms",
+        "samples": [
+          {
+            "settlement": "Осеново",
+            "ekatte": "54136",
+            "url": "https://kais.cadastre.bg/bg/OpenData/Download?path=%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%20%D0%91%D0%BB%D0%B0%D0%B3%D0%BE%D0%B5%D0%B2%D0%B3%D1%80%D0%B0%D0%B4%2F%D0%BE%D0%B1%D1%89%D0%B8%D0%BD%D0%B0%20%D0%91%D0%B0%D0%BD%D1%81%D0%BA%D0%BE%2F%D1%81.%20%D0%9E%D1%81%D0%B5%D0%BD%D0%BE%D0%B2%D0%BE%20%2854136%29%2F%D1%81%D0%B3%D1%80%D0%B0%D0%B4%D0%B8.zip",
+            "sha256": "3a1e2e0d4145aa1f374ea33a89f6b5570eb548c7975300936f853920cca642db",
+            "polygons": 37,
+            "with_street_and_number": 0,
+            "verified": "opened"
+          },
+          {
+            "settlement": "Банско",
+            "ekatte": "02676",
+            "url": "https://kais.cadastre.bg/bg/OpenData/Download?path=%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%20%D0%91%D0%BB%D0%B0%D0%B3%D0%BE%D0%B5%D0%B2%D0%B3%D1%80%D0%B0%D0%B4%2F%D0%BE%D0%B1%D1%89%D0%B8%D0%BD%D0%B0%20%D0%91%D0%B0%D0%BD%D1%81%D0%BA%D0%BE%2F%D0%B3%D1%80.%20%D0%91%D0%B0%D0%BD%D1%81%D0%BA%D0%BE%20%2802676%29%2F%D1%81%D0%B3%D1%80%D0%B0%D0%B4%D0%B8.zip",
+            "sha256": "e1b8bc3007e18baeacb90f0a876f0bbbc53b9556a9b86476fcbd3f252c635b5f",
+            "polygons": 9218,
+            "with_street_and_number": 7499,
+            "distinct_trimmed_pairs": 2485,
+            "verified": "opened"
+          }
+        ],
+        "title": "КАИС Портал",
+        "site_terms_title": "Общи условия за ползване на сайта | Агенция по геодезия, картография и кадастър",
+        "agency_title": "Начало | Агенция по геодезия, картография и кадастър"
+      },
+      {
+        "dataset": "Buildings - GCCA",
+        "publisher": "AGKK",
+        "url": "https://inspireportal.egov.bg/geonetwork/srv/api/records/602ad10f-cdd5-49cc-b919-50dc45825bb3/formatters/xml",
+        "licence": "not-specified",
+        "verified": "opened",
+        "role": "not usable as found",
+        "access": "Anonymous WMS capabilities",
+        "notes": "Metadata cites tariff and public access. No open vector grant confirmed.",
+        "wms": "https://inspire.cadastre.bg/arcgis/services/Building/MapServer/WMSServer?request=GetCapabilities&service=WMS",
+        "tariff": "https://www.cadastre.bg/en/regulations/tariff-%E2%84%96-14-taxes"
+      }
+    ],
+    "places": [
+      {
+        "dataset": "OSM named places",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/bulgaria/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened",
+        "role": "primary",
+        "access": "Anonymous dated PBF, see osm_extract",
+        "notes": "Trial indexes name and detail with FTS5 unicode61. Only one alternate name is selected, prioritising Chinese ahead of English.",
+        "in_trial": true
+      },
+      {
+        "dataset": "geoBoundaries gbOpen BGR ADM1 (BGR-ADM1-22928101)",
+        "publisher": "William & Mary geoLab and community contributors",
+        "url": "https://www.geoboundaries.org/data/snapshots/64c2d8ecd0fe8481558ab931dbeeb8a5f74353ee79406e3b10576d22fb4e03ed/gbOpen/BGR/ADM1/geoBoundaries-BGR-ADM1.geojson",
+        "licence": "gbOpen-BGR",
+        "verified": "opened",
+        "role": "boundaries",
+        "access": "Anonymous snapshot",
+        "notes": "See bbox_source. Used only for envelope and point checks."
+      },
+      {
+        "dataset": "Пространствени данни – НРНМ",
+        "publisher": "NSI, geometry from GCCA",
+        "url": "https://www.nsi.bg/nrnm/spatial-data-files",
+        "licence": "NSI-v2",
+        "verified": "opened",
+        "role": "not usable as found",
+        "access": "Anonymous 7z archive",
+        "notes": "Official cross-check only. See bbox_source.official_cross_check and NSI licence."
+      },
+      {
+        "dataset": "ЕКАТТЕ – НРНМ",
+        "publisher": "National Statistical Institute of Bulgaria",
+        "url": "https://www.nsi.bg/nrnm/ekatte/index",
+        "licence": "NSI-v2",
+        "verified": "opened",
+        "role": "not usable as found",
+        "access": "Public JSON ZIP without a key. Developer service requires credentials by request.",
+        "notes": "ek_atte.json contains codes and names without point coordinates. Group by municipality to disambiguate. The separate point archive below uses the same identifiers. No separate open grant verified for the JSON.",
+        "download_url": "https://www.nsi.bg/nrnm/ekatte/zip/download?files_type=json",
+        "developer_url": "https://www.nsi.bg/nrnm/pages/za-razrabotchitsi",
+        "sha256": "7003d3d5cf77d8e918c2980f773244890b39134b7ba654dbc588141f2d5d3fc1",
+        "settlements": {
+          "effective": "2026-05-15",
+          "rows": 5256,
+          "by_type": {
+            "с.": 4997,
+            "гр.": 257,
+            "ман.": 2
+          },
+          "method": "Unique coded records excluding the trailing timestamp object"
+        },
+        "provinces": 28,
+        "municipalities": 265,
+        "developer_page_title": "За разработчици – НРНМ"
+      },
+      {
+        "dataset": "Населени места (точков слой)",
+        "publisher": "National Statistical Institute of Bulgaria",
+        "url": "https://www.nsi.bg/nrnm/download/4/spatial-data-files",
+        "licence": "NSI-v2",
+        "verified": "opened",
+        "role": "not usable as found",
+        "access": "Anonymous 7z archive",
+        "notes": "The 5,256 distinct Identifier values in this file exactly match the set of settlement codes in the later EKATTE JSON. The archive allows free use with NSI credit but refers to the restrictive v2.0 licence. Verify derived redistribution separately.",
+        "listing": "https://www.nsi.bg/nrnm/spatial-data-files",
+        "archive": "SU_BG_NSI_NM_2025_1.7z",
+        "archive_sha256": "62962a44d1242a6cfffc9f787429772cdff8ada864a6bf295dc5c3b687b7fd52",
+        "file": "SU_BG_NSI_NM_2025_1.gpkg",
+        "sha256": "67002bd27e00c4a9cda3621b2f1d6944b40e299ec3ac2639e3f0b4f6265138a8",
+        "layer": "Naseleni_mesta",
+        "geometry": "Point",
+        "crs": "EPSG:4326",
+        "features": 5256,
+        "reference_date": "2025-12-31",
+        "version": "2025.1",
+        "terms_url": "https://www.nsi.bg/pages/licenz-za-izpolzvaneto-na-statisticheskata-informaciya-proizvejdana-i-razprostranyavana-ot-nacionalniya-statisticheski-institut-485",
+        "title": "Пространствени данни – НРНМ",
+        "terms": "Free access and use, on condition that the source of the information is cited – NSI."
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "OSM highway network",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/bulgaria/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened",
+        "role": "primary",
+        "access": "Anonymous dated PBF, see osm_extract",
+        "notes": "Base roads only in a subsequent map build. No road or routing test.",
+        "in_trial": false
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "OSM addr:* tags",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/bulgaria/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened",
+        "role": "research only",
+        "access": "Anonymous dated PBF, see osm_extract",
+        "notes": "Possible partial fallback. No address index built or completeness established.",
+        "in_trial": false
+      },
+      {
+        "dataset": "Национален класификатор на настоящите и постоянните адреси (НКНПА)",
+        "publisher": "GRAO",
+        "url": "https://www.grao.bg/esgraon.html",
+        "licence": "not-specified",
+        "verified": "opened",
+        "role": "not usable as found",
+        "access": "Public description and regulation. Anonymous bulk file not verified.",
+        "notes": "Articles 121–124 list registration fields, no coordinates. RegiX field access requires a signed request. No open redistribution licence identified.",
+        "regulation": "https://grao.bg/normact/NaredbaFunkcESGR.pdf",
+        "regix": "https://iaieu.web.egov.bg/agency-iaieu/horizontalni-sistemi/regix",
+        "catalogue": {
+          "url": "https://info-regix.egov.bg/public/administrations/MRRB/registries",
+          "verified": "search only — HTTP 200 JavaScript shell"
+        },
+        "title": "ЕСГРАОН - Главна дирекция \"Гражданска регистрация и административно обслужване\""
+      },
+      {
+        "dataset": "КАИС Портал — address fields in сгради.zip",
+        "publisher": "AGKK",
+        "url": "https://kais.cadastre.bg/bg/OpenData",
+        "licence": "not-specified",
+        "verified": "opened",
+        "role": "not usable as found",
+        "access": "See buildings samples",
+        "notes": "Street and number fields vary sharply even within Bansko municipality. Building shapes cannot stand in for registered entrances."
+      },
+      {
+        "dataset": "Overture addresses",
+        "publisher": "Overture Maps Foundation",
+        "url": "https://docs.overturemaps.org/attribution/",
+        "licence": "not-specified",
+        "verified": "opened attribution page only",
+        "role": "not usable as found",
+        "access": "Public attribution page",
+        "notes": "No Bulgaria source listed in Addresses. Country rows and specific licence not checked. No absence claim about the full release.",
+        "title": "Attribution and Licensing | Overture Documentation"
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "OSM help points",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/europe/bulgaria/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened",
+        "role": "primary",
+        "access": "Anonymous dated PBF, see osm_extract",
+        "notes": "See trial_build for stored classes and separate raw tag counts for AEDs and other tags.",
+        "in_trial": true
+      }
+    ]
+  },
+  "addressing": {
+    "levels": "Oblast (province), obshtina (municipality), settlement, street or housing estate, number or block, entrance, floor and apartment as given.",
+    "order": "Recipient, street and number or estate and block with unit details, province where needed, four-digit postcode before settlement, country on the last line for international post.",
+    "postal_code": {
+      "format": "Four decimal digits as text before the locality",
+      "example_pattern": "1000 София",
+      "source": {
+        "dataset": "Bulgaria (Rep.)",
+        "publisher": "Universal Postal Union",
+        "url": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/bgrEn.pdf",
+        "verified": "opened — May 2017, pp. 1–2"
+      }
+    },
+    "forms": {
+      "ул.": "улица (street)",
+      "бул.": "булевард (boulevard)",
+      "пл.": "площад (square)",
+      "ж.к.": "жилищен комплекс (housing estate)",
+      "бл.": "блок (block)",
+      "вх.": "вход (entrance)",
+      "ет.": "етаж (floor)",
+      "ап.": "апартамент (apartment)"
+    },
+    "house_number": "Keep № optional. Preserve 22В, 2а, ranges and distinct entrance identifiers as strings. Separate the housing estate number from the block and apartment.",
+    "scripts": "Store native spelling and independent aliases. Casefold after NFC. Keep й, ъ, ь and accents. Do not equate look-alike Latin and Cyrillic letters. Final ия → ia. Transliteration may collapse different names.",
+    "sources": [
+      {
+        "dataset": "ОБЩИ УСЛОВИЯ",
+        "url": "https://www.bgpost.bg/cms/static/%D0%9E%D0%A3_2023.pdf",
+        "verified": "opened"
+      },
+      {
+        "dataset": "Контакти | Район Нови Искър - гр. Нови Искър",
+        "url": "https://novi-iskar.sofia.bg/kontakti.html",
+        "verified": "opened"
+      },
+      {
+        "dataset": "Държавен вестник — Закон за транслитерацията",
+        "url": "https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=16943",
+        "verified": "opened"
+      },
+      {
+        "dataset": "Oсновен файл на класификатора – ЕКАТТЕ – НРНМ",
+        "url": "https://www.nsi.bg/nrnm/ekatte/territorial-units",
+        "verified": "opened"
+      }
+    ],
+    "current_code": {
+      "verified": "opened — functions called at 7abe0b4",
+      "normalize": "Both normalizers return 12 1000 for ул. Шипка 12А, 1000 София. Neither parser finds a street.",
+      "german_order": "ul. Shipka 12A, 1000 Sofia gives number 1000, words ul shipka 12a and no postcode.",
+      "number_first": "1000 София yields a US number-first query with empty street and no ZIP.",
+      "indexes": "find_addresses selects us or de-1 only. Current Overture build query still filters to US when passed a box.",
+      "unit_example": "ж.к. Младост 1, бл. 23, вх. Б, ап. 4 → 1 23 4",
+      "build": "tools/build_addresses.py filters to country = 'US' even with --bbox, keeps five postcode characters at most and truncates region to two."
+    }
+  },
+  "bbox_source": {
+    "dataset": "geoBoundaries gbOpen BGR ADM1 (BGR-ADM1-22928101)",
+    "publisher": "William & Mary geoLab and community contributors",
+    "url": "https://www.geoboundaries.org/data/snapshots/64c2d8ecd0fe8481558ab931dbeeb8a5f74353ee79406e3b10576d22fb4e03ed/gbOpen/BGR/ADM1/geoBoundaries-BGR-ADM1.geojson",
+    "metadata_url": "https://www.geoboundaries.org/api/current/gbOpen/BGR/ADM1/",
+    "licence": "gbOpen-BGR",
+    "verified": "opened — full static snapshot, metadata, source and usage terms",
+    "retrieved": "2026-12-31",
+    "year_represented": "2019",
+    "source_data_update": "Thu Jan 19 07:31:04 2023",
+    "build_date": "Dec 15, 2026",
+    "bytes": 365371,
+    "sha256": "3dbc92aa5a1c7fa2d6af769ea33b6b0ec1972bfbbb57b65f550ff6a87d527940",
+    "features": 28,
+    "vertices": 9180,
+    "polygons": 28,
+    "method": "Full GeoJSON, all vertices including ring closure, longitude then latitude. Subtract 0.15 degrees west/south and add 0.15 east/north, then floor minima and ceil maxima to 0.01 degree.",
+    "cross_check": {
+      "dataset": "Natural Earth 1:10m Admin 0 – Countries, ADM0_A3=BGR",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson",
+      "sha256": "239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255",
+      "bbox": {
+        "west": 22.345023,
+        "south": 41.238104,
+        "east": 28.603526,
+        "north": 44.228435
+      },
+      "verified": "opened",
+      "licence": "Natural-Earth",
+      "usage": "Extent only"
+    },
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bulgaria_municipalities.svg",
+    "access": "Anonymous full-resolution snapshot, no key.",
+    "holes": 0,
+    "official_cross_check": {
+      "dataset": "NSI, Области и региони (полигонов слой), 2024.1",
+      "as_of": "2024-12-31",
+      "url": "https://www.nsi.bg/nrnm/download/3/spatial-data-files",
+      "listing": "https://www.nsi.bg/nrnm/spatial-data-files",
+      "archive": "SU_BG_NSI_NUTS_2024_1.7z",
+      "archive_sha256": "c964876bbc574769ad366e8d0a64f65fd2b9948714555df5dd994d13a7df03e5",
+      "file": "SU_BG_NSI_NUTS_2024_1.gpkg",
+      "sha256": "44d49613269cf24d9f5b1fef0ff28f4d8e99922f0b8abc71cad0cebe2c4032a1",
+      "layer": "Oblasti_Regioni",
+      "filter": "UnitLevel=NUTS3",
+      "features": 28,
+      "polygons": 32,
+      "vertices": 596640,
+      "method": "All vertices transformed EPSG:9391 to EPSG:4326, pyproj 3.8.0, always_xy=True",
+      "bbox": {
+        "west": 22.357155487484626,
+        "south": 41.23536778360391,
+        "east": 28.607589658707347,
+        "north": 44.215439973794396
+      },
+      "licence_url": "https://www.nsi.bg/pages/licenz-za-izpolzvaneto-na-statisticheskata-informaciya-proizvejdana-i-razprostranyavana-ot-nacionalniya-statisticheski-institut-485",
+      "verified": "opened, for comparison only. Enclosed description permits free access and use with NSI credit, identifies GCCA as vector origin and points to NSI v2.0. No clear grant for derived offline redistribution.",
+      "licence": "NSI-v2",
+      "polygons_by_exception": {
+        "BG-02": 3,
+        "BG-18": 2,
+        "BG-24": 2
+      },
+      "fully_inside_corresponding_box": {
+        "raw": 0,
+        "padded": 28
+      },
+      "largest_edge_difference_degrees": 0.109301,
+      "largest_difference": "BG-17 west",
+      "terms": "Free access and use, on condition that the source of the information is cited – NSI."
+    }
+  },
+  "country": {
+    "code": "BG",
+    "name": "Bulgaria",
+    "name_bg": "България",
+    "admin_level": "country",
+    "members": [
+      "BG-01",
+      "BG-02",
+      "BG-03",
+      "BG-04",
+      "BG-05",
+      "BG-06",
+      "BG-07",
+      "BG-08",
+      "BG-09",
+      "BG-10",
+      "BG-11",
+      "BG-12",
+      "BG-13",
+      "BG-14",
+      "BG-15",
+      "BG-16",
+      "BG-17",
+      "BG-18",
+      "BG-19",
+      "BG-20",
+      "BG-21",
+      "BG-22",
+      "BG-23",
+      "BG-24",
+      "BG-25",
+      "BG-26",
+      "BG-27",
+      "BG-28"
+    ],
+    "bbox": {
+      "west": 22.348202858175398,
+      "south": 41.23383687647072,
+      "east": 28.609721048587573,
+      "north": 44.21032325651311
+    },
+    "bbox_with_margin": {
+      "west": 22.19,
+      "south": 41.08,
+      "east": 28.76,
+      "north": 44.37
+    },
+    "bbox_scope": "Envelope of all 28 gbOpen ADM1 features, including any parts represented in that source. NSI has additional detached components. The trial uses the Geofabrik extract.",
+    "layers": "country_layers",
+    "packaging_key": "eu-bg",
+    "pilot_coverage_bbox": {
+      "west": 22.34875,
+      "south": 41.22681,
+      "east": 29.18819,
+      "north": 44.21777
+    },
+    "pilot_coverage_scope": "Nominal Geofabrik extract envelope from the dated PBF header, also measured in the retrieved .poly and GeoJSON. Whole input, no --bbox. Stored rows may extend outside it.",
+    "packaging_bbox": {
+      "west": 22.3487,
+      "south": 41.2268,
+      "east": 29.1882,
+      "north": 44.2178
+    },
+    "packaging_bbox_with_margin": {
+      "west": 22.1987,
+      "south": 41.0768,
+      "east": 29.3382,
+      "north": 44.3678
+    },
+    "bbox_source": "bbox_source"
+  },
+  "boundary_notes": [
+    "Static full-resolution snapshot. All 28 features have one polygon each. Never infer a border from an envelope.",
+    "Positive-area rectangle intersections among 378 pairs: 68 raw, 107 with margin. BG-23 raw encloses BG-22 padded. BG-22 also touches BG-14.",
+    "The NSI comparison shows detached parts in Ruse and Stara Zagora and two offshore Burgas components. Geometry generalisation matters even where national limits agree."
+  ],
+  "regions": [
+    {
+      "code": "BG-01",
+      "name": "Blagoevgrad",
+      "name_bg": "Благоевград",
+      "country": "Bulgaria",
+      "country_iso": "BG",
+      "admin_level": "province",
+      "ekatte_oblast": "BLG",
+      "polygons_in_source": 1,
+      "feature_id": "22928101B16069235588997",
+      "vertices": 332,
+      "bbox": {
+        "west": 22.872763244228395,
+        "south": 41.31441810940828,
+        "east": 24.113304988134757,
+        "north": 42.18567658260827
+      },
+      "bbox_with_margin": {
+        "west": 22.72,
+        "south": 41.16,
+        "east": 24.27,
+        "north": 42.34
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "boundary_sha256": "3dbc92aa5a1c7fa2d6af769ea33b6b0ec1972bfbbb57b65f550ff6a87d527940"
+    },
+    {
+      "code": "BG-02",
+      "name": "Burgas",
+      "name_bg": "Бургас",
+      "country": "Bulgaria",
+      "country_iso": "BG",
+      "admin_level": "province",
+      "ekatte_oblast": "BGS",
+      "polygons_in_source": 1,
+      "feature_id": "22928101B44315306220510",
+      "vertices": 493,
+      "bbox": {
+        "west": 26.56092072041497,
+        "south": 41.9025418123548,
+        "east": 28.034594831686206,
+        "north": 42.96598522513807
+      },
+      "bbox_with_margin": {
+        "west": 26.41,
+        "south": 41.75,
+        "east": 28.19,
+        "north": 43.12
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "boundary_sha256": "3dbc92aa5a1c7fa2d6af769ea33b6b0ec1972bfbbb57b65f550ff6a87d527940"
+    },
+    {
+      "code": "BG-03",
+      "name": "Varna",
+      "name_bg": "Варна",
+      "country": "Bulgaria",
+      "country_iso": "BG",
+      "admin_level": "province",
+      "ekatte_oblast": "VAR",
+      "polygons_in_source": 1,
+      "feature_id": "22928101B59958785683132",
+      "vertices": 323,
+      "bbox": {
+        "west": 27.070338064650002,
+        "south": 42.82505642071732,
+        "east": 28.050882585463,
+        "north": 43.597058338471584
+      },
+      "bbox_with_margin": {
+        "west": 26.92,
+        "south": 42.67,
+        "east": 28.21,
+        "north": 43.75
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "boundary_sha256": "3dbc92aa5a1c7fa2d6af769ea33b6b0ec1972bfbbb57b65f550ff6a87d527940"
+    },
+    {
+      "code": "BG-04",
+      "name": "Veliko Tarnovo",
+      "name_bg": "Велико Търново",
+      "country": "Bulgaria",
+      "country_iso": "BG",
+      "admin_level": "province",
+      "ekatte_oblast": "VTR",
+      "polygons_in_source": 1,
+      "feature_id": "22928101B33485564928872",
+      "vertices": 387,
+      "bbox": {
+        "west": 25.068243384824427,
+        "south": 42.762790589014514,
+        "east": 26.171846492121972,
+        "north": 43.64850009640236
+      },
+      "bbox_with_margin": {
+        "west": 24.91,
+        "south": 42.61,
+        "east": 26.33,
+        "north": 43.8
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "boundary_sha256": "3dbc92aa5a1c7fa2d6af769ea33b6b0ec1972bfbbb57b65f550ff6a87d527940"
+    },
+    {
+      "code": "BG-05",
+      "name": "Vidin",
+      "name_bg": "Видин",
+      "country": "Bulgaria",
+      "country_iso": "BG",
+      "admin_level": "province",
+      "ekatte_oblast": "VID",
+      "polygons_in_source": 1,
+      "feature_id": "22928101B21472932183906",
+      "vertices": 229,
+      "bbox": {
+        "west": 22.348202858175398,
+        "south": 43.39238928273926,
+        "east": 23.051838270819587,
+        "north": 44.21032325651311
+      },
+      "bbox_with_margin": {
+        "west": 22.19,
+        "south": 43.24,
+        "east": 23.21,
+        "north": 44.37
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "boundary_sha256": "3dbc92aa5a1c7fa2d6af769ea33b6b0ec1972bfbbb57b65f550ff6a87d527940"
+    },
+    {
+      "code": "BG-06",
+      "name": "Vratsa",
+      "name_bg": "Враца",
+      "country": "Bulgaria",
+      "country_iso": "BG",
+      "admin_level": "province",
+      "ekatte_oblast": "VRC",
+      "polygons_in_source": 1,
+      "feature_id": "22928101B85643102977503",
+      "vertices": 339,
+      "bbox": {
+        "west": 23.314854739254883,
+        "south": 43.000237822617464,
+        "east": 24.30381659066319,
+        "north": 43.801360191119954
+      },
+      "bbox_with_margin": {
+        "west": 23.16,
+        "south": 42.85,
+        "east": 24.46,
+        "north": 43.96
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "boundary_sha256": "3dbc92aa5a1c7fa2d6af769ea33b6b0ec1972bfbbb57b65f550ff6a87d527940"
+    },
+    {
+      "code": "BG-07",
+      "name": "Gabrovo",
+      "name_bg": "Габрово",
+      "country": "Bulgaria",
+      "country_iso": "BG",
+      "admin_level": "province",
+      "ekatte_oblast": "GAB",
+      "polygons_in_source": 1,
+      "feature_id": "22928101B98033392474290",
+      "vertices": 213,
+      "bbox": {
+        "west": 24.84939695320685,
+        "south": 42.73922291680424,
+        "east": 25.63026789684602,
+        "north": 43.210433708748724
+      },
+      "bbox_with_margin": {
+        "west": 24.69,
+        "south": 42.58,
+        "east": 25.79,
+        "north": 43.37
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "boundary_sha256": "3dbc92aa5a1c7fa2d6af769ea33b6b0ec1972bfbbb57b65f550ff6a87d527940"
+    },
+    {
+      "code": "BG-08",
+      "name": "Dobrich",
+      "name_bg": "Добрич",
+      "country": "Bulgaria",
+      "country_iso": "BG",
+      "admin_level": "province",
+      "ekatte_oblast": "DOB",
+      "polygons_in_source": 1,
+      "feature_id": "22928101B87459279051229",
+      "vertices": 297,
+      "bbox": {
+        "west": 27.208716553626118,
+        "south": 43.31165654011727,
+        "east": 28.609721048587573,
+        "north": 44.01272877161557
+      },
+      "bbox_with_margin": {
+        "west": 27.05,
+        "south": 43.16,
+        "east": 28.76,
+        "north": 44.17
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "boundary_sha256": "3dbc92aa5a1c7fa2d6af769ea33b6b0ec1972bfbbb57b65f550ff6a87d527940"
+    },
+    {
+      "code": "BG-09",
+      "name": "Kardzhali",
+      "name_bg": "Кърджали",
+      "country": "Bulgaria",
+      "country_iso": "BG",
+      "admin_level": "province",
+      "ekatte_oblast": "KRZ",
+      "polygons_in_source": 1,
+      "feature_id": "22928101B68200013052436",
+      "vertices": 281,
+      "bbox": {
+        "west": 24.97863834098672,
+        "south": 41.23383687647072,
+        "east": 25.946381515194844,
+        "north": 41.90974347088451
+      },
+      "bbox_with_margin": {
+        "west": 24.82,
+        "south": 41.08,
+        "east": 26.1,
+        "north": 42.06
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "boundary_sha256": "3dbc92aa5a1c7fa2d6af769ea33b6b0ec1972bfbbb57b65f550ff6a87d527940"
+    },
+    {
+      "code": "BG-10",
+      "name": "Kyustendil",
+      "name_bg": "Кюстендил",
+      "country": "Bulgaria",
+      "country_iso": "BG",
+      "admin_level": "province",
+      "ekatte_oblast": "KNL",
+      "polygons_in_source": 1,
+      "feature_id": "22928101B44341321223640",
+      "vertices": 290,
+      "bbox": {
+        "west": 22.357492494283235,
+        "south": 42.017331039096234,
+        "east": 23.5182117299874,
+        "north": 42.639225199483406
+      },
+      "bbox_with_margin": {
+        "west": 22.2,
+        "south": 41.86,
+        "east": 23.67,
+        "north": 42.79
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "boundary_sha256": "3dbc92aa5a1c7fa2d6af769ea33b6b0ec1972bfbbb57b65f550ff6a87d527940"
+    },
+    {
+      "code": "BG-11",
+      "name": "Lovech",
+      "name_bg": "Ловеч",
+      "country": "Bulgaria",
+      "country_iso": "BG",
+      "admin_level": "province",
+      "ekatte_oblast": "LOV",
+      "polygons_in_source": 1,
+      "feature_id": "22928101B46852240648203",
+      "vertices": 298,
+      "bbox": {
+        "west": 23.956231957239083,
+        "south": 42.71949089988516,
+        "east": 25.131495122601905,
+        "north": 43.380713806397125
+      },
+      "bbox_with_margin": {
+        "west": 23.8,
+        "south": 42.56,
+        "east": 25.29,
+        "north": 43.54
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "boundary_sha256": "3dbc92aa5a1c7fa2d6af769ea33b6b0ec1972bfbbb57b65f550ff6a87d527940"
+    },
+    {
+      "code": "BG-12",
+      "name": "Montana",
+      "name_bg": "Монтана",
+      "country": "Bulgaria",
+      "country_iso": "BG",
+      "admin_level": "province",
+      "ekatte_oblast": "MON",
+      "polygons_in_source": 1,
+      "feature_id": "22928101B62968334423713",
+      "vertices": 275,
+      "bbox": {
+        "west": 22.7379744315748,
+        "south": 43.11499348036489,
+        "east": 23.633385404313003,
+        "north": 43.853176128175846
+      },
+      "bbox_with_margin": {
+        "west": 22.58,
+        "south": 42.96,
+        "east": 23.79,
+        "north": 44.01
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "boundary_sha256": "3dbc92aa5a1c7fa2d6af769ea33b6b0ec1972bfbbb57b65f550ff6a87d527940"
+    },
+    {
+      "code": "BG-13",
+      "name": "Pazardzhik",
+      "name_bg": "Пазарджик",
+      "country": "Bulgaria",
+      "country_iso": "BG",
+      "admin_level": "province",
+      "ekatte_oblast": "PAZ",
+      "polygons_in_source": 1,
+      "feature_id": "22928101B54448324978016",
+      "vertices": 293,
+      "bbox": {
+        "west": 23.760034915379094,
+        "south": 41.6763657046136,
+        "east": 24.51777319337822,
+        "north": 42.626539542565865
+      },
+      "bbox_with_margin": {
+        "west": 23.61,
+        "south": 41.52,
+        "east": 24.67,
+        "north": 42.78
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "boundary_sha256": "3dbc92aa5a1c7fa2d6af769ea33b6b0ec1972bfbbb57b65f550ff6a87d527940"
+    },
+    {
+      "code": "BG-14",
+      "name": "Pernik",
+      "name_bg": "Перник",
+      "country": "Bulgaria",
+      "country_iso": "BG",
+      "admin_level": "province",
+      "ekatte_oblast": "PER",
+      "polygons_in_source": 1,
+      "feature_id": "22928101B96010659565513",
+      "vertices": 240,
+      "bbox": {
+        "west": 22.43405617145521,
+        "south": 42.35664727055513,
+        "east": 23.28049114924721,
+        "north": 42.895652507956925
+      },
+      "bbox_with_margin": {
+        "west": 22.28,
+        "south": 42.2,
+        "east": 23.44,
+        "north": 43.05
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "boundary_sha256": "3dbc92aa5a1c7fa2d6af769ea33b6b0ec1972bfbbb57b65f550ff6a87d527940"
+    },
+    {
+      "code": "BG-15",
+      "name": "Pleven",
+      "name_bg": "Плевен",
+      "country": "Bulgaria",
+      "country_iso": "BG",
+      "admin_level": "province",
+      "ekatte_oblast": "PVN",
+      "polygons_in_source": 1,
+      "feature_id": "22928101B31715207622661",
+      "vertices": 322,
+      "bbox": {
+        "west": 23.948074714176755,
+        "south": 43.22157129427984,
+        "east": 25.230457673482874,
+        "north": 43.75591749669519
+      },
+      "bbox_with_margin": {
+        "west": 23.79,
+        "south": 43.07,
+        "east": 25.39,
+        "north": 43.91
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "boundary_sha256": "3dbc92aa5a1c7fa2d6af769ea33b6b0ec1972bfbbb57b65f550ff6a87d527940"
+    },
+    {
+      "code": "BG-16",
+      "name": "Plovdiv",
+      "name_bg": "Пловдив",
+      "country": "Bulgaria",
+      "country_iso": "BG",
+      "admin_level": "province",
+      "ekatte_oblast": "PDV",
+      "polygons_in_source": 1,
+      "feature_id": "22928101B63653503228719",
+      "vertices": 393,
+      "bbox": {
+        "west": 24.33433761768697,
+        "south": 41.69606101570338,
+        "east": 25.32843494062007,
+        "north": 42.798381301256086
+      },
+      "bbox_with_margin": {
+        "west": 24.18,
+        "south": 41.54,
+        "east": 25.48,
+        "north": 42.95
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "boundary_sha256": "3dbc92aa5a1c7fa2d6af769ea33b6b0ec1972bfbbb57b65f550ff6a87d527940"
+    },
+    {
+      "code": "BG-17",
+      "name": "Razgrad",
+      "name_bg": "Разград",
+      "country": "Bulgaria",
+      "country_iso": "BG",
+      "admin_level": "province",
+      "ekatte_oblast": "RAZ",
+      "polygons_in_source": 1,
+      "feature_id": "22928101B37005697936135",
+      "vertices": 332,
+      "bbox": {
+        "west": 26.044027246360372,
+        "south": 43.33682071400477,
+        "east": 27.006757761361655,
+        "north": 43.946467493979696
+      },
+      "bbox_with_margin": {
+        "west": 25.89,
+        "south": 43.18,
+        "east": 27.16,
+        "north": 44.1
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "boundary_sha256": "3dbc92aa5a1c7fa2d6af769ea33b6b0ec1972bfbbb57b65f550ff6a87d527940"
+    },
+    {
+      "code": "BG-18",
+      "name": "Ruse",
+      "name_bg": "Русе",
+      "country": "Bulgaria",
+      "country_iso": "BG",
+      "admin_level": "province",
+      "ekatte_oblast": "RSE",
+      "polygons_in_source": 1,
+      "feature_id": "22928101B77314555344177",
+      "vertices": 304,
+      "bbox": {
+        "west": 25.454077310819287,
+        "south": 43.31641947917569,
+        "east": 26.532128353141047,
+        "north": 44.023263890516205
+      },
+      "bbox_with_margin": {
+        "west": 25.3,
+        "south": 43.16,
+        "east": 26.69,
+        "north": 44.18
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "boundary_sha256": "3dbc92aa5a1c7fa2d6af769ea33b6b0ec1972bfbbb57b65f550ff6a87d527940"
+    },
+    {
+      "code": "BG-19",
+      "name": "Silistra",
+      "name_bg": "Силистра",
+      "country": "Bulgaria",
+      "country_iso": "BG",
+      "admin_level": "province",
+      "ekatte_oblast": "SLS",
+      "polygons_in_source": 1,
+      "feature_id": "22928101B76058973774161",
+      "vertices": 272,
+      "bbox": {
+        "west": 26.339819233370974,
+        "south": 43.665511729782565,
+        "east": 27.696523021820042,
+        "north": 44.13833388020447
+      },
+      "bbox_with_margin": {
+        "west": 26.18,
+        "south": 43.51,
+        "east": 27.85,
+        "north": 44.29
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "boundary_sha256": "3dbc92aa5a1c7fa2d6af769ea33b6b0ec1972bfbbb57b65f550ff6a87d527940"
+    },
+    {
+      "code": "BG-20",
+      "name": "Sliven",
+      "name_bg": "Сливен",
+      "country": "Bulgaria",
+      "country_iso": "BG",
+      "admin_level": "province",
+      "ekatte_oblast": "SLV",
+      "polygons_in_source": 1,
+      "feature_id": "22928101B44229797432023",
+      "vertices": 303,
+      "bbox": {
+        "west": 25.79550821892923,
+        "south": 42.24453275798044,
+        "east": 26.700590741969222,
+        "north": 43.03830953685571
+      },
+      "bbox_with_margin": {
+        "west": 25.64,
+        "south": 42.09,
+        "east": 26.86,
+        "north": 43.19
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "boundary_sha256": "3dbc92aa5a1c7fa2d6af769ea33b6b0ec1972bfbbb57b65f550ff6a87d527940"
+    },
+    {
+      "code": "BG-21",
+      "name": "Smolyan",
+      "name_bg": "Смолян",
+      "country": "Bulgaria",
+      "country_iso": "BG",
+      "admin_level": "province",
+      "ekatte_oblast": "SML",
+      "polygons_in_source": 1,
+      "feature_id": "22928101B66285988905372",
+      "vertices": 370,
+      "bbox": {
+        "west": 24.075101105032047,
+        "south": 41.307450952699355,
+        "east": 25.178674372824105,
+        "north": 41.92695398034198
+      },
+      "bbox_with_margin": {
+        "west": 23.92,
+        "south": 41.15,
+        "east": 25.33,
+        "north": 42.08
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "boundary_sha256": "3dbc92aa5a1c7fa2d6af769ea33b6b0ec1972bfbbb57b65f550ff6a87d527940"
+    },
+    {
+      "code": "BG-22",
+      "name": "Sofia City",
+      "name_bg": "София (столица)",
+      "country": "Bulgaria",
+      "country_iso": "BG",
+      "admin_level": "province",
+      "ekatte_oblast": "SOF",
+      "polygons_in_source": 1,
+      "feature_id": "22928101B40975042441370",
+      "vertices": 159,
+      "bbox": {
+        "west": 23.031118384605804,
+        "south": 42.41506353085731,
+        "east": 23.6518218012352,
+        "north": 42.89240931164045
+      },
+      "bbox_with_margin": {
+        "west": 22.88,
+        "south": 42.26,
+        "east": 23.81,
+        "north": 43.05
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "boundary_sha256": "3dbc92aa5a1c7fa2d6af769ea33b6b0ec1972bfbbb57b65f550ff6a87d527940"
+    },
+    {
+      "code": "BG-23",
+      "name": "Sofia",
+      "name_bg": "София",
+      "country": "Bulgaria",
+      "country_iso": "BG",
+      "admin_level": "province",
+      "ekatte_oblast": "SFO",
+      "polygons_in_source": 1,
+      "feature_id": "22928101B17014479854950",
+      "vertices": 615,
+      "bbox": {
+        "west": 22.73956931717032,
+        "south": 42.0947948108319,
+        "east": 24.478262237412366,
+        "north": 43.20651097390237
+      },
+      "bbox_with_margin": {
+        "west": 22.58,
+        "south": 41.94,
+        "east": 24.63,
+        "north": 43.36
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "boundary_sha256": "3dbc92aa5a1c7fa2d6af769ea33b6b0ec1972bfbbb57b65f550ff6a87d527940"
+    },
+    {
+      "code": "BG-24",
+      "name": "Stara Zagora",
+      "name_bg": "Стара Загора",
+      "country": "Bulgaria",
+      "country_iso": "BG",
+      "admin_level": "province",
+      "ekatte_oblast": "SZR",
+      "polygons_in_source": 1,
+      "feature_id": "22928101B69206981842261",
+      "vertices": 380,
+      "bbox": {
+        "west": 24.975480358132074,
+        "south": 42.02387247473496,
+        "east": 26.173648791958215,
+        "north": 42.79485445337036
+      },
+      "bbox_with_margin": {
+        "west": 24.82,
+        "south": 41.87,
+        "east": 26.33,
+        "north": 42.95
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "boundary_sha256": "3dbc92aa5a1c7fa2d6af769ea33b6b0ec1972bfbbb57b65f550ff6a87d527940"
+    },
+    {
+      "code": "BG-25",
+      "name": "Targovishte",
+      "name_bg": "Търговище",
+      "country": "Bulgaria",
+      "country_iso": "BG",
+      "admin_level": "province",
+      "ekatte_oblast": "TGV",
+      "polygons_in_source": 1,
+      "feature_id": "22928101B13229128735183",
+      "vertices": 322,
+      "bbox": {
+        "west": 25.93360490264422,
+        "south": 42.94897125441992,
+        "east": 26.783433330983485,
+        "north": 43.56185160167013
+      },
+      "bbox_with_margin": {
+        "west": 25.78,
+        "south": 42.79,
+        "east": 26.94,
+        "north": 43.72
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "boundary_sha256": "3dbc92aa5a1c7fa2d6af769ea33b6b0ec1972bfbbb57b65f550ff6a87d527940"
+    },
+    {
+      "code": "BG-26",
+      "name": "Haskovo",
+      "name_bg": "Хасково",
+      "country": "Bulgaria",
+      "country_iso": "BG",
+      "admin_level": "province",
+      "ekatte_oblast": "HKV",
+      "polygons_in_source": 1,
+      "feature_id": "22928101B79406413645892",
+      "vertices": 433,
+      "bbox": {
+        "west": 25.22836541513186,
+        "south": 41.315287118006154,
+        "east": 26.57208930108044,
+        "north": 42.220578270271005
+      },
+      "bbox_with_margin": {
+        "west": 25.07,
+        "south": 41.16,
+        "east": 26.73,
+        "north": 42.38
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "boundary_sha256": "3dbc92aa5a1c7fa2d6af769ea33b6b0ec1972bfbbb57b65f550ff6a87d527940"
+    },
+    {
+      "code": "BG-27",
+      "name": "Shumen",
+      "name_bg": "Шумен",
+      "country": "Bulgaria",
+      "country_iso": "BG",
+      "admin_level": "province",
+      "ekatte_oblast": "SHU",
+      "polygons_in_source": 1,
+      "feature_id": "22928101B51752222739071",
+      "vertices": 387,
+      "bbox": {
+        "west": 26.520291498853624,
+        "south": 42.89844176697403,
+        "east": 27.428170556426096,
+        "north": 43.72740870814539
+      },
+      "bbox_with_margin": {
+        "west": 26.37,
+        "south": 42.74,
+        "east": 27.58,
+        "north": 43.88
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "boundary_sha256": "3dbc92aa5a1c7fa2d6af769ea33b6b0ec1972bfbbb57b65f550ff6a87d527940"
+    },
+    {
+      "code": "BG-28",
+      "name": "Yambol",
+      "name_bg": "Ямбол",
+      "country": "Bulgaria",
+      "country_iso": "BG",
+      "admin_level": "province",
+      "ekatte_oblast": "JAM",
+      "polygons_in_source": 1,
+      "feature_id": "22928101B84935851538926",
+      "vertices": 298,
+      "bbox": {
+        "west": 26.156129045219302,
+        "south": 41.93422012925561,
+        "east": 27.044737228540328,
+        "north": 42.71028182504625
+      },
+      "bbox_with_margin": {
+        "west": 26.0,
+        "south": 41.78,
+        "east": 27.2,
+        "north": 42.87
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "boundary_sha256": "3dbc92aa5a1c7fa2d6af769ea33b6b0ec1972bfbbb57b65f550ff6a87d527940"
+    }
+  ],
+  "border_control": {
+    "name": "Sislioba",
+    "country": "Türkiye",
+    "osm_node": 1495059787,
+    "version": 6,
+    "lon": 27.913525,
+    "lat": 41.96719,
+    "url": "https://www.openstreetmap.org/node/1495059787",
+    "api": "https://api.openstreetmap.org/api/0.6/node/1495059787.json",
+    "cross_check": "https://www.wikidata.org/wiki/Q3624092",
+    "verified": "opened — OSM page, API, Wikidata and pinned PBF. Point in polygon on the downloaded mask and all 28 ADM1 shapes.",
+    "in_pbf": true,
+    "in_geofabrik_mask": true,
+    "in_adm1": [],
+    "expected": "Exclude from a Bulgaria-only index or explicitly identify as cross-border context.",
+    "trial_row": {
+      "id": 5124,
+      "name": "Sislioba",
+      "kind": "village",
+      "detail": "Bulgaria (OpenStreetMap)"
+    },
+    "in_NSI": []
+  },
+  "help_points_osm_counts": {
+    "source": "https://download.geofabrik.de/europe/bulgaria/bulgaria-261230.osm.pbf",
+    "verified": "opened — measured on the pinned PBF",
+    "note": "Raw tag subset independent of stored builder POI rows. Count matching nodes, ways and relations separately, then sum per exact key=value. Whole extract. No clipping, deduplication, name or access tests. An object can match several tags.",
+    "amenity=hospital": 571,
+    "amenity=clinic": 457,
+    "amenity=doctors": 406,
+    "amenity=dentist": 810,
+    "amenity=pharmacy": 1731,
+    "amenity=police": 324,
+    "amenity=fire_station": 158,
+    "amenity=drinking_water": 6542,
+    "amenity=shelter": 2045,
+    "amenity=toilets": 925,
+    "amenity=fuel": 1976,
+    "amenity=ranger_station": 0,
+    "amenity=community_centre": 923,
+    "amenity=social_facility": 218,
+    "amenity=water_point": 46,
+    "emergency=defibrillator": 16,
+    "emergency=siren": 0,
+    "emergency=fire_hydrant": 1638,
+    "emergency=ambulance_station": 15,
+    "emergency=water_tank": 10,
+    "emergency=phone": 8
+  },
+  "other_raw_osm_counts": {
+    "object_totals": {
+      "n": 23742343,
+      "w": 2191637,
+      "r": 44547
+    },
+    "key_presence": {
+      "addr:housenumber": 186566,
+      "addr:postcode": 59595,
+      "addr:street": 197791,
+      "addr:housenumber & addr:street": 170385,
+      "addr:housenumber & addr:street & addr:postcode": 43853,
+      "highway": 691905,
+      "building": 994797
+    },
+    "tags": {
+      "waterway=dam": 760,
+      "waterway=weir": 500,
+      "waterway=river": 3071,
+      "man_made=dyke": 18,
+      "man_made=embankment": 143,
+      "landuse=orchard": 4352,
+      "landuse=vineyard": 2709,
+      "landuse=reservoir": 4,
+      "natural=water": 12568,
+      "place=island": 77,
+      "place=islet": 182
+    },
+    "verified": "opened — same independent object scan. Presence ignores value, no geometry or completeness test."
+  },
+  "trial_build": {
+    "status": "scratch trial results",
+    "date": "2026-12-31",
+    "base": "7abe0b479b1f7087c81e630ceda1cf146f437caa",
+    "command": "python -B tools/build_places_region.py D:\\lastbook-builds\\regions\\bg\\trial\\bulgaria-261230.osm.pbf --region Bulgaria --out D:\\lastbook-builds\\regions\\bg\\trial\\build",
+    "python": "3.13.13",
+    "osmium": "4.4.0",
+    "sqlite": "3.50.4",
+    "input_sha256": "4209fafda158258722844dcc20723589ea0f910919f3efc162d6ff35150b3290",
+    "scope": "Full Bulgaria PBF without --bbox. Two SQLite files, no map pack or app test. File sizes and hashes for this run.",
+    "cli_candidates": {
+      "places": 10117,
+      "poi": 22606
+    },
+    "places": 10116,
+    "poi": 22605,
+    "by_class": {
+      "ambulance_station": 13,
+      "camp_site": 249,
+      "clinic": 457,
+      "community_centre": 923,
+      "dentist": 810,
+      "doctors": 406,
+      "doityourself": 247,
+      "drinking_water": 6536,
+      "fire_station": 158,
+      "fuel": 1976,
+      "hardware": 544,
+      "hospital": 571,
+      "pharmacy": 1731,
+      "police": 324,
+      "shelter": 695,
+      "social_facility": 218,
+      "supermarket": 5761,
+      "toilets": 925,
+      "water_point": 51,
+      "water_tank": 10
+    },
+    "bytes": 4505600,
+    "files": {
+      "places.sqlite": {
+        "bytes": 2125824,
+        "count": 10116,
+        "bbox": [
+          22.355595,
+          41.2725061,
+          28.6061922,
+          44.1959758
+        ],
+        "by_kind": {
+          "city": 33,
+          "farm": 7,
+          "hamlet": 1820,
+          "island": 55,
+          "islet": 37,
+          "isolated_dwelling": 12,
+          "locality": 1144,
+          "neighbourhood": 857,
+          "quarter": 67,
+          "suburb": 973,
+          "town": 235,
+          "village": 4876
+        },
+        "meta": {
+          "builder": "build_places_region",
+          "region": "Bulgaria"
+        },
+        "quick_check": "ok",
+        "sha256": "515c65ac2d814735175761c261db2493827552394b59b2b27bf5fca0bb0e0e9a",
+        "indexed": 10116
+      },
+      "national.sqlite": {
+        "bytes": 2379776,
+        "count": 22605,
+        "bbox": [
+          22.3596124,
+          41.2546289,
+          28.5882025,
+          44.200185310504686
+        ],
+        "meta": {
+          "builder": "build_places_region",
+          "region": "Bulgaria"
+        },
+        "quick_check": "ok",
+        "sha256": "00530c7a3befa60072ae8059f7ad834d3dd065ad6a756c10c0b1f6e762941137",
+        "unnamed": 11050,
+        "classes": "See trial_build.by_class for stored POI counts."
+      }
+    },
+    "bbox_comparison": {
+      "method": "Count each stored point in every containing rectangle including edges. Total copies sum these memberships. No province builds.",
+      "raw_overlapping_pairs": 68,
+      "padded_overlapping_pairs": 107,
+      "possible_pairs": 378,
+      "place": {
+        "bbox": {
+          "rows": 10116,
+          "total_copies": 17427,
+          "in_multiple": 5855,
+          "in_none": 8,
+          "max_copies": 4,
+          "in_both_sofias": 848,
+          "outside_country_box": 0
+        },
+        "bbox_with_margin": {
+          "rows": 10116,
+          "total_copies": 28812,
+          "in_multiple": 9020,
+          "in_none": 0,
+          "max_copies": 5,
+          "in_both_sofias": 1482,
+          "outside_country_box": 0
+        }
+      },
+      "poi": {
+        "bbox": {
+          "rows": 22605,
+          "total_copies": 37587,
+          "in_multiple": 11986,
+          "in_none": 6,
+          "max_copies": 5,
+          "in_both_sofias": 5076,
+          "outside_country_box": 0
+        },
+        "bbox_with_margin": {
+          "rows": 22605,
+          "total_copies": 64927,
+          "in_multiple": 19194,
+          "in_none": 0,
+          "max_copies": 5,
+          "in_both_sofias": 5840,
+          "outside_country_box": 0
+        }
+      }
+    },
+    "search": {
+      "sql": "SELECT p.name,p.kind,p.detail,p.lat,p.lon,p.rank,p.source FROM place_fts f JOIN place p ON p.id=f.rowid WHERE place_fts MATCH ? ORDER BY p.rank, bm25(place_fts) LIMIT 200",
+      "parameter": "Quote each word with a trailing prefix star outside the quotes (e.g. \"Sofia\"*). Join terms with AND.",
+      "tested": "FTS5 before server reranking. A matching node requires kind city and exact agreement with its name and coordinates. IDs identify source nodes, not SQLite primary keys.",
+      "results": {
+        "София": {
+          "node_id": 1700083447,
+          "lon": 23.3217359,
+          "lat": 42.6977028,
+          "city": "София",
+          "alternate_in_detail": "索菲亞",
+          "input_name_en": "Sofia",
+          "matches": 5,
+          "city_rows": 1,
+          "matched_city_node": true,
+          "first": {
+            "name": "София",
+            "kind": "city",
+            "lat": 42.6977028,
+            "lon": 23.3217359
+          }
+        },
+        "Sofia": {
+          "node_id": 1700083447,
+          "lon": 23.3217359,
+          "lat": 42.6977028,
+          "city": "София",
+          "alternate_in_detail": "索菲亞",
+          "input_name_en": "Sofia",
+          "matches": 3,
+          "city_rows": 0,
+          "matched_city_node": false,
+          "first": {
+            "name": "ТЕЦ София",
+            "kind": "neighbourhood",
+            "lat": 42.717012,
+            "lon": 23.3230496
+          }
+        },
+        "Пловдив": {
+          "node_id": 1698668366,
+          "lon": 24.7499297,
+          "lat": 42.1418541,
+          "city": "Пловдив",
+          "alternate_in_detail": "普羅夫迪夫",
+          "input_name_en": "Plovdiv",
+          "matches": 3,
+          "city_rows": 1,
+          "matched_city_node": true,
+          "first": {
+            "name": "Пловдив",
+            "kind": "city",
+            "lat": 42.1418541,
+            "lon": 24.7499297
+          }
+        },
+        "Plovdiv": {
+          "node_id": 1698668366,
+          "lon": 24.7499297,
+          "lat": 42.1418541,
+          "city": "Пловдив",
+          "alternate_in_detail": "普羅夫迪夫",
+          "input_name_en": "Plovdiv",
+          "matches": 2,
+          "city_rows": 0,
+          "matched_city_node": false,
+          "first": {
+            "name": "Пловдивци",
+            "kind": "village",
+            "lat": 41.4137399,
+            "lon": 24.8003993
+          }
+        },
+        "Варна": {
+          "node_id": 31058194,
+          "lon": 27.9166653,
+          "lat": 43.2073873,
+          "city": "Варна",
+          "alternate_in_detail": "瓦爾納",
+          "input_name_en": "Varna",
+          "matches": 3,
+          "city_rows": 1,
+          "matched_city_node": true,
+          "first": {
+            "name": "Варна",
+            "kind": "city",
+            "lat": 43.2073873,
+            "lon": 27.9166653
+          }
+        },
+        "Varna": {
+          "node_id": 31058194,
+          "lon": 27.9166653,
+          "lat": 43.2073873,
+          "city": "Варна",
+          "alternate_in_detail": "瓦爾納",
+          "input_name_en": "Varna",
+          "matches": 0,
+          "city_rows": 0,
+          "matched_city_node": false,
+          "first": null
+        },
+        "Бургас": {
+          "node_id": 31058172,
+          "lon": 27.4721276,
+          "lat": 42.4936616,
+          "city": "Бургас",
+          "alternate_in_detail": "布爾加斯",
+          "input_name_en": "Burgas",
+          "matches": 2,
+          "city_rows": 2,
+          "matched_city_node": true,
+          "first": {
+            "name": "Бургас",
+            "kind": "city",
+            "lat": 42.4936616,
+            "lon": 27.4721276
+          }
+        },
+        "Burgas": {
+          "node_id": 31058172,
+          "lon": 27.4721276,
+          "lat": 42.4936616,
+          "city": "Бургас",
+          "alternate_in_detail": "布爾加斯",
+          "input_name_en": "Burgas",
+          "matches": 2,
+          "city_rows": 1,
+          "matched_city_node": false,
+          "first": {
+            "name": "Бургас",
+            "kind": "city",
+            "lat": 42.53512464077945,
+            "lon": 27.429484293633763
+          }
+        }
+      },
+      "all_city_nodes": {
+        "nodes": 27,
+        "native_hits": 27,
+        "english_hits": 19,
+        "scope": "All place=city nodes in this extract, independent of extra area rows. No generalisation to towns or streets.",
+        "english_misses": [
+          "Burgas",
+          "Dobrich",
+          "Montana",
+          "Varna",
+          "Vidin",
+          "Ruse",
+          "Plovdiv",
+          "Sofia"
+        ],
+        "verified": "opened — measured on the trial. SQL only."
+      },
+      "burgas_area": {
+        "osm_relation": 18971477,
+        "ekatte": "07079",
+        "distance_from_node_km": 5.79,
+        "method": "Great-circle approximation with R = 6371 km"
+      }
+    },
+    "polygon_comparison": {
+      "method": "Shapely covers on stored lon/lat points, any polygon per source. Coverage differences are diagnostic, not inferred nationalities.",
+      "within_geofabrik": {
+        "places": 10104,
+        "poi": 22602
+      },
+      "within_gbOpen": {
+        "places": 9938,
+        "poi": 22232
+      },
+      "within_NSI": {
+        "places": 9993,
+        "poi": 22512
+      }
+    },
+    "environment": {
+      "TMP": "D:\\lastbook-builds\\regions\\bg\\trial",
+      "TEMP": "D:\\lastbook-builds\\regions\\bg\\trial",
+      "PYTHONPATH": "D:\\lastbook-builds\\regions\\bg\\trial\\lib",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONUTF8": "1"
+    },
+    "raw_tag_method": "Separate osmium.SimpleHandler node, way and relation callbacks counted matching tags once per object in the same file. See help_points_osm_counts and other_raw_osm_counts."
+  },
+  "pilot": {
+    "country": "BG",
+    "packaging_key": "eu-bg",
+    "input": "https://download.geofabrik.de/europe/bulgaria/bulgaria-261230.osm.pbf",
+    "scope": "Local place finder and help points. Preserve native names and existing aliases, add distinct name:en for search and test border labelling.",
+    "expected_size": "About 4.3 MiB uncompressed at the measured baseline. Remeasure after indexing aliases and resolving border context.",
+    "publication": false
+  },
+  "island_control": {
+    "name": "остров Свети Иван",
+    "source": "Scratch place row, islet",
+    "verified": "opened — measured on the trial centroid",
+    "lon": 27.69160640214645,
+    "lat": 42.43851803612991,
+    "in_geofabrik_mask": true,
+    "in_gbOpen": [],
+    "in_NSI": [
+      "BGS"
+    ],
+    "expected": "Retain for Burgas. Do not silently crop to generalized polygons."
+  }
+}

@@ -1,0 +1,1312 @@
+{
+  "about": "One detailed map of Zambia, with ten province alternatives. Discussion proposal for docs/REGIONS-ZM.md. No code reads this file and nothing here ships. Each province uses country_layers and the shared bbox_source.",
+  "status": "proposal",
+  "checked": "2026-12-29",
+  "how_checked": "29 December 2026 UTC. AI-assisted research at 2ec41fb. Opened means a page, file or API answer was read. Search only means a snippet. Not checked identifies missing evidence. Anonymous requests unless stated. Measured values are from these snapshots, not national completeness estimates.",
+  "codes": {
+    "proposal": "ZM for Zambia. Keep the two digits and prefix for ISO 3166-2:ZM provinces ZM-01 through ZM-10.",
+    "why": "No match for ZM, the ten full codes or their numeric suffixes among the 52 STATE_CODES in engine/address_search.py or 52 NAMES keys in packaging/state_maps.py. These are map ids only. ZM fits the two-letter address-index rules in engine/setup/manifest.py and install.py. Province ids do not.",
+    "verified": "opened: geoBoundaries shapeISO, OSM ISO3166-2 relations, PCGN p. 3 and GeoNames agree on all ten pairs. ISO Online Browsing Platform not checked beyond HTTP 403.",
+    "references": [
+      {
+        "title": "TOPONYMIC FACTFILE — Zambia",
+        "publisher": "PCGN",
+        "url": "https://www.ecoi.net/en/file/local/2136787/Zambia_Toponymic_Factfile.pdf",
+        "verified": "opened, January 2024 edition"
+      },
+      {
+        "title": "Administrative Division of Zambia — GeoNames UI",
+        "url": "https://www.geonames.org/ZM/administrative-division-zambia.html",
+        "verified": "opened for codes only"
+      },
+      {
+        "title": "Population and Demographic Projections 2023 - 2047 National Report",
+        "publisher": "Zambia Statistics Agency",
+        "url": "https://www.zamstats.gov.zm/storage/files/2026/03/National-Projections-2023-2047.pdf",
+        "verified": "opened, §1.2 lists ten provinces and 116 districts"
+      },
+      {
+        "title": "ISO Online Browsing Platform",
+        "url": "https://www.iso.org/obp/ui/en/#iso:code:3166:ZM",
+        "verified": "not checked, HTTP 403"
+      }
+    ]
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (nid part today)",
+    "crops": "crops.sqlite (land cover only)",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (OSM today)",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "ODbL-1.0": {
+      "name": "Open Database License 1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors",
+      "share_alike": true,
+      "copyright_url": "https://www.openstreetmap.org/copyright/en",
+      "guidelines": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+      "conditions": "Credit on the map. Include the ODbL link or text with data and documentation, keep notices and offer the derivative database or a complete machine-readable set of changes under §4.6.",
+      "verified": "opened: Copyright and License | OpenStreetMap, Licence/Attribution Guidelines - OpenStreetMap Foundation and ODbL §§4.2–4.6."
+    },
+    "CC-BY-4.0": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "legalcode": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "share_alike": false,
+      "attribution": "Retain designated credits, copyright, source link, licence, supplied disclaimers and modification history. Indicate changes. Use the source-specific credits below.",
+      "geoboundaries": "Administrative boundaries courtesy of geoBoundaries.org (https://www.geoboundaries.org), source Zambia Data Hub. Province and country envelopes calculated and padded by Lastbook.",
+      "grid3_copyright": "Copyright 2020. The Trustees of Columbia University in the City of New York.",
+      "settlement_service": "Zambia Statistics Agency (ZamStats); Ministry of Water Development, Sanitation and Environmental Protection (MWDSEP); OpenStreetMap contributors; and Center for International Earth Science Information Network (CIESIN), Columbia University. 2020. NSDI Zambia Operational Settlement Points and Names, Version 01 (Beta). Palisades NY: Geo-Referenced Infrastructure and Demographic Data for Development (GRID3).",
+      "health_service": "Ministry of Health (MoH), Zambia Statistics Agency (ZamStats), and the Office of the Surveyor General (OSG); and Center for International Earth Science Information Network (CIESIN), Columbia University. July 2020. NSDI Zambia Operational Health Facility Points and Names, Version 01 (Beta). Palisades NY: Geo-Referenced Infrastructure and Demographic Data for Development (GRID3). DOI: https://doi.org/10.7916/d8-xksb-0t02.",
+      "districts": "The Government of the Republic of Zambia through the following institutions i.e Survey Department, Electoral Commission of Zambia, Central Statistical Office, Local Government and Housing and the University of Zambia. Geo-Referenced Infrastructure and Demographic Data for Development (GRID3) for supporting the harmonization workshops and for the methodological approach. \nThe GRID3 programme is funded by the Bill & Melinda Gates Foundation and the United Kingdom’s Department for International Development (DFID).",
+      "worldcover_map": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "worldcover_citation": "Zanaga, D., Van De Kerchove, R., Daems, D., De Keersmaecker, W., Brockmann, C., Kirches, G., Wevers, J., Cartus, O., Santoro, M., Fritz, S., Lesiv, M., Herold, M., Tsendbazar, N.E., Xu, P., Ramoino, F., Arino, O., 2022. ESA WorldCover 10 m 2021 v200. https://doi.org/10.5281/zenodo.7254221",
+      "verified": "opened: legal code §3, geoBoundaries metadata and archive notices, GRID3 items individually, WorldCover data page. Original Zambia Data Hub grant not independently readable. Review OSM provenance before any GRID3 import."
+    },
+    "CC-BY-3.0-IGO": {
+      "name": "Creative Commons Attribution 3.0 IGO",
+      "url": "https://creativecommons.org/licenses/by/3.0/igo/legalcode",
+      "share_alike": false,
+      "attribution": "Disaster Management and Mitigation Unit (DMMU) Zambia, Zambia - Subnational Administrative Boundaries (COD-AB version 01), via OCHA Regional Office for Southern and Eastern Africa and HDX, CC BY 3.0 IGO. National extent calculated from downloaded data.",
+      "verified": "opened: HDX dataset, all four resource records and files, CC BY 3.0 IGO text. Proposed credit. No fixed sentence or resource override found. Keep title, credits, notices, URLs and indication of changes."
+    },
+    "Copernicus-WorldDEM-30": {
+      "name": "Copernicus WorldDEM-30 licence",
+      "url": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+      "share_alike": false,
+      "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+      "unmodified": "© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+      "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30",
+      "conditions": "Use the appropriate notice and the liability statement, avoid implying endorsement and pass Article 6 obligations to subsequent users. See also Article 7 on liability.",
+      "verified": "opened: GLO-30 licence PDF, Articles 6 and 7."
+    },
+    "view-only": {
+      "name": "GRID3 story map restriction",
+      "url": "https://www.arcgis.com/sharing/rest/content/items/46755abe43e540ffaf85c702c612425a?f=json",
+      "attribution": null,
+      "share_alike": null,
+      "verified": "opened: item licenseInfo limits this tile layer to the story map. Not usable as found."
+    },
+    "n/a": {
+      "name": "Reference only",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "not checked for reuse. No input proposed."
+    }
+  },
+  "osm_extract": {
+    "dataset": "Download OpenStreetMap for Zambia | Geofabrik Download Server",
+    "publisher": "OpenStreetMap contributors via Geofabrik",
+    "url": "https://download.geofabrik.de/africa/zambia/index.html",
+    "download": "https://download.geofabrik.de/africa/zambia/zambia-261228.osm.pbf",
+    "bytes": 252805253,
+    "sha256": "6d893ce8fcbd86b673ba9a38e1f3c141b369e12f4a010f1fee0a5676d16c2463",
+    "licence": "ODbL-1.0",
+    "data_through": "2026-12-28T21:21:02Z",
+    "header_bbox": [
+      21.989822,
+      -18.087769,
+      33.7177269,
+      -8.239483
+    ],
+    "verified": "opened: public page, anonymous download and PBF header. Counts below cover the entire extract before clipping. They count objects, including possible border spill, not unique real-world features.",
+    "tag_counts": {
+      "place": 5678,
+      "place+name": 1777,
+      "named place name:en": 17,
+      "addr:street": 29577,
+      "named place name:ny": 1,
+      "natural=spring": 36,
+      "addr:postcode": 560,
+      "amenity=shelter": 9,
+      "addr:housenumber": 20784,
+      "number+street": 16888,
+      "amenity=drinking_water": 660,
+      "addr:housenumber starting with Plot or Stand, case insensitive": 35,
+      "number+street+postcode": 241,
+      "addr:housenumber with text on both sides of a slash": 16856,
+      "named place alt_name": 6,
+      "addr:housenumber digits plus a single ASCII letter": 52,
+      "waterway=weir": 221,
+      "man_made=water_well": 815,
+      "place with a non-ASCII character in name": 3,
+      "waterway=dam": 1478,
+      "named place loc_name": 1,
+      "emergency=water_tank": 350,
+      "amenity=water_point": 737,
+      "water=lake": 651,
+      "highway ways": 404114,
+      "waterway=river": 3616,
+      "natural=water": 11733,
+      "building ways": 5477092,
+      "closed building ways excluding no": 5477079,
+      "water=reservoir": 1925,
+      "waterway=stream": 49759,
+      "closed building ways excluding no with building:levels": 39071,
+      "landuse=reservoir": 102,
+      "closed building ways excluding no with height": 97,
+      "man_made=dyke": 2,
+      "man_made=embankment": 25,
+      "emergency=ambulance_station": 2,
+      "emergency=defibrillator": 0
+    },
+    "postcode_10101": 495,
+    "water_examples": {
+      "Zambezi": 318455,
+      "Kafue": 8310786,
+      "Lake Kariba": 318675,
+      "Kariba Dam": 18274317,
+      "Lake Itezhi-Tezhi": 318660,
+      "Itezhi-Tezhi Dam": 11879885,
+      "Kafue Gorge Upper dam": 12559354,
+      "Kafue Gorge Lower Dam": 12559284
+    },
+    "example_key": "OSM relation IDs from the PBF, not an inventory or assessment of condition."
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "Copernicus Digital Elevation Model (DEM) - Registry of Open Data on AWS",
+        "publisher": "EU / ESA, Airbus Defence and Space. AWS mirror managed by Sinergise",
+        "url": "https://registry.opendata.aws/copernicus-dem/",
+        "licence": "Copernicus-WorldDEM-30",
+        "role": "candidate",
+        "verified": "opened: 2021 GLO-30 Public. All 143 one-degree keys in the padded box listed. One unsigned GeoTIFF downloaded. Other pixels not checked.",
+        "collection": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+        "listing": "https://copernicus-dem-30m.s3.amazonaws.com/tileList.txt",
+        "sample": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S16_00_E028_00_DEM/Copernicus_DSM_COG_10_S16_00_E028_00_DEM.tif",
+        "bytes": 38973243,
+        "sha256": "cd78f1a5d02713284dfe7712a2964e00511ee6895bd96935b02b46b7aadb3cd4",
+        "notes": "Surface elevations include canopy and buildings. Data Space requires registration, S3 does not."
+      }
+    ],
+    "water": [
+      {
+        "dataset": "OSM waterways and water areas",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/africa/zambia/index.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened: anonymous Zambia PBF, see osm_extract",
+        "notes": "Keep river lines and water polygons distinct. Lake Kariba is tagged water=lake. No potability inference."
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "OSM dams, weirs and reservoirs",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/africa/zambia/index.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened: anonymous Zambia PBF, see osm_extract",
+        "notes": "Separate walls and impoundments. No national safety or flood-defence inventory verified. See osm_extract for relation IDs."
+      },
+      {
+        "dataset": "Kariba HES | Zambezi River Authority",
+        "publisher": "Zambezi River Authority",
+        "url": "https://zambezira.org/hydro-electric-schemes/kariba-hes",
+        "licence": "n/a",
+        "role": "reference only",
+        "verified": "opened: Zambezi location. Reuse not checked."
+      },
+      {
+        "dataset": "ZESCO Integrated Report 2025",
+        "publisher": "ZESCO Limited",
+        "url": "https://www.zesco.co.zm/assets/documents/annual_reports/2025_ZESCO_Integrated_Report_Digital.pdf",
+        "licence": "n/a",
+        "role": "reference only",
+        "verified": "opened: PDF page 17, Kafue River catchment. Reuse not checked."
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "ESA WorldCover 10 m 2021 v200",
+        "publisher": "ESA WorldCover consortium led by VITO",
+        "url": "https://esa-worldcover.org/en/data-access",
+        "licence": "CC-BY-4.0",
+        "role": "candidate",
+        "verified": "opened: DATA | WORLDCOVER, Zenodo, product manual and unsigned S3. 25 three-degree Map tiles listed for the padded box, 3,255,420,831 input bytes. One TIFF opened, other pixels not checked.",
+        "doi": "https://doi.org/10.5281/zenodo.7254221",
+        "manual": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/docs/WorldCover_PUM_V2.0.pdf",
+        "listing": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/?list-type=2&prefix=v200/2021/map/ESA_WorldCover_10m_2021_v200_S",
+        "sample": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S18E027_Map.tif",
+        "bytes": 161671883,
+        "sha256": "fb4695ab15af5ff77640b16d2869b5b6100f9b80294931a2fecd04e7af544921",
+        "notes": "Eleven classes. Class 40 is annual cropland. Woody perennial crops can fall under trees or shrubs. No orchard, vine or berry identification."
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "OSM building footprints and heights",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/africa/zambia/index.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened: anonymous Zambia PBF, see osm_extract",
+        "notes": "Closed ways are a proxy. Validate geometry and include multipolygons separately. Explicit height is rare."
+      }
+    ],
+    "places": [
+      {
+        "dataset": "OSM named places",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/africa/zambia/index.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened: anonymous Zambia PBF, see osm_extract",
+        "notes": "Pilot input. Current secondary-name list omits Bemba, Nyanja, Tonga and Lozi."
+      },
+      {
+        "dataset": "GRID3 ZMB -  Operational Settlement Names v1.0",
+        "publisher": "GRID3 / ZamStats, MWDSEP, OSM contributors and CIESIN, Columbia University",
+        "url": "https://www.arcgis.com/sharing/rest/content/items/a0293a6e84c143298227518eb3418d23?f=json",
+        "licence": "CC-BY-4.0",
+        "role": "candidate, separate from OSM",
+        "verified": "opened: item terms, service, layer, count, source/year and type queries and anonymous GeoJSON pages",
+        "service_url": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_Zambia_Operational_Settlement_Points_and_Names_Version01/FeatureServer?f=json",
+        "layer_url": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/ArcGIS/rest/services/GRID3_Zambia_Operational_Settlement_Points_and_Names_Version01/FeatureServer/0",
+        "count_url": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/ArcGIS/rest/services/GRID3_Zambia_Operational_Settlement_Points_and_Names_Version01/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
+        "sample_url": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/ArcGIS/rest/services/GRID3_Zambia_Operational_Settlement_Points_and_Names_Version01/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&resultRecordCount=5&f=geojson",
+        "group_url": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/ArcGIS/rest/services/GRID3_Zambia_Operational_Settlement_Points_and_Names_Version01/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22FID%22%2C%22outStatisticFieldName%22%3A%22N%22%7D%5D&groupByFieldsForStatistics=Source%2CData_year&returnGeometry=false&f=json",
+        "type_url": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/ArcGIS/rest/services/GRID3_Zambia_Operational_Settlement_Points_and_Names_Version01/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22FID%22%2C%22outStatisticFieldName%22%3A%22N%22%7D%5D&groupByFieldsForStatistics=Type&returnGeometry=false&f=json",
+        "data_modified": "2022-03-23T20:52:58.025000+00:00",
+        "modified": "2024-06-05T20:36:34+00:00",
+        "fields": [
+          "FID",
+          "OBJECTID",
+          "GlobalID",
+          "Province",
+          "ProvinCode",
+          "District",
+          "DistrCode",
+          "Source",
+          "Status",
+          "Orig_Name",
+          "Type",
+          "Name",
+          "Alt1_Name",
+          "LAT",
+          "LONG",
+          "Data_year"
+        ],
+        "limit": 1000,
+        "count": 103738,
+        "sources": [
+          {
+            "N": 91523,
+            "Source": "ZamStats",
+            "Data_year": "2010"
+          },
+          {
+            "N": 11994,
+            "Source": "MWDSEP",
+            "Data_year": "2017-2018"
+          },
+          {
+            "N": 221,
+            "Source": "OSM",
+            "Data_year": "Unknown"
+          }
+        ],
+        "item_citation": "Zambia Statistics Agency (ZamStats); Ministry of Water Development, Sanitation and Environmental Protection (MWDSEP); Center for International Earth Science Information Network (CIESIN), Columbia University. 2020. NSDI Zambia Operational Settlement Points and Names, Version 01 (Beta). Palisades NY: Geo-Referenced Infrastructure and Demographic Data for Development (GRID3).",
+        "service_citation": "Zambia Statistics Agency (ZamStats); Ministry of Water Development, Sanitation and Environmental Protection (MWDSEP); OpenStreetMap contributors; and Center for International Earth Science Information Network (CIESIN), Columbia University. 2020. NSDI Zambia Operational Settlement Points and Names, Version 01 (Beta). Palisades NY: Geo-Referenced Infrastructure and Demographic Data for Development (GRID3).",
+        "notes": "The layer description counts 103,517 government rows. The live service adds 221 OSM rows. Its root credits OSM, the item does not. Layer DOI returned 404. No stated numerical accuracy or tolerance. Keep source and status, review headman-derived labels, positions and ODbL scope before use.",
+        "types": [
+          {
+            "N": 66059,
+            "Type": "Village"
+          },
+          {
+            "N": 34899,
+            "Type": "Unclassified"
+          },
+          {
+            "N": 2780,
+            "Type": "Traditional Leader"
+          }
+        ],
+        "layer_citation": "Zambia Statistics Agency (ZamStats); Ministry of Water Development, Sanitation and Environmental Protection (MWDSEP), National Spatial Data Infrastructure (NSDI), Republic of Zambia; and Center for International Earth Science Information Network (CIESIN), Columbia University. 2020. Zambia Operational Settlement Points and Names, Version 01. Palisades NY: Geo-Referenced Infrastructure and Demographic Data for Development (GRID3). DOI: https://doi.org/10.7916/d8-hv2h-y008 . Accessed 29 December 2026",
+        "osm_rows_licence_review": "ODbL-1.0",
+        "page_url": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/ArcGIS/rest/services/GRID3_Zambia_Operational_Settlement_Points_and_Names_Version01/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&orderByFields=FID&resultOffset=0&resultRecordCount=1000&f=geojson",
+        "page_method": "104 pages ordered by FID, offsets 0 to 103000 in steps of 1000. SHA-256 below is a local normalization, one GeoJSON feature per LF-terminated line in query order via Python json.dumps(sort_keys=True, ensure_ascii=False, separators=(\",\",\":\")), UTF-8.",
+        "measurements": {
+          "rows": 103738,
+          "snapshot_sha256": "b534dc847865da4ceb4e0d3b9fcbbe98e893e30766a5a2d729e44794fed6c66f",
+          "FID_blank": 0,
+          "FID_unique_nonblank": 103738,
+          "GlobalID_blank": 0,
+          "GlobalID_unique_nonblank": 103738,
+          "Orig_Name_blank": 0,
+          "Orig_Name_unique_nonblank": 82889,
+          "Name_blank": 0,
+          "Name_unique_nonblank": 76175,
+          "Alt1_Name_blank": 102434,
+          "Alt1_Name_unique_nonblank": 844,
+          "distinct_folded_names": 76175,
+          "missing_geometry": 0,
+          "distinct_points": 103738,
+          "distinct_name_point_pairs": 103738,
+          "by_source": {
+            "ZamStats": 91523,
+            "OSM": 221,
+            "MWDSEP": 11994
+          },
+          "by_type": {
+            "Traditional Leader": 2780,
+            "Village": 66059,
+            "Unclassified": 34899
+          },
+          "district_label_count": 116,
+          "bbox": [
+            22.003053890125,
+            -18.0542006701248,
+            33.6344879999213,
+            -8.2708610002349
+          ],
+          "outside_gb": 200,
+          "outside_margin": 0
+        }
+      },
+      {
+        "dataset": "Zambia - Subnational Administrative Boundaries | Humanitarian Dataset | HDX",
+        "publisher": "Disaster Management and Mitigation Unit (DMMU) Zambia via OCHA ROSEA / HDX",
+        "url": "https://data.humdata.org/dataset/cod-ab-zmb",
+        "licence": "CC-BY-3.0-IGO",
+        "role": "boundary cross-check",
+        "verified": "opened: COD-AB version 01. Boundaries dated 26 November 2020, reviewed 30 October 2025, files updated 18 December 2026. Package licence, separate from site footer.",
+        "api": "https://data.humdata.org/api/3/action/package_show?id=cod-ab-zmb",
+        "resources": [
+          {
+            "name": "zmb_admin_boundaries.gdb.zip",
+            "metadata": "https://data.humdata.org/api/3/action/resource_show?id=4b6d5411-2d6d-4c69-82c4-dbd7ce4a88f2",
+            "url": "https://data.humdata.org/dataset/01c71cfd-32ff-4a32-a1dd-5909702c12db/resource/4b6d5411-2d6d-4c69-82c4-dbd7ce4a88f2/download/zmb_admin_boundaries.gdb.zip",
+            "bytes": 21669335,
+            "sha256": "926c89c580ec3f48450c09107304e1f3a26de4078b725305459407ef06ed0fa0",
+            "licence": "CC-BY-3.0-IGO",
+            "verified": "opened: resource record and anonymous file. No separate licence field or overriding notice found."
+          },
+          {
+            "name": "zmb_admin_boundaries.shp.zip",
+            "metadata": "https://data.humdata.org/api/3/action/resource_show?id=2f6f5eb4-48b8-4304-8a20-15f705131263",
+            "url": "https://data.humdata.org/dataset/01c71cfd-32ff-4a32-a1dd-5909702c12db/resource/2f6f5eb4-48b8-4304-8a20-15f705131263/download/zmb_admin_boundaries.shp.zip",
+            "bytes": 51232481,
+            "sha256": "91c306addbc32dc3536299ebb016a389b9fcd18688b33807b16ca584fa95ecfd",
+            "licence": "CC-BY-3.0-IGO",
+            "verified": "opened: resource record and anonymous file. No separate licence field or overriding notice found."
+          },
+          {
+            "name": "zmb_admin_boundaries.geojson.zip",
+            "metadata": "https://data.humdata.org/api/3/action/resource_show?id=99aaceb1-aa09-4c44-81c7-de0305bfd0a8",
+            "url": "https://data.humdata.org/dataset/01c71cfd-32ff-4a32-a1dd-5909702c12db/resource/99aaceb1-aa09-4c44-81c7-de0305bfd0a8/download/zmb_admin_boundaries.geojson.zip",
+            "bytes": 51321408,
+            "sha256": "15761fb46e49172ef8e95816ddafd25f4422d5dd35e33707e5fbb75afbf96b8c",
+            "licence": "CC-BY-3.0-IGO",
+            "verified": "opened: resource record and anonymous file. No separate licence field or overriding notice found."
+          },
+          {
+            "name": "zmb_admin_boundaries.xlsx",
+            "metadata": "https://data.humdata.org/api/3/action/resource_show?id=a807a6dc-e81c-432a-8ee7-2cc0edf2f891",
+            "url": "https://data.humdata.org/dataset/01c71cfd-32ff-4a32-a1dd-5909702c12db/resource/a807a6dc-e81c-432a-8ee7-2cc0edf2f891/download/zmb_admin_boundaries.xlsx",
+            "bytes": 356286,
+            "sha256": "569232d6fae2ca7829eb9b7b5fe2e545b95dc629c7a0d8ee09edf9b8fc31de01",
+            "licence": "CC-BY-3.0-IGO",
+            "verified": "opened: resource record and anonymous file. No separate licence field or overriding notice found."
+          }
+        ]
+      },
+      {
+        "dataset": "ZMB - Operational Districts",
+        "publisher": "Government of the Republic of Zambia and GRID3",
+        "url": "https://www.arcgis.com/sharing/rest/content/items/d27357c640394f11943316e36cebaba3?f=json",
+        "licence": "CC-BY-4.0",
+        "role": "district cross-check",
+        "verified": "opened: item and 116 anonymous GeoJSON features. Narratives through 2017. Service path mentions 2020, layer NSDI_Zambia_Districts_2022 last edited 2 November 2022.",
+        "download": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/Zambia_Administrative_Boundaries_Districts_2020/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson",
+        "sha256": "91ae376b08ac4bdda1f03a63f145c6056cb318d837fabeace182fe3a73e40f3c"
+      },
+      {
+        "dataset": "GRID3 ZMB - Province Boundary",
+        "publisher": "GRID3",
+        "url": "https://www.arcgis.com/sharing/rest/content/items/46755abe43e540ffaf85c702c612425a?f=json",
+        "licence": "view-only",
+        "role": "not usable as found",
+        "verified": "opened: item terms and MapServer metadata only. Tile download prohibited outside story map."
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "OSM roads and paths",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/africa/zambia/index.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened: anonymous Zambia PBF, see osm_extract",
+        "notes": "Raw highway ways include paths. No road network, passability test or routing in this trial."
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "OSM addr:* tags",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/africa/zambia/index.html",
+        "licence": "ODbL-1.0",
+        "role": "cross-check",
+        "verified": "opened: anonymous Zambia PBF, see osm_extract",
+        "notes": "Sample for parser tests only. 16,384 of 16,888 objects with number and street lack addr:city. No address index proposed."
+      },
+      {
+        "dataset": "Overview | Overture Documentation",
+        "publisher": "Overture Maps Foundation",
+        "url": "https://docs.overturemaps.org/guides/addresses/",
+        "licence": "n/a",
+        "role": "none",
+        "verified": "opened: 41-country guide and attribution list omit Zambia. GeoParquet contents not checked.",
+        "attribution_url": "https://docs.overturemaps.org/attribution/"
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "OSM help points",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/africa/zambia/index.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened: anonymous Zambia PBF, see osm_extract",
+        "notes": "Counts in trial_build are after the place builder filters. No emergency=defibrillator in the PBF. Availability and emergency service status not checked."
+      },
+      {
+        "dataset": "NSDI Zambia Operational Health Facility Layer, Version 01 (Beta)",
+        "publisher": "GRID3 / Ministry of Health, ZamStats, OSG and CIESIN, Columbia University",
+        "url": "https://www.arcgis.com/sharing/rest/content/items/f523a78b0e2b4c6a8719ef05a165ab4e?f=json",
+        "licence": "CC-BY-4.0",
+        "role": "candidate, separate from OSM",
+        "verified": "opened: item terms, service, layer, count, source/year and type queries and anonymous GeoJSON pages",
+        "service_url": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_ZMB_HealthFac_v01beta/FeatureServer?f=json",
+        "layer_url": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_ZMB_HealthFac_v01beta/FeatureServer/0",
+        "count_url": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_ZMB_HealthFac_v01beta/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
+        "sample_url": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_ZMB_HealthFac_v01beta/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&resultRecordCount=5&f=geojson",
+        "group_url": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_ZMB_HealthFac_v01beta/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22FID%22%2C%22outStatisticFieldName%22%3A%22N%22%7D%5D&groupByFieldsForStatistics=Source%2CData_year&returnGeometry=false&f=json",
+        "type_url": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_ZMB_HealthFac_v01beta/FeatureServer/0/query?where=1%3D1&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22FID%22%2C%22outStatisticFieldName%22%3A%22N%22%7D%5D&groupByFieldsForStatistics=Type%2CSubType&returnGeometry=false&f=json",
+        "data_modified": "2022-01-24T20:25:51.525000+00:00",
+        "modified": "2025-09-04T12:05:13+00:00",
+        "fields": [
+          "FID",
+          "Type",
+          "SubType",
+          "Name",
+          "Source",
+          "GlobalID",
+          "Label",
+          "Province",
+          "Prov_Code",
+          "District",
+          "Distr_Code",
+          "LAT",
+          "LONG",
+          "Data_year"
+        ],
+        "limit": 2000,
+        "count": 2798,
+        "sources": [
+          {
+            "N": 416,
+            "Source": "ZamStats",
+            "Data_year": "2010"
+          },
+          {
+            "N": 2382,
+            "Source": "MOH",
+            "Data_year": "2017-2018"
+          }
+        ],
+        "item_citation": "Ministry of Health (MoH), Zambia Statistics Agency (ZamStats), and the Office of the Surveyor General (OSG); and Center for International Earth Science Information Network (CIESIN), Columbia University. July 2020. NSDI Zambia Operational Health Facility Points and Names, Version 01 (Beta). Palisades NY: Geo-Referenced Infrastructure and Demographic Data for Development (GRID3). DOI: https://doi.org/10.7916/d8-xksb-0t02.",
+        "service_citation": "Ministry of Health (MoH), Zambia Statistics Agency (ZamStats), and the Office of the Surveyor General (OSG); and Center for International Earth Science Information Network (CIESIN), Columbia University. July 2020. NSDI Zambia Operational Health Facility Points and Names, Version 01 (Beta). Palisades NY: Geo-Referenced Infrastructure and Demographic Data for Development (GRID3). DOI: https://doi.org/10.7916/d8-xksb-0t02.",
+        "notes": "2020 item beta, Ministry data obtained 2019 but marked 2017-2018. 2,605 Health Facility and 193 Health Affiliated Infrastructure, including clinic wells and compounds. No guarantee of emergency services, operating status, opening times or AEDs. All 2,798 points downloaded in two pages and had distinct FIDs and GlobalIDs. The separately licensed August 2020 Academic Commons archive has 3,098 DBF records, SHA256 6219e6edeb85f2ecb8d3b9c23f845c5fc121da28e8d600d9f23cbf64b6379d9e. Keep separate from service snapshot.",
+        "health_facilities": 2605,
+        "affiliated_infrastructure": 193,
+        "hospital_subtype": 131,
+        "archive": {
+          "dataset": "GRID3 Zambia Operational Health Facility Layer, Version 01 (Beta) | Academic Commons",
+          "url": "https://doi.org/10.7916/d8-xksb-0t02",
+          "download": "https://academiccommons.columbia.edu/doi/10.7916/d8-gjnq-9e58/download",
+          "release_statement": "https://academiccommons.columbia.edu/doi/10.7916/d8-etv2-y878/download",
+          "licence": "CC-BY-4.0",
+          "verified": "opened: separate August 2020 release, 3,098 DBF rows. The 300 archive-only GlobalIDs have source OSG. Reason for difference not checked.",
+          "bytes": 715446,
+          "sha256": "6219e6edeb85f2ecb8d3b9c23f845c5fc121da28e8d600d9f23cbf64b6379d9e",
+          "citation_source": "August 2020 release statement PDF. Its citation says August without a year. Access date filled in below.",
+          "citation": "Ministry of Health (MoH), Zambia Statistics Agency (ZamStats), and the Office of the Surveyor General (OSG); and Center for International Earth Science Information Network (CIESIN), Columbia University. August. GRID3 Zambia Operational Health Facility Points and Names, Version 01 (Beta). Palisades NY: Geo-Referenced Infrastructure and Demographic Data for Development (GRID3). DOI: https://doi.org/10.7916/d8-xksb-0t02. Accessed 29 December 2026"
+        }
+      }
+    ]
+  },
+  "addressing": {
+    "levels": "Unit or door, building, stand or plot, number and street or section, compound or township, locality. Rural addresses can include village and chief.",
+    "order": "Addressee above premises, then sub-locality and locality with postcode, then country. Keep P.O. box and private bag separate.",
+    "postal_code": {
+      "format": "Five digits when known. Allow either side of locality. No current allocation table verified.",
+      "example_pattern": "10101",
+      "source": {
+        "dataset": "General Addressing Issues",
+        "publisher": "Universal Postal Union",
+        "url": "https://www.upu.int/UPU/media/upu/documents/PostCode/General-Addressing-Issues.pdf",
+        "licence": "n/a",
+        "role": "reference only",
+        "verified": "opened: August 2026, printed pages 1–2 and 11. Zambia is on the required list."
+      },
+      "examples": "ZamPost gives 10101 for a Lusaka example. The 2013 UPU sheet warns that assignments were pending. Do not assign by town or geocode from these digits."
+    },
+    "references": [
+      {
+        "dataset": "Zambia (01/2013), Universal Postal Union",
+        "url": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/zmbEn.pdf",
+        "verified": "opened, reference only"
+      },
+      {
+        "dataset": "Letter Post Service - Affordable Mail Delivery | Zampost",
+        "url": "https://www.zampost.com.zm/letter-post",
+        "verified": "opened, reference only"
+      },
+      {
+        "dataset": "Debates - Wednesday, 6th November, 2013 | National Assembly of Zambia",
+        "url": "https://www.parliament.gov.zm/node/609",
+        "verified": "opened, reference only"
+      },
+      {
+        "dataset": "Initial steps made in standardization and creation of a uniform system of administering geographical names in Zambia",
+        "url": "https://unstats.un.org/unsd/ungegn/sessions/4th_session_2025/documents/GEGN.2_2025_119_CRP119_item4c.pdf",
+        "verified": "opened, reference only"
+      },
+      {
+        "dataset": "2022 CENSUS NATIONAL ANALYTICAL REPORT",
+        "url": "https://www.zamstats.gov.zm/storage/files/2025/08/2022-Census-National-Analytical-Report.pdf",
+        "verified": "opened, reference only"
+      },
+      {
+        "dataset": "UNGEGN Information Bulletin No. 62, November 2021",
+        "url": "https://unstats.un.org/unsd/ungegn/pubs/Bulletin/UNGEGN_bulletin_no.62_updated.pdf",
+        "verified": "opened, reference only"
+      }
+    ],
+    "name_policy": "English is official. Retain attested Bemba, Nyanja, Tonga and Lozi names alongside originals and separate folded aliases. Province names in geoBoundaries are English. No verified regional-language equivalents in the inspected HDX names or selected OSM tags. Null means unverified.",
+    "notes": "Measured at 2ec41fb. Standalone 10101 stays a place. US parsing treats 10101 Lusaka as a house, a final 10101 after number and street as ZIP, and rejects 76/63 or Plot first. Lusaka 10101 matches German order. normalize splits Ikoña. Index norms us and de-1 only. tools/build_addresses.py filters US even with --bbox."
+  },
+  "bbox_source": {
+    "dataset": "geoBoundaries gbOpen ZMB ADM1 (ZMB-ADM1-6923714)",
+    "publisher": "William & Mary geoLab / Zambia Data Hub",
+    "url": "https://www.geoboundaries.org/api/current/gbOpen/ZMB/ADM1/",
+    "licence": "CC-BY-4.0",
+    "role": "boxes",
+    "verified": "opened: API, full resolution GeoJSON and ZIP metadata including citation file. The upstream ArcGIS Hub page is a JavaScript shell. Original terms there not checked. REST item returned HTTP 200 with ArcGIS error 403, subscription disabled.",
+    "upstream_item": "https://www.arcgis.com/sharing/rest/content/items/6fe71ff483ab491782c8524ec3d1a3b8?f=json",
+    "download": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/ZMB/ADM1/geoBoundaries-ZMB-ADM1.geojson",
+    "archive": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/ZMB/ADM1/geoBoundaries-ZMB-ADM1-all.zip",
+    "source": "https://zambia-nsdi-mlnr.hub.arcgis.com/datasets/6fe71ff483ab491782c8524ec3d1a3b8_0/about",
+    "credits": "https://www.geoboundaries.org/#usage",
+    "represents": 2020,
+    "source_data_updated": "2023-01-19",
+    "built": "2026-11-02",
+    "bytes": 9367596,
+    "sha256": "834e08c023e9269b7e620604c45e12dfe29d26a966f72b88e2c58c77c50672d9",
+    "method": "Ten single Polygon features, one exterior ring each, 216,554 coordinate pairs including closure. All vertices in longitude, latitude. Raw decimal extrema per province and over all features. Apply minus 0.15 west and south, plus 0.15 east and north, round outward to 0.01 degree. National polygon count is before union.",
+    "cross_check": "HDX COD-AB v01 ADM0 and aggregate ADM1 give 21.994958, -18.07947, 33.7057, -8.192247604999977. North differs by 0.07973 degree. GRID3 district union envelope agrees with gbOpen to six decimals.",
+    "hdx_adm0_sha256": "61049632fe34fe3e7fd9abff6214d2b70cdff522c800a44be256a614a782fb95",
+    "hdx_adm1_sha256": "d6f352a5b8236593999d6427d54351c777d38da454103cceb6bc77b87a1175a3"
+  },
+  "country": {
+    "code": "ZM",
+    "name": "Zambia",
+    "name_en": "Zambia",
+    "name_bem": null,
+    "name_ny": "Zambia",
+    "name_toi": null,
+    "name_loz": null,
+    "country": "Zambia",
+    "country_iso": "ZM",
+    "admin_level": "country",
+    "members": [
+      "ZM-01",
+      "ZM-02",
+      "ZM-03",
+      "ZM-04",
+      "ZM-05",
+      "ZM-06",
+      "ZM-07",
+      "ZM-08",
+      "ZM-09",
+      "ZM-10"
+    ],
+    "name_source": "English per PCGN, name:ny from OSM node 432425123.",
+    "polygons_in_source": 10,
+    "coordinate_pairs": 216554,
+    "bbox": {
+      "west": 21.996207005179301,
+      "south": -18.077374280344799,
+      "east": 33.709698055201201,
+      "north": -8.27197628732694
+    },
+    "bbox_with_margin": {
+      "west": 21.84,
+      "south": -18.23,
+      "east": 33.86,
+      "north": -8.12
+    },
+    "bbox_source": "bbox_source",
+    "layers": "country_layers"
+  },
+  "regions": [
+    {
+      "code": "ZM-01",
+      "name": "Western",
+      "name_en": "Western",
+      "name_bem": null,
+      "name_ny": null,
+      "name_toi": null,
+      "name_loz": null,
+      "country": "Zambia",
+      "country_iso": "ZM",
+      "admin_level": "province",
+      "shape_id": "6923714B71523451831393",
+      "hdx_pcode": "ZMB.010",
+      "polygons_in_source": 1,
+      "coordinate_pairs": 24959,
+      "bbox": {
+        "west": 21.997724392644901,
+        "south": -17.638072966835701,
+        "east": 25.5969378524338,
+        "north": -13.714020330124701
+      },
+      "bbox_with_margin": {
+        "west": 21.84,
+        "south": -17.79,
+        "east": 25.75,
+        "north": -13.56
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_overlaps": [
+        "ZM-02",
+        "ZM-06",
+        "ZM-07"
+      ],
+      "osm_places": {
+        "raw": 149,
+        "inside_polygon": 139,
+        "margin": 156
+      },
+      "osm_pois": {
+        "raw": 220,
+        "inside_polygon": 205,
+        "margin": 232
+      }
+    },
+    {
+      "code": "ZM-02",
+      "name": "Central",
+      "name_en": "Central",
+      "name_bem": null,
+      "name_ny": null,
+      "name_toi": null,
+      "name_loz": null,
+      "country": "Zambia",
+      "country_iso": "ZM",
+      "admin_level": "province",
+      "shape_id": "6923714B60407914126357",
+      "hdx_pcode": "ZMB.001",
+      "polygons_in_source": 1,
+      "coordinate_pairs": 28452,
+      "bbox": {
+        "west": 25.218135374094199,
+        "south": -16.564481999101499,
+        "east": 31.436521585413601,
+        "north": -12.002326256417399
+      },
+      "bbox_with_margin": {
+        "west": 25.06,
+        "south": -16.72,
+        "east": 31.59,
+        "north": -11.85
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_overlaps": [
+        "ZM-01",
+        "ZM-03",
+        "ZM-04",
+        "ZM-06",
+        "ZM-07",
+        "ZM-08",
+        "ZM-09",
+        "ZM-10"
+      ],
+      "osm_places": {
+        "raw": 501,
+        "inside_polygon": 135,
+        "margin": 541
+      },
+      "osm_pois": {
+        "raw": 16997,
+        "inside_polygon": 483,
+        "margin": 17049
+      }
+    },
+    {
+      "code": "ZM-03",
+      "name": "Eastern",
+      "name_en": "Eastern",
+      "name_bem": null,
+      "name_ny": null,
+      "name_toi": null,
+      "name_loz": null,
+      "country": "Zambia",
+      "country_iso": "ZM",
+      "admin_level": "province",
+      "shape_id": "6923714B50523150920038",
+      "hdx_pcode": "ZMB.003",
+      "polygons_in_source": 1,
+      "coordinate_pairs": 7897,
+      "bbox": {
+        "west": 29.978337939914901,
+        "south": -14.997935340097399,
+        "east": 33.549582239246703,
+        "north": -11.5751895227798
+      },
+      "bbox_with_margin": {
+        "west": 29.82,
+        "south": -15.15,
+        "east": 33.70,
+        "north": -11.42
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_overlaps": [
+        "ZM-02",
+        "ZM-04",
+        "ZM-05",
+        "ZM-09",
+        "ZM-10"
+      ],
+      "osm_places": {
+        "raw": 677,
+        "inside_polygon": 609,
+        "margin": 688
+      },
+      "osm_pois": {
+        "raw": 609,
+        "inside_polygon": 408,
+        "margin": 644
+      }
+    },
+    {
+      "code": "ZM-04",
+      "name": "Luapula",
+      "name_en": "Luapula",
+      "name_bem": null,
+      "name_ny": null,
+      "name_toi": null,
+      "name_loz": null,
+      "country": "Zambia",
+      "country_iso": "ZM",
+      "admin_level": "province",
+      "shape_id": "6923714B94361964796426",
+      "hdx_pcode": "ZMB.004",
+      "polygons_in_source": 1,
+      "coordinate_pairs": 16814,
+      "bbox": {
+        "west": 28.38000591978,
+        "south": -12.4602297628645,
+        "east": 30.469144723261302,
+        "north": -8.37827260043195
+      },
+      "bbox_with_margin": {
+        "west": 28.23,
+        "south": -12.62,
+        "east": 30.62,
+        "north": -8.22
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_overlaps": [
+        "ZM-02",
+        "ZM-03",
+        "ZM-05",
+        "ZM-08",
+        "ZM-10"
+      ],
+      "osm_places": {
+        "raw": 153,
+        "inside_polygon": 90,
+        "margin": 170
+      },
+      "osm_pois": {
+        "raw": 269,
+        "inside_polygon": 236,
+        "margin": 307
+      }
+    },
+    {
+      "code": "ZM-05",
+      "name": "Northern",
+      "name_en": "Northern",
+      "name_bem": null,
+      "name_ny": null,
+      "name_toi": null,
+      "name_loz": null,
+      "country": "Zambia",
+      "country_iso": "ZM",
+      "admin_level": "province",
+      "shape_id": "6923714B80596734375081",
+      "hdx_pcode": "ZMB.007",
+      "polygons_in_source": 1,
+      "coordinate_pairs": 40910,
+      "bbox": {
+        "west": 29.080048617107099,
+        "south": -11.5062890531739,
+        "east": 32.356411703220303,
+        "north": -8.27197628732694
+      },
+      "bbox_with_margin": {
+        "west": 28.93,
+        "south": -11.66,
+        "east": 32.51,
+        "north": -8.12
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_overlaps": [
+        "ZM-03",
+        "ZM-04",
+        "ZM-10"
+      ],
+      "osm_places": {
+        "raw": 189,
+        "inside_polygon": 130,
+        "margin": 221
+      },
+      "osm_pois": {
+        "raw": 310,
+        "inside_polygon": 85,
+        "margin": 374
+      }
+    },
+    {
+      "code": "ZM-06",
+      "name": "North-Western",
+      "name_en": "North-Western",
+      "name_bem": null,
+      "name_ny": null,
+      "name_toi": null,
+      "name_loz": null,
+      "country": "Zambia",
+      "country_iso": "ZM",
+      "admin_level": "province",
+      "shape_id": "6923714B68349750823816",
+      "hdx_pcode": "ZMB.008",
+      "polygons_in_source": 1,
+      "coordinate_pairs": 26383,
+      "bbox": {
+        "west": 21.996207005179301,
+        "south": -14.7333537710433,
+        "east": 27.628903774017701,
+        "north": -10.8878747773462
+      },
+      "bbox_with_margin": {
+        "west": 21.84,
+        "south": -14.89,
+        "east": 27.78,
+        "north": -10.73
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_overlaps": [
+        "ZM-01",
+        "ZM-02",
+        "ZM-08",
+        "ZM-09"
+      ],
+      "osm_places": {
+        "raw": 159,
+        "inside_polygon": 104,
+        "margin": 185
+      },
+      "osm_pois": {
+        "raw": 183,
+        "inside_polygon": 110,
+        "margin": 209
+      }
+    },
+    {
+      "code": "ZM-07",
+      "name": "Southern",
+      "name_en": "Southern",
+      "name_bem": null,
+      "name_ny": null,
+      "name_toi": null,
+      "name_loz": null,
+      "country": "Zambia",
+      "country_iso": "ZM",
+      "admin_level": "province",
+      "shape_id": "6923714B34072001548912",
+      "hdx_pcode": "ZMB.009",
+      "polygons_in_source": 1,
+      "coordinate_pairs": 15817,
+      "bbox": {
+        "west": 24.971577955402999,
+        "south": -18.077374280344799,
+        "east": 28.856946241027,
+        "north": -15.4697535424158
+      },
+      "bbox_with_margin": {
+        "west": 24.82,
+        "south": -18.23,
+        "east": 29.01,
+        "north": -15.31
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_overlaps": [
+        "ZM-01",
+        "ZM-02",
+        "ZM-09"
+      ],
+      "osm_places": {
+        "raw": 224,
+        "inside_polygon": 138,
+        "margin": 322
+      },
+      "osm_pois": {
+        "raw": 343,
+        "inside_polygon": 213,
+        "margin": 16183
+      }
+    },
+    {
+      "code": "ZM-08",
+      "name": "Copperbelt",
+      "name_en": "Copperbelt",
+      "name_bem": null,
+      "name_ny": null,
+      "name_toi": null,
+      "name_loz": null,
+      "country": "Zambia",
+      "country_iso": "ZM",
+      "admin_level": "province",
+      "shape_id": "6923714B61812757118010",
+      "hdx_pcode": "ZMB.002",
+      "polygons_in_source": 1,
+      "coordinate_pairs": 15749,
+      "bbox": {
+        "west": 26.779437673102699,
+        "south": -13.936392667161501,
+        "east": 29.0726433802153,
+        "north": -12.2216757876832
+      },
+      "bbox_with_margin": {
+        "west": 26.62,
+        "south": -14.09,
+        "east": 29.23,
+        "north": -12.07
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_overlaps": [
+        "ZM-02",
+        "ZM-04",
+        "ZM-06"
+      ],
+      "osm_places": {
+        "raw": 106,
+        "inside_polygon": 97,
+        "margin": 112
+      },
+      "osm_pois": {
+        "raw": 345,
+        "inside_polygon": 320,
+        "margin": 369
+      }
+    },
+    {
+      "code": "ZM-09",
+      "name": "Lusaka",
+      "name_en": "Lusaka",
+      "name_bem": null,
+      "name_ny": null,
+      "name_toi": null,
+      "name_loz": null,
+      "country": "Zambia",
+      "country_iso": "ZM",
+      "admin_level": "province",
+      "shape_id": "6923714B17126467226495",
+      "hdx_pcode": "ZMB.005",
+      "polygons_in_source": 1,
+      "coordinate_pairs": 12951,
+      "bbox": {
+        "west": 27.7691370349566,
+        "south": -16.310609712264299,
+        "east": 30.422443513410599,
+        "north": -14.642745423105399
+      },
+      "bbox_with_margin": {
+        "west": 27.61,
+        "south": -16.47,
+        "east": 30.58,
+        "north": -14.49
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_overlaps": [
+        "ZM-02",
+        "ZM-03",
+        "ZM-06",
+        "ZM-07"
+      ],
+      "osm_places": {
+        "raw": 183,
+        "inside_polygon": 119,
+        "margin": 196
+      },
+      "osm_pois": {
+        "raw": 16042,
+        "inside_polygon": 15933,
+        "margin": 16075
+      }
+    },
+    {
+      "code": "ZM-10",
+      "name": "Muchinga",
+      "name_en": "Muchinga",
+      "name_bem": null,
+      "name_ny": null,
+      "name_toi": null,
+      "name_loz": null,
+      "country": "Zambia",
+      "country_iso": "ZM",
+      "admin_level": "province",
+      "shape_id": "6923714B61233419501629",
+      "hdx_pcode": "ZMB.006",
+      "polygons_in_source": 1,
+      "coordinate_pairs": 26622,
+      "bbox": {
+        "west": 29.780193719681598,
+        "south": -13.4350069871742,
+        "east": 33.709698055201201,
+        "north": -9.056072954232389
+      },
+      "bbox_with_margin": {
+        "west": 29.63,
+        "south": -13.59,
+        "east": 33.86,
+        "north": -8.90
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "margin_box_overlaps": [
+        "ZM-02",
+        "ZM-03",
+        "ZM-04",
+        "ZM-05"
+      ],
+      "osm_places": {
+        "raw": 409,
+        "inside_polygon": 102,
+        "margin": 446
+      },
+      "osm_pois": {
+        "raw": 652,
+        "inside_polygon": 409,
+        "margin": 706
+      }
+    }
+  ],
+  "boundary_notes": [
+    "Zambia is landlocked. No disconnected pieces or interior rings in these features. The box includes parts of neighbouring countries, including the Democratic Republic of the Congo, and crosses shared lakes. No jurisdiction inferred.",
+    "19 of 45 rectangle pairs overlap before padding and 21 after. Central contains Lusaka’s padded rectangle. Raw and margin counts are point selections from the ZM trial, inside_polygon uses point intersection with that specific ADM1 polygon.",
+    "HDX ADM2 assigns Chirundu to Lusaka, GRID3 districts to Southern. The Lusaka southern limits differ by 0.34036 degree. The National Assembly lists the constituency under Southern. The legal district boundary was not checked."
+  ],
+  "trial_build": {
+    "builder": "tools/build_places_region.py",
+    "commit": "2ec41fbaaff490e63fbc0a6e9e9342c90163e3f1",
+    "environment": "Python 3.13.13, osmium 4.4.0, SQLite 3.50.4 on Windows",
+    "method": "Two empty output directories, same PBF pinned in osm_extract, --region Zambia or Lusaka and the respective bbox_with_margin. No other switches except --out. Rows from the final tables after INSERT OR IGNORE. national.sqlite contains only POI and builder metadata. No map pack built.",
+    "results": {
+      "ZM": {
+        "place": {
+          "rows": 1741,
+          "bytes": 335872,
+          "sha256": "dbcaa04faa6b884a857ab0944ceee1beb5cb2a7c3ffcc0fecdbf55c3dc1a3a4f",
+          "by_kind": {
+            "city": 8,
+            "farm": 18,
+            "hamlet": 44,
+            "island": 53,
+            "islet": 70,
+            "isolated_dwelling": 9,
+            "locality": 46,
+            "neighbourhood": 16,
+            "suburb": 188,
+            "town": 119,
+            "village": 1170
+          }
+        },
+        "poi": {
+          "rows": 18435,
+          "bytes": 1527808,
+          "sha256": "a5f5e1adb14cd14ab40571113fff3f4c7b9e567eb3c31dd5a6c1ccdec83b5f1a",
+          "by_kind": {
+            "ambulance_station": 1,
+            "camp_site": 168,
+            "clinic": 1344,
+            "community_centre": 94,
+            "dentist": 8,
+            "doctors": 8,
+            "doityourself": 10,
+            "drinking_water": 625,
+            "fire_station": 10,
+            "fuel": 428,
+            "hardware": 87,
+            "hospital": 283,
+            "pharmacy": 137,
+            "police": 153,
+            "ranger_station": 49,
+            "shelter": 9,
+            "social_facility": 8,
+            "supermarket": 1125,
+            "toilets": 12769,
+            "water_point": 772,
+            "water_tank": 347
+          }
+        }
+      },
+      "ZM-09": {
+        "place": {
+          "rows": 196,
+          "bytes": 77824,
+          "sha256": "29669d1e8e7bc3f7992e3405fc900965a7101308c21ff5501c2b4ab66f44ba9a",
+          "by_kind": {
+            "city": 1,
+            "farm": 12,
+            "hamlet": 4,
+            "island": 7,
+            "islet": 8,
+            "locality": 25,
+            "neighbourhood": 3,
+            "suburb": 71,
+            "town": 10,
+            "village": 55
+          }
+        },
+        "poi": {
+          "rows": 16075,
+          "bytes": 1269760,
+          "sha256": "d48b46f82b80d98f7cb9ebdd2b5853ee7a4a720bfc8f8332304a09dc0c52ba5b",
+          "by_kind": {
+            "camp_site": 34,
+            "clinic": 114,
+            "community_centre": 19,
+            "dentist": 6,
+            "doctors": 6,
+            "doityourself": 8,
+            "drinking_water": 620,
+            "fire_station": 3,
+            "fuel": 225,
+            "hardware": 78,
+            "hospital": 57,
+            "pharmacy": 114,
+            "police": 65,
+            "ranger_station": 4,
+            "shelter": 5,
+            "social_facility": 6,
+            "supermarket": 982,
+            "toilets": 12623,
+            "water_point": 759,
+            "water_tank": 347
+          }
+        }
+      }
+    },
+    "overlap": {
+      "place": {
+        "raw_copies": 2750,
+        "margin_copies": 3037,
+        "in_multiple_margin_boxes": 1048,
+        "outside_all_polygons": 78
+      },
+      "poi": {
+        "raw_copies": 35970,
+        "margin_copies": 52148,
+        "in_multiple_margin_boxes": 17489,
+        "outside_all_polygons": 33
+      }
+    },
+    "national_fts_matches": [
+      "Lusaka",
+      "Ndola",
+      "Kitwe",
+      "Livingstone",
+      "Kabwe",
+      "Chipata",
+      "Solwezi",
+      "Kasama",
+      "Mongu",
+      "Mansa",
+      "Choma",
+      "Chinsali"
+    ],
+    "access_check": {
+      "method": "Exact name and coordinates of toilet nodes matched to ZM POI. Excludes ways.",
+      "by_access": {
+        "permissive": 2762,
+        "yes": 5272,
+        "missing": 3628,
+        "customers": 14,
+        "private": 136
+      }
+    },
+    "grid3_only": {
+      "method": "Separate sizing probe using the existing place schema, unique index and FTS rebuild in FID order. Trim Name, use Type as kind, nonblank trimmed Alt1_Name, District and Province joined with comma and space as detail, geometry coordinates, rank 3 for Village else 5, source \"GRID3 / \" plus Source. No merge or release.",
+      "rows": 103738,
+      "bytes": 17698816
+    },
+    "comparison": {
+      "method": "Trimmed casefolded primary name, all OSM place rows against GRID3. Haversine distance, radius 6371.0088 km. Count distinct matching rows on either side, not deduplicated settlements. Excluding GRID3 Source=OSM is a sensitivity check.",
+      "all_within_1km": {
+        "pairs": 184,
+        "grid": 182,
+        "osm": 183
+      },
+      "excluding_osm_source_within_1km": {
+        "pairs": 46,
+        "grid": 46,
+        "osm": 46
+      },
+      "excluding_osm_source_within_250m": {
+        "pairs": 28,
+        "grid": 28,
+        "osm": 28
+      },
+      "excluding_osm_source_within_5km": {
+        "pairs": 68,
+        "grid": 68,
+        "osm": 68
+      }
+    },
+    "pilot": {
+      "code": "ZM",
+      "inputs": ["osm_extract", "bbox_source"],
+      "options": "--region Zambia --bbox=21.84,-18.23,33.86,-8.12 --out <new-directory> --no-poi",
+      "file": "places.sqlite",
+      "rows": 1741,
+      "bytes": 335872,
+      "sha256": "56e39a18d73929718e501f0e38214d47d4c470faa2693f3b84d53f65beb103be",
+      "verified": "opened and measured separately. One file, integrity check passed. All place and FTS tables match the paired ZM run. The two build_meta rows are inserted in the opposite order, so the file hashes differ.",
+      "scope": "Pin both inputs by SHA-256. Review access and class handling before adding POIs. No Setup, publisher, renderer, raster, building, address or GRID3 import changes."
+    }
+  }
+}

@@ -1,0 +1,1945 @@
+{
+  "about": "One detailed map of Uruguay with boxes for the 19 departments. Proposal for discussion in docs/REGIONS-UY.md. No code reads this file and nothing here ships.",
+  "status": "proposal",
+  "proposal_date": "2026-12-28",
+  "checked": "2026-12-31",
+  "how_checked": "Checked anonymously on 31 December 2026 UTC. Opened means the named document, response or file was read, sometimes just the stated byte range. Search only means only a listing was seen. Not checked identifies missing evidence. Scratch trial results are local measurements, not release statistics.",
+  "codes": {
+    "proposal": "UY for Uruguay. Keep full ISO 3166-2:UY codes as the department identifiers.",
+    "why": "Compared with all 52 STATE_CODES in engine/address_search.py and all 52 NAMES keys in packaging/state_maps.py at 7abe0b4. Neither UY nor any full code occurs. Both have these seven suffix collisions.",
+    "suffix_collisions": {
+      "AR": "Artigas / Arkansas",
+      "CA": "Canelones / California",
+      "CO": "Colonia / Colorado",
+      "LA": "Lavalleja / Louisiana",
+      "MA": "Maldonado / Massachusetts",
+      "MO": "Montevideo / Missouri",
+      "PA": "Paysandú / Pennsylvania"
+    },
+    "other_suffixes": "CL DU FD FS RN RO RV SA SJ SO TA TT",
+    "verified": "opened INE CDEPTO_ISO, UPU Uruguay p. 2 (both omit the hyphen), geoBoundaries shapeISO and ISO 3166-2:UY on Wikipedia via the web reader. ISO OBP not checked, HTTP 403.",
+    "iso_url": "https://www.iso.org/obp/ui/en/#iso:code:3166:UY",
+    "secondary_url": "https://en.wikipedia.org/wiki/ISO_3166-2:UY",
+    "postal_source": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/uryEn.pdf",
+    "packaging": "No Uruguay key among 47 eu-* entries in packaging/europe-countries.json. packaging/country-publication.json has an empty countries object. build_packs.py treats UY as a state. Map manifest ids allow a hyphen, address index ids and carry-over filenames only two uppercase letters."
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (nid part today)",
+    "crops": "crops.sqlite",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (national.sqlite)",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "INE": {
+      "name": "INE Uruguay, Censo 2023, resource metadata",
+      "url": "https://www5.ine.gub.uy/documents/CENSO%202023/Cartografia/Mayo2026/gpck.zip",
+      "attribution": "Fuente: INE Uruguay, Censo 2023, depto_23_pg. Cálculo de envolventes y márgenes por Lastbook.",
+      "localities_attribution": "Fuente: INE Uruguay, Censo 2023, loc_23_pt.",
+      "share_alike": false,
+      "verified": "opened gpck/Metadato_depto_23_pg.pdf and gpck/Metadato_loc_23_pt.pdf, page 1, Restricciones legales. Both say “El uso es libre, citando como fuente al INE.” Proposed credits above. No fixed sentence or separate standard licence stated."
+    },
+    "DAG-UY": {
+      "name": "Licencia de Datos Abiertos - Uruguay, Versión 0.1",
+      "url": "https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-conocimiento/sites/agencia-gobierno-electronico-sociedad-informacion-conocimiento/files/documentos/publicaciones/licencia_de_datos_abiertos_0.pdf",
+      "attribution": "IDE (basada en información del Correo Uruguayo) — Direcciones Geográficas del Uruguay — Licencia de Datos Abiertos – Uruguay. Se normalizaron los nombres para la búsqueda sin conexión.",
+      "share_alike": false,
+      "verified": "opened PDF and individual dataset records. The quoted example is proposed for a future normalised address index. Nota de Origen requires provider, dataset reference, the words “Licencia de Datos Abiertos – Uruguay” and any edits or redesigns. Adaptation, combination, commercial use and redistribution allowed."
+    },
+    "ODbL-1.0": {
+      "name": "Open Data Commons Open Database License (ODbL) v1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors",
+      "copyright_url": "https://www.openstreetmap.org/copyright",
+      "guidelines": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+      "share_alike": true,
+      "verified": "opened copyright, attribution guidelines and licence §§4.2–4.6. Link the credit to the copyright page, identify ODbL 1.0, carry notices and offer the publicly used derivative database or qualifying changes under ODbL."
+    },
+    "Copernicus-WorldDEM-30": {
+      "name": "Licence for the use of the Copernicus WorldDEM-30",
+      "url": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+      "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+      "unmodified_attribution": "© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+      "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30",
+      "share_alike": false,
+      "verified": "opened pp. 22–24, article 6. Credit above for modified data. Pass both obligations to recipients. No endorsement."
+    },
+    "CC-BY-4.0": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "legal_code": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "attribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "share_alike": false,
+      "verified": "opened deed, legal code, dataset and Product User Manual v2.0 §5.2, p. 19. Credit for maps. Cite Zanaga et al. (2022), ESA WorldCover 10 m 2021 v200, doi:10.5281/zenodo.7254221, link licence, retain notices and identify edits.",
+      "manual": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/docs/WorldCover_PUM_V2.0.pdf"
+    },
+    "not-specified": {
+      "name": "No verified open grant for this layer",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "not checked for redistribution beyond the pages and endpoints listed. Not usable as found."
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "Ortoimagen y modelo digital del terreno de cobertura nacional",
+        "publisher": "Infraestructura de Datos Espaciales (IDE)",
+        "url": "https://catalogodatos.gub.uy/dataset/ide-ortoimagen-mdt-de-cobertura-nacional",
+        "licence": "DAG-UY",
+        "role": "primary",
+        "verified": "opened. 2017–18 survey, 2.5 m DTM. 6,597 grid records. GeoTIFF and LAS samples read through byte 4095, HTTP 206.",
+        "page_title": "Ortoimagen y modelo digital del terreno de cobertura nacional - Conjunto de datos - Catálogo de Datos Abiertos",
+        "index": "https://catalogodatos.gub.uy/dataset/cd4b81ab-3943-4bc5-8075-bb1fab4bef9c/resource/e33f0906-3b82-4a98-ad83-c9862eb5e86e/download/mdt_nacional_grilla.geojson",
+        "samples": [
+          "https://visualizador.ide.uy/descargas/datos/CN_Remesa_09/01_MDT/02_MDT_GeoTIFF_Resolucion_250cm/C17A6_MDT_Remesa_09.tif",
+          "https://visualizador.ide.uy/descargas/datos/CN_Remesa_09/01_MDT/01_MDT_LAS_Resolucion_250cm/C17A6_MDT_Remesa_09.las"
+        ]
+      },
+      {
+        "dataset": "Ortoimágenes y modelos digitales de terreno y superficie de cobertura urbana",
+        "publisher": "Infraestructura de Datos Espaciales (IDE)",
+        "url": "https://catalogodatos.gub.uy/dataset/ide-ortofotos-urbano",
+        "licence": "DAG-UY",
+        "role": "urban option",
+        "verified": "opened. 1 m DTM, 2,753 grid features in 86 centres. First 4 KiB of a GeoTIFF and LAS read.",
+        "page_title": "Ortoimágenes y modelos digitales de terreno y superficie de cobertura urbana - Conjunto de datos - Catálogo de Datos Abiertos",
+        "index": "https://catalogodatos.gub.uy/dataset/e5e7ef3d-569d-4a86-98bb-4b2b7a037d35/resource/c3267e79-10b7-4c69-80be-060aa851dd10/download/mdt_urbana_grilla.geojson",
+        "samples": [
+          "https://visualizador.ide.uy/descargas/datos/CU_Remesa_04/01_MDT_MDS/14_Ciudad_TDO/04_MDT_GeoTIFF_Resolucion_100cm/J28C4P4_MDT_Remesa_04_TDO.tif",
+          "https://visualizador.ide.uy/descargas/datos/CU_Remesa_04/01_MDT_MDS/14_Ciudad_TDO/03_MDT_LAS_Resolucion_100cm/J28C4P4_MDT_Remesa_04_TDO.las"
+        ]
+      },
+      {
+        "dataset": "Hipsografía - curvas de nivel y puntos acotados",
+        "publisher": "Infraestructura de Datos Espaciales (IDE)",
+        "url": "https://catalogodatos.gub.uy/dataset/ide-curvas-de-nivel",
+        "licence": "DAG-UY",
+        "role": "cross-check",
+        "verified": "opened. 479 basin records, contours every 2.5 m, EGM2008. ZIP signature read.",
+        "page_title": "Hipsografía - curvas de nivel y puntos acotados - Conjunto de datos - Catálogo de Datos Abiertos",
+        "index": "https://catalogodatos.gub.uy/dataset/f7e63fdd-4b1d-43ee-b611-abd9fa909d77/resource/c76c85ff-685e-4fa7-9160-88ffcf53f04c/download/grilla_hipsografia_nacional.geojson",
+        "sample": "https://visualizador.ide.uy/descargas/datos/Hipsografia_Uruguay/179589.zip"
+      },
+      {
+        "dataset": "Copernicus Digital Elevation Model (DEM) - Registry of Open Data on AWS",
+        "publisher": "ESA / Airbus, distributed via AWS",
+        "url": "https://registry.opendata.aws/copernicus-dem/",
+        "licence": "Copernicus-WorldDEM-30",
+        "role": "alternative",
+        "verified": "opened. GLO-30 Public surface model includes vegetation and buildings. Tile index includes all 30 S31–S35 × W054–W059 plus S36 W055 for Isla de Lobos. HTTP 206, first 4 KiB only of S35 W057. Full raster coverage not checked.",
+        "collection": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+        "index": "https://copernicus-dem-30m.s3.amazonaws.com/tileList.txt",
+        "sample": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S35_00_W057_00_DEM/Copernicus_DSM_COG_10_S35_00_W057_00_DEM.tif"
+      }
+    ],
+    "water": [
+      {
+        "dataset": "Hidrografía nacional y urbana",
+        "publisher": "Infraestructura de Datos Espaciales (IDE)",
+        "url": "https://catalogodatos.gub.uy/dataset/ide-hidrografia-nacional-y-urbana",
+        "licence": "DAG-UY",
+        "role": "primary",
+        "verified": "opened. 69 national basin index features at 1:10,000 and 86 urban at 1:1,000. Two sample ZIPs read and CRC checked. Watercourse lines, areas and reservoirs.",
+        "page_title": "Hidrografía nacional y urbana - Conjunto de datos - Catálogo de Datos Abiertos",
+        "indexes": [
+          "https://catalogodatos.gub.uy/dataset/e68f1a58-1462-469b-b9b1-e6e31819d4f8/resource/2c0c8cfb-572b-413f-ad17-80537567431d/download/grilla_hidrografia_nacional.geojson",
+          "https://catalogodatos.gub.uy/dataset/e68f1a58-1462-469b-b9b1-e6e31819d4f8/resource/56fbc88c-e1e5-4e71-ae4a-e6cf4b6b477c/download/grilla_hidrografia_urbana.geojson"
+        ],
+        "samples": [
+          "https://visualizador.ide.uy/descargas/datos/Hidrografia/Nacional/ARROYO_DE_PELOTAS.zip",
+          "https://visualizador.ide.uy/descargas/datos/Hidrografia/Urbana/48_Ciudad_CDS.zip"
+        ]
+      },
+      {
+        "dataset": "OpenStreetMap waterways and water polygons",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/south-america/uruguay/index.html",
+        "licence": "ODbL-1.0",
+        "role": "alternative",
+        "verified": "opened. Raw tags only. No water database built.",
+        "in_trial": false
+      },
+      {
+        "dataset": "Layer: Espejos de Agua (ID: 18)",
+        "publisher": "Dirección Nacional de Aguas (DINAGUA) via MVOT, Sistema de Información Territorial",
+        "url": "https://sit.mvot.gub.uy/arcgis/rest/services/07_EXTERNO/AMBIENTE_Y_RECURSOS_NATURALES/MapServer/18",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened. Anonymous ArcGIS count 261,493 and one polygon. No verified layer licence.",
+        "count_query": "https://sit.mvot.gub.uy/arcgis/rest/services/07_EXTERNO/AMBIENTE_Y_RECURSOS_NATURALES/MapServer/18/query?where=1%3D1&returnCountOnly=true&f=json",
+        "sample": "https://sit.mvot.gub.uy/arcgis/rest/services/07_EXTERNO/AMBIENTE_Y_RECURSOS_NATURALES/MapServer/18/query?where=1%3D1&outFields=*&outSR=4326&resultRecordCount=1&f=geojson",
+        "terms": "https://www.gub.uy/ministerio-vivienda-ordenamiento-territorial/terminos-y-condiciones-de-uso"
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "OpenStreetMap dams and weirs",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/south-america/uruguay/index.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened. Raw waterway=dam and waterway=weir counts only. Condition, capacity and inventory completeness not checked.",
+        "in_trial": false
+      },
+      {
+        "dataset": "Layer: Represas o embalses (ID: 6)",
+        "publisher": "MVOT, Sistema de Información Territorial",
+        "url": "https://sit.mvot.gub.uy/arcgis/rest/services/06_PROY/VIABILIDAD_TERRITORIAL_DVT/MapServer/6",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened. Only five polygons in this service. Anonymous count and one sample, no verified layer licence.",
+        "count_query": "https://sit.mvot.gub.uy/arcgis/rest/services/06_PROY/VIABILIDAD_TERRITORIAL_DVT/MapServer/6/query?where=1%3D1&returnCountOnly=true&f=json",
+        "sample": "https://sit.mvot.gub.uy/arcgis/rest/services/06_PROY/VIABILIDAD_TERRITORIAL_DVT/MapServer/6/query?where=1%3D1&outFields=*&outSR=4326&resultRecordCount=1&f=geojson",
+        "terms": "https://www.gub.uy/ministerio-vivienda-ordenamiento-territorial/terminos-y-condiciones-de-uso"
+      },
+      {
+        "dataset": "Mapa de riesgo | MA",
+        "publisher": "Ministerio de Ambiente, DINAGUA",
+        "url": "https://www.gub.uy/ministerio-ambiente/politicas-y-gestion/mapa-riesgo",
+        "licence": "not-specified",
+        "role": "context only",
+        "verified": "opened. Flood risk planning reference. No licensed defence inventory verified.",
+        "related": "https://www.gub.uy/ministerio-ambiente/politicas-y-gestion/informacion-disponible-herramientas-consulta-sobre-inundaciones-sequias"
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "ESA WorldCover 10 m 2021 v200 | Zenodo",
+        "publisher": "ESA WorldCover consortium",
+        "url": "https://zenodo.org/records/7254221",
+        "licence": "CC-BY-4.0",
+        "role": "land cover",
+        "verified": "opened. Anonymous S36 W057 GeoTIFF header, HTTP 206. Class 40 is annual cropland. The product cannot identify orchard, vineyard and berry parcels.",
+        "distribution": "https://registry.opendata.aws/esa-worldcover-vito/index.html",
+        "sample": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S36W057_Map.tif",
+        "manual": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/docs/WorldCover_PUM_V2.0.pdf",
+        "access_page": "https://esa-worldcover.org/en/data-access",
+        "access_page_verified": "search only, HTTP 503"
+      },
+      {
+        "dataset": "OpenStreetMap orchards and vineyards",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/south-america/uruguay/index.html",
+        "licence": "ODbL-1.0",
+        "role": "supplement",
+        "verified": "opened. Tagged features only. No parcel completeness claim.",
+        "in_trial": false
+      },
+      {
+        "dataset": "Cobertura del Suelo : OAN l Observatorio Ambiental Nacional l Ministerio de Ambiente",
+        "publisher": "Ministerio de Ambiente",
+        "url": "https://www.ambiente.gub.uy/oan/cobertura-del-suelo-y-humedales/",
+        "licence": "not-specified",
+        "role": "not usable as found",
+        "verified": "opened. 10 m, 2017–22 programme. Script led to Google sign-in. Portal terms §9 insufficient to establish the external raster licence.",
+        "terms": "https://www.ambiente.gub.uy/oan/wp-content/uploads/2017/06/T%C3%A9rminos-y-condiciones-de-uso-del-Observatorio-Ambiental-Nacional.pdf",
+        "script": "https://code.earthengine.google.com/496d9e975f69d88ca28382f30a11f7b3"
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "OpenStreetMap building outlines and levels",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/south-america/uruguay/index.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened. Raw building=* and building:levels=* counts only. Footprint validity, heights and completeness not checked.",
+        "in_trial": false
+      }
+    ],
+    "places": [
+      {
+        "dataset": "OpenStreetMap named nodes and areas",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/south-america/uruguay/index.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened. Scratch place and FTS5 tables measured.",
+        "in_trial": true
+      },
+      {
+        "dataset": "Cartografía estadística | INE",
+        "publisher": "Instituto Nacional de Estadística (INE Uruguay)",
+        "url": "https://www.gub.uy/instituto-nacional-estadistica/politicas-y-gestion/cartografia-estadistica",
+        "licence": "INE",
+        "role": "boundaries and locality check",
+        "verified": "opened. May 2026 archive read, 652 locality point records. Census points generated inside locality polygons. Use DEPTO and CODLOC for disambiguation.",
+        "download": "https://www5.ine.gub.uy/documents/CENSO%202023/Cartografia/Mayo2026/gpck.zip",
+        "files": [
+          "gpck/depto_23_pg.gpkg",
+          "gpck/loc_23_pt.gpkg"
+        ]
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "OpenStreetMap roads and base map",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/south-america/uruguay/index.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened. Raw highway=* counts only. No road geometries built.",
+        "in_trial": false
+      },
+      {
+        "dataset": "Ejes de vías de circulación",
+        "publisher": "Infraestructura de Datos Espaciales (IDE)",
+        "url": "https://catalogodatos.gub.uy/dataset/ide-ejes-vias-circulacion",
+        "licence": "DAG-UY",
+        "role": "street name check",
+        "verified": "opened. Metadata and Artigas CSV read, with reftramo, geom, idcalle, nombre, tipo_vialidad, fuente, localidad and departamento. National GeoPackage not checked.",
+        "page_title": "Ejes de vías de circulación - Conjunto de datos - Catálogo de Datos Abiertos",
+        "api": "https://catalogodatos.gub.uy/api/3/action/package_show?id=ide-ejes-vias-circulacion",
+        "metadata": "https://catalogodatos.gub.uy/dataset/e57a27f2-5206-42c9-8b1d-34171efd5561/resource/2a3161e2-2a79-40e1-9026-7d57fe6a2839/download/metadatos_ejes.json",
+        "sample": "https://catalogodatos.gub.uy/dataset/e57a27f2-5206-42c9-8b1d-34171efd5561/resource/6f454696-b934-4c47-99c3-c76086ed75de/download/artigas.csv"
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "Direcciones Geográficas del Uruguay",
+        "publisher": "Infraestructura de Datos Espaciales (IDE)",
+        "url": "https://catalogodatos.gub.uy/dataset/ide-direcciones-geograficas-del-uruguay",
+        "licence": "DAG-UY",
+        "role": "primary",
+        "verified": "opened. All 19 CSVs, CKAN and data dictionary read anonymously. Monthly catalogue, mixed file dates. Includes official and unofficial data.",
+        "page_title": "Direcciones Geográficas del Uruguay - Conjunto de datos - Catálogo de Datos Abiertos",
+        "api": "https://catalogodatos.gub.uy/api/3/action/package_show?id=ide-direcciones-geograficas-del-uruguay",
+        "metadata": "https://catalogodatos.gub.uy/dataset/85ca8574-3bb3-4329-b005-aed19883e19a/resource/e16361e4-93dd-461d-83da-71b0228cad44/download/metadatos_datos_ide.json",
+        "author": "IDE (basada en información del Correo Uruguayo)"
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "OpenStreetMap help points",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/south-america/uruguay/index.html",
+        "licence": "ODbL-1.0",
+        "role": "primary",
+        "verified": "opened. Scratch POI table measured. No stored AED class.",
+        "in_trial": true
+      },
+      {
+        "dataset": "Unidades Asistenciales de ASSE",
+        "publisher": "Administración de los Servicios de Salud del Estado (ASSE)",
+        "url": "https://catalogodatos.gub.uy/dataset/unidades-asistenciales-de-asse",
+        "licence": "DAG-UY",
+        "role": "cross-check",
+        "verified": "opened. 948 rows across 19 departments. Puerta Emergencia SI on 101, Puerta Urgencia SI on 39, both on 12. Coordinates supplied, OID blank throughout.",
+        "page_title": "Unidades Asistenciales de ASSE - Conjunto de datos - Catálogo de Datos Abiertos",
+        "download": "https://catalogodatos.gub.uy/dataset/221eb86a-e895-4eec-8e88-b01e36ca7c13/resource/814596ba-c820-4d19-84dd-55f3f4de61ef/download/unidades_asistenciales_2026-12-01.csv"
+      },
+      {
+        "dataset": "Registro de instalación de Desfibriladores Externos Automáticos - DEA",
+        "publisher": "Ministerio de Salud Pública (MSP), División Salud Ambiental y Ocupacional",
+        "url": "https://catalogodatos.gub.uy/dataset/ministerio-de-salud-publica-registro-de-instalacion-de-desfibriladores-externos-automaticos-dea",
+        "licence": "DAG-UY",
+        "role": "historical cross-check",
+        "verified": "opened. July 2021–April 2025, 488 rows. 480 parseable coordinate pairs, 331 distinct. Hours, location, expiry and current availability need review.",
+        "page_title": "Registro de instalación de Desfibriladores Externos Automáticos - DEA - Conjunto de datos - Catálogo de Datos Abiertos",
+        "download": "https://catalogodatos.gub.uy/dataset/7b3298be-45a0-413a-b397-9a0ae731d3ab/resource/36adf4bf-ffaa-42d5-8b05-932e6750eec0/download/registro-de-instalacion-dea-202504.csv"
+      }
+    ]
+  },
+  "addressing": {
+    "levels": "Street, premises, unit or other locator, neighbourhood, locality, department, country.",
+    "order": "Street first. Keep suffix, building, floor and apartment distinct. Preserve numbered street names. Handle intersections, s/n, route and kilometre, and manzana with solar.",
+    "postal_code": {
+      "format": "Five digits before locality and department. Omit a repeated name. Country last for international mail.",
+      "example_pattern": "11000 MONTEVIDEO",
+      "source": {
+        "dataset": "Uruguay (06/2018)",
+        "publisher": "Universal Postal Union",
+        "url": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/uryEn.pdf",
+        "licence": "n/a",
+        "verified": "opened, pp. 1–2"
+      }
+    },
+    "model": {
+      "dataset": "Información Geográfica – Modelo de Direcciones Geográficas del Uruguay",
+      "publisher": "AGESIC",
+      "url": "https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-conocimiento/sites/agencia-gobierno-electronico-sociedad-informacion-conocimiento/files/documentos/publicaciones/modelo_de_direcciones_geograficas_del_uruguay_ed01_00.pdf",
+      "verified": "opened, edition 01.00 (2012-08-22), §4.1.14. Reference only."
+    },
+    "measurements": {
+      "description": "Raw CSV records, excluding headers and blank lines. Overlapping attributes. No deduplication, geocoding or address index build.",
+      "files": 19,
+      "bytes": 173940378,
+      "rows": 1059256,
+      "fields": [
+        "latitud",
+        "longitud",
+        "punto_wkb",
+        "codigo_postal",
+        "codigo_via",
+        "nombre_via",
+        "num_puerta",
+        "letra_puerta",
+        "km",
+        "manzana",
+        "solar",
+        "nombre_inmueble",
+        "localidad",
+        "codigo_localidad",
+        "departamento"
+      ],
+      "five_digit_postcodes": 1059256,
+      "postcode_11000": 4704,
+      "num_puerta_NA": 1504,
+      "num_puerta_zero": 667,
+      "letra_puerta_present": 30104,
+      "bis": 9962,
+      "km_present": 1361,
+      "manzana_and_solar": 504260,
+      "margin_box_memberships": 2330674,
+      "outside_own_margin_box": 0,
+      "inside_canelones_margin_box": 609618,
+      "inside_montevideo_margin_box": 512772,
+      "inside_both_canelones_and_montevideo": 512772,
+      "method": "Each point tested against all 19 inclusive padded boxes. Assign source by department file. Presence excludes empty strings and N/A. All 19 failed strict UTF-8 and were read as Latin-1. Read longitud, latitud as EPSG:4326. Every punto_wkb prefix declares SRID 32721. Reprojected first and every 10,000th thereafter per CSV, agreeing to within 1e-10 degrees."
+    },
+    "current_code": "Only us and de-1 normalization are searched. A leading 18 in 18 de Julio and 11000 in 11000 Montevideo are read as house numbers. The German parser takes 152 as the number in Chaná 1215 apto. 152. normalize loses accented letters. build_addresses.py filters US, takes five postcode characters and two region letters.",
+    "proposal": "A separate UY spelling rule. Keep Spanish display forms and diacritics, provide accent-tolerant aliases and preserve ñ for exact matches. Expand Av., Bvar. and esq. in context. Keep Rambla. Index only attested alternative names."
+  },
+  "emergency_numbers": {
+    "source": "Recomendaciones ante emergencias | SINAE",
+    "url": "https://www.gub.uy/sistema-nacional-emergencias/recomendaciones-ante-emergencias",
+    "verified": "opened, guidance only",
+    "numbers": [
+      {
+        "number": "911",
+        "use": "General emergency"
+      }
+    ]
+  },
+  "boundary_notes": [
+    "No separate overseas map inferred. INE completeness excludes the Antarctic base and uninhabited islands. Detached polygons present are included. A missing point may be on an islet.",
+    "INE feature 5 has two pieces. IDE instead puts the trial Ilha Brasileira point in ARTIGAS. Keep contested records distinct for review. These are source classifications only.",
+    "The INE polygon test includes the trial Isla de Flores, Isla Gorriti and offshore Isla de Lobos points, but misses nearby Islote de Lobos. The IDE WFS misses all four."
+  ],
+  "boundary_references": [
+    {
+      "title": "Ubicación Geográfica | MEF",
+      "url": "https://www.gub.uy/ministerio-economia-finanzas/institucional/uruguay/ubicacion-geografica",
+      "verified": "opened"
+    },
+    {
+      "title": "Límites departamentales del Uruguay | IDE",
+      "url": "https://www.gub.uy/infraestructura-datos-espaciales/comunicacion/publicaciones/limites-departamentales-del-uruguay",
+      "verified": "opened"
+    },
+    {
+      "title": "Límites con Brasil",
+      "url": "https://igm.gub.uy/limites-con-brasil/",
+      "verified": "opened"
+    },
+    {
+      "title": "Límites con Argentina",
+      "url": "https://igm.gub.uy/limites-con-argentina/",
+      "verified": "opened"
+    },
+    {
+      "title": "Puntos extremos",
+      "url": "https://igm.gub.uy/puntos-extremos/",
+      "verified": "opened"
+    }
+  ],
+  "suggested_pilot": "UY, places and help points from the pinned PBF with the INE department geometry as a build-time filter. Keep contested and unmatched records separate for review. No pack publication.",
+  "osm_extract": {
+    "dataset": "Download OpenStreetMap for Uruguay | Geofabrik Download Server",
+    "publisher": "OpenStreetMap contributors via Geofabrik",
+    "url": "https://download.geofabrik.de/south-america/uruguay/index.html",
+    "licence": "ODbL-1.0",
+    "verified": "opened anonymously 2026-12-31 UTC. Archive availability can change. Verify the digest and fail on a mismatch.",
+    "file": "uruguay-261230.osm.pbf",
+    "download": "https://download.geofabrik.de/south-america/uruguay/uruguay-261230.osm.pbf",
+    "bytes": 57118147,
+    "sha256": "8e7a7b954d51540f155a6835699d81e6f1601cdf2ac61f07ea83fef2285ba818",
+    "md5_url": "https://download.geofabrik.de/south-america/uruguay/uruguay-261230.osm.pbf.md5",
+    "md5": "7e293e8d2ce28935f3fae4c4fe4e760e",
+    "osmosis_replication_timestamp": "2026-12-30T21:21:26Z",
+    "outline": {
+      "url": "https://download.geofabrik.de/south-america/uruguay/uruguay.poly",
+      "bytes": 3942,
+      "sha256": "db00e380abf934870abbd1f465f0fa7160010218689ad68700793a737e5074ea",
+      "bbox": {
+        "west": -58.52589,
+        "south": -36.2487,
+        "east": -52.7723,
+        "north": -30.07355
+      },
+      "verified": "opened. Separate mutable polygon retrieved 2026-12-31 UTC. No historical identity assumed."
+    }
+  },
+  "trial_build": {
+    "status": "scratch trial results",
+    "checked": "2026-12-31",
+    "revision": "7abe0b4",
+    "python": "3.13.13",
+    "osmium": "4.4.0",
+    "sqlite": "3.50.4",
+    "command": "python -B tools/build_places_region.py D:\\lastbook-builds\\regions\\uy\\pilot\\uruguay-261230.osm.pbf --region Uruguay --out D:\\lastbook-builds\\regions\\uy\\pilot\\result",
+    "scope": "Entire osm_extract with no bbox or polygon clip. Use a new output directory. Row counts include neighbouring places. No app, pack or address build.",
+    "places": {
+      "bytes": 610304,
+      "sha256": "920ff4e95a9d6a58308bb93deab3a35af6637002b6e6b22f8e40e857bdb7f4a4",
+      "integrity_check": "ok",
+      "meta": {
+        "builder": "build_places_region",
+        "region": "Uruguay"
+      },
+      "total": 3055,
+      "unnamed": 0,
+      "extent": [
+        -58.84905694373262,
+        -35.198307,
+        -52.6911539,
+        -27.101835346167118
+      ],
+      "by_kind": {
+        "archipelago": 2,
+        "city": 48,
+        "farm": 30,
+        "hamlet": 316,
+        "island": 118,
+        "islet": 178,
+        "isolated_dwelling": 314,
+        "locality": 866,
+        "neighbourhood": 754,
+        "quarter": 1,
+        "suburb": 120,
+        "town": 125,
+        "village": 183
+      },
+      "fts_count": 3055
+    },
+    "pois": {
+      "bytes": 520192,
+      "sha256": "5f153742ae76834ee275aba8c9134fb972c6b9cb4ae71ceaa61906e90e7002aa",
+      "integrity_check": "ok",
+      "meta": {
+        "builder": "build_places_region",
+        "region": "Uruguay"
+      },
+      "total": 4973,
+      "unnamed": 1076,
+      "extent": [
+        -58.43063,
+        -34.9729241,
+        -53.2641032,
+        -30.2088146
+      ],
+      "by_class": {
+        "ambulance_station": 13,
+        "camp_site": 105,
+        "clinic": 278,
+        "community_centre": 163,
+        "dentist": 93,
+        "doctors": 51,
+        "doityourself": 30,
+        "drinking_water": 56,
+        "fire_station": 40,
+        "fuel": 498,
+        "hardware": 371,
+        "hospital": 138,
+        "pharmacy": 589,
+        "police": 304,
+        "ranger_station": 7,
+        "shelter": 6,
+        "social_facility": 79,
+        "supermarket": 1967,
+        "toilets": 156,
+        "water_point": 24,
+        "water_tank": 5
+      }
+    },
+    "search": {
+      "method": "FTS5 place_fts MATCH ? with a quoted prefix such as '\"Paysandu\"*', join place.id=f.rowid, order by p.rank, bm25(place_fts), limit 200. Top is [name, kind, detail, latitude, longitude, rank, source].",
+      "queries": {
+        "Montevideo": {
+          "results": 3,
+          "top": [
+            "Montevideo",
+            "city",
+            "蒙得維的亞 · Uruguay (OpenStreetMap)",
+            -34.9058916,
+            -56.1913095,
+            1,
+            "OpenStreetMap"
+          ]
+        },
+        "Paysandú": {
+          "results": 4,
+          "top": [
+            "Paysandú",
+            "city",
+            "Uruguay (OpenStreetMap)",
+            -32.3217257,
+            -58.0892136,
+            1,
+            "OpenStreetMap"
+          ]
+        },
+        "Paysandu": {
+          "results": 4,
+          "top": [
+            "Paysandú",
+            "city",
+            "Uruguay (OpenStreetMap)",
+            -32.3217257,
+            -58.0892136,
+            1,
+            "OpenStreetMap"
+          ]
+        },
+        "Salto": {
+          "results": 2,
+          "top": [
+            "Salto",
+            "city",
+            "Uruguay (OpenStreetMap)",
+            -31.38889,
+            -57.9608876,
+            1,
+            "OpenStreetMap"
+          ]
+        },
+        "Tacuarembó": {
+          "results": 3,
+          "top": [
+            "Tacuarembó",
+            "city",
+            "Uruguay (OpenStreetMap)",
+            -31.7110183,
+            -55.9788762,
+            1,
+            "OpenStreetMap"
+          ]
+        },
+        "Tacuarembo": {
+          "results": 3,
+          "top": [
+            "Tacuarembó",
+            "city",
+            "Uruguay (OpenStreetMap)",
+            -31.7110183,
+            -55.9788762,
+            1,
+            "OpenStreetMap"
+          ]
+        }
+      }
+    },
+    "box_overlap": {
+      "method": "Inclusive lon/lat tests of each stored point against all 19 named department boxes. Pair counts require positive intersection area. Memberships count the same record once for every box it falls in.",
+      "raw": {
+        "pairs": 46,
+        "place_memberships": 4725,
+        "places_outside_all": 79,
+        "poi_memberships": 7103,
+        "pois_outside_all": 5
+      },
+      "with_margin": {
+        "pairs": 60,
+        "place_memberships": 6611,
+        "places_outside_all": 70,
+        "poi_memberships": 10381,
+        "pois_outside_all": 0,
+        "shared_by_canelones_and_montevideo": {
+          "places": 516,
+          "pois": 2592
+        }
+      }
+    },
+    "point_tests": {
+      "method": "Shapely 2.2.0 covers on the original INE geometries, longitude first. Outside does not imply foreign. Some place points are polygon centroids. Each control was opened in the OSM API and checked in the PBF, outline and database.",
+      "outside_19_named": {
+        "places": 306,
+        "pois": 115
+      },
+      "in_separate_feature": {
+        "places": 13,
+        "pois": 0
+      },
+      "outside_all_20": {
+        "places": 293,
+        "pois": 115
+      },
+      "outside_geofabrik_poly": {
+        "places": 93,
+        "pois": 1
+      },
+      "controls": [
+        {
+          "name": "Rivera",
+          "url": "https://api.openstreetmap.org/api/0.6/node/886601234.json",
+          "lon": -55.5408151,
+          "lat": -30.900058,
+          "ine_department": "UY-RV",
+          "in_extract": true,
+          "in_outline": true,
+          "in_places": true,
+          "verified": "opened"
+        },
+        {
+          "name": "Sant'Ana do Livramento",
+          "url": "https://api.openstreetmap.org/api/0.6/node/415523677.json",
+          "lon": -55.5317694,
+          "lat": -30.8894097,
+          "ine_department": null,
+          "in_extract": true,
+          "in_outline": true,
+          "in_places": true,
+          "verified": "opened"
+        },
+        {
+          "name": "Paysandú",
+          "url": "https://api.openstreetmap.org/api/0.6/node/302608039.json",
+          "lon": -58.0892136,
+          "lat": -32.3217257,
+          "ine_department": "UY-PA",
+          "in_extract": true,
+          "in_outline": true,
+          "in_places": true,
+          "verified": "opened"
+        },
+        {
+          "name": "Colón (Entre Ríos)",
+          "url": "https://api.openstreetmap.org/api/0.6/node/198444706.json",
+          "lon": -58.1356171,
+          "lat": -32.2182804,
+          "ine_department": null,
+          "in_extract": true,
+          "in_outline": true,
+          "in_places": true,
+          "verified": "opened"
+        }
+      ]
+    }
+  },
+  "help_points_osm_counts": {
+    "source": "osm_extract",
+    "verified": "opened, measured 2026-12-31. Independent raw tag subset. Count each matching tag once per PBF node, way or relation, including unclosed ways. No clipping, area assembly, POI classification or deduplication. Never add to trial_build.pois.",
+    "addr:housenumber=*": 705605,
+    "amenity=clinic": 278,
+    "amenity=dentist": 93,
+    "amenity=doctors": 51,
+    "amenity=drinking_water": 56,
+    "amenity=ferry_terminal": 31,
+    "amenity=fire_station": 40,
+    "amenity=fuel": 498,
+    "amenity=hospital": 138,
+    "amenity=pharmacy": 589,
+    "amenity=police": 304,
+    "amenity=shelter": 114,
+    "amenity=toilets": 156,
+    "amenity=water_point": 24,
+    "building:levels=*": 5868,
+    "building=*": 50435,
+    "emergency=ambulance_station": 15,
+    "emergency=defibrillator": 22,
+    "emergency=fire_hydrant": 4,
+    "emergency=water_tank": 5,
+    "highway=*": 148613,
+    "landuse=farmland": 2077,
+    "landuse=orchard": 611,
+    "landuse=vineyard": 406,
+    "natural=water": 4156,
+    "place=city": 48,
+    "place=town": 125,
+    "waterway=dam": 122,
+    "waterway=river": 2625,
+    "waterway=stream": 25895,
+    "waterway=weir": 9,
+    "amenity=shelter by shelter_type": {
+      "missing": 9,
+      "basic_hut": 1,
+      "public_transport": 82,
+      "weather_shelter": 4,
+      "gazebo": 13,
+      "picnic_shelter": 4,
+      "pavilion": 1
+    }
+  },
+  "regions": [
+    {
+      "code": "UY-AR",
+      "name": "Artigas",
+      "name_es": "Artigas",
+      "country": "Uruguay",
+      "country_iso": "UY",
+      "admin_level": "department",
+      "admin_level_es": "departamento",
+      "ine_code": "02",
+      "source_code": "UYAR",
+      "feature_id": 6,
+      "polygons_in_source": 1,
+      "vertex_count": 43846,
+      "bbox": {
+        "west": -57.88274483799995,
+        "south": -31.082091443999957,
+        "east": -55.98957348858877,
+        "north": -30.08554303499994
+      },
+      "bbox_with_margin": {
+        "west": -58.04,
+        "south": -31.24,
+        "east": -55.83,
+        "north": -29.93
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "addresses": {
+        "dataset": "Direcciones - ARTIGAS",
+        "url": "https://catalogodatos.gub.uy/dataset/85ca8574-3bb3-4329-b005-aed19883e19a/resource/e2bb1efb-1e57-47d7-bc40-2ff8a5fa2d7b/download/artigas.csv",
+        "licence": "DAG-UY",
+        "verified": "opened",
+        "resource_last_modified": "2026-12-01T06:00:45.042275",
+        "sha256": "71b01ae82900573bec28158bfb4a807a0ae32177dc9e9bf71f43d566b13e4b64",
+        "bytes": 3981589,
+        "rows": 24787,
+        "outside_own_margin_box": 0,
+        "margin_box_memberships": 26378
+      }
+    },
+    {
+      "code": "UY-CA",
+      "name": "Canelones",
+      "name_es": "Canelones",
+      "country": "Uruguay",
+      "country_iso": "UY",
+      "admin_level": "department",
+      "admin_level_es": "departamento",
+      "ine_code": "03",
+      "source_code": "UYCA",
+      "feature_id": 2,
+      "polygons_in_source": 1,
+      "vertex_count": 18979,
+      "bbox": {
+        "west": -56.493950645931186,
+        "south": -34.87972159241563,
+        "east": -55.393170746730696,
+        "north": -34.20705794616806
+      },
+      "bbox_with_margin": {
+        "west": -56.65,
+        "south": -35.03,
+        "east": -55.24,
+        "north": -34.05
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "addresses": {
+        "dataset": "Direcciones - CANELONES",
+        "url": "https://catalogodatos.gub.uy/dataset/85ca8574-3bb3-4329-b005-aed19883e19a/resource/4cd4cf75-b44a-4637-a43d-2cc5a0294ca5/download/canelones.csv",
+        "licence": "DAG-UY",
+        "verified": "opened",
+        "resource_last_modified": "2026-12-01T06:00:48.254722",
+        "sha256": "10c59206476e94aa5cca82db72081c63d85f64c24955f2399a412afd27c2afa4",
+        "bytes": 28029449,
+        "rows": 171140,
+        "outside_own_margin_box": 0,
+        "margin_box_memberships": 410833
+      }
+    },
+    {
+      "code": "UY-CL",
+      "name": "Cerro Largo",
+      "name_es": "Cerro Largo",
+      "country": "Uruguay",
+      "country_iso": "UY",
+      "admin_level": "department",
+      "admin_level_es": "departamento",
+      "ine_code": "04",
+      "source_code": "UYCL",
+      "feature_id": 7,
+      "polygons_in_source": 1,
+      "vertex_count": 56764,
+      "bbox": {
+        "west": -55.35585717993532,
+        "south": -33.02957363799804,
+        "east": -53.18316250799995,
+        "north": -31.651192219657787
+      },
+      "bbox_with_margin": {
+        "west": -55.51,
+        "south": -33.18,
+        "east": -53.03,
+        "north": -31.5
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "addresses": {
+        "dataset": "Direcciones - CERRO LARGO",
+        "url": "https://catalogodatos.gub.uy/dataset/85ca8574-3bb3-4329-b005-aed19883e19a/resource/64af2cac-cac4-44ee-b6be-09edf1536ed8/download/cerro_largo.csv",
+        "licence": "DAG-UY",
+        "verified": "opened",
+        "resource_last_modified": "2026-12-01T06:00:51.684562",
+        "sha256": "298af27e811a27c3eb34a8e1823a4bbc57fe63602b2eceac36b9e9b7b9a77803",
+        "bytes": 4708832,
+        "rows": 28670,
+        "outside_own_margin_box": 0,
+        "margin_box_memberships": 37601
+      }
+    },
+    {
+      "code": "UY-CO",
+      "name": "Colonia",
+      "name_es": "Colonia",
+      "country": "Uruguay",
+      "country_iso": "UY",
+      "admin_level": "department",
+      "admin_level_es": "departamento",
+      "ine_code": "05",
+      "source_code": "UYCO",
+      "feature_id": 3,
+      "polygons_in_source": 1,
+      "vertex_count": 26111,
+      "bbox": {
+        "west": -58.42259393299997,
+        "south": -34.47505797499997,
+        "east": -56.98284233099997,
+        "north": -33.764633344802675
+      },
+      "bbox_with_margin": {
+        "west": -58.58,
+        "south": -34.63,
+        "east": -56.83,
+        "north": -33.61
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "addresses": {
+        "dataset": "Direcciones - COLONIA",
+        "url": "https://catalogodatos.gub.uy/dataset/85ca8574-3bb3-4329-b005-aed19883e19a/resource/11b10088-e286-4626-bd06-c45043045dc1/download/colonia.csv",
+        "licence": "DAG-UY",
+        "verified": "opened",
+        "resource_last_modified": "2026-12-01T06:00:55.651488",
+        "sha256": "fc57968c8442fd8a1f11af1d81dedea52e24f833f077e1bce3dd80b269f5e2e9",
+        "bytes": 7968314,
+        "rows": 49161,
+        "outside_own_margin_box": 0,
+        "margin_box_memberships": 74459
+      }
+    },
+    {
+      "code": "UY-DU",
+      "name": "Durazno",
+      "name_es": "Durazno",
+      "country": "Uruguay",
+      "country_iso": "UY",
+      "admin_level": "department",
+      "admin_level_es": "departamento",
+      "ine_code": "06",
+      "source_code": "UYDU",
+      "feature_id": 4,
+      "polygons_in_source": 1,
+      "vertex_count": 21075,
+      "bbox": {
+        "west": -57.200346579271894,
+        "south": -33.507351992297856,
+        "east": -55.00564017199997,
+        "north": -32.40903591192928
+      },
+      "bbox_with_margin": {
+        "west": -57.36,
+        "south": -33.66,
+        "east": -54.85,
+        "north": -32.25
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "addresses": {
+        "dataset": "Direcciones - DURAZNO",
+        "url": "https://catalogodatos.gub.uy/dataset/85ca8574-3bb3-4329-b005-aed19883e19a/resource/66a8e451-96ca-4c4d-afc4-1a32abc2295e/download/durazno.csv",
+        "licence": "DAG-UY",
+        "verified": "opened",
+        "resource_last_modified": "2026-12-01T06:00:58.893095",
+        "sha256": "f92844fe8eed99ed050c1b138f2f367beee68550091fd38dfd9fbd91dd8d00d7",
+        "bytes": 3202715,
+        "rows": 19291,
+        "outside_own_margin_box": 0,
+        "margin_box_memberships": 67883
+      }
+    },
+    {
+      "code": "UY-FS",
+      "name": "Flores",
+      "name_es": "Flores",
+      "country": "Uruguay",
+      "country_iso": "UY",
+      "admin_level": "department",
+      "admin_level_es": "departamento",
+      "ine_code": "07",
+      "source_code": "UYFS",
+      "feature_id": 18,
+      "polygons_in_source": 1,
+      "vertex_count": 16683,
+      "bbox": {
+        "west": -57.362014956945735,
+        "south": -33.985080087894,
+        "east": -56.39652174299994,
+        "north": -33.10831054882454
+      },
+      "bbox_with_margin": {
+        "west": -57.52,
+        "south": -34.14,
+        "east": -56.24,
+        "north": -32.95
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "addresses": {
+        "dataset": "Direcciones - FLORES",
+        "url": "https://catalogodatos.gub.uy/dataset/85ca8574-3bb3-4329-b005-aed19883e19a/resource/7d572335-106e-4282-8265-ca23e2f34baf/download/flores.csv",
+        "licence": "DAG-UY",
+        "verified": "opened",
+        "resource_last_modified": "2026-12-01T06:01:05.665241",
+        "sha256": "c2f191a3a5a1b5d625a75ae3fa589d906f2ceb7abf07a6ccb4b6b304fb995721",
+        "bytes": 1612393,
+        "rows": 10102,
+        "outside_own_margin_box": 0,
+        "margin_box_memberships": 30880
+      }
+    },
+    {
+      "code": "UY-FD",
+      "name": "Florida",
+      "name_es": "Florida",
+      "country": "Uruguay",
+      "country_iso": "UY",
+      "admin_level": "department",
+      "admin_level_es": "departamento",
+      "ine_code": "08",
+      "source_code": "UYFD",
+      "feature_id": 19,
+      "polygons_in_source": 1,
+      "vertex_count": 37843,
+      "bbox": {
+        "west": -56.53620510628939,
+        "south": -34.42641144237104,
+        "east": -55.09817532855559,
+        "north": -33.10170183
+      },
+      "bbox_with_margin": {
+        "west": -56.69,
+        "south": -34.58,
+        "east": -54.94,
+        "north": -32.95
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "addresses": {
+        "dataset": "Direcciones - FLORIDA",
+        "url": "https://catalogodatos.gub.uy/dataset/85ca8574-3bb3-4329-b005-aed19883e19a/resource/7306e8e1-27c0-473b-915f-30cc919ca765/download/florida.csv",
+        "licence": "DAG-UY",
+        "verified": "opened",
+        "resource_last_modified": "2026-12-01T06:01:01.579964",
+        "sha256": "625f8f9347e7670023109ed8f34f2b7aa73ded56b0b6d0939da4d020c76d6338",
+        "bytes": 3828092,
+        "rows": 23606,
+        "outside_own_margin_box": 0,
+        "margin_box_memberships": 69337
+      }
+    },
+    {
+      "code": "UY-LA",
+      "name": "Lavalleja",
+      "name_es": "Lavalleja",
+      "country": "Uruguay",
+      "country_iso": "UY",
+      "admin_level": "department",
+      "admin_level_es": "departamento",
+      "ine_code": "09",
+      "source_code": "UYLA",
+      "feature_id": 20,
+      "polygons_in_source": 1,
+      "vertex_count": 30686,
+      "bbox": {
+        "west": -55.624640186621136,
+        "south": -34.635639103848455,
+        "east": -54.12891018382861,
+        "north": -33.318773391990995
+      },
+      "bbox_with_margin": {
+        "west": -55.78,
+        "south": -34.79,
+        "east": -53.97,
+        "north": -33.16
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "addresses": {
+        "dataset": "Direcciones - LAVALLEJA",
+        "url": "https://catalogodatos.gub.uy/dataset/85ca8574-3bb3-4329-b005-aed19883e19a/resource/0d5a007d-d01b-4fa6-9bdd-7fd08c68fb3d/download/lavalleja.csv",
+        "licence": "DAG-UY",
+        "verified": "opened",
+        "resource_last_modified": "2026-10-01T06:01:21.872910",
+        "sha256": "346038cc77372be40ff8d02b2fef7cd8c2d216baf3b783610a49a0db248764db",
+        "bytes": 3510298,
+        "rows": 21609,
+        "outside_own_margin_box": 0,
+        "margin_box_memberships": 72187
+      }
+    },
+    {
+      "code": "UY-MA",
+      "name": "Maldonado",
+      "name_es": "Maldonado",
+      "country": "Uruguay",
+      "country_iso": "UY",
+      "admin_level": "department",
+      "admin_level_es": "departamento",
+      "ine_code": "10",
+      "source_code": "UYMA",
+      "feature_id": 8,
+      "polygons_in_source": 3,
+      "vertex_count": 22446,
+      "bbox": {
+        "west": -55.484481822076724,
+        "south": -35.031646070772005,
+        "east": -54.46659680857134,
+        "north": -33.92869142751666
+      },
+      "bbox_with_margin": {
+        "west": -55.64,
+        "south": -35.19,
+        "east": -54.31,
+        "north": -33.77
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "addresses": {
+        "dataset": "Direcciones - MALDONADO",
+        "url": "https://catalogodatos.gub.uy/dataset/85ca8574-3bb3-4329-b005-aed19883e19a/resource/42eef510-214c-479b-a580-09805c7c29c1/download/maldonado.csv",
+        "licence": "DAG-UY",
+        "verified": "opened",
+        "resource_last_modified": "2026-10-01T06:01:28.493278",
+        "sha256": "464eb1fb05946f84b5030eec15807b9b270f84f626973b4c07c4774314b7dfcc",
+        "bytes": 9366508,
+        "rows": 57656,
+        "outside_own_margin_box": 0,
+        "margin_box_memberships": 78104
+      }
+    },
+    {
+      "code": "UY-MO",
+      "name": "Montevideo",
+      "name_es": "Montevideo",
+      "country": "Uruguay",
+      "country_iso": "UY",
+      "admin_level": "department",
+      "admin_level_es": "departamento",
+      "ine_code": "01",
+      "source_code": "UYMO",
+      "feature_id": 1,
+      "polygons_in_source": 2,
+      "vertex_count": 15858,
+      "bbox": {
+        "west": -56.43147737617839,
+        "south": -34.94687553234073,
+        "east": -55.91880733422864,
+        "north": -34.701849032136124
+      },
+      "bbox_with_margin": {
+        "west": -56.59,
+        "south": -35.1,
+        "east": -55.76,
+        "north": -34.55
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "addresses": {
+        "dataset": "Direcciones - MONTEVIDEO",
+        "url": "https://catalogodatos.gub.uy/dataset/85ca8574-3bb3-4329-b005-aed19883e19a/resource/c8e3e713-e755-4112-bfe3-fa01b20dcda1/download/montevideo.csv",
+        "licence": "DAG-UY",
+        "verified": "opened",
+        "resource_last_modified": "2026-10-01T06:01:34.417242",
+        "sha256": "8dc67b32cf62d6991e81a7952d9bf225827c79b6f33fd83d9f38299b06de5a16",
+        "bytes": 64531354,
+        "rows": 386986,
+        "outside_own_margin_box": 0,
+        "margin_box_memberships": 913302
+      }
+    },
+    {
+      "code": "UY-PA",
+      "name": "Paysandú",
+      "name_es": "Paysandú",
+      "country": "Uruguay",
+      "country_iso": "UY",
+      "admin_level": "department",
+      "admin_level_es": "departamento",
+      "ine_code": "11",
+      "source_code": "UYPA",
+      "feature_id": 9,
+      "polygons_in_source": 1,
+      "vertex_count": 24241,
+      "bbox": {
+        "west": -58.19575783954067,
+        "south": -32.59557800938617,
+        "east": -56.23854428813354,
+        "north": -31.45237546161185
+      },
+      "bbox_with_margin": {
+        "west": -58.35,
+        "south": -32.75,
+        "east": -56.08,
+        "north": -31.3
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "addresses": {
+        "dataset": "Direcciones - PAYSANDU",
+        "url": "https://catalogodatos.gub.uy/dataset/85ca8574-3bb3-4329-b005-aed19883e19a/resource/e5f583c8-c240-4fc3-9170-ff701cc1ae14/download/paysandu.csv",
+        "licence": "DAG-UY",
+        "verified": "opened",
+        "resource_last_modified": "2026-10-01T06:01:40.279485",
+        "sha256": "c453d142aba600b4e5de0eee1f296f9ee002f5c714e3d130b659dc8a5529bf96",
+        "bytes": 6115289,
+        "rows": 37708,
+        "outside_own_margin_box": 0,
+        "margin_box_memberships": 78415
+      }
+    },
+    {
+      "code": "UY-RN",
+      "name": "Río Negro",
+      "name_es": "Río Negro",
+      "country": "Uruguay",
+      "country_iso": "UY",
+      "admin_level": "department",
+      "admin_level_es": "departamento",
+      "ine_code": "12",
+      "source_code": "UYRN",
+      "feature_id": 10,
+      "polygons_in_source": 1,
+      "vertex_count": 19895,
+      "bbox": {
+        "west": -58.42274007771946,
+        "south": -33.405478222872134,
+        "east": -56.54657298456636,
+        "north": -32.342577099009596
+      },
+      "bbox_with_margin": {
+        "west": -58.58,
+        "south": -33.56,
+        "east": -56.39,
+        "north": -32.19
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "addresses": {
+        "dataset": "Direcciones - RIO NEGRO",
+        "url": "https://catalogodatos.gub.uy/dataset/85ca8574-3bb3-4329-b005-aed19883e19a/resource/558cadb0-4cb6-4fcc-9c24-6720e7a05912/download/rio_negro.csv",
+        "licence": "DAG-UY",
+        "verified": "opened",
+        "resource_last_modified": "2026-10-01T06:01:43.643442",
+        "sha256": "7dc22ed68ccb6741e8057263e0dc5e6572a954d025c73aa1d0b3790b8e827933",
+        "bytes": 2982713,
+        "rows": 18535,
+        "outside_own_margin_box": 0,
+        "margin_box_memberships": 37295
+      }
+    },
+    {
+      "code": "UY-RV",
+      "name": "Rivera",
+      "name_es": "Rivera",
+      "country": "Uruguay",
+      "country_iso": "UY",
+      "admin_level": "department",
+      "admin_level_es": "departamento",
+      "ine_code": "13",
+      "source_code": "UYRV",
+      "feature_id": 11,
+      "polygons_in_source": 1,
+      "vertex_count": 19142,
+      "bbox": {
+        "west": -56.18518645177265,
+        "south": -32.11030411850663,
+        "east": -54.4516873145978,
+        "north": -30.83279449510779
+      },
+      "bbox_with_margin": {
+        "west": -56.34,
+        "south": -32.27,
+        "east": -54.3,
+        "north": -30.68
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "addresses": {
+        "dataset": "Direcciones - RIVERA",
+        "url": "https://catalogodatos.gub.uy/dataset/85ca8574-3bb3-4329-b005-aed19883e19a/resource/da91a1a9-7149-4281-8ee8-53dbd29bab77/download/rivera.csv",
+        "licence": "DAG-UY",
+        "verified": "opened",
+        "resource_last_modified": "2026-10-01T06:01:47.396459",
+        "sha256": "62a806083e3f40b46de2f25deae4f7b3a2c8b4e3d9ee8ee72bbf53bff0f79553",
+        "bytes": 5642549,
+        "rows": 35451,
+        "outside_own_margin_box": 0,
+        "margin_box_memberships": 47167
+      }
+    },
+    {
+      "code": "UY-RO",
+      "name": "Rocha",
+      "name_es": "Rocha",
+      "country": "Uruguay",
+      "country_iso": "UY",
+      "admin_level": "department",
+      "admin_level_es": "departamento",
+      "ine_code": "14",
+      "source_code": "UYRO",
+      "feature_id": 12,
+      "polygons_in_source": 1,
+      "vertex_count": 27628,
+      "bbox": {
+        "west": -54.57235584859591,
+        "south": -34.803515784999945,
+        "east": -53.370055047999976,
+        "north": -33.15179770054424
+      },
+      "bbox_with_margin": {
+        "west": -54.73,
+        "south": -34.96,
+        "east": -53.22,
+        "north": -33
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "addresses": {
+        "dataset": "Direcciones - ROCHA",
+        "url": "https://catalogodatos.gub.uy/dataset/85ca8574-3bb3-4329-b005-aed19883e19a/resource/baa0c351-5a7c-4240-b54e-bfa8db442559/download/rocha.csv",
+        "licence": "DAG-UY",
+        "verified": "opened",
+        "resource_last_modified": "2026-10-01T06:01:52.274764",
+        "sha256": "2d22eb93c2d97f1afb9857b5d08da2f64158d439b5c13a163e6b0fbd70d61239",
+        "bytes": 4996997,
+        "rows": 32149,
+        "outside_own_margin_box": 0,
+        "margin_box_memberships": 61492
+      }
+    },
+    {
+      "code": "UY-SA",
+      "name": "Salto",
+      "name_es": "Salto",
+      "country": "Uruguay",
+      "country_iso": "UY",
+      "admin_level": "department",
+      "admin_level_es": "departamento",
+      "ine_code": "15",
+      "source_code": "UYSA",
+      "feature_id": 13,
+      "polygons_in_source": 1,
+      "vertex_count": 24702,
+      "bbox": {
+        "west": -58.07917471681685,
+        "south": -31.871241167757788,
+        "east": -56.00982627250811,
+        "north": -30.745717026999955
+      },
+      "bbox_with_margin": {
+        "west": -58.23,
+        "south": -32.03,
+        "east": -55.85,
+        "north": -30.59
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "addresses": {
+        "dataset": "Direcciones - SALTO",
+        "url": "https://catalogodatos.gub.uy/dataset/85ca8574-3bb3-4329-b005-aed19883e19a/resource/fba901e2-8918-4795-8249-0368d8c0586d/download/salto.csv",
+        "licence": "DAG-UY",
+        "verified": "opened",
+        "resource_last_modified": "2026-10-01T06:01:55.557697",
+        "sha256": "9076f185124df05d02e4ef5e1a3656d016f8ad77244e3dc65f27e962a9f62ef3",
+        "bytes": 5223067,
+        "rows": 33557,
+        "outside_own_margin_box": 0,
+        "margin_box_memberships": 67120
+      }
+    },
+    {
+      "code": "UY-SJ",
+      "name": "San José",
+      "name_es": "San José",
+      "country": "Uruguay",
+      "country_iso": "UY",
+      "admin_level": "department",
+      "admin_level_es": "departamento",
+      "ine_code": "16",
+      "source_code": "UYSJ",
+      "feature_id": 14,
+      "polygons_in_source": 1,
+      "vertex_count": 20209,
+      "bbox": {
+        "west": -57.152827513999966,
+        "south": -34.78515871899998,
+        "east": -56.34281823027024,
+        "north": -33.833069354609954
+      },
+      "bbox_with_margin": {
+        "west": -57.31,
+        "south": -34.94,
+        "east": -56.19,
+        "north": -33.68
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "addresses": {
+        "dataset": "Direcciones - SAN JOSE",
+        "url": "https://catalogodatos.gub.uy/dataset/85ca8574-3bb3-4329-b005-aed19883e19a/resource/ff75c363-a8a9-4105-9086-335f52beae50/download/san_jose.csv",
+        "licence": "DAG-UY",
+        "verified": "opened",
+        "resource_last_modified": "2026-10-01T06:01:59.063969",
+        "sha256": "6c52faaff2d437d1adcbecd77dd4a50886c71196fc9fdf4e326cf65208b222b4",
+        "bytes": 6011085,
+        "rows": 35967,
+        "outside_own_margin_box": 0,
+        "margin_box_memberships": 66324
+      }
+    },
+    {
+      "code": "UY-SO",
+      "name": "Soriano",
+      "name_es": "Soriano",
+      "country": "Uruguay",
+      "country_iso": "UY",
+      "admin_level": "department",
+      "admin_level_es": "departamento",
+      "ine_code": "17",
+      "source_code": "UYSO",
+      "feature_id": 15,
+      "polygons_in_source": 1,
+      "vertex_count": 12043,
+      "bbox": {
+        "west": -58.439103818103185,
+        "south": -33.95558523244724,
+        "east": -57.089340713999945,
+        "north": -32.9997777968142
+      },
+      "bbox_with_margin": {
+        "west": -58.59,
+        "south": -34.11,
+        "east": -56.93,
+        "north": -32.84
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "addresses": {
+        "dataset": "Direcciones - SORIANO",
+        "url": "https://catalogodatos.gub.uy/dataset/85ca8574-3bb3-4329-b005-aed19883e19a/resource/26820104-d0ee-4823-9b9a-ab7b441a6c94/download/soriano.csv",
+        "licence": "DAG-UY",
+        "verified": "opened",
+        "resource_last_modified": "2026-10-01T06:02:02.838317",
+        "sha256": "a5460549da2d034664e012e1d4dcc1cd50f3965d3d4c1a29539ad5b0941681d6",
+        "bytes": 4366314,
+        "rows": 27053,
+        "outside_own_margin_box": 0,
+        "margin_box_memberships": 56779
+      }
+    },
+    {
+      "code": "UY-TA",
+      "name": "Tacuarembó",
+      "name_es": "Tacuarembó",
+      "country": "Uruguay",
+      "country_iso": "UY",
+      "admin_level": "department",
+      "admin_level_es": "departamento",
+      "ine_code": "18",
+      "source_code": "UYTA",
+      "feature_id": 16,
+      "polygons_in_source": 1,
+      "vertex_count": 17509,
+      "bbox": {
+        "west": -56.684739656489754,
+        "south": -32.86629995848938,
+        "east": -54.667353669279905,
+        "north": -31.230386338427667
+      },
+      "bbox_with_margin": {
+        "west": -56.84,
+        "south": -33.02,
+        "east": -54.51,
+        "north": -31.08
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "addresses": {
+        "dataset": "Direcciones - TACUAREMBO",
+        "url": "https://catalogodatos.gub.uy/dataset/85ca8574-3bb3-4329-b005-aed19883e19a/resource/c4827bfe-ceea-42dd-88a0-7043aa3fa779/download/tacuarembo.csv",
+        "licence": "DAG-UY",
+        "verified": "opened",
+        "resource_last_modified": "2026-10-01T06:02:06.355588",
+        "sha256": "cfb82953edaaf87b2debb4b6bce6e1f49ff5f72a3fb6a7c1bb1e67701e499c66",
+        "bytes": 5100021,
+        "rows": 29927,
+        "outside_own_margin_box": 0,
+        "margin_box_memberships": 88329
+      }
+    },
+    {
+      "code": "UY-TT",
+      "name": "Treinta y Tres",
+      "name_es": "Treinta y Tres",
+      "country": "Uruguay",
+      "country_iso": "UY",
+      "admin_level": "department",
+      "admin_level_es": "departamento",
+      "ine_code": "19",
+      "source_code": "UYTT",
+      "feature_id": 17,
+      "polygons_in_source": 1,
+      "vertex_count": 18687,
+      "bbox": {
+        "west": -55.15896997999994,
+        "south": -33.46319308102803,
+        "east": -53.29218748699998,
+        "north": -32.69708595943589
+      },
+      "bbox_with_margin": {
+        "west": -55.31,
+        "south": -33.62,
+        "east": -53.14,
+        "north": -32.54
+      },
+      "bbox_source": "bbox_source",
+      "layers": "country_layers",
+      "addresses": {
+        "dataset": "Direcciones - TREINTA Y TRES",
+        "url": "https://catalogodatos.gub.uy/dataset/85ca8574-3bb3-4329-b005-aed19883e19a/resource/ccf4a98f-7223-4d9f-9bf5-061500623f18/download/treinta_y_tres.csv",
+        "licence": "DAG-UY",
+        "verified": "opened",
+        "resource_last_modified": "2026-10-01T06:02:09.317833",
+        "sha256": "d7645c8be05802c3be630152a82ab170bc09d1021c3b91f38ea4142cdacc2384",
+        "bytes": 2762799,
+        "rows": 15901,
+        "outside_own_margin_box": 0,
+        "margin_box_memberships": 46789
+      }
+    }
+  ],
+  "bbox_source": {
+    "dataset": "Cartografía estadística | INE",
+    "publisher": "Instituto Nacional de Estadística (INE Uruguay), Departamento de Infraestructura Geoestadística",
+    "url": "https://www.gub.uy/instituto-nacional-estadistica/politicas-y-gestion/cartografia-estadistica",
+    "download": "https://www5.ine.gub.uy/documents/CENSO%202023/Cartografia/Mayo2026/gpck.zip",
+    "licence": "INE",
+    "verified": "opened 2026-12-31 UTC, anonymous HTTP 200. Censo 2023, May 2026 update. INE flags weighting and territorial counts for review.",
+    "archive_bytes": 58498142,
+    "archive_sha256": "bb35e10e1416fe514f99158b37143b2f3f3c085cd4ccea6eeb3ffa57db114acb",
+    "file": "gpck/depto_23_pg.gpkg",
+    "bytes": 7798784,
+    "sha256": "81e614b8668392d06686cf3067a12ac1ce5cf38be656a6740873a655a15440d8",
+    "crs": "EPSG:4326",
+    "scale": "1:50000",
+    "features": 20,
+    "polygons": 24,
+    "vertices": 476948,
+    "method": "Read all depto_23_pg.geom rings from the GeoPackage, including closure. Use vertex extrema, not the rounded gpkg_contents extent. Longitude first. For each of the 19 named rows use fid as feature_id. For the country use all 20. Subtract 0.15 degrees west/south and add 0.15 east/north, then floor minima and ceil maxima to hundredths.",
+    "separate_feature": {
+      "feature_id": 5,
+      "name": "LIMITE CONTESTADO",
+      "depto": "02",
+      "code": "UYAR",
+      "polygons_in_source": 2,
+      "vertex_count": 2601,
+      "bbox": {
+        "west": -57.644355545999986,
+        "south": -31.087269121565782,
+        "east": -55.817421506192865,
+        "north": -30.17781010699997
+      },
+      "bbox_with_margin": {
+        "west": -57.8,
+        "south": -31.24,
+        "east": -55.66,
+        "north": -30.02
+      },
+      "handling": "Separate disputed geometry, no assignment by Lastbook. Both this and ARTIGAS have DEPTO 02 and CDEPTO_ISO UYAR.",
+      "if_grouped_by_source_code": {
+        "polygons": 3,
+        "bbox": {
+          "west": -57.88274483799995,
+          "south": -31.087269121565782,
+          "east": -55.817421506192865,
+          "north": -30.08554303499994
+        },
+        "bbox_with_margin": {
+          "west": -58.04,
+          "south": -31.24,
+          "east": -55.66,
+          "north": -29.93
+        }
+      }
+    },
+    "cross_check": {
+      "dataset": "Departamentos del Uruguay",
+      "publisher": "IDE y AGESIC",
+      "url": "https://visualizador.ide.uy/geonetwork/srv/api/records/878419d3-d09d-4ace-a9d7-cc54dd40e6d8/formatters/xml",
+      "viewer": "https://visualizador.ide.uy/geonetwork/srv/eng/catalog.search#/metadata/878419d3-d09d-4ace-a9d7-cc54dd40e6d8",
+      "download": "https://mapas.ide.uy/geoserver-vectorial/INE_NO_SEGURO/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=INE_NO_SEGURO:ine_depto&srsName=EPSG:4326&outputFormat=application/json",
+      "verified": "opened 2026-12-31 UTC, anonymous. GeoNetwork HTML is a JS shell. XML identifies the layer and licence. WFS 1.0.0 GetFeature in EPSG:4326.",
+      "licence": "DAG-UY",
+      "layer": "INE_NO_SEGURO:ine_depto",
+      "bbox": {
+        "west": -58.43934898,
+        "south": -34.9740543,
+        "east": -53.18105094,
+        "north": -30.08550243
+      },
+      "features": 20,
+      "polygons": 35,
+      "vertices": 169344,
+      "bytes": 4709102,
+      "served_at": "2026-12-31T15:48:17.067Z",
+      "sha256": "95dafe057cd83238ffe56c687f7f74a177940e00bb97583240b3c1767c732f53",
+      "second_served_at": "2026-12-31T15:51:16.632Z",
+      "second_sha256": "7adef6a7c6c9f759ad0d886f70fb58bc2bfeef7dc061457c58607787fb795e25",
+      "canonical_features_sha256": "a6ccb95a506a37ed9b04bea3779b576423e09196451bdea17b6dd3b7273dcd33",
+      "canonicalization": "Both responses gave the same hashlib.sha256(json.dumps(features, sort_keys=True, separators=(',', ':')).encode()).hexdigest() in Python. Use the features array in returned order, including properties and ids. Count coordinate pairs including ring closures. Bounds are west, south, east, north.",
+      "notes": "Shapely 2.2.0 flagged invalid geometries for ids ending .8, .10, .12 and .19. Measure without repair. This service is a comparison only.",
+      "feature_receipts": [
+        {
+          "feature_id": "ine_depto.1",
+          "name": "MONTEVIDEO",
+          "code": "UYMO",
+          "polygons": 15,
+          "vertex_count": 18651,
+          "bounds_8dp": [
+            "-56.43151377",
+            "-34.93810651",
+            "-56.02364901",
+            "-34.70181760"
+          ]
+        },
+        {
+          "feature_id": "ine_depto.2",
+          "name": "ARTIGAS",
+          "code": "UYAR",
+          "polygons": 2,
+          "vertex_count": 8601,
+          "bounds_8dp": [
+            "-57.87759242",
+            "-31.08267701",
+            "-55.98959345",
+            "-30.08550243"
+          ]
+        },
+        {
+          "feature_id": "ine_depto.3",
+          "name": "CANELONES",
+          "code": "UYCA",
+          "polygons": 1,
+          "vertex_count": 6880,
+          "bounds_8dp": [
+            "-56.49392522",
+            "-34.87950124",
+            "-55.39331704",
+            "-34.20552665"
+          ]
+        },
+        {
+          "feature_id": "ine_depto.4",
+          "name": "COLONIA",
+          "code": "UYCO",
+          "polygons": 1,
+          "vertex_count": 5863,
+          "bounds_8dp": [
+            "-58.42205888",
+            "-34.47626183",
+            "-56.98186180",
+            "-33.76547089"
+          ]
+        },
+        {
+          "feature_id": "ine_depto.5",
+          "name": "DURAZNO",
+          "code": "UYDU",
+          "polygons": 1,
+          "vertex_count": 8078,
+          "bounds_8dp": [
+            "-57.19647766",
+            "-33.50727219",
+            "-55.00568506",
+            "-32.40946664"
+          ]
+        },
+        {
+          "feature_id": "ine_depto.6",
+          "name": "FLORIDA",
+          "code": "UYFD",
+          "polygons": 1,
+          "vertex_count": 9192,
+          "bounds_8dp": [
+            "-56.53635872",
+            "-34.42402775",
+            "-55.09819859",
+            "-33.10166209"
+          ]
+        },
+        {
+          "feature_id": "ine_depto.7",
+          "name": "LAVALLEJA",
+          "code": "UYLA",
+          "polygons": 1,
+          "vertex_count": 9131,
+          "bounds_8dp": [
+            "-55.62438657",
+            "-34.63581440",
+            "-54.12958457",
+            "-33.31898982"
+          ]
+        },
+        {
+          "feature_id": "ine_depto.8",
+          "name": "PAYSANDU",
+          "code": "UYPA",
+          "polygons": 1,
+          "vertex_count": 8125,
+          "bounds_8dp": [
+            "-58.19582779",
+            "-32.59593982",
+            "-56.23852163",
+            "-31.45239258"
+          ]
+        },
+        {
+          "feature_id": "ine_depto.9",
+          "name": "RIO NEGRO",
+          "code": "UYRN",
+          "polygons": 1,
+          "vertex_count": 12307,
+          "bounds_8dp": [
+            "-58.42329796",
+            "-33.40495831",
+            "-56.54709764",
+            "-32.34250070"
+          ]
+        },
+        {
+          "feature_id": "ine_depto.10",
+          "name": "RIVERA",
+          "code": "UYRV",
+          "polygons": 1,
+          "vertex_count": 8553,
+          "bounds_8dp": [
+            "-56.18520351",
+            "-32.11036345",
+            "-54.45152402",
+            "-30.83279688"
+          ]
+        },
+        {
+          "feature_id": "ine_depto.11",
+          "name": "ROCHA",
+          "code": "UYRO",
+          "polygons": 1,
+          "vertex_count": 9534,
+          "bounds_8dp": [
+            "-54.57667676",
+            "-34.80383286",
+            "-53.37577362",
+            "-33.14703231"
+          ]
+        },
+        {
+          "feature_id": "ine_depto.12",
+          "name": "SALTO",
+          "code": "UYSA",
+          "polygons": 1,
+          "vertex_count": 9720,
+          "bounds_8dp": [
+            "-58.07885417",
+            "-31.87124169",
+            "-56.00988857",
+            "-30.74495835"
+          ]
+        },
+        {
+          "feature_id": "ine_depto.13",
+          "name": "SAN JOSE",
+          "code": "UYSJ",
+          "polygons": 1,
+          "vertex_count": 4537,
+          "bounds_8dp": [
+            "-57.15441249",
+            "-34.78447739",
+            "-56.34172555",
+            "-33.83214256"
+          ]
+        },
+        {
+          "feature_id": "ine_depto.14",
+          "name": "SORIANO",
+          "code": "UYSO",
+          "polygons": 1,
+          "vertex_count": 9018,
+          "bounds_8dp": [
+            "-58.43934898",
+            "-33.95548747",
+            "-57.08948833",
+            "-33.00021403"
+          ]
+        },
+        {
+          "feature_id": "ine_depto.15",
+          "name": "TREINTA Y TRES",
+          "code": "UYTT",
+          "polygons": 1,
+          "vertex_count": 8479,
+          "bounds_8dp": [
+            "-55.15936804",
+            "-33.46417222",
+            "-53.29059830",
+            "-32.69748007"
+          ]
+        },
+        {
+          "feature_id": "ine_depto.16",
+          "name": "LIMITE CONTESTADO",
+          "code": "UYAR",
+          "polygons": 1,
+          "vertex_count": 814,
+          "bounds_8dp": [
+            "-56.01873285",
+            "-31.08706914",
+            "-55.81768649",
+            "-30.85965888"
+          ]
+        },
+        {
+          "feature_id": "ine_depto.17",
+          "name": "TACUAREMBO",
+          "code": "UYTA",
+          "polygons": 1,
+          "vertex_count": 9015,
+          "bounds_8dp": [
+            "-56.68357293",
+            "-32.86661892",
+            "-54.66720957",
+            "-31.23060599"
+          ]
+        },
+        {
+          "feature_id": "ine_depto.18",
+          "name": "FLORES",
+          "code": "UYFS",
+          "polygons": 1,
+          "vertex_count": 3831,
+          "bounds_8dp": [
+            "-57.36202945",
+            "-33.98476752",
+            "-56.39653248",
+            "-33.10668946"
+          ]
+        },
+        {
+          "feature_id": "ine_depto.19",
+          "name": "MALDONADO",
+          "code": "UYMA",
+          "polygons": 1,
+          "vertex_count": 7141,
+          "bounds_8dp": [
+            "-55.48511261",
+            "-34.97405430",
+            "-54.46324690",
+            "-33.92767066"
+          ]
+        },
+        {
+          "feature_id": "ine_depto.20",
+          "name": "CERRO LARGO",
+          "code": "UYCL",
+          "polygons": 1,
+          "vertex_count": 11874,
+          "bounds_8dp": [
+            "-55.35582865",
+            "-33.02976081",
+            "-53.18105094",
+            "-31.65128693"
+          ]
+        }
+      ]
+    },
+    "geoboundaries": {
+      "dataset": "gbOpen URY ADM1, URY-ADM1-66152727",
+      "publisher": "geoBoundaries, from IDE Uruguay",
+      "url": "https://www.geoboundaries.org/api/current/gbOpen/URY/ADM1/",
+      "download": "https://www.geoboundaries.org/data/snapshots/64c2d8ecd0fe8481558ab931dbeeb8a5f74353ee79406e3b10576d22fb4e03ed/gbOpen/URY/ADM1/geoBoundaries-URY-ADM1.geojson",
+      "licence_source": "https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-conocimiento/comunicacion/publicaciones/licencia-datos-abiertos-uruguay-0",
+      "terms": "https://www.geoboundaries.org/countryDownloads.html",
+      "verified": "opened, full-resolution static GeoJSON. The API labels the licence Open Government Licence v1.0 but points to the Uruguayan terms. Classification unresolved, not usable as found for redistribution.",
+      "built": "2026-12-15",
+      "bytes": 6865283,
+      "sha256": "8e37317125b0b318ee88dde1fe0f4a5a9c037cb21598507e14461eaf62686c45",
+      "bbox": {
+        "west": -58.43934897903603,
+        "south": -34.97405430271098,
+        "east": -53.181050936093456,
+        "north": -30.08550243288288
+      },
+      "features": 20,
+      "polygons": 35,
+      "vertices": 169338,
+      "notes": "Reuses the IDE source. All 20 feature envelopes match the WFS to eight decimals. Credit geoBoundaries if used."
+    }
+  },
+  "country": {
+    "code": "UY",
+    "name": "Uruguay",
+    "name_es": "Uruguay",
+    "admin_level": "country",
+    "members": [
+      "UY-AR",
+      "UY-CA",
+      "UY-CL",
+      "UY-CO",
+      "UY-DU",
+      "UY-FS",
+      "UY-FD",
+      "UY-LA",
+      "UY-MA",
+      "UY-MO",
+      "UY-PA",
+      "UY-RN",
+      "UY-RV",
+      "UY-RO",
+      "UY-SA",
+      "UY-SJ",
+      "UY-SO",
+      "UY-TA",
+      "UY-TT"
+    ],
+    "bbox": {
+      "west": -58.439103818103185,
+      "south": -35.031646070772005,
+      "east": -53.18316250799995,
+      "north": -30.08554303499994
+    },
+    "bbox_with_margin": {
+      "west": -58.59,
+      "south": -35.19,
+      "east": -53.03,
+      "north": -29.93
+    },
+    "bbox_scope": "INE Censo 2023 department polygons, including detached parts and the separately labelled contested feature. The 19 named rows alone have the same envelope. Statistical coverage only. Some islets are absent.",
+    "pilot_coverage_bbox": {
+      "west": -58.525887,
+      "south": -36.248699,
+      "east": -52.7723,
+      "north": -30.07355
+    },
+    "pilot_coverage_scope": "Header of the pinned Geofabrik PBF, before any filter. Neither a jurisdiction mask nor a hard limit on stored locations. See trial_build for actual output extents.",
+    "layers": "country_layers"
+  }
+}

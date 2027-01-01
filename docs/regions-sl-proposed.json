@@ -1,0 +1,704 @@
+{
+  "about": "Proposed detailed map for Sierra Leone. One SL map, with four provinces and the Western Area as alternatives. For discussion alongside docs/REGIONS-SL.md. No code reads this file and nothing here ships.",
+  "status": "proposal",
+  "checked": "2026-12-29",
+  "how_checked": "UTC. Opened means the named content was fetched and read. Search only means snippet evidence. Not checked identifies gaps. Counts and bytes were measured in scratch storage with the checkout at 2ec41fb. No account or API key was used.",
+  "codes": {
+    "proposal": "SL for Sierra Leone. Keep the full ISO 3166-2:SL codes SL-E, SL-N, SL-NW, SL-S and SL-W for possible separate maps.",
+    "why": "No intersection for SL, the five full codes or E, N, NW, S, W with either STATE_CODES (engine/address_search.py, 52 entries) or NAMES (packaging/state_maps.py, 52 keys). NW is a street direction. SL is absent from packaging/europe-countries.json.",
+    "verified": "opened: Sierra Leone, Slovak Geodesy, Cartography and Cadastre Authority. Cross-checked the five ISO3166-2 tags on OSM level-4 relations. ISO Online Browsing Platform not checked directly (403).",
+    "url": "https://www.gku.sk/files/sk/slovensky/ugkk/geodezia-kartografia/standardizacia-geografickeho-nazvoslovia/nazvy-statov/sierra-leone.pdf",
+    "index_names": "SL fits the two-capital address index rule in engine/setup/manifest.py and engine/setup/install.py. The subdivisions do not. This does not register SL for setup."
+  },
+  "layer_keys": {
+    "terrain": "terrain.sqlite",
+    "water": "water.sqlite",
+    "dams": "water.sqlite (nid part today)",
+    "crops": "crops.sqlite (land cover only)",
+    "buildings": "buildings.sqlite",
+    "places": "places.sqlite",
+    "roads": "base map (OSM today)",
+    "addresses": "derived/geo/addresses/<code>.sqlite",
+    "pois": "poi rows in national.sqlite"
+  },
+  "licences": {
+    "ODbL-1.0": {
+      "name": "Open Data Commons Open Database License (ODbL) v1.0",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "attribution": "© OpenStreetMap contributors",
+      "share_alike": true,
+      "conditions": "Display the credit and identify the ODbL. Include the licence or its link with the database and offer the derivative database or reconstructible changes under the ODbL.",
+      "copyright": "https://www.openstreetmap.org/copyright",
+      "guidance": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+      "verified": "opened: Copyright and License | OpenStreetMap, Licence/Attribution Guidelines - OpenStreetMap Foundation and ODbL §§4.2–4.6."
+    },
+    "CC-BY-IGO": {
+      "name": "Creative Commons Attribution 3.0 IGO",
+      "url": "https://creativecommons.org/licenses/by/3.0/igo/",
+      "legal_code": "https://creativecommons.org/licenses/by/3.0/igo/legalcode",
+      "attribution": "Sierra Leone - Subnational Administrative Boundaries. OCHA Field Information Services Section (FISS). Source: OCHA (SSL) revised by WFP. Published by World Food Programme (WFP). ADM1 envelopes and margins calculated by Lastbook.",
+      "geoboundaries_credit": "geoBoundaries gbOpen SLE ADM1, Government of Sierra Leone, OCHA ROWCA. Runfola, D., et al. (2020). geoBoundaries: A global database of political administrative boundaries. PLOS ONE, 15(4), e0231866. https://doi.org/10.1371/journal.pone.0231866",
+      "share_alike": false,
+      "conditions": "Suggested credit, no fixed sentence found. Include dataset and licence links, retain notices, identify changes and avoid implying endorsement.",
+      "verified": "opened: HDX record, resource metadata, files, licence list and CC legal code §4. The package explicitly names CC BY-IGO but reports isopen=false. The licence list marks conformance as not reviewed. No separate grant or override found for any resource. geoBoundaries names this licence for SLE ADM1.",
+      "licence_list": "https://data.humdata.org/api/3/action/license_list"
+    },
+    "CC-BY-4.0": {
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "legal_code": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "attribution": "Use the individual source credits below, link the work and licence, retain copyright and disclaimer notices and identify changes.",
+      "share_alike": false,
+      "grid3_names": "Center for International Earth Science Information Network (CIESIN), Columbia University, Statistics Sierra Leone, and Sierra Leone Ministry of Basic and Senior Secondary Education. 2023. GRID3 SLE - Settlement Names v1. 0. New York: Geo-Referenced Infrastructure and Demographic Data for Development (GRID3). https://doi.org/10.7916/bxa4-bv46. Accessed 29 December 2026",
+      "grid3_names_copyright": "Copyright 2023. The Trustees of Columbia University in the City of New York.",
+      "grid3_health": "Sierra Leone Ministry of Health and Sanitation (MoHS) and Center for International Earth Science Information Network (CIESIN), Columbia University. 2023. Sierra Leone National Health Facilities Dataset Version 01. Palisades, NY: Geo-Referenced Infrastructure and Demographic Data for Development (GRID3). https://doi.org/10.7916/ag19-s334. Accessed 29 December 2026",
+      "grid3_health_copyright": "Copyright 2023. Sierra Leone Ministry of Health and Sanitation (MoHS) and Trustees of Columbia University in the City of New York.",
+      "worldcover_map": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "verified": "opened: both GRID3 items and release notes, ESA data page, Zenodo record, CC deed and legal code §3. GRID3 citations use the requested access date.",
+      "worldcover_citation": "Zanaga, D., Van De Kerchove, R., Daems, D., De Keersmaecker, W., Brockmann, C., Kirches, G., Wevers, J., Cartus, O., Santoro, M., Fritz, S., Lesiv, M., Herold, M., Tsendbazar, N.E., Xu, P., Ramoino, F., Arino, O., 2022. ESA WorldCover 10 m 2021 v200. https://doi.org/10.5281/zenodo.7254221"
+    },
+    "Copernicus-WorldDEM-30": {
+      "name": "Licence for Copernicus DEM instance COP-DEM-GLO-30-F Global 30m Full, Free & Open",
+      "url": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+      "attribution": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+      "unmodified": "© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+      "liability": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30",
+      "share_alike": false,
+      "conditions": "Use the applicable credit and the liability statement. Do not imply endorsement. Pass the duties on to subsequent distributors.",
+      "verified": "opened: free and open GLO-30 licence, pp. 22–24, article 6."
+    },
+    "CC-BY-SA-4.0": {
+      "name": "Creative Commons Attribution-ShareAlike 4.0 International",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode",
+      "attribution": "Center for International Earth Science Information Network (CIESIN), Columbia University. 2024. GRID3 SLE - Settlement Extents v3.0. New York: GRID3. https://doi.org/doi:10.7916/p7mq-nr26. Accessed 29 December 2026.",
+      "copyright": "Copyright 2024. The Trustees of Columbia University in the City of New York.",
+      "share_alike": true,
+      "verified": "opened: extent item, DOI, deed and legal code. Separate product, excluded."
+    },
+    "not-specified": {
+      "name": "No verified grant for bulk reuse",
+      "url": null,
+      "attribution": null,
+      "share_alike": null,
+      "verified": "not checked for reuse. Directory pages carry rights notices. Exclude from builds."
+    }
+  },
+  "country_layers": {
+    "terrain": [
+      {
+        "dataset": "Copernicus DEM GLO-30 Public (2021)",
+        "publisher": "ESA / Airbus, distributed on AWS",
+        "url": "https://registry.opendata.aws/copernicus-dem/",
+        "page_title": "Copernicus Digital Elevation Model (DEM) - Registry of Open Data on AWS",
+        "collection": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+        "collection_title": "Copernicus DEM - Global and European Digital Elevation Model | Copernicus Data Space Ecosystem",
+        "licence": "Copernicus-WorldDEM-30",
+        "role": "primary",
+        "verified": "opened: licence, index and anonymous TIFF header ranges (206) for all 23 listed tiles at N06–10, W010–014. Portal registration is separate. Pixel values not checked.",
+        "tile_index": "https://copernicus-dem-30m.s3.amazonaws.com/tileList.txt",
+        "example_tile": "https://copernicus-dem-30m.s3.eu-central-1.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W014_00_DEM/Copernicus_DSM_COG_10_N08_00_W014_00_DEM.tif",
+        "unclipped_bytes": 898281003,
+        "notes": "Surface model including buildings and canopy. N06W013 and N06W014 are absent from this listing."
+      }
+    ],
+    "water": [
+      {
+        "dataset": "OSM waterways and water areas",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/africa/sierra-leone/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened: public PBF and terms. Measured on the whole extract.",
+        "role": "primary",
+        "notes": "5,847 objects with waterway, 1,586 with natural=water. Raw tags may overlap. No assessment of potability."
+      }
+    ],
+    "dams": [
+      {
+        "dataset": "OSM dams, reservoirs and flood defences",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/africa/sierra-leone/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened: public PBF and terms. Measured on the whole extract.",
+        "role": "primary",
+        "notes": "6 waterway=dam, 29 water=reservoir, 0 man_made=dyke. No national engineering inventory verified."
+      }
+    ],
+    "crops": [
+      {
+        "dataset": "ESA WorldCover 10 m 2021 v200",
+        "publisher": "ESA WorldCover consortium led by VITO",
+        "url": "https://esa-worldcover.org/en/data-access",
+        "page_title": "DATA | WORLDCOVER",
+        "doi": "https://doi.org/10.5281/zenodo.7254221",
+        "record_title": "ESA WorldCover 10 m 2021 v200 | Zenodo",
+        "distribution": "https://registry.opendata.aws/esa-worldcover-vito/index.html",
+        "distribution_title": "ESA WorldCover - Registry of Open Data on AWS",
+        "licence": "CC-BY-4.0",
+        "role": "land cover only",
+        "verified": "opened: pages, terms and anonymous TIFF header ranges (206) on N06W012, N06W015, N09W012 and N09W015. Pixels not checked.",
+        "example_tile": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N06W015_Map.tif",
+        "unclipped_bytes": 395199154,
+        "notes": "11 classes, including cropland. No orchard, vineyard or berry identification."
+      }
+    ],
+    "buildings": [
+      {
+        "dataset": "OSM building shapes and heights",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/africa/sierra-leone/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened: public PBF and terms. Measured on the whole extract.",
+        "role": "primary",
+        "notes": "841,047 objects bearing building, including 57 with height. Tag counts precede geometry checks."
+      }
+    ],
+    "places": [
+      {
+        "dataset": "OSM named places",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/africa/sierra-leone/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened: public PBF and terms. Measured on the whole extract.",
+        "role": "pilot",
+        "notes": "9,449 stored points. The built-in detail field accepts only one of a limited set of language tags."
+      },
+      {
+        "dataset": "GRID3 SLE - Settlement Names v1.0",
+        "publisher": "CIESIN, Columbia University, Statistics Sierra Leone and Sierra Leone Ministry of Basic and Senior Secondary Education",
+        "url": "https://www.arcgis.com/sharing/rest/content/items/ff8b35a55804402b86f9040f352b0a60?f=json",
+        "record": "https://doi.org/10.7916/bxa4-bv46",
+        "record_title": "GRID3 SLE Settlement Names, Version 1.0 | Academic Commons",
+        "release_notes": "https://academiccommons.columbia.edu/doi/10.7916/ve3w-2h47/download",
+        "download": "https://academiccommons.columbia.edu/doi/10.7916/yjmg-jg61/download",
+        "bytes": 885690,
+        "sha256": "09387018dd054ec7d826ee702274a3eacbef2d623b77803679cc457fd3d80625",
+        "layer": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/ArcGIS/rest/services/GRID3_SLE_settlement_names_v1_0/FeatureServer/0",
+        "layer_title": "Layer: GRID3_SLE_settlement_names_v1_0 (ID:0)",
+        "licence": "CC-BY-4.0",
+        "verified": "opened: public item, metadata, count, eight pages, release notes, ZIP and CC terms. Counts are from layer 0.",
+        "role": "separate comparison",
+        "notes": "Keep grid3id and district with every name. alt_settlement records a spelling, without a language or accuracy code."
+      },
+      {
+        "dataset": "Sierra Leone - Subnational Administrative Boundaries",
+        "publisher": "World Food Programme (WFP) via OCHA Field Information Services Section (FISS)",
+        "url": "https://data.humdata.org/dataset/cod-ab-sle",
+        "licence": "CC-BY-IGO",
+        "verified": "opened: anonymous GeoJSON ZIP and resource checks in bbox_source.",
+        "role": "boundaries"
+      },
+      {
+        "dataset": "geoBoundaries gbOpen SLE ADM1 (SLE-ADM1-38320839)",
+        "publisher": "geoBoundaries, Government of Sierra Leone and OCHA ROWCA",
+        "url": "https://www.geoboundaries.org/api/current/gbOpen/SLE/ADM1/",
+        "licence": "CC-BY-IGO",
+        "role": "extent cross-check only",
+        "verified": "opened: Country boundaries | geoBoundaries, API, full GeoJSON and licence. The 2014 geography omits SL-NW.",
+        "catalogue": "https://www.geoboundaries.org/countryDownloads"
+      },
+      {
+        "dataset": "GRID3 SLE - Settlement Extents v3.0",
+        "publisher": "CIESIN, Columbia University",
+        "url": "https://www.arcgis.com/sharing/rest/content/items/d673d48d5ef04056935e8ae6da152a78?f=json",
+        "licence": "CC-BY-SA-4.0",
+        "verified": "opened: item, licence, DOI and anonymous count. No bulk import checked.",
+        "role": "excluded",
+        "notes": "24,468 settlement polygons. These and the settled grid cells cannot supply administrative divisions.",
+        "count_url": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/GRID3_SLE_Settlement_Extents_v3_0/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
+        "catalogue": "https://www.arcgis.com/sharing/rest/content/items/c61a65ec337a4bbc89ce82abad30e86a/data?f=json"
+      }
+    ],
+    "roads": [
+      {
+        "dataset": "OSM roads and base map",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/africa/sierra-leone/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened: public PBF and terms. Measured on the whole extract.",
+        "role": "primary",
+        "notes": "111,657 objects with highway, including non-road features. No road network built."
+      }
+    ],
+    "addresses": [
+      {
+        "dataset": "OSM addr:*",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/africa/sierra-leone/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened: public PBF and terms. Measured on the whole extract.",
+        "role": "sample only",
+        "notes": "2,614 housenumber tags, 2,571 with street on the same object. No address index built."
+      },
+      {
+        "dataset": "Overture addresses, December 2026 country table",
+        "publisher": "Overture Maps Foundation",
+        "url": "https://docs.overturemaps.org/guides/addresses/",
+        "page_title": "Overview | Overture Documentation",
+        "terms": "https://docs.overturemaps.org/attribution/",
+        "licence": "n/a",
+        "verified": "opened: guide and Attribution and Licensing | Overture Documentation. No SL row among 41 countries. Raw Parquet not checked.",
+        "role": "none"
+      },
+      {
+        "dataset": "Business Service directory and Exporters in Sierra Leone",
+        "publisher": "SLIEPA",
+        "url": "https://www.sliepa.gov.sl/trade-information/business-service-directory/?cat=Energy",
+        "other_url": "https://www.sliepa.gov.sl/export/exporters",
+        "licence": "not-specified",
+        "verified": "opened: public pages for address examples. No bulk reuse licence verified.",
+        "role": "not usable as found"
+      }
+    ],
+    "pois": [
+      {
+        "dataset": "OSM help points",
+        "publisher": "OpenStreetMap contributors via Geofabrik",
+        "url": "https://download.geofabrik.de/africa/sierra-leone/index.html",
+        "licence": "ODbL-1.0",
+        "verified": "opened: public PBF and terms. Measured on the whole extract.",
+        "role": "pilot",
+        "notes": "2,546 stored rows. No emergency=defibrillator in the extract. The regional builder has no AED class."
+      },
+      {
+        "dataset": "GRID3 SLE - Health Facilities v1.0",
+        "publisher": "Sierra Leone Ministry of Health and Sanitation and CIESIN, Columbia University",
+        "url": "https://www.arcgis.com/sharing/rest/content/items/122099ebee284caba6e1d68ae4496ba7?f=json",
+        "record": "https://doi.org/10.7916/ag19-s334",
+        "record_title": "Sierra Leone National Health Facilities Dataset, Version 01 | Academic Commons",
+        "download": "https://academiccommons.columbia.edu/doi/10.7916/fhg4-qa91/download",
+        "bytes": 594405,
+        "sha256": "196ed9fab391dda7b626534bf0997e7ae3138807de471841f6ab920a8ec22da8",
+        "release_notes": "https://academiccommons.columbia.edu/doi/10.7916/514p-gz80/download",
+        "query": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/arcgis/rest/services/sle_htlfac_grid3_v01/FeatureServer/0/query?where=1%3D1&outFields=*&f=geojson",
+        "licence": "CC-BY-4.0",
+        "role": "separate comparison",
+        "verified": "opened: public item, anonymous GeoJSON, release ZIP, notes and terms. CSV and API agree on the row and geometry counts.",
+        "counts": {
+          "MCHP": 615,
+          "CHP": 486,
+          "CHC": 315,
+          "CLINIC": 128,
+          "HOSPITAL": 72
+        },
+        "positioned": 1561,
+        "null_geometry": 55,
+        "notes": "July 2023 notes report 63 missing locations. The API has 55 nulls with zero coordinate attributes. 78 positioned records use village centres. Check currency and position before any use."
+      }
+    ]
+  },
+  "osm_extract": {
+    "dataset": "Download OpenStreetMap for Sierra Leone | Geofabrik Download Server",
+    "url": "https://download.geofabrik.de/africa/sierra-leone/index.html",
+    "download": "https://download.geofabrik.de/africa/sierra-leone/sierra-leone-261228.osm.pbf",
+    "licence": "ODbL-1.0",
+    "bytes": 46377446,
+    "sha256": "64d4c879cbb3fbc07dc2fda3a0373b96b6f29b2158a398948d1a711ede65bb63",
+    "data_up_to": "2026-12-28T21:21:02Z",
+    "verified": "opened: anonymous download via latest redirect. PBF replication timestamp matches the listing.",
+    "scope": "Whole extract, no bbox. Raw counts cover nodes, ways and relations, including features outside the country outline."
+  },
+  "bbox_source": {
+    "dataset": "Sierra Leone - Subnational Administrative Boundaries",
+    "page_title": "Sierra Leone - Subnational Administrative Boundaries | Humanitarian Dataset | HDX",
+    "publisher": "World Food Programme (WFP) via OCHA Field Information Services Section (FISS)",
+    "source": "OCHA (SSL) revised by WFP",
+    "url": "https://data.humdata.org/dataset/cod-ab-sle",
+    "metadata": "https://data.humdata.org/api/3/action/package_show?id=cod-ab-sle",
+    "licence": "CC-BY-IGO",
+    "verified": "opened: version 01. Last edited and valid for humanitarian use 2023-01-17, ADM1 updated 2026-12-18. Edge-matched to FAO GAUL. All four public resources downloaded and checked for separate terms.",
+    "resources": [
+      {
+        "file": "sle_admin_boundaries.gdb.zip",
+        "metadata": "https://data.humdata.org/api/3/action/resource_show?id=94da9260-04b2-4944-b67d-7cf3503dab9d",
+        "verified": "opened: anonymous GET 302 then 200. No resource licence field or overriding notice found. Package CC BY-IGO."
+      },
+      {
+        "file": "sle_admin_boundaries.shp.zip",
+        "metadata": "https://data.humdata.org/api/3/action/resource_show?id=bc0c600d-d8cc-4152-ad99-43ee5687406a",
+        "verified": "opened: anonymous GET 302 then 200. No resource licence field or overriding notice found. Package CC BY-IGO."
+      },
+      {
+        "file": "sle_admin_boundaries.geojson.zip",
+        "metadata": "https://data.humdata.org/api/3/action/resource_show?id=0b176d36-4148-4f8c-b8f1-93fdf282616d",
+        "verified": "opened: anonymous GET 302 then 200. No resource licence field or overriding notice found. Package CC BY-IGO."
+      },
+      {
+        "file": "sle_admin_boundaries.xlsx",
+        "metadata": "https://data.humdata.org/api/3/action/resource_show?id=d31ef17c-8a1c-4d3e-82c7-942242683f78",
+        "verified": "opened: anonymous GET 302 then 200. No resource licence field or overriding notice found. Package CC BY-IGO."
+      }
+    ],
+    "download": "https://data.humdata.org/dataset/a4816317-a913-4619-b1e9-d89e21c056b4/resource/0b176d36-4148-4f8c-b8f1-93fdf282616d/download/sle_admin_boundaries.geojson.zip",
+    "archive_bytes": 5329156,
+    "archive_sha256": "bf6a295e721db0cdfde092301974dc41ea25b111cfbabbf5e4b5e5da4e022af0",
+    "file": "sle_admin1.geojson",
+    "bytes": 1065264,
+    "sha256": "304bdb1ed25c3afbcb2352a3fabf5d82ea8d5d02f9a6dfe73abb93b8b6e9cf22",
+    "features": 5,
+    "polygons": 150,
+    "method": "WGS 84, all vertices, including small polygons. Decimal minima and maxima of longitude and latitude. Subtract 0.15 degrees west and south and add it east and north. Round minima down and maxima up to 0.01 degree. National box spans the five features.",
+    "cross_check": {
+      "same_archive": "sle_admin0.geojson has the same bounds, 146 polygons and area_sqkm 72415.896566474927.",
+      "other_source": "geoBoundaries SLE-ADM1-38320839. Represents 2014, built 2026-11-02. Four features, 90 parts. Related sources, not an independent border survey.",
+      "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/SLE/ADM1/geoBoundaries-SLE-ADM1.geojson",
+      "sha256": "fbe538a51905232d595727c178313551be5ad6f6772e4c2701a3ec826ffe8986",
+      "bytes": 552305,
+      "bbox": {
+        "west": -13.309010629848331,
+        "south": 6.923379192855009,
+        "east": -10.270559353179408,
+        "north": 9.999253303771184
+      },
+      "bbox_with_margin": {
+        "west": -13.46,
+        "south": 6.77,
+        "east": -10.12,
+        "north": 10.15
+      }
+    }
+  },
+  "country": {
+    "code": "SL",
+    "name": "Sierra Leone",
+    "name_en": "Sierra Leone",
+    "name_kri_historical": "Salon",
+    "admin_level": "country",
+    "members": [
+      "SL-E",
+      "SL-NW",
+      "SL-N",
+      "SL-S",
+      "SL-W"
+    ],
+    "bbox": {
+      "west": -13.302072,
+      "south": 6.921616,
+      "east": -10.271683,
+      "north": 9.999973636999982
+    },
+    "bbox_with_margin": {
+      "west": -13.46,
+      "south": 6.77,
+      "east": -10.12,
+      "north": 10.15
+    },
+    "bbox_source": "bbox_source",
+    "layers": "country_layers"
+  },
+  "regions": [
+    {
+      "code": "SL-E",
+      "name": "Eastern",
+      "name_en": "Eastern",
+      "name_kri": null,
+      "name_men": null,
+      "name_tem": null,
+      "country": "Sierra Leone",
+      "country_iso": "SL",
+      "admin_level": "province",
+      "adm1_pcode": "SLE.001",
+      "adm1_srcid": "SL01",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": -11.592258345,
+        "south": 7.340971602000025,
+        "east": -10.271683,
+        "north": 9.077826701999982
+      },
+      "bbox_with_margin": {
+        "west": -11.75,
+        "south": 7.19,
+        "east": -10.12,
+        "north": 9.23
+      },
+      "bbox_source": "bbox_source",
+      "rows_in_margin_box": {
+        "places": 3670,
+        "pois": 983,
+        "grid3": 5280
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "SL-NW",
+      "name": "North Western",
+      "name_en": "North Western",
+      "name_kri": null,
+      "name_men": null,
+      "name_tem": null,
+      "country": "Sierra Leone",
+      "country_iso": "SL",
+      "admin_level": "province",
+      "adm1_pcode": "SLE.002",
+      "adm1_srcid": "SL05",
+      "polygons_in_source": 41,
+      "bbox": {
+        "west": -13.302072,
+        "south": 8.258829108999976,
+        "east": -11.873193604,
+        "north": 9.940181
+      },
+      "bbox_with_margin": {
+        "west": -13.46,
+        "south": 8.1,
+        "east": -11.72,
+        "north": 10.1
+      },
+      "bbox_source": "bbox_source",
+      "rows_in_margin_box": {
+        "places": 3937,
+        "pois": 1308,
+        "grid3": 7192
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "SL-N",
+      "name": "Northern",
+      "name_en": "Northern",
+      "name_kri": null,
+      "name_men": null,
+      "name_tem": null,
+      "country": "Sierra Leone",
+      "country_iso": "SL",
+      "admin_level": "province",
+      "adm1_pcode": "SLE.003",
+      "adm1_srcid": "SL02",
+      "polygons_in_source": 1,
+      "bbox": {
+        "west": -12.647649503000025,
+        "south": 8.23651014,
+        "east": -10.57347,
+        "north": 9.999973636999982
+      },
+      "bbox_with_margin": {
+        "west": -12.8,
+        "south": 8.08,
+        "east": -10.42,
+        "north": 10.15
+      },
+      "bbox_source": "bbox_source",
+      "rows_in_margin_box": {
+        "places": 4999,
+        "pois": 1134,
+        "grid3": 9395
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "SL-S",
+      "name": "Southern",
+      "name_en": "Southern",
+      "name_kri": null,
+      "name_men": null,
+      "name_tem": null,
+      "country": "Sierra Leone",
+      "country_iso": "SL",
+      "admin_level": "province",
+      "adm1_pcode": "SLE.004",
+      "adm1_srcid": "SL03",
+      "polygons_in_source": 92,
+      "bbox": {
+        "west": -13.073666,
+        "south": 6.921616,
+        "east": -11.141867,
+        "north": 8.488801901999977
+      },
+      "bbox_with_margin": {
+        "west": -13.23,
+        "south": 6.77,
+        "east": -10.99,
+        "north": 8.64
+      },
+      "bbox_source": "bbox_source",
+      "rows_in_margin_box": {
+        "places": 5153,
+        "pois": 556,
+        "grid3": 7898
+      },
+      "layers": "country_layers"
+    },
+    {
+      "code": "SL-W",
+      "name": "Western Area",
+      "name_en": "Western Area",
+      "name_kri": null,
+      "name_men": null,
+      "name_tem": null,
+      "country": "Sierra Leone",
+      "country_iso": "SL",
+      "admin_level": "area",
+      "adm1_pcode": "SLE.005",
+      "adm1_srcid": "SL04",
+      "polygons_in_source": 15,
+      "bbox": {
+        "west": -13.298529700000017,
+        "south": 8.093162,
+        "east": -12.911891914000023,
+        "north": 8.5685679
+      },
+      "bbox_with_margin": {
+        "west": -13.45,
+        "south": 7.94,
+        "east": -12.76,
+        "north": 8.72
+      },
+      "bbox_source": "bbox_source",
+      "rows_in_margin_box": {
+        "places": 1113,
+        "pois": 642,
+        "grid3": 1136
+      },
+      "layers": "country_layers"
+    }
+  ],
+  "boundary_notes": [
+    "ADM1 names are in English. Alternate name fields are null. No verified Krio, Mende or Temne subdivision translations were found in these files.",
+    "The 2017 split is visible in the five current features. The 16 ADM2 units describe this file. Subsequent redistricting status not checked.",
+    "The padded rectangles overlap. They count row coordinates, not administrative membership. No holes in ADM1. Include offshore groups and review coastal centroids. The envelope also covers ocean and parts of Guinea and Liberia.",
+    "The Yenga border question is outside this proposal. No legal inference follows from including a point in a rectangle."
+  ],
+  "addressing": {
+    "levels": "Country, province or Western Area, district and local divisions. Use section, community and landmarks where supplied.",
+    "order": "Recipient, number with optional letter and street, locality, country. UPU example: 7A Ross Road Cline / FREETOWN / SIERRA LEONE.",
+    "postal_code": {
+      "format": "No postcode required per UPU (September 2025). No national pattern verified. Keep absent values empty.",
+      "example_pattern": null,
+      "source": {
+        "dataset": "General Addressing Issues",
+        "publisher": "Universal Postal Union",
+        "url": "https://www.upu.int/UPU/media/upu/documents/PostCode/General-Addressing-Issues.pdf#page=4",
+        "licence": "n/a",
+        "verified": "opened: printed p. 3. The Sierra Leone example dated 07/2002 also has no postcode.",
+        "example_url": "https://www.upu.int/UPU/media/upu/PostalEntitiesFiles/addressingUnit/sleEn.pdf"
+      }
+    },
+    "house_number": "Keep suffixes, floor and office information distinct from streets. Of 2,571 OSM objects with number and street, 406 have an ASCII letter in the number. 1 object in the extract has addr:unit and 89 have addr:postcode.",
+    "languages": "English, Krio, Mende and Temne. Preserve written forms and tag provenance. The 1985 Peace Corps manual uses Salon and Fritohng. These are historical examples only.",
+    "language_reference": "https://tourism.gov.sl/history-of-sierra-leone/",
+    "krio_reference": "https://www.sierra-leone.org/Books/1985_Peace_Corps_Krio_Manual.pdf",
+    "notes": "Measured in engine/address_search.py. Number first enters US lookup, with German fallback. Only us and de-1 indexes are searched. SL stays in the words and a trailing five-digit token becomes a ZIP. No SL index was present. The US builder still filters by country even with --bbox."
+  },
+  "trial_build": {
+    "verified": "measured 2026-12-29 UTC, checkout 2ec41fbaaff490e63fbc0a6e9e9342c90163e3f1, Python 3.13.13, osmium 4.4.0, SQLite 3.50.4. Fresh empty output directory.",
+    "tool": "tools/build_places_region.py",
+    "region": "Sierra Leone",
+    "bbox_filter": null,
+    "places": {
+      "file": "places.sqlite",
+      "bytes": 1626112,
+      "sha256": "ad468c40d1d0b45270216282ba69a9becdde886c0da165c8cc267245a55a0cbc",
+      "candidates": 9450,
+      "rows": 9449,
+      "by_kind": {
+        "city": 7,
+        "town": 69,
+        "village": 1550,
+        "hamlet": 7191,
+        "farm": 6,
+        "island": 46,
+        "islet": 5,
+        "isolated_dwelling": 96,
+        "locality": 22,
+        "neighbourhood": 352,
+        "quarter": 1,
+        "suburb": 104
+      }
+    },
+    "pois": {
+      "file": "national.sqlite",
+      "bytes": 286720,
+      "sha256": "b5f0895563c8f6d210ce0b1e73f943e0f0f52651535b99adea076a59a75231bc",
+      "rows": 2546,
+      "unnamed": 1433,
+      "by_class": {
+        "camp_site": 9,
+        "clinic": 242,
+        "community_centre": 44,
+        "dentist": 3,
+        "doctors": 22,
+        "drinking_water": 847,
+        "fire_station": 7,
+        "fuel": 144,
+        "hardware": 24,
+        "hospital": 132,
+        "pharmacy": 150,
+        "police": 73,
+        "ranger_station": 1,
+        "shelter": 2,
+        "social_facility": 4,
+        "supermarket": 429,
+        "toilets": 256,
+        "water_point": 125,
+        "water_tank": 32
+      }
+    },
+    "combined_bytes": 1912832,
+    "margin_box_totals": {
+      "places": 18872,
+      "pois": 4623,
+      "grid3": 30901
+    },
+    "outside_hdx_adm0": {
+      "places": 153,
+      "pois": 99
+    },
+    "raw_osm": {
+      "emergency_defibrillator": 0,
+      "amenity_ferry_terminal": 51,
+      "amenity_shelter": 37,
+      "place_with_alt_name": 620
+    },
+    "reader_check": "Direct server.places calls on scratch copies. Exact lower-ranked matches can query feat_idx. The two raw outputs together raised OperationalError for Bo, Lungi and Sherbro Island among others. The finder worked alone. A separate copy of the POIs in tools/build_map.py MAP_SCHEMA with empty feat and feat_idx also worked for these queries, map_contents and a hospital pin request. No installed app or full map tested.",
+    "schema_trial_national_bytes": 151552
+  },
+  "settlement_comparison": {
+    "verified": "opened and measured. Anonymous ArcGIS layer 0. Query ordered by OBJECTID, offsets 0 through 14000 by 2000. Digest of the eight raw JSON response bodies concatenated in offset order, without separators.",
+    "count_url": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/ArcGIS/rest/services/GRID3_SLE_settlement_names_v1_0/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
+    "first_page": "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/ArcGIS/rest/services/GRID3_SLE_settlement_names_v1_0/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&orderByFields=OBJECTID&resultRecordCount=2000&f=json&resultOffset=0",
+    "sha256": "57faba9ebf83a31d2e4b0a25bd225a1fa7a4cb6a3d6771109960d4f2e0e49da3",
+    "rows": 15998,
+    "distinct_grid3id": 15998,
+    "distinct_coordinates": 15986,
+    "distinct_primary_strings": 11053,
+    "nonempty_alt_settlement": 1119,
+    "source_date_counts": {
+      "StatsSL 2016": 15284,
+      "MBSSE 2018": 632,
+      "Premise 2023": 82
+    },
+    "fields": [
+      "OBJECTID",
+      "country",
+      "iso",
+      "district",
+      "settlement",
+      "alt_settlement",
+      "source",
+      "date",
+      "lat",
+      "long",
+      "grid3id"
+    ],
+    "method": "Use all GRID3 geometries and OSM city, town, village and hamlet points. Casefold and collapse whitespace, retain accents and punctuation. Great-circle distances in metres with radius 6371008.8. No district constraint. These are agreements, not estimates of ground accuracy.",
+    "osm_rows": 8817,
+    "distinct_normalized": {
+      "grid3": 11051,
+      "osm": 5690,
+      "shared": 2196
+    },
+    "primary_names_unique_in_both": {
+      "pairs": 1050,
+      "median_metres": 86.63,
+      "within_250m": 649,
+      "within_1000m": 767,
+      "over_10000m": 213
+    },
+    "any_same_name_within_1000m": {
+      "unit": "GRID3 records with at least one match, permitting repeated names and reuse of an OSM point",
+      "primary": 2617,
+      "additional_by_whole_alt_settlement": 117
+    }
+  },
+  "pilot": "SL, OSM places and help points only. Pin the dated PBF and verify the COD ZIP and ADM1 hashes for extent checks. Keep GRID3 as an independent comparison. Stage the POIs in a schema the reader accepts. Defer installation, address indexes, full base maps and other layers."
+}
